@@ -1,0 +1,7 @@
+[
+  {"key":"vignet-at","moment":"vooraf-14","text":"Oostenrijks vignet regelen (digitaal; jaarvignet pas na 18 dagen geldig)","profile":"ouders","when":{"countries":["AT"]},"source":{"kind":"extern","checked":true}},
+  {"key":"eigen-tas","moment":"inpakken","text":"Eigen tas inpakken","profile":"iedereen"},
+  {"key":"rondje","moment":"vertrek","text":"Rondje om de camper: luiken, opstap, kabels","profile":"chauffeur","urgent":true},
+  {"key":"slotontdooier","moment":"aankomst-bestemming","text":"Slotontdooier buiten onder de camper leggen","profile":"ouders","pair":"slotontdooier-terug","when":{"season":["winter"]}},
+  {"key":"slotontdooier-terug","moment":"vertrek-bestemming","text":"Slotontdooier onder de camper vandaan halen","profile":"ouders","pair":"slotontdooier","when":{"season":["winter"]},"urgent":true}
+]
