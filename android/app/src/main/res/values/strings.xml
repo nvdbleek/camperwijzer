@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Camperwijzer</string>
+    <string name="title_activity_main">Camperwijzer</string>
+    <string name="package_name">eu.bleeken.camperwijzer</string>
+    <string name="custom_url_scheme">eu.bleeken.camperwijzer</string>
+</resources>

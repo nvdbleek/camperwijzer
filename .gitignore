@@ -6,3 +6,8 @@ dist/
 functions/lib/
 android/app/build/
 SPEC-old-app.md
+
+# Android (Capacitor): config per toestel/project, ophalen zie docs/android.md
+android/app/google-services.json
+*.keystore
+*.jks
