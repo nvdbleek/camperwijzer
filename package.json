@@ -14,7 +14,9 @@
     "android:sync": "vite build && cap sync android",
     "android:apk": "npm run android:sync && cd android && ./gradlew assembleDebug",
     "dev:emu": "VITE_USE_EMULATORS=1 vite --port 5180",
-    "emulators": "firebase emulators:start --only auth,firestore --project camperwijzer-cabc"
+    "emulators": "firebase emulators:start --only auth,firestore --project camperwijzer-cabc",
+    "deploy:rules": "firebase deploy --only firestore:rules,firestore:indexes --project camperwijzer-cabc",
+    "deploy:functions": "firebase deploy --only functions --project camperwijzer-cabc"
   },
   "dependencies": {
     "firebase": "^13.4.0",
