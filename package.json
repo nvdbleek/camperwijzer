@@ -9,6 +9,7 @@
     "lint": "oxlint",
     "preview": "vite preview",
     "test": "vitest run",
+    "test:rules": "firebase emulators:exec --only firestore --project demo-camperwijzer \"npx vitest run -c vitest.rules.config.ts\"",
     "typecheck": "tsc -b"
   },
   "dependencies": {
@@ -18,11 +19,13 @@
     "react-router-dom": "^7.18.7"
   },
   "devDependencies": {
+    "@firebase/rules-unit-testing": "^6.0.0",
     "@testing-library/react": "^16.3.3",
     "@types/node": "^26.6.6",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.0",
+    "firebase-tools": "^13.35.1",
     "jsdom": "^29.1.1",
     "oxlint": "^1.94.0",
     "typescript": "~7.0.2",

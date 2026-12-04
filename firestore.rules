@@ -1,21 +1,549 @@
 rules_version = '2';
+
+// ===============================================================
+// Camperwijzer v2: Firestore Security Rules (DESIGN.md §10, §11)
+// ===============================================================
+//
+// Identity: every request needs a signed-in user with a verified e-mail
+// address ending in "@bleeken.eu" (case-insensitive). Everything that is not
+// explicitly allowed below is denied.
+//
+// ---------------------------------------------------------------
+// Assumed Data Model (src/model/types.ts). Document ids are NOT stored as
+// fields (no `id` / `uid` field in any document). Millis = integer.
+// ---------------------------------------------------------------
+//
+// users/{uid}                       owner only
+//   groups: list<string> (≤ 10)     index of the user's groups; a group id can
+//                                   only be added while the user is a member
+//                                   of it at the end of the batch.
+// users/{uid}/tokens/{tokenId}      owner only (Cloud Functions use admin SDK)
+//   token: string ≤ 4096, platform: 'web'|'android', device?: string ≤ 100,
+//   lastSeen: int
+//
+// groups/{g}
+//   name: string 1..80, timezone: string 1..64,
+//   createdBy: uid (immutable, == creator), created: int (immutable)
+// groups/{g}/members/{uid}
+//   name: string 1..80, email: string ≤ 254 (lowercase, immutable),
+//   role: 'beheerder'|'lid'|'kind', profiles: list ≤ 20,
+//   notifications: { enabled: bool, mutedMoments: list ≤ 20,
+//                    quietHours: null | { start: 'HH:MM', end: 'HH:MM' } },
+//   joined: int (immutable)
+// groups/{g}/invites/{email}        doc id == lowercase email == field email
+//   email, role, profiles: list ≤ 20, invitedBy: uid (== creator), created: int
+// groups/{g}/profiles/{id}          name: string 1..40, color: string 1..32
+// groups/{g}/vehicles/{id}          see isValidVehicle()
+// groups/{g}/places/{id}            lat, lng: number, radiusM?: number,
+//                                   name?: string ≤ 80
+// groups/{g}/trips/{t}              see isValidTrip(); createdBy/created immutable
+//   checks/{c}   (id ≤ 200)         done: bool, by: uid|null, byName?: string ≤ 80,
+//                                   at: int|null, claimedBy?: uid|null,
+//                                   claimedName?: string ≤ 80 | null
+//   custom/{id}                     moment, text ≤ 200, profile, pairText?,
+//                                   stopId?, created: int, createdBy: uid
+// groups/{g}/events/{id}            tripId, stopId, kind: 'enter'|'exit',
+//                                   at: int, source: 'locatie'|'knop'|'planning',
+//                                   by: uid (== author); append-only
+// groups/{g}/notifications/{id}     written only by Cloud Functions
+// trips/{tripId}(/checks/{id})      legacy v1 data, read-only
+//
+// Membership for READS uses get()/exists() (state before the request).
+// Membership for WRITES uses getAfter()/existsAfter() so a new group can be
+// bootstrapped (group + own member + default profiles) in one batch. This is
+// safe because member documents themselves can only be created by the group
+// bootstrap (of a group that did not exist before) or by accepting an invite
+// that existed BEFORE the batch, and member updates/deletes authorise the
+// beheerder role on the state BEFORE the request (isAdminBefore), so nobody
+// can promote themselves and use the promoted role in the same batch.
+// ===============================================================
+
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Iedereen met een geverifieerd Google-account op @bleeken.eu mag lezen en schrijven.
-    function allowed() {
-      return request.auth != null
-        && request.auth.token.email_verified == true
-        && request.auth.token.email.matches('.*@bleeken[.]eu$');
+
+    // ---------------- Identity ----------------
+
+    function isSignedIn() {
+      return request.auth != null;
     }
-    match /trips/{tripId} {
-      allow read, write: if allowed();
-      match /checks/{checkId} {
-        allow read, write: if allowed();
+
+    function authEmail() {
+      return request.auth.token.email.lower();
+    }
+
+    function isFamilyEmail() {
+      return request.auth.token.email_verified == true
+        && request.auth.token.email is string
+        && authEmail().matches('^[^@]+@bleeken[.]eu$');
+    }
+
+    function isFamily() {
+      return isSignedIn() && isFamilyEmail();
+    }
+
+    function isSelf(uid) {
+      return isFamily() && request.auth.uid == uid;
+    }
+
+    // ---------------- Membership & roles ----------------
+
+    function memberPath(g, uid) {
+      return /databases/$(database)/documents/groups/$(g)/members/$(uid);
+    }
+
+    function groupPath(g) {
+      return /databases/$(database)/documents/groups/$(g);
+    }
+
+    // Read access: member before the request.
+    function isMember(g) {
+      return isFamily() && exists(memberPath(g, request.auth.uid));
+    }
+
+    // Write access: role at the end of the batch (null if not a member).
+    function role(g) {
+      let m = getAfter(memberPath(g, request.auth.uid));
+      return m == null ? null : m.data.role;
+    }
+
+    function isWriter(g) {
+      return isFamily() && role(g) in ['beheerder', 'lid', 'kind'];
+    }
+
+    function isAdmin(g) {
+      return isFamily() && role(g) == 'beheerder';
+    }
+
+    // Role BEFORE the request. Used where the request may write the caller's
+    // own member document (otherwise getAfter would see the proposed role).
+    function isAdminBefore(g) {
+      return isFamily() && get(memberPath(g, request.auth.uid)).data.role == 'beheerder';
+    }
+
+    function notKid(g) {
+      return isFamily() && role(g) in ['beheerder', 'lid'];
+    }
+
+    // ---------------- Generic validators ----------------
+
+    function changed() {
+      return request.resource.data.diff(resource.data).affectedKeys();
+    }
+
+    function unchanged(fields) {
+      return !changed().hasAny(fields);
+    }
+
+    function isStr(v, minLen, maxLen) {
+      return v is string && v.size() >= minLen && v.size() <= maxLen;
+    }
+
+    function isOptStr(m, k, maxLen) {
+      return !(k in m) || isStr(m[k], 0, maxLen);
+    }
+
+    function isOptStrOrNull(m, k, maxLen) {
+      return !(k in m) || m[k] == null || isStr(m[k], 0, maxLen);
+    }
+
+    function isOptNum(m, k, minV, maxV) {
+      return !(k in m) || (m[k] is number && m[k] >= minV && m[k] <= maxV);
+    }
+
+    function isMillis(v) {
+      return v is int && v >= 0;
+    }
+
+    function isList(v, maxSize) {
+      return v is list && v.size() <= maxSize;
+    }
+
+    function isId(s) {
+      return s is string && s.size() >= 1 && s.size() <= 100;
+    }
+
+    function isRole(r) {
+      return r in ['beheerder', 'lid', 'kind'];
+    }
+
+    function isHHMM(s) {
+      return s is string && s.matches('^([01][0-9]|2[0-3]):[0-5][0-9]$');
+    }
+
+    // ---------------- Domain validators ----------------
+
+    function isValidUserIndex(d) {
+      return d.keys().hasOnly(['groups']) && d.keys().hasAll(['groups'])
+        && isList(d.groups, 10);
+    }
+
+    function isValidToken(d) {
+      return d.keys().hasOnly(['token', 'platform', 'device', 'lastSeen'])
+        && d.keys().hasAll(['token', 'platform', 'lastSeen'])
+        && isStr(d.token, 1, 4096)
+        && d.platform in ['web', 'android']
+        && isOptStr(d, 'device', 100)
+        && isMillis(d.lastSeen);
+    }
+
+    function isValidGroup(d) {
+      return d.keys().hasOnly(['name', 'createdBy', 'created', 'timezone'])
+        && d.keys().hasAll(['name', 'createdBy', 'created', 'timezone'])
+        && isStr(d.name, 1, 80)
+        && isId(d.createdBy)
+        && isMillis(d.created)
+        && isStr(d.timezone, 1, 64);
+    }
+
+    function isValidQuietHours(q) {
+      return q == null || (q is map
+        && q.keys().hasOnly(['start', 'end']) && q.keys().hasAll(['start', 'end'])
+        && isHHMM(q.start) && isHHMM(q.end));
+    }
+
+    function isValidNotificationPrefs(n) {
+      return n is map
+        && n.keys().hasOnly(['enabled', 'mutedMoments', 'quietHours'])
+        && n.keys().hasAll(['enabled', 'mutedMoments', 'quietHours'])
+        && n.enabled is bool
+        && isList(n.mutedMoments, 20)
+        && isValidQuietHours(n.quietHours);
+    }
+
+    function isValidMember(d) {
+      return d.keys().hasOnly(['name', 'email', 'role', 'profiles', 'notifications', 'joined'])
+        && d.keys().hasAll(['name', 'email', 'role', 'profiles', 'notifications', 'joined'])
+        && isStr(d.name, 1, 80)
+        && isStr(d.email, 3, 254)
+        && isRole(d.role)
+        && isList(d.profiles, 20)
+        && isValidNotificationPrefs(d.notifications)
+        && isMillis(d.joined);
+    }
+
+    function isValidInvite(d, emailId) {
+      return d.keys().hasOnly(['email', 'role', 'profiles', 'invitedBy', 'created'])
+        && d.keys().hasAll(['email', 'role', 'profiles', 'invitedBy', 'created'])
+        && d.email == emailId
+        && isStr(emailId, 3, 254)
+        && emailId == emailId.lower()
+        && emailId.matches('^[^@/]+@bleeken[.]eu$')
+        && isRole(d.role)
+        && isList(d.profiles, 20)
+        && isId(d.invitedBy)
+        && isMillis(d.created);
+    }
+
+    function isValidProfile(d) {
+      return d.keys().hasOnly(['name', 'color'])
+        && d.keys().hasAll(['name', 'color'])
+        && isStr(d.name, 1, 40)
+        && isStr(d.color, 1, 32);
+    }
+
+    function isValidVehicle(d) {
+      return d.keys().hasOnly(['name', 'make', 'model', 'year', 'massKg', 'emptyKg',
+                               'payloadKg', 'lengthM', 'widthM', 'heightM', 'fuel',
+                               'gearbox', 'equipment', 'maintenance'])
+        && d.keys().hasAll(['name', 'make', 'model', 'year', 'massKg', 'fuel',
+                            'gearbox', 'equipment', 'maintenance'])
+        && isStr(d.name, 1, 80)
+        && isStr(d.make, 0, 80)
+        && isStr(d.model, 0, 80)
+        && d.year is int && d.year >= 1900 && d.year <= 2200
+        && d.massKg is number && d.massKg > 0 && d.massKg <= 50000
+        && isOptNum(d, 'emptyKg', 0, 50000)
+        && isOptNum(d, 'payloadKg', 0, 50000)
+        && isOptNum(d, 'lengthM', 0, 30)
+        && isOptNum(d, 'widthM', 0, 10)
+        && isOptNum(d, 'heightM', 0, 10)
+        && d.fuel in ['diesel', 'benzine']
+        && d.gearbox in ['handmatig', 'automaat']
+        && d.equipment is map && d.equipment.size() <= 40
+        && isList(d.maintenance, 30);
+    }
+
+    function isValidPlace(d) {
+      return d.keys().hasOnly(['lat', 'lng', 'radiusM', 'name'])
+        && d.keys().hasAll(['lat', 'lng'])
+        && d.lat is number && d.lat >= -90 && d.lat <= 90
+        && d.lng is number && d.lng >= -180 && d.lng <= 180
+        && isOptNum(d, 'radiusM', 10, 100000)
+        && isOptStr(d, 'name', 80);
+    }
+
+    function isValidPhase(p) {
+      return p is map
+        && p.keys().hasOnly(['kind', 'nextStopId', 'stopId'])
+        && p.kind in ['voorbereiding', 'onderweg', 'op-stop', 'thuis']
+        && isOptStrOrNull(p, 'nextStopId', 100)
+        && isOptStrOrNull(p, 'stopId', 100);
+    }
+
+    function isValidTrip(d) {
+      return d.keys().hasOnly(['name', 'vehicleId', 'season', 'ski', 'countries', 'people',
+                               'depart', 'returnHome', 'timezone', 'stops', 'phase',
+                               'assignments', 'created', 'createdBy'])
+        && d.keys().hasAll(['name', 'season', 'ski', 'countries', 'people', 'depart',
+                            'returnHome', 'timezone', 'stops', 'phase', 'created', 'createdBy'])
+        && isStr(d.name, 1, 80)
+        && isOptStrOrNull(d, 'vehicleId', 100)
+        && d.season in ['zomer', 'winter', 'tussen']
+        && d.ski is bool
+        && isList(d.countries, 30)
+        && d.people is map && d.people.keys().hasOnly(['adults', 'children'])
+        && d.people.keys().hasAll(['adults', 'children'])
+        && d.people.adults is int && d.people.adults >= 0 && d.people.adults <= 20
+        && d.people.children is int && d.people.children >= 0 && d.people.children <= 20
+        && isStr(d.depart, 0, 32)
+        && isStr(d.returnHome, 0, 32)
+        && isStr(d.timezone, 1, 64)
+        && isList(d.stops, 30)
+        && isValidPhase(d.phase)
+        && (!('assignments' in d) || (d.assignments is map && d.assignments.size() <= 500))
+        && isMillis(d.created)
+        && isId(d.createdBy);
+    }
+
+    function isValidCheck(d) {
+      return d.keys().hasOnly(['done', 'by', 'byName', 'at', 'claimedBy', 'claimedName'])
+        && d.keys().hasAll(['done', 'by', 'at'])
+        && d.done is bool
+        && (d.by == null || isId(d.by))
+        && isOptStrOrNull(d, 'byName', 80)
+        && (d.at == null || isMillis(d.at))
+        && isOptStrOrNull(d, 'claimedBy', 100)
+        && isOptStrOrNull(d, 'claimedName', 80);
+    }
+
+    function isValidCustom(d) {
+      return d.keys().hasOnly(['moment', 'text', 'profile', 'pairText', 'stopId',
+                               'created', 'createdBy'])
+        && d.keys().hasAll(['moment', 'text', 'profile', 'created', 'createdBy'])
+        && isStr(d.moment, 1, 40)
+        && isStr(d.text, 1, 200)
+        && isStr(d.profile, 1, 100)
+        && isOptStr(d, 'pairText', 200)
+        && isOptStr(d, 'stopId', 100)
+        && isMillis(d.created)
+        && isId(d.createdBy);
+    }
+
+    function isValidEvent(d) {
+      return d.keys().hasOnly(['tripId', 'stopId', 'kind', 'at', 'source', 'by'])
+        && d.keys().hasAll(['tripId', 'stopId', 'kind', 'at', 'source', 'by'])
+        && isId(d.tripId)
+        && isId(d.stopId)
+        && d.kind in ['enter', 'exit']
+        && isMillis(d.at)
+        && d.source in ['locatie', 'knop', 'planning']
+        && d.by == request.auth.uid;
+    }
+
+    // ===============================================================
+    // users/{uid}
+    // ===============================================================
+    match /users/{uid} {
+      // Adding a group id is only allowed as the LAST element and only if the
+      // user is a member of that group at the end of the batch. Removing or
+      // reordering is always allowed.
+      function addsOnlyJoinedGroup() {
+        let newG = request.resource.data.groups;
+        let oldG = resource == null ? [] : resource.data.groups;
+        return newG.hasOnly(oldG)
+          || (newG.size() == oldG.size() + 1
+              && (oldG.size() == 0 || newG[0:oldG.size()] == oldG)
+              && existsAfter(memberPath(newG[newG.size() - 1], uid)));
+      }
+
+      allow read, delete: if isSelf(uid);
+      allow create, update: if isSelf(uid)
+        && isValidUserIndex(request.resource.data)
+        && addsOnlyJoinedGroup();
+
+      match /tokens/{tokenId} {
+        allow read, delete: if isSelf(uid);
+        allow create, update: if isSelf(uid) && isValidToken(request.resource.data);
       }
     }
-    // Al het andere is dicht.
-    match /{document=**} {
-      allow read, write: if false;
+
+    // ===============================================================
+    // groups/{g}
+    // ===============================================================
+    match /groups/{g} {
+      allow read: if isMember(g);
+
+      // Bootstrap: creator also creates their own 'beheerder' member doc in
+      // the same batch.
+      allow create: if isFamily()
+        && isValidGroup(request.resource.data)
+        && request.resource.data.createdBy == request.auth.uid
+        && getAfter(memberPath(g, request.auth.uid)).data.role == 'beheerder';
+
+      allow update: if isAdmin(g)
+        && isValidGroup(request.resource.data)
+        && changed().hasOnly(['name', 'timezone']);
+
+      allow delete: if isAdmin(g);
+
+      // ---------------- members ----------------
+      match /members/{uid} {
+        function invitePath() {
+          return /databases/$(database)/documents/groups/$(g)/invites/$(authEmail());
+        }
+
+        // (a) creator bootstraps a NEW group (group did not exist before).
+        function isBootstrap() {
+          return !exists(groupPath(g))
+            && getAfter(groupPath(g)).data.createdBy == request.auth.uid
+            && request.resource.data.role == 'beheerder';
+        }
+
+        // (b) accepting an invite that existed before the batch, consuming it.
+        function isInviteAcceptance() {
+          let inv = get(invitePath());
+          return inv != null
+            && request.resource.data.role == inv.data.role
+            && request.resource.data.profiles == inv.data.profiles
+            && !existsAfter(invitePath());
+        }
+
+        allow read: if isMember(g);
+
+        allow create: if isSelf(uid)
+          && isValidMember(request.resource.data)
+          && request.resource.data.email == authEmail()
+          && (isBootstrap() || isInviteAcceptance());
+
+        // Beheerder may change anything but e-mail/joined; a member may only
+        // change their own name and notification preferences.
+        allow update: if isFamily()
+          && isValidMember(request.resource.data)
+          && unchanged(['email', 'joined'])
+          && (isAdminBefore(g)
+              || (request.auth.uid == uid && changed().hasOnly(['name', 'notifications'])));
+
+        allow delete: if isSelf(uid) || isAdminBefore(g);
+      }
+
+      // ---------------- invites ----------------
+      match /invites/{email} {
+        allow read: if isMember(g)
+          || (isFamily() && resource.data.email == authEmail());
+        allow create: if isAdmin(g)
+          && isValidInvite(request.resource.data, email)
+          && request.resource.data.invitedBy == request.auth.uid;
+        // Beheerder revokes; invited user accepts or declines.
+        allow delete: if isAdmin(g)
+          || (isFamily() && resource.data.email == authEmail());
+      }
+
+      // ---------------- profiles / vehicles / places ----------------
+      match /profiles/{id} {
+        allow read: if isMember(g);
+        allow create, update: if notKid(g)
+          && isStr(id, 1, 40)
+          && isValidProfile(request.resource.data);
+        allow delete: if notKid(g) && id != 'iedereen';
+      }
+
+      match /vehicles/{id} {
+        allow read: if isMember(g);
+        allow create, update: if notKid(g)
+          && isStr(id, 1, 100)
+          && isValidVehicle(request.resource.data);
+        allow delete: if notKid(g);
+      }
+
+      match /places/{id} {
+        allow read: if isMember(g);
+        allow create, update: if notKid(g)
+          && isStr(id, 1, 40)
+          && isValidPlace(request.resource.data);
+        allow delete: if notKid(g);
+      }
+
+      // ---------------- trips ----------------
+      match /trips/{t} {
+        allow read: if isMember(g);
+        allow create: if notKid(g)
+          && isValidTrip(request.resource.data)
+          && request.resource.data.createdBy == request.auth.uid;
+        allow update: if isWriter(g)
+          && isValidTrip(request.resource.data)
+          && unchanged(['createdBy', 'created'])
+          && (notKid(g) || changed().hasOnly(['phase']));
+        allow delete: if notKid(g);
+
+        match /checks/{c} {
+          function setsOnlySelf(k) {
+            let me = request.auth.uid;
+            let v = request.resource.data.get(k, null);
+            return v == null || v == me
+              || (resource != null && v == resource.data.get(k, null));
+          }
+
+          // Claiming: an open item (or own claim) may be claimed by anyone;
+          // releasing/overriding someone else's claim needs a non-kid.
+          function claimOk() {
+            let me = request.auth.uid;
+            let oldC = resource == null ? null : resource.data.get('claimedBy', null);
+            let newC = request.resource.data.get('claimedBy', null);
+            return newC == oldC || oldC == null || oldC == me || notKid(g);
+          }
+
+          allow read: if isMember(g);
+          allow create, update: if isWriter(g)
+            && c.size() <= 200
+            && isValidCheck(request.resource.data)
+            && setsOnlySelf('by')
+            && setsOnlySelf('claimedBy')
+            && claimOk();
+          allow delete: if notKid(g);
+        }
+
+        match /custom/{id} {
+          allow read: if isMember(g);
+          allow create: if isWriter(g)
+            && isStr(id, 1, 100)
+            && isValidCustom(request.resource.data)
+            && request.resource.data.createdBy == request.auth.uid;
+          allow update: if isWriter(g)
+            && isValidCustom(request.resource.data)
+            && unchanged(['createdBy', 'created'])
+            && (resource.data.createdBy == request.auth.uid || notKid(g));
+          allow delete: if isWriter(g)
+            && (resource.data.createdBy == request.auth.uid || notKid(g));
+        }
+      }
+
+      // ---------------- events (append-only) ----------------
+      match /events/{id} {
+        allow read: if isMember(g);
+        allow create: if isWriter(g) && isValidEvent(request.resource.data);
+      }
+
+      // ---------------- notifications (Cloud Functions only) ----------------
+      match /notifications/{id} {
+        allow read: if isMember(g);
+      }
+    }
+
+    // ===============================================================
+    // Onboarding: collectionGroup('invites').where('email', '==', myEmail)
+    // ===============================================================
+    match /{path=**}/invites/{email} {
+      allow read: if isFamily() && resource.data.email == authEmail();
+    }
+
+    // ===============================================================
+    // Legacy v1 trips: read-only (migrated once to groups/{g}/trips)
+    // ===============================================================
+    match /trips/{tripId} {
+      allow read: if isFamily();
+      match /checks/{checkId} {
+        allow read: if isFamily();
+      }
     }
   }
 }
