@@ -1,0 +1,192 @@
+/** Checklist for one concrete moment (DESIGN §6.2, §6.3). */
+import type {
+  Assignee, ContentItem, Country, CustomItem, ItemCondition, ListItem, MomentRef, Stop, Trip, Vehicle,
+} from '../model/types';
+import type { EngineInput } from './index';
+import { checkId, momentKey } from './keys';
+import { isDeparture, momentsOf, nextDeparture, stopOf } from './moments';
+
+/* ---------------- Conditions ---------------- */
+
+function getPath(obj: unknown, path: string): unknown {
+  let cur: unknown = obj;
+  for (const k of path.split('.')) {
+    if (cur == null || typeof cur !== 'object') return undefined;
+    cur = (cur as Record<string, unknown>)[k];
+  }
+  return cur;
+}
+
+/** Resolve a vehicle condition path: relative to equipment (optionally prefixed "equipment."/"vehicle."), else on the vehicle itself. */
+function vehicleValue(vehicle: Vehicle, path: string): unknown {
+  const p = path.replace(/^(vehicle\.)?(equipment\.)?/, '');
+  const fromEquipment = getPath(vehicle.equipment, p);
+  return fromEquipment !== undefined ? fromEquipment : getPath(vehicle, p);
+}
+
+export interface ConditionContext { trip: Trip; vehicle: Vehicle | null; stop?: Stop }
+
+/** Route countries: trip.countries plus the countries of the stops. */
+export function routeCountries(trip: Trip): string[] {
+  const set = new Set<string>(trip.countries ?? []);
+  for (const s of trip.stops ?? []) if (s.country) set.add(s.country);
+  return [...set];
+}
+
+/**
+ * Does a condition hold? All given fields must match.
+ * - stopType on a non-stop moment: holds if the trip has any stop of that type.
+ * - vehicle conditions fail without a vehicle; site conditions fail without site facts (unknown ≠ match).
+ */
+export function matches(when: ItemCondition | undefined, ctx: ConditionContext): boolean {
+  if (!when) return true;
+  const { trip, vehicle, stop } = ctx;
+  if (when.season?.length && !when.season.includes(trip.season)) return false;
+  if (when.ski !== undefined && !!trip.ski !== when.ski) return false;
+  if (when.countries?.length) {
+    const route = routeCountries(trip);
+    if (!when.countries.some(c => route.includes(c))) return false;
+  }
+  if (when.stopType?.length) {
+    const ok = stop ? when.stopType.includes(stop.type) : (trip.stops ?? []).some(s => when.stopType!.includes(s.type));
+    if (!ok) return false;
+  }
+  if (when.children !== undefined && ((trip.people?.children ?? 0) > 0) !== when.children) return false;
+  if (when.vehicle && Object.keys(when.vehicle).length) {
+    if (!vehicle) return false;
+    for (const [path, allowed] of Object.entries(when.vehicle)) {
+      const v = vehicleValue(vehicle, path);
+      const ok = Array.isArray(v) ? v.some(x => allowed.includes(x)) : allowed.includes(v as string | number | boolean);
+      if (!ok) return false;
+    }
+  }
+  if (when.site && Object.keys(when.site).length) {
+    const site = stop?.site;
+    if (!site) return false;
+    for (const [path, c] of Object.entries(when.site)) {
+      const v = getPath(site, path);
+      if (v === undefined || v === null) return false;
+      if (c.lt !== undefined && !(typeof v === 'number' && v < c.lt)) return false;
+      if (c.gt !== undefined && !(typeof v === 'number' && v > c.gt)) return false;
+      if (c.eq !== undefined && v !== c.eq) return false;
+    }
+  }
+  return true;
+}
+
+/* ---------------- Custom items ---------------- */
+
+export const customKey = (c: Pick<CustomItem, 'id'>) => `eigen-${c.id}`;
+export const customPairKey = (c: Pick<CustomItem, 'id'>) => `eigen-${c.id}-terug`;
+
+function customAsContent(c: CustomItem): ContentItem {
+  return {
+    key: customKey(c), moment: c.moment, text: c.text, profile: c.profile || 'iedereen',
+    ...(c.pairText ? { pair: customPairKey(c) } : {}),
+    source: { kind: 'eigen', checked: false },
+  };
+}
+
+function customTakeBack(c: CustomItem, departureKind: ContentItem['moment']): ContentItem {
+  return {
+    key: customPairKey(c), moment: departureKind, text: c.pairText!, profile: c.profile || 'iedereen',
+    pair: customKey(c), source: { kind: 'eigen', checked: false }, urgent: true,
+  };
+}
+
+function customApplies(c: CustomItem, ref: MomentRef): boolean {
+  return c.moment === ref.kind && (!c.stopId || c.stopId === ref.stopId);
+}
+
+/* ---------------- Country todos ---------------- */
+
+/** Country pre-trip todos as 'vooraf-14' content items (winterTodo only in winter). */
+export function countryTodoItems(countries: Country[]): ContentItem[] {
+  const out: ContentItem[] = [];
+  for (const c of countries) {
+    (c.todo ?? []).forEach((text, i) => out.push({
+      key: `land-${c.code.toLowerCase()}-${i + 1}`, moment: 'vooraf-14', text, profile: 'ouders',
+      when: { countries: [c.code] }, source: { kind: 'oude-app', checked: false },
+    }));
+    (c.winterTodo ?? []).forEach((text, i) => out.push({
+      key: `land-${c.code.toLowerCase()}-winter-${i + 1}`, moment: 'vooraf-14', text, profile: 'ouders',
+      when: { countries: [c.code], season: ['winter'] }, source: { kind: 'oude-app', checked: false },
+    }));
+  }
+  return out;
+}
+
+/* ---------------- listFor ---------------- */
+
+export function assigneeFor(trip: Trip, ref: MomentRef, item: ContentItem): Assignee {
+  const a = trip.assignments ?? {};
+  return a[checkId(ref, item.key)] ?? a[item.key] ?? { type: 'profile', id: item.profile || 'iedereen' };
+}
+
+/** The checklist for one concrete moment. */
+export function listFor(ref: MomentRef, input: EngineInput): ListItem[] {
+  const { trip, vehicle } = input;
+  const content = input.content ?? [];
+  const custom = input.custom ?? [];
+  const done = input.done ?? {};
+  const stop = stopOf(trip, ref);
+  if (ref.stopId && !stop) return [];
+  const ctx: ConditionContext = { trip, vehicle, stop };
+  const moments = momentsOf(trip);
+  const refKey = momentKey(ref);
+
+  /** Moments of `kind` (respecting a stop limit) whose next departure is `ref`. */
+  const putOutRefs = (kind: ContentItem['moment'], onlyStop?: string): MomentRef[] =>
+    moments.filter(m => m.kind === kind && (!onlyStop || m.stopId === onlyStop)
+      && nextDeparture(moments, m) && momentKey(nextDeparture(moments, m)!) === refKey);
+
+  const byKey = new Map(content.map(i => [i.key, i]));
+  const entries: { item: ContentItem; own: boolean; mandatoryPair: boolean; order: number }[] = [];
+  const seen = new Set<string>();
+  const add = (item: ContentItem, own: boolean, mandatoryPair: boolean) => {
+    if (seen.has(item.key)) {
+      if (mandatoryPair) { const e = entries.find(x => x.item.key === item.key); if (e) e.mandatoryPair = true; }
+      return;
+    }
+    seen.add(item.key);
+    entries.push({ item, own, mandatoryPair, order: entries.length });
+  };
+
+  // Content items.
+  for (const item of content) {
+    if (item.moment !== ref.kind) continue;
+    const counterpart = item.pair ? byKey.get(item.pair) : undefined;
+    const isTakeBack = isDeparture(item.moment) && !!counterpart && !isDeparture(counterpart.moment);
+    let mandatory = false;
+    if (isTakeBack) {
+      mandatory = putOutRefs(counterpart.moment).some(m => done[checkId(m, counterpart.key)]);
+    }
+    // A ticked put-out half always comes back, even if the take-back's own conditions don't hold.
+    if (mandatory || matches(item.when, ctx)) add(item, false, mandatory);
+  }
+
+  // Own items for this moment/stop.
+  for (const c of custom) {
+    if (customApplies(c, ref)) add(customAsContent(c), true, false);
+  }
+
+  // Generated take-back halves of own pairs.
+  if (isDeparture(ref.kind)) {
+    for (const c of custom) {
+      if (!c.pairText) continue;
+      const outs = putOutRefs(c.moment, c.stopId);
+      if (!outs.length) continue;
+      const mandatory = outs.some(m => done[checkId(m, customKey(c))]);
+      add(customTakeBack(c, ref.kind), true, mandatory);
+    }
+  }
+
+  entries.sort((a, b) => (Number(b.mandatoryPair) - Number(a.mandatoryPair)) || (a.order - b.order));
+  return entries.map(e => ({
+    checkId: checkId(ref, e.item.key),
+    item: e.item,
+    own: e.own,
+    assignee: assigneeFor(trip, ref, e.item),
+    mandatoryPair: e.mandatoryPair,
+  }));
+}
