@@ -6,3 +6,4 @@ dist/
 functions/lib/
 android/app/build/
 SPEC-old-app.md
+*-debug.log
