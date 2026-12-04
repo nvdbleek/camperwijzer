@@ -1,1 +1,2253 @@
-[]
+[
+ {
+  "id": "vertrek",
+  "cat": "basis",
+  "icon": "check",
+  "title": "Checklist vóór vertrek",
+  "sum": "Het rondje om de camper, elke keer.",
+  "intro": "Loop dit lijstje af voor je de motor start. Na een paar keer gaat het vanzelf.",
+  "steps": [
+   "<b>Dakluiken en ramen</b> dicht en vergrendeld.",
+   "<b>Kastjes, laden en koelkastdeur</b> op slot.",
+   "<b>Losse spullen</b> opgeborgen: tafel leeg, douchekop vast.",
+   "<b>Hefbed</b> omhoog en vergrendeld.",
+   "<b>Opstap</b> ingeschoven, <b>luifel</b> ingedraaid.",
+   "<b>Stroomkabel</b> los en opgeborgen, <b>oprijblokken</b> ingeladen.",
+   "<b>Toiletschuif</b> dicht.",
+   "<b>Vuilwater</b> geleegd, max. ± 20 L vers water aan boord.",
+   "<b>Bandenspanning</b> en spiegels gecontroleerd.",
+   "<b>Iemand buiten</b> om je achteruit te begeleiden.",
+   "<b>Gas</b>: met DuoControl CS mag de verwarming op gas aan blijven; zonder crashsensor de flessen dicht.",
+   "<b>Winter</b>: sneeuw en ijs van dak en ruiten, schoorsteen vrij."
+  ],
+  "tips": [
+   "Laat iedereen één vaste taak doen: kinderen de deurmat en de opstap, de chauffeur het rondje om de camper.",
+   "Kijk vóór het wegrijden nog even of er niets meer buiten onder de camper ligt (blokken, slotontdooier, kabel)."
+  ],
+  "warn": "De opstap en het dakluik vergeten is de klassieker. Kijk na het instappen nog één keer omhoog.",
+  "videos": [
+   {
+    "url": "https://www.youtube.com/watch?v=6Kp2q1PI_MQ",
+    "title": "Carado How-to Videos - Checklist before departure",
+    "lang": "en",
+    "channel": "Carado GmbH"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=Aa2PRpbNChc",
+    "title": "Carado How-to Videos - Storage space, windows and light switches",
+    "lang": "en",
+    "channel": "Carado GmbH"
+   }
+  ],
+  "sources": [
+   {
+    "kind": "eigen",
+    "checked": false,
+    "ref": "legacy/index.html"
+   },
+   {
+    "kind": "oude-app",
+    "checked": false,
+    "ref": "50-tipps-15-vor-jeder-fahrt.txt"
+   },
+   {
+    "kind": "oude-app",
+    "checked": false,
+    "ref": "carado-24a-departure-tips.txt"
+   },
+   {
+    "kind": "eigen",
+    "checked": false,
+    "ref": "video-languages.md",
+    "note": "Video's: Engels of Nederlands waar mogelijk"
+   }
+  ]
+ },
+ {
+  "id": "rijden",
+  "cat": "basis",
+  "icon": "wheel",
+  "title": "Rijden met de automaat",
+  "sum": "Bochten, hoogte, bergaf met de automaat en parkeren.",
+  "intro": "Een camper van 7 meter rijdt makkelijker dan je denkt, maar reageert anders dan een auto.",
+  "steps": [
+   "<b>Ruim insturen.</b> De achterkant zwaait in scherpe bochten uit naar buiten.",
+   "<b>Rij 90–100 km/u.</b> Rustiger, zuiniger en stabieler bij zijwind.",
+   "<b>Bergaf: lage, vaste versnelling.</b> Zet de automaat in de handmatige stand (Autostick) en kies een lagere versnelling, zodat de motor meeremt en je remmen koel blijven. Rem met tussenpozen en laat de motor niet lang op heel hoge toeren draaien.",
+   "<b>Hill Descent Control (HDC)</b> helpt op steile afdalingen onder ± 25 km/u.",
+   "<b>Lampje oververhitte versnellingsbak?</b> Veilig stoppen en stationair laten draaien tot het lampje uit gaat.",
+   "<b>Nooit in N laten rollen</b> en nooit P kiezen terwijl de camper nog rijdt.",
+   "<b>Let op de hoogte.</b> ± 2,90 m: geen parkeergarages, kijk uit voor tunnels, takken en luifels.",
+   "<b>Parkeren:</b> voet op de rem, eerst de (elektrische) handrem, dan de pook in P, motor uit. Achteruit alleen met iemand buiten.",
+   "<b>Wissel af</b> om de 2 uur."
+  ],
+  "tips": [
+   "Houd veel meer afstand: de remweg is langer.",
+   "Bij harde zijwind: snelheid omlaag, beide handen aan het stuur.",
+   "De dealer gaf eerder het advies om bergaf níet op de motor te remmen. Het Fiat-handboek voor de 9-traps automaat zegt het omgekeerde: kies een lagere vaste versnelling. Vraag de dealer of de software-update voor de 9-traps automaat is uitgevoerd.",
+   "Bij vorst adviseert Carado de handrem los te laten zodat hij niet vastvriest. Met een elektrische handrem alleen op een vlakke plek, in P en met blokken of keggen voor de wielen."
+  ],
+  "sources": [
+   {
+    "kind": "eigen",
+    "checked": false,
+    "ref": "legacy/index.html"
+   },
+   {
+    "kind": "correctie",
+    "checked": true,
+    "ref": "https://aftersales.fiat.com/eLumData/EN/77/290_DUCATOMY19/77_290_DUCATOMY19_603.85.089_EN_01_12.19_L_LG/77_290_DUCATOMY19_603.85.089_EN_01_12.19_L_LG.pdf",
+    "note": "Fiat-handboek (9-traps automaat): Autostick met lage vaste versnelling, HDC; op een helling eerst de handrem, dan P."
+   },
+   {
+    "kind": "oude-app",
+    "checked": false,
+    "ref": "carado-i-23c-ducato8-automatic.txt",
+    "note": "Oude app: \"bergaf niet op de motor remmen\"; gecorrigeerd."
+   },
+   {
+    "kind": "extern",
+    "checked": true,
+    "ref": "https://carado.com/carado/0-website-relaunch/seiten/service/downloads/bedienungsanleitungen/en/carado_motorcaravan_bedienungsanleitung_en.pdf",
+    "note": "Handrem los bij vorst"
+   },
+   {
+    "kind": "eigen",
+    "checked": false,
+    "ref": "video-languages.md",
+    "note": "Video's: Engels of Nederlands waar mogelijk"
+   }
+  ],
+  "videos": [
+   {
+    "url": "https://www.youtube.com/watch?v=y3T8Xra0e64",
+    "title": "Automatic 9 Speed",
+    "lang": "en",
+    "channel": "IH Motorhomes"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=bPSzWxgzQ2A",
+    "title": "How to Use TRACTION PLUS & HILL DESCENT CONTROL on a Fiat Ducato",
+    "lang": "en",
+    "channel": "Live for Travel"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=BtK3ujleRJw",
+    "title": "Dicar Tips: In de bergen met de motorhome",
+    "lang": "nl",
+    "channel": "Dicar Motorhomes"
+   }
+  ]
+ },
+ {
+  "id": "aankomst",
+  "cat": "basis",
+  "icon": "pin",
+  "title": "Aankomen & opstellen",
+  "sum": "Van plek kiezen tot waterpas staan.",
+  "intro": "Zo zet je de camper in een paar minuten goed neer.",
+  "steps": [
+   "<b>Plek kiezen.</b> Zo vlak mogelijk, niet onder dode takken. In de winter niet tegen een sneeuwwal.",
+   "<b>Waterpas.</b> Waterpas of app op de vloer; lage kant op de oprijblokken.",
+   "<b>Handrem erop, dan P</b>, motor uit.",
+   "<b>Stroom aansluiten</b> (zie Stroom 230 V). Kijk hoeveel ampère de paal levert.",
+   "<b>Gas open</b>, koelkast en verwarming aan. De koelkast ontsteekt pas 15 minuten na het parkeren op gas.",
+   "<b>Water bijvullen</b> als dat kan. In de winter vaak alleen bij een centraal tappunt.",
+   "<b>Luifel uit</b> alleen als het windstil is.",
+   "<b>Buiten neergezet = bij vertrek terugpakken.</b> Vink het af in de app, dan herinnert de vertreklijst je eraan."
+  ],
+  "sources": [
+   {
+    "kind": "eigen",
+    "checked": false,
+    "ref": "legacy/index.html"
+   },
+   {
+    "kind": "correctie",
+    "checked": true,
+    "ref": "https://www.thetford.com/app/uploads/2024/09/UM_N4000_EN_691829_0424-V07.pdf",
+    "note": "Gas pas 15 minuten na het parkeren (niet \"na het rijden\")."
+   }
+  ]
+ },
+ {
+  "id": "stroom",
+  "cat": "basis",
+  "icon": "plug",
+  "title": "Stroom 230 V",
+  "sum": "Aansluiten op de camping en de accu.",
+  "intro": "Op de camping sluit je aan met een CEE-kabel (blauwe stekker). Zonder walstroom draait alles op de accu.",
+  "steps": [
+   "<b>Kabel helemaal afrollen.</b> Een opgerolde kabel kan oververhit raken.",
+   "<b>Eerst de camper</b> aansluiten, daarna de paal.",
+   "<b>Controleer</b> op het paneel of er 230 V binnenkomt.",
+   "<b>Vertrek:</b> eerst de paal los, dan de camper.",
+   "<b>Weet wat de paal levert</b>: 6, 10 of 16 A. Zie Elektrisch stoken voor wat je tegelijk kunt gebruiken.",
+   "<b>Winter</b>: leg de kabel zo dat hij niet invriest en niet beschadigt bij het sneeuwruimen."
+  ],
+  "tips": [
+   "Neem een verloopstekker CEE ↔ Schuko mee.",
+   "Zonder walstroom: zuinig met licht en ventilator, houd de accuspanning in de gaten.",
+   "Gaat de SAT-antenne niet omhoog terwijl de camper aan de stroom hangt? Trek de CEE-stekker even uit de camper en probeer opnieuw."
+  ],
+  "warn": "Valt de stroom steeds uit? Dan vraag je te veel tegelijk. Niet tegelijk elektrisch verwarmen, waterkoker en föhn.",
+  "sources": [
+   {
+    "kind": "eigen",
+    "checked": false,
+    "ref": "legacy/index.html"
+   },
+   {
+    "kind": "extern",
+    "checked": true,
+    "ref": "https://carado.com/carado/0-website-relaunch/seiten/service/downloads/bedienungsanleitungen/en/carado_motorcaravan_bedienungsanleitung_en.pdf",
+    "note": "Kabel niet laten invriezen"
+   },
+   {
+    "kind": "oude-app",
+    "checked": false,
+    "ref": "carado-25a-ts-sat-aerial.txt"
+   }
+  ]
+ },
+ {
+  "id": "combi-e",
+  "cat": "basis",
+  "icon": "plug",
+  "title": "Elektrisch stoken (Combi E)",
+  "sum": "900 of 1800 W, en wat een aansluiting van 10 of 16 A aankan.",
+  "intro": "De Truma Combi 6 E stookt op gas, elektrisch of gemengd (mix). Elektrisch heeft twee standen: 900 W (3,9 A) en 1800 W (7,8 A). Hoeveel je tegelijk kunt aanzetten, hangt af van de zekering van de campingpaal.",
+  "steps": [
+   "<b>Kijk wat de paal levert.</b> 10 A ≈ 2.300 W, 16 A ≈ 3.680 W. Houd zelf ± 10 % marge.",
+   "<b>Tel de vaste verbruikers mee:</b> koelkast op 230 V ± 200 W, acculader ± 250 W.",
+   "<b>10 A:</b> Combi op <b>900 W mix</b>. Geen elektrisch kacheltje erbij; waterkoker of föhn alleen als de rest even uit staat.",
+   "<b>16 A:</b> Combi op 1800 W, óf Combi 900 W plus een kacheltje. Nooit 1800 W, kacheltje en waterkoker tegelijk.",
+   "<b>Mix-stand</b>: gas vult aan wat de elektrische stand niet haalt. Zo spaar je gas en blijft het warm.",
+   "<b>Stroom per kWh betaald?</b> Elektrisch stoken is dan vaak duurder dan gas. Gebruik elektrisch vooral om gas te sparen of als reserve.",
+   "<b>Springt de zekering?</b> Eerst verbruikers uitzetten, dan pas de paal laten resetten (vaak via de receptie)."
+  ],
+  "tips": [
+   "1800 W de hele dag aan is ± 43 kWh per dag; reken dat even uit als je per kWh betaalt.",
+   "Rol de kabel helemaal af: een opgerolde kabel wordt heet bij veel stroom.",
+   "Een keramisch kacheltje maakt geen koolmonoxide, maar is wel brandgevaarlijk: niet onbeheerd of 's nachts aan, uit de buurt van beddengoed en gordijnen, en direct in een vaste contactdoos (niet via een haspel)."
+  ],
+  "warn": "Combi 1800 W (7,8 A) plus een kacheltje van 1200 W (5,2 A) is ± 13 A. Dat houdt een aansluiting van 10 A niet.",
+  "videos": [
+   {
+    "url": "https://www.youtube.com/watch?v=yLXnPyqfT5A",
+    "title": "How to use your Truma Combi 6E Panel",
+    "lang": "en",
+    "channel": "Travelworld Motorhomes"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=JDroJMxxRO8",
+    "title": "How to use your Truma Combi Gas/Electric heating and hot water system",
+    "lang": "en",
+    "channel": "Bailey of Bristol"
+   }
+  ],
+  "sources": [
+   {
+    "kind": "extern",
+    "checked": true,
+    "ref": "https://cdn.shopify.com/s/files/1/0590/9879/2085/files/truma-heating-combi-e-operating-en.pdf",
+    "note": "Truma Combi E: 900 W / 1800 W"
+   },
+   {
+    "kind": "eigen",
+    "checked": false,
+    "ref": "campsite-research.md",
+    "note": "Stroombudget 10/16 A"
+   },
+   {
+    "kind": "oude-app",
+    "checked": false,
+    "ref": "carado-i-23n-truma-combi-electric.txt"
+   },
+   {
+    "kind": "eigen",
+    "checked": false,
+    "ref": "video-languages.md",
+    "note": "Video's: Engels of Nederlands waar mogelijk"
+   }
+  ],
+  "when": {
+   "vehicle": {
+    "heating": [
+     "combi-e"
+    ]
+   }
+  }
+ },
+ {
+  "id": "gas",
+  "cat": "basis",
+  "icon": "flame",
+  "title": "Gas & DuoControl CS",
+  "sum": "Twee flessen, automatisch omschakelen, ook tijdens het rijden.",
+  "intro": "Kookplaat, verwarming en boiler draaien op gas uit twee flessen. De Truma DuoControl CS schakelt automatisch over naar de reservefles als de eerste leeg is. Dankzij de crashsensor mag de verwarming ook tijdens het rijden op gas aan blijven.",
+  "steps": [
+   "<b>Beide flessen open</b> en de omschakelhendel naar de fles die je eerst gebruikt (de bedrijfsfles).",
+   "<b>Indicator rood:</b> de bedrijfsfles is leeg en de DuoControl gebruikt nu de reservefles.",
+   "<b>Hendel omzetten</b> naar de volle fles. Die wordt de nieuwe bedrijfsfles en de indicator gaat weer op groen.",
+   "<b>Kraan van de lege fles dicht</b> en de slang losdraaien. Meestal een <i>linkse</i> draad: losdraaien gaat met de klok mee.",
+   "<b>Volle fles erin</b>, rubberen ring controleren, slang vastdraaien (tegen de klok in) en de fles vastzetten.",
+   "<b>Kraan open</b> en lekzoeken met zeepsop of lekspray: belletjes = lek."
+  ],
+  "tips": [
+   "Verwarming en boiler mogen tijdens het rijden op gas aan blijven: handig in de winter.",
+   "Zet gastoestellen uit bij het tanken en volg op veerboten de regels van de rederij (vaak gas dicht).",
+   "Vervang een lege fles meteen: dan heb je altijd een volle reserve.",
+   "In het buitenland kun je Nederlandse flessen meestal niet omwisselen: vertrek met twee volle.",
+   "Vervang drukregelaar, crashsensor en slangen uiterlijk 10 jaar na de productiedatum.",
+   "Kook je op gas? Test af en toe de vlambeveiliging: kookplaat aan, gas dichtdraaien; na ± 20 seconden hoor je een klik."
+  ],
+  "warn": "Na een flinke klap of noodstop sluit de crashsensor het gas af. Geen gas meer na hard remmen? Controleer of alles in orde is en reset de DuoControl volgens de handleiding.",
+  "videos": [
+   {
+    "url": "https://www.youtube.com/watch?v=Eu3V6wXeZ80",
+    "title": "How to operate the DuoControl CS",
+    "lang": "en",
+    "channel": "TrumaUK"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=Cp7ngMog-lE",
+    "title": "Carado How-to Videos - Gas & gas bottles",
+    "lang": "en",
+    "channel": "Carado GmbH"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=hXxXiPtEOEo",
+    "title": "Carado How-to Videos - Handling of gas hob and fridge",
+    "lang": "en",
+    "channel": "Carado GmbH"
+   }
+  ],
+  "sources": [
+   {
+    "kind": "eigen",
+    "checked": false,
+    "ref": "legacy/index.html"
+   },
+   {
+    "kind": "extern",
+    "checked": true,
+    "ref": "https://cdn.shopify.com/s/files/1/0590/9879/2085/files/truma-heating-combi-e-operating-en.pdf",
+    "note": "Crashsensor, 10 jaar"
+   },
+   {
+    "kind": "oude-app",
+    "checked": false,
+    "ref": "52-cwc-09-fruhjahrs-check-05-gasanlage.txt"
+   },
+   {
+    "kind": "eigen",
+    "checked": false,
+    "ref": "video-languages.md",
+    "note": "Video's: Engels of Nederlands waar mogelijk"
+   }
+  ]
+ },
+ {
+  "id": "duocontrol",
+  "cat": "basis",
+  "icon": "flame",
+  "title": "DuoControl CS en EisEx",
+  "sum": "Gas tijdens het rijden, crashsensor en de regelaarverwarming.",
+  "intro": "De Truma DuoControl CS schakelt automatisch om naar de reservefles en heeft een crashsensor. EisEx is een verwarmingselement in de drukregelaar, zodat die bij vorst niet bevriest.",
+  "steps": [
+   "<b>Gas tijdens het rijden</b> mag in heel Europa alleen met een crashsensor zoals de DuoControl CS. Zonder crashsensor: flessen dicht tijdens het rijden.",
+   "<b>Tanken, veerboot, garage</b>: gastoestellen uit, ook met crashsensor. Volg op de boot de regels van de rederij.",
+   "<b>EisEx aan</b> zodra het onder ± 5 °C komt (Carado-advies). Op de afstandsbediening: stand winter, gele led.",
+   "<b>Stroom</b>: EisEx gebruikt ± 160 mA, ongeveer 4 Ah per dag. Zonder walstroom merk je dat aan de accu.",
+   "<b>Geen gas na een klap of noodstop?</b> De crashsensor heeft het gas afgesloten. Controleer of alles in orde is en reset volgens de handleiding.",
+   "<b>Gaskast sneeuwvrij</b> houden, zodat de omschakeling en de ventilatie blijven werken."
+  ],
+  "tips": [
+   "Truma noemt 0 °C als grens voor EisEx, Carado 5 °C. Met 5 °C zit je altijd goed.",
+   "Een gasaansluiting op de camping heeft na de DuoControl een afsluitkraan en een aansluitstuk nodig. Vraag vooraf welk."
+  ],
+  "warn": "Na 10 jaar moeten drukregelaar, crashsensor en slangen vervangen worden. Kijk naar de datum op de regelaar.",
+  "sources": [
+   {
+    "kind": "extern",
+    "checked": true,
+    "ref": "https://cdn.shopify.com/s/files/1/0590/9879/2085/files/truma-heating-combi-e-operating-en.pdf",
+    "note": "UN ECE R 122, EisEx, 10 jaar"
+   },
+   {
+    "kind": "extern",
+    "checked": true,
+    "ref": "https://carado.com/carado/0-website-relaunch/seiten/service/downloads/bedienungsanleitungen/en/carado_motorcaravan_bedienungsanleitung_en.pdf",
+    "note": "EisEx onder 5 °C"
+   },
+   {
+    "kind": "eigen",
+    "checked": false,
+    "ref": "campsite-research.md",
+    "note": "Gasaansluiting op de plek"
+   },
+   {
+    "kind": "eigen",
+    "checked": false,
+    "ref": "video-languages.md",
+    "note": "Video's: Engels of Nederlands waar mogelijk"
+   }
+  ],
+  "when": {
+   "vehicle": {
+    "duoControl": [
+     true
+    ]
+   }
+  },
+  "videos": [
+   {
+    "url": "https://www.youtube.com/watch?v=tsXVFn8z-1A",
+    "title": "How does the Truma DuoControl CS work?",
+    "lang": "en",
+    "channel": "Truma"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=Eu3V6wXeZ80",
+    "title": "How to operate the DuoControl CS",
+    "lang": "en",
+    "channel": "TrumaUK"
+   }
+  ]
+ },
+ {
+  "id": "water",
+  "cat": "basis",
+  "icon": "drop",
+  "title": "Vers water vullen",
+  "sum": "Tank vullen en de boiler in gebruik nemen.",
+  "intro": "Je vult de schoonwatertank via een vulopening buiten. Daarna vult de boiler zich één keer.",
+  "steps": [
+   "<b>Juiste opening:</b> de dop met het waterteken, niet de dieseldop.",
+   "<b>Vullen</b> met drinkwater. Onderweg ± 20 L; vul de rest op de camping (gewicht).",
+   "<b>Waterpomp aan</b> op het paneel.",
+   "<b>FrostControl sluiten</b> (aftapklep van de boiler). Lukt dat niet, dan is het te koud: eerst verwarming aan. Hij sluit pas boven ± 7 °C.",
+   "<b>Warmwaterkraan open</b> tot er water zonder luchtbellen uit komt.",
+   "<b>Boiler aanzetten</b> op het Truma-paneel."
+  ],
+  "tips": [
+   "In de winter zijn kranen op de plek vaak afgesloten. Neem een jerrycan of korte drinkwaterslang mee voor het centrale tappunt."
+  ],
+  "warn": "Nooit de boiler aanzetten als hij leeg is.",
+  "videos": [
+   {
+    "url": "https://www.youtube.com/watch?v=-29NvDA-LLo",
+    "title": "(super easy Fix) Caravan pump running but no water",
+    "lang": "en",
+    "channel": "Stranga"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=edX2aF_A2S0",
+    "title": "Truma Frost Guard - what it does to protect an RV boiler",
+    "lang": "en",
+    "channel": "Alan Heath"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=l37_QJWUlm0",
+    "title": "Dicar Tips: Vorstbeveiliging Truma",
+    "lang": "nl",
+    "channel": "Dicar Motorhomes"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=3Wo3nY3t0ZA",
+    "title": "Wassertankdeckel aufsetzen / Put on the water tank cap",
+    "lang": "de",
+    "channel": "help2camp"
+   }
+  ],
+  "sources": [
+   {
+    "kind": "eigen",
+    "checked": false,
+    "ref": "legacy/index.html"
+   },
+   {
+    "kind": "extern",
+    "checked": true,
+    "ref": "https://cdn.shopify.com/s/files/1/0590/9879/2085/files/truma-heating-combi-e-operating-en.pdf",
+    "note": "FrostControl: open bij ± 3 °C, dicht boven ± 7 °C"
+   },
+   {
+    "kind": "extern",
+    "checked": true,
+    "ref": "https://carado.com/de/en/motorhomes/integrated/i338",
+    "note": "20 L rijvulling"
+   },
+   {
+    "kind": "eigen",
+    "checked": false,
+    "ref": "video-languages.md",
+    "note": "Video's: Engels of Nederlands waar mogelijk"
+   }
+  ]
+ },
+ {
+  "id": "vuilwater",
+  "cat": "basis",
+  "icon": "drain",
+  "title": "Grijs water legen",
+  "sum": "Afwas- en douchewater lozen.",
+  "intro": "Grijs water loos je bij een servicepunt of een afvoerputje voor campers.",
+  "steps": [
+   "<b>Rij boven het afvoerputje.</b>",
+   "<b>Open de aftapkraan</b> onder de camper.",
+   "<b>Laten leeglopen.</b>",
+   "<b>Kraan dicht</b> voor je wegrijdt."
+  ],
+  "tips": [
+   "Nooit grijs water in de natuur of berm lozen.",
+   "Leeg grijs water voor vertrek: dat scheelt gewicht.",
+   "Ruikt het? Spoel de tank af en toe met veel schoon water en houd de afvoerputjes schoon."
+  ],
+  "videos": [
+   {
+    "url": "https://www.youtube.com/watch?v=78NiSHOx_iA",
+    "title": "Bad Smells in Motorhome Waste Tank | How to get rid of Bad Smells in Campervan Waste Tank",
+    "lang": "en",
+    "channel": "vanlife4x4"
+   }
+  ],
+  "sources": [
+   {
+    "kind": "eigen",
+    "checked": false,
+    "ref": "legacy/index.html"
+   },
+   {
+    "kind": "oude-app",
+    "checked": false,
+    "ref": "52-cwc-10-wasseranlage-02-grauwasser-muss-nicht-riechen.txt"
+   },
+   {
+    "kind": "eigen",
+    "checked": false,
+    "ref": "video-languages.md",
+    "note": "Video's: Engels of Nederlands waar mogelijk"
+   }
+  ]
+ },
+ {
+  "id": "cassette",
+  "cat": "basis",
+  "icon": "toilet",
+  "title": "Cassette legen",
+  "sum": "Het toilet leeg, schoon en weer klaar.",
+  "intro": "De toiletcassette maak je via een luik buiten leeg bij een stortpunt voor chemische toiletten. Leeg hem als de indicator oranje wordt, niet pas bij rood.",
+  "steps": [
+   "<b>Toiletschuif dicht</b> (binnen in de pot).",
+   "<b>Luik buiten openen</b> met de sleutel.",
+   "<b>Cassette ontgrendelen</b> en eruit trekken; uittrekbare handgreep en wieltjes.",
+   "<b>Naar het stortpunt</b> voor chemische toiletten.",
+   "<b>Tuit omhoog draaien</b> en de dop eraf.",
+   "<b>Schuin houden en gieten.</b> Druk tijdens het gieten op de ontluchtingsknop: dan klokt en spat het niet.",
+   "<b>Naspoelen</b> met een paar liter water, twee keer.",
+   "<b>Toiletmiddel</b> erin volgens de verpakking, met ± 2 liter water.",
+   "<b>Dop erop, tuit terug</b>, cassette terug tot hij klikt, luik dicht."
+  ],
+  "tips": [
+   "Doe vóór gebruik een laagje water in de pot.",
+   "Gebruik snel oplossend toiletpapier."
+  ],
+  "warn": "Doe wegwerphandschoenen aan en was daarna je handen.",
+  "videos": [
+   {
+    "url": "https://www.youtube.com/watch?v=CJDMSSy-xuE",
+    "title": "Thetford C220 Toilet",
+    "lang": "en",
+    "channel": "Leisure World TV"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=6RccXkw3qf0",
+    "title": "Cassette toilet | How to use a cassette toilet | THETFORD FAQ",
+    "lang": "en",
+    "channel": "Thetford"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=rgfXdYcekuY",
+    "title": "Dicar Tips: Toiletcassette van de motorhome",
+    "lang": "nl",
+    "channel": "Dicar Motorhomes"
+   }
+  ],
+  "sources": [
+   {
+    "kind": "eigen",
+    "checked": false,
+    "ref": "legacy/index.html"
+   },
+   {
+    "kind": "oude-app",
+    "checked": false,
+    "ref": "carado-i-23o-toilet.txt"
+   },
+   {
+    "kind": "eigen",
+    "checked": false,
+    "ref": "video-languages.md",
+    "note": "Video's: Engels of Nederlands waar mogelijk"
+   }
+  ]
+ },
+ {
+  "id": "koelkast",
+  "cat": "basis",
+  "icon": "fridge",
+  "title": "Koelkast",
+  "sum": "Gas, 230 V of 12 V: wat wanneer.",
+  "intro": "In de automatische stand kiest de koelkast zelf de beste energiebron.",
+  "steps": [
+   "<b>Thuis al aanzetten</b>: minstens 8 uur (Thetford), liefst 12 uur vóór vertrek, dan pas vullen.",
+   "<b>Onderweg</b> koelt hij op 12 V, maar alleen als de motor draait.",
+   "<b>Op de camping</b> op 230 V, anders op gas. Gas ontsteekt pas 15 minuten na het parkeren (tankstopbeveiliging).",
+   "<b>Boven ± 1000 m</b> kan gas moeilijk ontsteken. Dat is natuurkunde, geen defect: gebruik daar 230 V.",
+   "<b>Zomer</b>: stand 2–3 is meestal genoeg. Een hogere stand maakt achter de koelkast meer warmte en koelt bij hitte juist slechter.",
+   "<b>Winter</b>: een lagere stand en de winterafdekking onder 6 °C (zie Koelkast in de winter).",
+   "<b>Deur vergrendelen</b> voor het rijden; geen zware flessen in de deur."
+  ],
+  "tips": [
+   "Kampeer je in de hitte, zet de koelkastkant in de schaduw en houd de roosters buiten vrij.",
+   "Een koelbox voor drinken scheelt veel openen van de deur.",
+   "Brander laten reinigen als hij slecht ontsteekt: spinnen nestelen er graag."
+  ],
+  "videos": [
+   {
+    "url": "https://www.youtube.com/watch?v=-RPohkmN_ec",
+    "title": "N4000 | LCD | How to set up | Absorption fridge | THETFORD FAQ",
+    "lang": "en",
+    "channel": "Thetford"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=BDsP9f6iyYM",
+    "title": "Tips & Tricks To Get The Best Out Of Your Absorption Fridge",
+    "lang": "en",
+    "channel": "Searle's RV Centre"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=YNRM6qfTyEE",
+    "title": "Troubleshooting a Thetford fridge with an LCD display",
+    "lang": "en",
+    "channel": "Alan Heath"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=wDvpJL6e0lg",
+    "title": "Dicar Tips - Werking en bediening koelkast Thetford 4141 reeks",
+    "lang": "nl",
+    "channel": "Dicar Motorhomes"
+   }
+  ],
+  "sources": [
+   {
+    "kind": "eigen",
+    "checked": false,
+    "ref": "legacy/index.html"
+   },
+   {
+    "kind": "correctie",
+    "checked": true,
+    "ref": "https://www.thetford.com/app/uploads/2024/09/UM_N4000_EN_691829_0424-V07.pdf",
+    "note": "15 minuten na het parkeren; 8 uur voorkoelen"
+   },
+   {
+    "kind": "extern",
+    "checked": true,
+    "ref": "https://www.thetford.com/en/thetford-service-and-support/n4000-series/",
+    "note": "Stand 3 bij 15–25 °C"
+   },
+   {
+    "kind": "oude-app",
+    "checked": false,
+    "ref": "carado-i-23l-refrigerator.txt"
+   },
+   {
+    "kind": "oude-app",
+    "checked": false,
+    "ref": "52-cwc-14-hitzeprobleme-04-kuhlschrank-absorber-das-musst.txt"
+   },
+   {
+    "kind": "eigen",
+    "checked": false,
+    "ref": "video-languages.md",
+    "note": "Video's: Engels of Nederlands waar mogelijk"
+   }
+  ]
+ },
+ {
+  "id": "verwarming",
+  "cat": "basis",
+  "icon": "thermo",
+  "title": "Verwarming & warm water",
+  "sum": "De Truma Combi en de FrostControl.",
+  "intro": "De Truma Combi 6 E doet verwarming én warm water, op gas, 230 V of een mix. Gas: 2, 4 of 6 kW.",
+  "steps": [
+   "<b>Kies de energie</b>: gas, elektrisch of mix.",
+   "<b>Stel de temperatuur in</b> voor de ruimte.",
+   "<b>Warm water</b>: eco (± 40 °C) of hot (± 60 °C).",
+   "<b>Boiler eerst vullen</b> (zie Vers water vullen).",
+   "<b>Bij vorst</b>: blijf op minstens 15 °C stoken, ventilator op automatisch en kastdeurtjes op een kier.",
+   "<b>Schoorsteen buiten</b> vrij van sneeuw en ijs. Een kap of afdekking op de schoorsteen is verboden."
+  ],
+  "tips": [
+   "Op hoogte: Truma noemt voor de gasversie geen hoogtegrens. De problemen op grote hoogte gelden voor dieselkachels (Combi D).",
+   "Foutcode op het paneel? De meeste meldingen los je op met een reset; zie de video."
+  ],
+  "warn": "FrostControl: valt de verwarming of stroom uit en wordt het bij de klep kouder dan ± 3 °C, dan loopt de boiler automatisch leeg. Hij sluit pas weer boven ± 7 °C. Bescherming, geen defect.",
+  "videos": [
+   {
+    "url": "https://www.youtube.com/watch?v=yLXnPyqfT5A",
+    "title": "How to use your Truma Combi 6E Panel",
+    "lang": "en",
+    "channel": "Travelworld Motorhomes"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=IU_17_dmt90",
+    "title": "How to re-set your Truma Combi boiler after GAS lockout. Error code H517E",
+    "lang": "en",
+    "channel": "Tamar Caravans & Motorhomes"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=IXv0RmwfNjo",
+    "title": "Truma Combi Tech Top: Understanding Common Error Codes",
+    "lang": "en",
+    "channel": "Truma North America"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=j-SA9AcHwSk",
+    "title": "Dicar tips - Truma CP Plus: Compleet",
+    "lang": "nl",
+    "channel": "Dicar Motorhomes"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=ydWSQndzHMk",
+    "title": "Truma Combi Heizung geht nicht - Fehler selbst beheben mit CP Plus E517H, E507H, W412H, W417H, W418H",
+    "lang": "de",
+    "channel": "help2camp"
+   }
+  ],
+  "sources": [
+   {
+    "kind": "eigen",
+    "checked": false,
+    "ref": "legacy/index.html"
+   },
+   {
+    "kind": "extern",
+    "checked": true,
+    "ref": "https://cdn.shopify.com/s/files/1/0590/9879/2085/files/truma-heating-combi-e-operating-en.pdf",
+    "note": "FrostControl 3/7 °C; geen afdekking op de schoorsteen"
+   },
+   {
+    "kind": "extern",
+    "checked": true,
+    "ref": "https://carado.com/carado/0-website-relaunch/seiten/service/downloads/bedienungsanleitungen/en/carado_motorcaravan_bedienungsanleitung_en.pdf",
+    "note": "≥ 15 °C bij vorst"
+   },
+   {
+    "kind": "correctie",
+    "checked": true,
+    "ref": "https://support.truma.com/s/article/Hoehenset-Combi-D?language=en_US",
+    "note": "Hoogteprobleem geldt voor diesel (Combi D), niet voor gas."
+   },
+   {
+    "kind": "eigen",
+    "checked": false,
+    "ref": "video-languages.md",
+    "note": "Video's: Engels of Nederlands waar mogelijk"
+   }
+  ]
+ },
+ {
+  "id": "luifel",
+  "cat": "voertuig",
+  "icon": "awning",
+  "title": "Luifel",
+  "sum": "Uitdraaien, vastzetten en op tijd binnen.",
+  "intro": "De luifel geeft schaduw, maar is gevoelig voor wind.",
+  "steps": [
+   "<b>Uitdraaien</b> met de slinger.",
+   "<b>Steunpoten</b> op de grond, vastzetten met haringen of banden.",
+   "<b>Bij regen</b> één kant lager zetten.",
+   "<b>Inrollen</b> en later droog laten worden.",
+   "<b>Zon</b>: een warm doek rekt uit. Niet strak bijdraaien terwijl de poten vastzitten, en niet heet inrollen.",
+   "<b>Weg van de plek of onweer op komst?</b> Altijd inrollen. Stormbanden maken een luifel niet stormvast."
+  ],
+  "warn": "Wind op komst of ga je weg? Luifel inrollen.",
+  "videos": [
+   {
+    "url": "https://www.youtube.com/watch?v=1PRfOV8T3p4",
+    "title": "How to Use a Thule Awning on Your Motorhome | Step-by-Step Guide",
+    "lang": "en",
+    "channel": "tynevalleymotorhomes"
+   }
+  ],
+  "sources": [
+   {
+    "kind": "eigen",
+    "checked": false,
+    "ref": "legacy/index.html"
+   },
+   {
+    "kind": "oude-app",
+    "checked": false,
+    "ref": "52-cwc-02-markise-02-markisentuch-nicht-heiss-einro.txt"
+   },
+   {
+    "kind": "oude-app",
+    "checked": false,
+    "ref": "52-cwc-05-unwetter-und-gewitter-01-sturm-auf-dem-campingplatz.txt"
+   },
+   {
+    "kind": "eigen",
+    "checked": false,
+    "ref": "video-languages.md",
+    "note": "Video's: Engels of Nederlands waar mogelijk"
+   }
+  ],
+  "when": {
+   "vehicle": {
+    "awning": [
+     true
+    ]
+   }
+  }
+ },
+ {
+  "id": "hefbed",
+  "cat": "voertuig",
+  "icon": "bed",
+  "title": "Hefbed",
+  "sum": "Het bed boven de cabine.",
+  "intro": "Het hefbed gaat overdag omhoog en 's avonds omlaag.",
+  "steps": [
+   "<b>Voorstoelen</b> in rijpositie draaien.",
+   "<b>Bed omlaag</b> trekken.",
+   "<b>Ladder</b> plaatsen.",
+   "<b>Overdag</b> omhoog duwen met beddengoed erin.",
+   "<b>Voor het rijden</b> vergrendelen."
+  ],
+  "videos": [
+   {
+    "url": "https://www.youtube.com/watch?v=n8_k9iqr3uk",
+    "title": "Use of manual drop down bed in integrated Carado motorhome.",
+    "lang": "en",
+    "channel": "Alan Heath"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=BXBCWNsP9G4",
+    "title": "Seil-Hubbetten - das muss unbedingt beachtet werden.",
+    "lang": "de",
+    "channel": "help2camp"
+   }
+  ],
+  "sources": [
+   {
+    "kind": "eigen",
+    "checked": false,
+    "ref": "legacy/index.html"
+   },
+   {
+    "kind": "oude-app",
+    "checked": false,
+    "ref": "carado-i-23r-dropdown-bed.txt"
+   },
+   {
+    "kind": "eigen",
+    "checked": false,
+    "ref": "video-languages.md",
+    "note": "Video's: Engels of Nederlands waar mogelijk"
+   }
+  ],
+  "when": {
+   "vehicle": {
+    "dropDownBed": [
+     true
+    ]
+   }
+  }
+ },
+ {
+  "id": "gewicht",
+  "cat": "voertuig",
+  "icon": "scale",
+  "title": "Gewicht & laadvermogen",
+  "sum": "Binnen de 3.500 kg blijven, ook met vier personen.",
+  "intro": "Met rijbewijs B mag de camper maximaal 3.500 kg wegen, alles inbegrepen. Het laadvermogen is kleiner dan je denkt.",
+  "steps": [
+   "<b>Wat zit al in de massa rijklaar?</b> Bestuurder (75 kg), 90 % diesel, de rijvulling water, één volle gasfles en de boiler.",
+   "<b>Laadvermogen</b> van een Carado I338 (modeljaar 2025) met opties: ± 340–400 kg. Kijk op je eigen weegbon of kentekenbewijs.",
+   "<b>Vier personen:</b> drie passagiers wegen samen al snel 180–225 kg. Dan blijft er ± 150 kg over voor bagage, eten, tweede gasfles en ski's.",
+   "<b>Rij met weinig water</b> (± 20 L) en vul op de camping.",
+   "<b>Grijs water leeg</b> voor vertrek.",
+   "<b>Zwaar laag en tussen de assen.</b> De garage mag ± 150 kg dragen.",
+   "<b>Sneeuw op het dak</b> weegt ook mee: natte sneeuw is honderden kilo's.",
+   "<b>Weeg de beladen camper</b> op een publieke weegbrug vóór een lange reis."
+  ],
+  "tips": [
+   "Een tweede gasfles: aluminium 11 kg ≈ 16 kg vol, staal 11 kg ≈ 24 kg vol.",
+   "Lithium in plaats van AGM scheelt ± 15 kg per accu."
+  ],
+  "warn": "Te zwaar: boete, langere remweg en mogelijk problemen met de verzekering. Oostenrijk kent geen tolerantie: vanaf 2 % te zwaar kun je worden stilgezet tot je hebt uitgeladen.",
+  "sources": [
+   {
+    "kind": "eigen",
+    "checked": false,
+    "ref": "legacy/index.html"
+   },
+   {
+    "kind": "extern",
+    "checked": true,
+    "ref": "https://carado.com/carado/0-website-relaunch/seiten/service/downloads/bedienungsanleitungen/en/carado_motorcaravan_bedienungsanleitung_en.pdf",
+    "note": "Massa rijklaar volgens EU 1230/2012"
+   },
+   {
+    "kind": "extern",
+    "checked": true,
+    "ref": "https://carado.com/de/en/motorhomes/integrated/i338"
+   },
+   {
+    "kind": "extern",
+    "checked": true,
+    "ref": "https://www.adac.de/reise-freizeit/camping/wohnmobil-ueberladen-strafen/",
+    "note": "Geen tolerantie in Oostenrijk"
+   },
+   {
+    "kind": "eigen",
+    "checked": false,
+    "ref": "external-research.md",
+    "note": "Laadvermogen uit dealeradvertenties, schatting voor vier personen"
+   },
+   {
+    "kind": "oude-app",
+    "checked": false,
+    "ref": "52-cwc-13-fahrsicherheit-02-richtige-ladung.txt"
+   }
+  ]
+ },
+ {
+  "id": "lt100",
+  "cat": "voertuig",
+  "icon": "tool",
+  "title": "Bedieningspaneel (Schaudt LT 100)",
+  "sum": "Hoofdschakelaar, pomp, accu en tanks in één oogopslag.",
+  "intro": "Op het paneel bij de deur zet je de 12 V-installatie aan en uit en lees je accuspanning en tankniveaus af. De lader zelf (het elektroblok) zit elders in de camper.",
+  "steps": [
+   "<b>Hoofdschakelaar</b> aan: licht, pomp en verwarmingspaneel krijgen stroom.",
+   "<b>Waterpomp</b> apart aan en uit.",
+   "<b>Accu</b>: kies woon- of startaccu en lees de spanning af.",
+   "<b>Tanks</b>: niveau van vers- en vuilwater.",
+   "<b>230 V</b>: het paneel laat zien of er walstroom binnenkomt.",
+   "<b>Bij langere stilstand</b>: hoofdschakelaar uit, zodat de accu niet leegloopt."
+  ],
+  "tips": [
+   "AGM-accu: ± 12,7 V is vol, ± 12,2 V is half leeg. Meet als er even niets aan staat; met verbruik of in de kou wijkt de spanning af.",
+   "Overstap naar lithium: vraag de dealer of dit paneel en het elektroblok een lithiumprofiel hebben."
+  ],
+  "videos": [
+   {
+    "url": "https://www.youtube.com/watch?v=vbLyZ4y8ueM",
+    "title": "How to use the Schaudt LT100 Control Panel",
+    "lang": "en",
+    "channel": "Motorhome Dealer Group"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=zpxapb-JBDg",
+    "title": "Carado How-to Videos - Keys, heating, batteries & control panel",
+    "lang": "en",
+    "channel": "Carado GmbH"
+   }
+  ],
+  "sources": [
+   {
+    "kind": "oude-app",
+    "checked": false,
+    "ref": "carado-i-22-electric-control-panel.txt"
+   },
+   {
+    "kind": "extern",
+    "checked": true,
+    "ref": "https://camperstyle.de/lithium-batterie-im-wohnmobil-darum-darfst-du-sie-bei-frost-nicht-laden-424074/",
+    "note": "Spanningstabel AGM"
+   },
+   {
+    "kind": "eigen",
+    "checked": false,
+    "ref": "external-research.md",
+    "note": "LT 100 en lithium: niet bevestigd"
+   },
+   {
+    "kind": "eigen",
+    "checked": false,
+    "ref": "video-languages.md",
+    "note": "Video's: Engels of Nederlands waar mogelijk"
+   }
+  ]
+ },
+ {
+  "id": "accu",
+  "cat": "voertuig",
+  "icon": "plug",
+  "title": "Accu (AGM en lithium)",
+  "sum": "Vol houden, bijladen in de stalling, lithium niet laden onder 0 °C.",
+  "intro": "De woonaccu voedt licht, pomp, verwarmingsventilator en panelen. AGM en lithium vragen een andere aanpak.",
+  "steps": [
+   "<b>AGM: houd hem vol.</b> Een lege loodaccu kan net onder 0 °C bevriezen, een volle niet.",
+   "<b>AGM in de stalling</b>: vol laden en elke 6–8 weken bijladen als hij onder ± 12,6 V zakt.",
+   "<b>Winter</b>: blijf aan de walstroom. Verwarming en EisEx trekken continu 12 V; één AGM-accu houdt dat bij vorst niet lang vol.",
+   "<b>Lithium (LiFePO₄)</b> mag niet geladen worden onder 0 °C. Zonder ingebouwde verwarming laadt hij pas als het binnen warm is.",
+   "<b>Lithium in de stalling</b>: op 40–60 % laten staan en uitschakelen als je hem 1–2 weken niet gebruikt (zonnepaneel eerst los).",
+   "<b>Laden tijdens het rijden</b>: een moderne Ducato laadt de woonaccu maar matig. Bij lithium hoort een laadbooster met lithiumprofiel."
+  ],
+  "tips": [
+   "Kies voor wintertrips een lithiumaccu met ingebouwde verwarming, en vraag de dealer welke is goedgekeurd.",
+   "Na de winterstalling: volladen en nog 24 uur aan de stroom laten."
+  ],
+  "sources": [
+   {
+    "kind": "extern",
+    "checked": true,
+    "ref": "https://www.promobil.de/tipps/muss-die-wohnmobil-batterie-im-winter-wirklich-raus-batterie-ratgeber-fuer-die-winterpause/"
+   },
+   {
+    "kind": "extern",
+    "checked": true,
+    "ref": "https://camperstyle.de/lithium-batterie-im-wohnmobil-darum-darfst-du-sie-bei-frost-nicht-laden-424074/"
+   },
+   {
+    "kind": "extern",
+    "checked": true,
+    "ref": "https://carado.com/carado/0-website-relaunch/seiten/service/downloads/bedienungsanleitungen/en/carado_motorcaravan_bedienungsanleitung_en.pdf",
+    "note": "Lithiumoptie zonder verwarming"
+   },
+   {
+    "kind": "oude-app",
+    "checked": false,
+    "ref": "52-cwc-08-winter-check-04-batterien.txt",
+    "note": "Grens van −10 °C voor AGM niet bevestigd"
+   }
+  ]
+ },
+ {
+  "id": "tv-sat",
+  "cat": "voertuig",
+  "icon": "info",
+  "title": "TV en SAT-antenne",
+  "sum": "Uitklappen, zoeken en vóór vertrek weer inklappen.",
+  "intro": "De SAT-antenne op het dak zoekt zelf de satelliet. De TV zit in de kast en moet voor het rijden vast.",
+  "steps": [
+   "<b>Eerst waterpas</b> staan, dan de antenne starten.",
+   "<b>Vrij zicht</b> naar het zuiden: geen bomen of gebouwen in de weg.",
+   "<b>Gaat hij niet omhoog?</b> Trek de blauwe CEE-stekker uit de camper en start de antenne opnieuw.",
+   "<b>Vóór vertrek</b>: antenne ingeklapt en TV vergrendeld."
+  ],
+  "tips": [
+   "Rol de kabelhaspel altijd helemaal af."
+  ],
+  "warn": "Nooit rijden met een uitgeklapte SAT-antenne. Controleer het bij het rondje om de camper.",
+  "videos": [
+   {
+    "url": "https://www.youtube.com/watch?v=s8aQPC8g9yE",
+    "title": "Operating a Teleco satelite television system for RVs",
+    "lang": "en",
+    "channel": "Alan Heath"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=mVlaiP7VzR0",
+    "title": "Troubleshooting a non responding RV satellite television",
+    "lang": "en",
+    "channel": "Alan Heath"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=lMB21BFf6fQ",
+    "title": "TV im Deckenschrank (modellabhängig)",
+    "lang": "de",
+    "channel": "help2camp"
+   }
+  ],
+  "sources": [
+   {
+    "kind": "oude-app",
+    "checked": false,
+    "ref": "carado-25a-ts-sat-aerial.txt"
+   },
+   {
+    "kind": "oude-app",
+    "checked": false,
+    "ref": "carado-i-23q-sat-antenna.txt"
+   },
+   {
+    "kind": "eigen",
+    "checked": false,
+    "ref": "video-languages.md",
+    "note": "Video's: Engels of Nederlands waar mogelijk"
+   }
+  ],
+  "when": {
+   "vehicle": {
+    "tvSat": [
+     true
+    ]
+   }
+  }
+ },
+ {
+  "id": "fietsendrager",
+  "cat": "voertuig",
+  "icon": "van",
+  "title": "Fietsendrager",
+  "sum": "Max. 60 kg op de achterwand, bord in Italië en Spanje.",
+  "intro": "De achterwand van een Carado mag maximaal 60 kg dragen: drager én fietsen samen, ook als de drager zelf meer aankan.",
+  "steps": [
+   "<b>Reken</b>: drager ± 10–15 kg, dan blijft er ± 15 kg per fiets over bij drie fietsen. E-bikes passen daar niet in.",
+   "<b>Vastzetten</b> met alle banden; losse tassen en kinderzitjes eraf.",
+   "<b>Lege drager</b>: inklappen. Rijden met een uitgeklapte lege drager mag niet.",
+   "<b>Italië en Spanje</b>: rood-wit gestreept bord (50 × 50 cm) verplicht, in Italië ook als de drager ingeklapt is.",
+   "<b>Zwitserland</b>: fietsen mogen per kant max. 20 cm uitsteken.",
+   "<b>Storm</b>: hoezen eraf, banden nalopen."
+  ],
+  "tips": [
+   "Gewicht achterop maakt de voorwielen lichter: minder grip bij een voorwielaangedreven Ducato.",
+   "Fietsendrager en trekhaak mogen niet tegelijk gebruikt worden (Carado)."
+  ],
+  "videos": [
+   {
+    "url": "https://www.youtube.com/watch?v=QnGdd0x-1eA",
+    "title": "RV Bike Racks – Thule Lift V16",
+    "lang": "en",
+    "channel": "Thule Outdoor Club TV"
+   }
+  ],
+  "sources": [
+   {
+    "kind": "oude-app",
+    "checked": false,
+    "ref": "carado-i-23d-bicycle-carrier-load.txt",
+    "note": "60 kg volgens EHG-portaal; niet in de openbare handleiding gevonden"
+   },
+   {
+    "kind": "extern",
+    "checked": true,
+    "ref": "https://carado.com/carado/0-website-relaunch/seiten/service/downloads/bedienungsanleitungen/en/carado_motorcaravan_bedienungsanleitung_en.pdf",
+    "note": "Niet rijden met uitgeklapte lege drager"
+   },
+   {
+    "kind": "extern",
+    "checked": true,
+    "ref": "https://www.freeontour.com/de/magazin/auf-einen-blick-mit-wohnwagen-und-wohnmobil-in-italien",
+    "note": "Bord ook ingeklapt"
+   },
+   {
+    "kind": "extern",
+    "checked": true,
+    "ref": "https://www.freeontour.com/de/magazin/auf-einen-blick-mit-wohnwagen-und-wohnmobil-in-der-schweiz"
+   },
+   {
+    "kind": "eigen",
+    "checked": false,
+    "ref": "video-languages.md",
+    "note": "Video's: Engels of Nederlands waar mogelijk"
+   }
+  ]
+ },
+ {
+  "id": "onderhoud",
+  "cat": "voertuig",
+  "icon": "tool",
+  "title": "Wassen en onderhoud",
+  "sum": "Geen wasstraat, rubbers en sloten verzorgen.",
+  "intro": "Een camper is geen auto: water kan via koelkastroosters, schoorsteen en ventilatie naar binnen.",
+  "steps": [
+   "<b>Nooit door de wasstraat.</b> Alleen op een wasplaats voor voertuigen.",
+   "<b>Met veel water</b>, een zachte borstel of spons; bij hardnekkig vuil een beetje afwasmiddel.",
+   "<b>Niet in de volle zon</b> wassen.",
+   "<b>Polyester delen</b> af en toe polijsten tegen vergelen.",
+   "<b>Rubbers</b> van deuren en kleppen insmeren met rubberverzorging.",
+   "<b>Sloten</b> behandelen met grafietpoeder.",
+   "<b>Strooizout</b> na een wintertrip afspoelen, ook onder de camper."
+  ],
+  "videos": [
+   {
+    "url": "https://www.youtube.com/watch?v=PFfE2YCWPDM",
+    "title": "Motorhome cleaning guide",
+    "lang": "en",
+    "channel": "Caravan Guard Insurance"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=jFy7ziLyCRQ",
+    "title": "Instructions for opening and closing motorhome windows",
+    "lang": "en",
+    "channel": "Bongo Holidays"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=cFtkPOGylxM",
+    "title": "Schließzylinder - Pflege und Troubleshooting",
+    "lang": "de",
+    "channel": "help2camp"
+   }
+  ],
+  "sources": [
+   {
+    "kind": "oude-app",
+    "checked": false,
+    "ref": "carado-i-23e-vehicle-care.txt"
+   },
+   {
+    "kind": "extern",
+    "checked": true,
+    "ref": "https://carado.com/carado/0-website-relaunch/seiten/service/downloads/bedienungsanleitungen/en/carado_motorcaravan_bedienungsanleitung_en.pdf",
+    "note": "Strooizout afwassen"
+   },
+   {
+    "kind": "eigen",
+    "checked": false,
+    "ref": "video-languages.md",
+    "note": "Video's: Engels of Nederlands waar mogelijk"
+   }
+  ]
+ },
+ {
+  "id": "voorjaarscheck",
+  "cat": "voertuig",
+  "icon": "sun",
+  "title": "Voorjaarscheck",
+  "sum": "Uit de stalling: water, banden, gas, koelkast en accu.",
+  "intro": "Haal de camper minstens twee weken voor de eerste reis uit de stalling. Dan is er nog tijd voor de garage als er iets is.",
+  "steps": [
+   "<b>Keuringen</b>: APK en gaskeuring nog geldig?",
+   "<b>Water</b>: tank vullen (eventueel met reiniger) en de pomp pas na 2–3 uur aanzetten, zodat afdichtingen zich zetten. Daarna kranen warm en koud een paar minuten open. Met reiniger: via de aftapkranen legen, niet via de kranen.",
+   "<b>Banden</b>: spanning terug naar de voorgeschreven waarde, profiel (liefst 3–4 mm) en leeftijd (niet ouder dan 6 jaar, zie DOT-code).",
+   "<b>Gas</b>: flessen vol, rubbers heel, slangen zonder scheurtjes en jonger dan 10 jaar. Test de vlambeveiliging van de kookplaat.",
+   "<b>Koelkast en verwarming</b>: proefdraaien op gas. Slechte ontsteking? Brander laten reinigen (spinnenwebben).",
+   "<b>Accu</b>: volladen en nog 24 uur aan de stroom laten.",
+   "<b>Buitenkant</b>: mos en vuil weg, rubbers verzorgen, scharnieren en raamuitzetters smeren, alle lampen testen.",
+   "<b>Motor</b>: olie, remvloeistof, koelvloeistof en ruitensproeier."
+  ],
+  "videos": [
+   {
+    "url": "https://www.youtube.com/watch?v=2vQDda0Ic68",
+    "title": "How to clean your motorhome's water system – expert advice from Practical Motorhome's Diamond Dave",
+    "lang": "en",
+    "channel": "Practical Motorhome"
+   }
+  ],
+  "sources": [
+   {
+    "kind": "oude-app",
+    "checked": false,
+    "ref": "52-cwc-09-fruhjahrs-check-01-wassersystem.txt"
+   },
+   {
+    "kind": "oude-app",
+    "checked": false,
+    "ref": "52-cwc-09-fruhjahrs-check-02-aussen-check.txt"
+   },
+   {
+    "kind": "oude-app",
+    "checked": false,
+    "ref": "52-cwc-09-fruhjahrs-check-03-reifen.txt"
+   },
+   {
+    "kind": "oude-app",
+    "checked": false,
+    "ref": "52-cwc-09-fruhjahrs-check-05-gasanlage.txt"
+   },
+   {
+    "kind": "oude-app",
+    "checked": false,
+    "ref": "50-tipps-02-saisonstart.txt"
+   },
+   {
+    "kind": "extern",
+    "checked": true,
+    "ref": "https://cdn.shopify.com/s/files/1/0590/9879/2085/files/truma-heating-combi-e-operating-en.pdf",
+    "note": "Slangen en regelaar max. 10 jaar"
+   },
+   {
+    "kind": "eigen",
+    "checked": false,
+    "ref": "video-languages.md",
+    "note": "Video's: Engels of Nederlands waar mogelijk"
+   }
+  ]
+ },
+ {
+  "id": "wintercheck",
+  "cat": "voertuig",
+  "icon": "snow",
+  "title": "Wintercheck en stalling",
+  "sum": "Water eruit, accu vol, banden en tank goed.",
+  "intro": "Staat de camper in de winter stil, dan voorkomt een uurtje werk in de herfst dure vorstschade.",
+  "steps": [
+   "<b>Water aftappen, in deze volgorde:</b> tank leeg, pomp stroomloos, alle kranen open in de middenstand, douchekop op de vloer (geen waterzak), aftapkranen en boilerklep open, toilet even doorspoelen.",
+   "<b>Kranen leegblazen</b>: een ballon over de kraan en van koud naar warm draaien.",
+   "<b>Toilet</b>: volg de handleiding van de fabrikant; geen antivries in het toilet.",
+   "<b>Koelkast</b>: ontdooien, droog maken met azijnwater, deur in de ventilatiestand.",
+   "<b>Matrassen en kussens</b> rechtop of op afstandhouders, beddengoed eraf.",
+   "<b>Accu</b>: AGM vol en elke 6–8 weken bijladen; lithium op 40–60 % en uitschakelen.",
+   "<b>Banden</b>: op maximale bandenspanning of op wheel savers, en de camper af en toe verplaatsen.",
+   "<b>Diesel</b>: tank vol tegen condens. <b>AdBlue</b> niet boven de max (bevriest bij −11 °C).",
+   "<b>Rubbers en sloten</b> verzorgen, ventilatie open laten, eventueel een vochtvreter."
+  ],
+  "tips": [
+   "Wintertauglich is iets anders dan winterfest: winterfest (EN 1646-1, klasse 3) betekent opwarmen van −15 °C naar 20 °C in 4 uur. Dat is een labtest, geen belofte voor wekenlang wonen in de vorst."
+  ],
+  "videos": [
+   {
+    "url": "https://www.youtube.com/watch?v=BdntDSXB5hk",
+    "title": "How to winterise your motorhome with a Truma heating system",
+    "lang": "en",
+    "channel": "Travelworld Motorhomes"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=B5holbPpjrQ",
+    "title": "Truma boiler frost protection & yellow pipework drain valve",
+    "lang": "en",
+    "channel": "Brownhills Motorhomes"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=JIhdUnfjRiA",
+    "title": "NKC TV - Hoe maak je de camper klaar voor de winterstalling?",
+    "lang": "nl",
+    "channel": "NKC"
+   }
+  ],
+  "sources": [
+   {
+    "kind": "oude-app",
+    "checked": false,
+    "ref": "52-cwc-08-winter-check-02-wasseranlage-entleeren.txt"
+   },
+   {
+    "kind": "oude-app",
+    "checked": false,
+    "ref": "52-cwc-10-wasseranlage-01-frostschutz-f-ur-die-wasseranl.txt"
+   },
+   {
+    "kind": "oude-app",
+    "checked": false,
+    "ref": "52-cwc-08-winter-check-06-k-uhlschrank.txt"
+   },
+   {
+    "kind": "oude-app",
+    "checked": false,
+    "ref": "40-standzeit-winter-02-wichtiger-standhinweis-wc.txt"
+   },
+   {
+    "kind": "extern",
+    "checked": true,
+    "ref": "https://www.continental-tires.com/at/de/tire-knowledge/richtige-wohnmobilreifen/",
+    "note": "Banden bij lange stilstand"
+   },
+   {
+    "kind": "extern",
+    "checked": true,
+    "ref": "https://carado.com/carado/0-website-relaunch/seiten/service/downloads/bedienungsanleitungen/en/carado_motorcaravan_bedienungsanleitung_en.pdf",
+    "note": "Geen antivries in het toilet"
+   },
+   {
+    "kind": "correctie",
+    "checked": true,
+    "ref": "https://helpcenter.buerstner.com/hc/en-gb/articles/31011942769693-Winter-resistance-for-B%C3%BCrstner-vehicles",
+    "note": "Winterfest is een labtest (EN 1646-1), geen permanent wonen bij −15 °C."
+   },
+   {
+    "kind": "eigen",
+    "checked": false,
+    "ref": "video-languages.md",
+    "note": "Video's: Engels of Nederlands waar mogelijk"
+   }
+  ]
+ },
+ {
+  "id": "koelkast-winter",
+  "cat": "winter",
+  "icon": "fridge",
+  "title": "Koelkast in de winter",
+  "sum": "Lagere stand, winterafdekking onder 6 °C.",
+  "intro": "Een absorberkoelkast (Thetford) heeft in de kou minder warmte nodig dan de oude app zei. Met de juiste stand en de afdekking werkt hij ook bij vorst goed.",
+  "steps": [
+   "<b>Lagere koelstand</b> als het buiten koud is. Hoger zetten helpt niet.",
+   "<b>Winterafdekking</b> op de buitenroosters zodra het <b>onder 6 °C</b> is; eraf zodra het weer warmer is.",
+   "<b>Op de camping op 230 V</b>; op hoogte ontsteekt gas soms slecht.",
+   "<b>Roosters sneeuwvrij</b> houden, ook met de afdekking erop.",
+   "<b>Tauwater of ijs?</b> Deur kort openen, warme spullen eerst laten afkoelen, deurrubber controleren."
+  ],
+  "warn": "De oude app zei: hoe kouder, hoe hoger de stand (3–5), en afdekking vanaf 8 °C. Thetford zegt nu: lagere stand bij kou en afdekking onder 6 °C.",
+  "videos": [
+   {
+    "url": "https://www.youtube.com/watch?v=SOYmHcfDRUo",
+    "title": "Thetford Fridge Operation and Winter Vent Covers",
+    "lang": "en",
+    "channel": "Robs Wise Ways"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=tCGgfX-eLE8",
+    "title": "Kühlschrank - Vereisung",
+    "lang": "de",
+    "channel": "help2camp"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=SfGSXgr4pTg",
+    "title": "Kühlschrank - Tauwasser im Kühlschrank",
+    "lang": "de",
+    "channel": "help2camp"
+   }
+  ],
+  "sources": [
+   {
+    "kind": "correctie",
+    "checked": true,
+    "ref": "https://www.thetford.com/app/uploads/2024/09/UM_N4000_EN_691829_0424-V07.pdf",
+    "note": "Afdekking onder 6 °C (handleiding N4000, 2024)"
+   },
+   {
+    "kind": "correctie",
+    "checked": true,
+    "ref": "https://www.thetford.com/en/thetford-service-and-support/n4000-series/",
+    "note": "Lagere stand bij kou"
+   },
+   {
+    "kind": "oude-app",
+    "checked": false,
+    "ref": "50-tipps-14-vorbereitung-winter.txt",
+    "note": "Oude tekst: stand 3–5 en 8 °C; gecorrigeerd"
+   },
+   {
+    "kind": "eigen",
+    "checked": false,
+    "ref": "video-languages.md",
+    "note": "Video's: Engels of Nederlands waar mogelijk"
+   }
+  ],
+  "when": {
+   "vehicle": {
+    "fridge": [
+     "absorber"
+    ]
+   }
+  }
+ },
+ {
+  "id": "winteruitrusting",
+  "cat": "winter",
+  "icon": "snow",
+  "title": "Winter-uitrusting",
+  "sum": "Extra inpakken voor de sneeuw.",
+  "intro": "In een wintertrip komen deze dingen automatisch op je lijst.",
+  "steps": [
+   "Winterbanden met sneeuwvloksymbool (3PMSF)",
+   "Sneeuwkettingen op jouw bandenmaat",
+   "Propaan, geen butaan (butaan stopt rond 0 °C)",
+   "Reservefles gas",
+   "Antivries in de ruitensproeier",
+   "Sneeuwschep, bezem, ijskrabber",
+   "Startkabels en werkhandschoenen",
+   "CO-melder (getest)",
+   "Lange bezem of telescopische sneeuwborstel: het dak is ± 2,90 m hoog",
+   "Slotontdooier (buiten bewaren, niet in de camper)",
+   "Isolatiemat voor de voorruit (buiten)",
+   "Winterafdekking voor de koelkastroosters",
+   "Handschoenen, hoofdlamp en knielmat voor de kettingen"
+  ],
+  "tips": [
+   "Winterbanden: minstens 4 mm profiel in Oostenrijk; ± 6 mm aan het begin van de winter is beter."
+  ],
+  "sources": [
+   {
+    "kind": "eigen",
+    "checked": false,
+    "ref": "legacy/index.html"
+   },
+   {
+    "kind": "extern",
+    "checked": true,
+    "ref": "https://www.oeamtc.at/thema/vorschriften-strafen/winterausruestungspflicht-welche-bestimmungen-gelten-16186948"
+   },
+   {
+    "kind": "extern",
+    "checked": true,
+    "ref": "https://carado.com/carado/0-website-relaunch/seiten/service/downloads/bedienungsanleitungen/en/carado_motorcaravan_bedienungsanleitung_en.pdf",
+    "note": "Wintertips Carado"
+   },
+   {
+    "kind": "eigen",
+    "checked": false,
+    "ref": "video-languages.md",
+    "note": "Video's: Engels of Nederlands waar mogelijk"
+   }
+  ],
+  "videos": [
+   {
+    "url": "https://www.youtube.com/watch?v=bPSzWxgzQ2A",
+    "title": "How to Use TRACTION PLUS & HILL DESCENT CONTROL on a Fiat Ducato",
+    "lang": "en",
+    "channel": "Live for Travel"
+   }
+  ]
+ },
+ {
+  "id": "kettingen",
+  "cat": "winter",
+  "icon": "chain",
+  "title": "Sneeuwkettingen leggen",
+  "sum": "Oefen het thuis één keer.",
+  "intro": "Leg kettingen nooit voor het eerst in de sneeuw. Volg de handleiding van je set.",
+  "steps": [
+   "<b>Vlakke, veilige plek</b>, hesje aan, alarmlichten aan.",
+   "<b>Pook in P, handrem erop.</b>",
+   "<b>Uitpakken en ontwarren</b> naast het wiel.",
+   "<b>Om de band leggen</b>, meestal de aangedreven voorwielen.",
+   "<b>Stukje rijden</b> en naspannen.",
+   "<b>Rustig rijden</b>, max. ± 40–50 km/u.",
+   "<b>Ducato</b>: kettingen alleen op de voorwielen (aangedreven), max. 16 mm dik bij 225/75 R16, max. 50 km/u.",
+   "<b>Ruimte</b>: minstens 50 mm tussen band en carrosserie, ook met het stuur helemaal om.",
+   "<b>Naspannen</b> na de eerste ± 100 m.",
+   "<b>Eraf</b> zodra de weg weer schoon is."
+  ],
+  "tips": [
+   "Wegrijden in de sneeuw lukt soms beter met ASR uit (Fiat).",
+   "De Carado-handleiding zegt: geen kettingen op lichtmetalen velgen. Vraag de dealer schriftelijk of jouw kettingen op jouw velgen mogen."
+  ],
+  "sources": [
+   {
+    "kind": "eigen",
+    "checked": false,
+    "ref": "legacy/index.html"
+   },
+   {
+    "kind": "extern",
+    "checked": true,
+    "ref": "https://aftersales.fiat.com/eLumData/EN/77/290_DUCATOMY19/77_290_DUCATOMY19_603.85.089_EN_01_12.19_L_LG/77_290_DUCATOMY19_603.85.089_EN_01_12.19_L_LG.pdf",
+    "note": "Max. 16 mm, 50 km/u, ASR"
+   },
+   {
+    "kind": "extern",
+    "checked": true,
+    "ref": "https://carado.com/carado/0-website-relaunch/seiten/service/downloads/bedienungsanleitungen/en/carado_motorcaravan_bedienungsanleitung_en.pdf",
+    "note": "≥ 50 mm ruimte; lichtmetaal"
+   },
+   {
+    "kind": "eigen",
+    "checked": false,
+    "ref": "video-languages.md",
+    "note": "Video's: Engels of Nederlands waar mogelijk"
+   }
+  ],
+  "videos": [
+   {
+    "url": "https://www.youtube.com/watch?v=tLMTzop6wkI",
+    "title": "Snow Chains for Motorhomes Camper Winter Driving Fitting Thule Sweden",
+    "lang": "en",
+    "channel": "MOHOTEL ADVENTURES"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=_fJiWj6_bPM",
+    "title": "NKC TV - Hoe gebruik je sneeuwkettingen bij de camper?",
+    "lang": "nl",
+    "channel": "NKC"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=5AVx3ZqyxQ0",
+    "title": "Sneeuwkettingen omleggen: zo doe je het stap voor stap | ANWB Wegenwachttip",
+    "lang": "nl",
+    "channel": "ANWB"
+   }
+  ]
+ },
+ {
+  "id": "vorst",
+  "cat": "winter",
+  "icon": "thermo",
+  "title": "Water bij vorst",
+  "sum": "Niets laten bevriezen.",
+  "intro": "De schoonwatertank zit in het verwarmde deel. Zolang de verwarming aan staat, gaat het goed.",
+  "steps": [
+   "<b>Verwarming altijd aan</b>, ook als je gaat skiën: minstens 15 °C, ventilator op automatisch, kastdeurtjes op een kier.",
+   "<b>Grijs water vaak legen</b>, ook als de tank geïsoleerd is: hij is niet verwarmd.",
+   "<b>Gaat de verwarming uit</b>: hele watersysteem aftappen.",
+   "<b>Toilet</b>: geen antivries gebruiken; legen als het niet vorstvrij staat.",
+   "<b>FrostControl</b> gaat pas weer dicht boven ± 7 °C: eerst stoken, dan water vullen."
+  ],
+  "warn": "Verwarming uit bij vorst = de FrostControl laat de boiler leeglopen.",
+  "sources": [
+   {
+    "kind": "eigen",
+    "checked": false,
+    "ref": "legacy/index.html"
+   },
+   {
+    "kind": "extern",
+    "checked": true,
+    "ref": "https://carado.com/carado/0-website-relaunch/seiten/service/downloads/bedienungsanleitungen/en/carado_motorcaravan_bedienungsanleitung_en.pdf",
+    "note": "≥ 15 °C, geen antivries in het toilet"
+   },
+   {
+    "kind": "extern",
+    "checked": true,
+    "ref": "https://cdn.shopify.com/s/files/1/0590/9879/2085/files/truma-heating-combi-e-operating-en.pdf",
+    "note": "FrostControl"
+   },
+   {
+    "kind": "eigen",
+    "checked": false,
+    "ref": "video-languages.md",
+    "note": "Video's: Engels of Nederlands waar mogelijk"
+   }
+  ],
+  "videos": [
+   {
+    "url": "https://www.youtube.com/watch?v=edX2aF_A2S0",
+    "title": "Truma Frost Guard - what it does to protect an RV boiler",
+    "lang": "en",
+    "channel": "Alan Heath"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=l37_QJWUlm0",
+    "title": "Dicar Tips: Vorstbeveiliging Truma",
+    "lang": "nl",
+    "channel": "Dicar Motorhomes"
+   }
+  ]
+ },
+ {
+  "id": "ventilatie",
+  "cat": "winter",
+  "icon": "wind",
+  "title": "Ventilatie & condens",
+  "sum": "Warm, droog en veilig binnen.",
+  "intro": "In de winter is het verleidelijk om alles dicht te doen. Doe dat niet.",
+  "steps": [
+   "<b>Ventilatieroosters nooit afplakken</b> (koolmonoxide).",
+   "<b>Dakluik op een kier</b> tegen condens.",
+   "<b>Natte ski-kleding</b> drogen bij de verwarming.",
+   "<b>Schoorsteen buiten sneeuwvrij.</b>",
+   "<b>Geen afdekking</b> op de schoorsteen en geen sneeuwwal tegen de camper.",
+   "<b>Nooit</b> een katalytisch of infrarood-gaskacheltje binnen gebruiken.",
+   "<b>CO-melder</b> aan en getest."
+  ],
+  "videos": [
+   {
+    "url": "https://www.youtube.com/watch?v=WWMIZUbB_OE",
+    "title": "Clearing caravan internal window condensation",
+    "lang": "en",
+    "channel": "Richard Morris"
+   }
+  ],
+  "sources": [
+   {
+    "kind": "eigen",
+    "checked": false,
+    "ref": "legacy/index.html"
+   },
+   {
+    "kind": "extern",
+    "checked": true,
+    "ref": "https://carado.com/carado/0-website-relaunch/seiten/service/downloads/bedienungsanleitungen/en/carado_motorcaravan_bedienungsanleitung_en.pdf"
+   },
+   {
+    "kind": "extern",
+    "checked": true,
+    "ref": "https://cdn.shopify.com/s/files/1/0590/9879/2085/files/truma-heating-combi-e-operating-en.pdf"
+   },
+   {
+    "kind": "eigen",
+    "checked": false,
+    "ref": "video-languages.md",
+    "note": "Video's: Engels of Nederlands waar mogelijk"
+   }
+  ]
+ },
+ {
+  "id": "ski",
+  "cat": "winter",
+  "icon": "ski",
+  "title": "Ski & board inladen",
+  "sum": "Veilig en binnen het gewicht.",
+  "intro": "Vier sets ski's of boards met schoenen en winterkleding tikken flink aan.",
+  "steps": [
+   "<b>Zwaar onderin</b> de garage en vastsnoeren.",
+   "<b>Schoenen en handschoenen</b> op een droogrek.",
+   "<b>Weinig water</b> aan boord (± 20 L)."
+  ],
+  "tips": [
+   "Fietsendrager ingeklapt en leeg tijdens een skitrip."
+  ],
+  "sources": [
+   {
+    "kind": "eigen",
+    "checked": false,
+    "ref": "legacy/index.html"
+   }
+  ]
+ },
+ {
+  "id": "diesel-adblue",
+  "cat": "winter",
+  "icon": "thermo",
+  "title": "Diesel en AdBlue in de kou",
+  "sum": "Winterdiesel, AdBlue niet overvullen, dieselpest voorkomen.",
+  "intro": "In de bergen en bij strenge vorst moet je even nadenken over brandstof.",
+  "steps": [
+   "<b>Tank in de bergen</b> met lokale winterdiesel en houd de tank boven de helft (Fiat).",
+   "<b>Winterdiesel</b>: in Oostenrijk vanaf 1 oktober (tot −20 °C), in Duitsland vanaf half november, in België vanaf 1 november.",
+   "<b>AdBlue</b> bevriest onder −11 °C; de camper verwarmt het zelf. Nooit boven de max vullen.",
+   "<b>Geen reservejerrycan AdBlue</b> in de onverwarmde garage.",
+   "<b>AdBlue op?</b> Dan start de motor pas weer met minstens 5 L erin.",
+   "<b>Lange stilstand</b>: tank vol tegen condens. Een antibacterieel additief (1:1000) helpt tegen dieselpest, maar niet bij een dieselkachel."
+  ],
+  "sources": [
+   {
+    "kind": "extern",
+    "checked": true,
+    "ref": "https://aftersales.fiat.com/eLumData/EN/77/290_DUCATOMY19/77_290_DUCATOMY19_603.85.089_EN_01_12.19_L_LG/77_290_DUCATOMY19_603.85.089_EN_01_12.19_L_LG.pdf",
+    "note": "Tank > 50 %, AdBlue"
+   },
+   {
+    "kind": "extern",
+    "checked": true,
+    "ref": "https://www.mobile.de/magazin/artikel/winterdiesel-alles-was-du-wissen-musst-6460",
+    "note": "Winterdiesel per land"
+   },
+   {
+    "kind": "extern",
+    "checked": true,
+    "ref": "https://www.liqui-moly.com/de/de/anti-bakterien-diesel-additiv-p004770.html",
+    "note": "Dosering 1:1000"
+   },
+   {
+    "kind": "oude-app",
+    "checked": false,
+    "ref": "52-cwc-08-winter-check-03-adblue-und-diesel.txt"
+   }
+  ]
+ },
+ {
+  "id": "zomercheck",
+  "cat": "zomer",
+  "icon": "bag",
+  "title": "Zomer-paklijst",
+  "sum": "Extra mee voor warm weer.",
+  "intro": "Deze dingen maken een zomer in het zuiden prettiger. In een trip komen ze automatisch op je lijst.",
+  "steps": [
+   "Thermomatten voor voorruit en zijramen",
+   "Horren gecontroleerd, anti-muggenmiddel",
+   "Waterslang met kraanadapterset",
+   "CEE-verloopstekker en 25 m kabel",
+   "Twee volle gasflessen",
+   "Zonnebrand en ruim drinkwater",
+   "Campingstoelen, tafel, grondzeil",
+   "Haringen en spanbanden voor de luifel",
+   "12 V- of USB-ventilator"
+  ],
+  "sources": [
+   {
+    "kind": "eigen",
+    "checked": false,
+    "ref": "legacy/index.html"
+   }
+  ]
+ },
+ {
+  "id": "hitte",
+  "cat": "zomer",
+  "icon": "sun",
+  "title": "Koel blijven in de hitte",
+  "sum": "Camper, koelkast en mensen koel houden.",
+  "intro": "Een camper warmt in de zon snel op. Met een paar gewoontes blijft het leefbaar.",
+  "steps": [
+   "<b>Parkeer slim:</b> voorruit uit de zon, schaduw in de middag.",
+   "<b>Thermomatten</b> voor de cabine-ramen.",
+   "<b>Overdag dicht, 's avonds open</b> met horren dicht.",
+   "<b>Dakluiken op ventilatie.</b>",
+   "<b>Koelkast</b> niet te vol, roosters buiten vrij; drank in een koelbox.",
+   "<b>Rij vroeg</b> en pauzeer in de warmste uren.",
+   "<b>Koelkast</b> op stand 2–3; bij hitte koelt hij op gas vaak beter dan op een zwakke 230 V."
+  ],
+  "warn": "Laat nooit kinderen of huisdieren achter in een dichte camper in de zon.",
+  "videos": [
+   {
+    "url": "https://www.youtube.com/watch?v=bOs4n2Wzy6U",
+    "title": "Hitzeschäden Fenster im Sommer vermeiden",
+    "lang": "de",
+    "channel": "help2camp"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=URy5QWYrKWs",
+    "title": "Hitzerisse an Dachfenstern vermeiden",
+    "lang": "de",
+    "channel": "help2camp"
+   }
+  ],
+  "sources": [
+   {
+    "kind": "eigen",
+    "checked": false,
+    "ref": "legacy/index.html"
+   },
+   {
+    "kind": "oude-app",
+    "checked": false,
+    "ref": "52-cwc-14-hitzeprobleme-04-kuhlschrank-absorber-das-musst.txt"
+   },
+   {
+    "kind": "extern",
+    "checked": true,
+    "ref": "https://www.thetford.com/en/thetford-service-and-support/n4000-series/"
+   },
+   {
+    "kind": "eigen",
+    "checked": false,
+    "ref": "video-languages.md",
+    "note": "Video's: Engels of Nederlands waar mogelijk"
+   }
+  ]
+ },
+ {
+  "id": "drinkwater",
+  "cat": "zomer",
+  "icon": "drop",
+  "title": "Drinkwater & hygiëne",
+  "sum": "Schone tank, veilig water.",
+  "intro": "Water dat in de warmte stilstaat, wordt minder fris.",
+  "steps": [
+   "<b>Voor het seizoen</b> tank en leidingen reinigen en naspoelen.",
+   "<b>Ververs het water</b> elke paar dagen.",
+   "<b>Alleen bij drinkwaterkranen</b> vullen.",
+   "<b>Drinkwater</b> in Zuid- en Oost-Europa liefst uit flessen; tankwater voor afwas en douche."
+  ],
+  "videos": [
+   {
+    "url": "https://www.youtube.com/watch?v=2vQDda0Ic68",
+    "title": "How to clean your motorhome's water system – expert advice from Practical Motorhome's Diamond Dave",
+    "lang": "en",
+    "channel": "Practical Motorhome"
+   }
+  ],
+  "sources": [
+   {
+    "kind": "eigen",
+    "checked": false,
+    "ref": "legacy/index.html"
+   },
+   {
+    "kind": "oude-app",
+    "checked": false,
+    "ref": "50-tipps-01-vom-urlaub-zur-uck.txt"
+   },
+   {
+    "kind": "eigen",
+    "checked": false,
+    "ref": "video-languages.md",
+    "note": "Video's: Engels of Nederlands waar mogelijk"
+   }
+  ]
+ },
+ {
+  "id": "bura",
+  "cat": "zomer",
+  "icon": "wind",
+  "title": "Wind aan de kust (bura)",
+  "sum": "Valwind langs de Adriatische kust.",
+  "intro": "De bura komt plotseling op en is het gevaarlijkst op bruggen en open kuststukken.",
+  "steps": [
+   "<b>Check het weer</b> en de verkeersinfo (bv. HAK) voor je langs de kust rijdt.",
+   "<b>Bruggen en kustwegen</b> gaan bij harde bura dicht voor campers.",
+   "<b>Luifel in</b> zodra de wind aantrekt.",
+   "<b>Parkeer met de neus in de wind.</b>"
+  ],
+  "warn": "Rijd bij harde zijwind niet door. Vaak zakt de wind binnen een paar uur.",
+  "sources": [
+   {
+    "kind": "eigen",
+    "checked": false,
+    "ref": "legacy/index.html"
+   }
+  ]
+ },
+ {
+  "id": "gas-buitenland",
+  "cat": "reis",
+  "icon": "flame",
+  "title": "Gas in het buitenland",
+  "sum": "Adapters, propaan of butaan, en wat je wel en niet mag vullen.",
+  "intro": "Elk land heeft eigen flessen en aansluitingen. Nederlandse en Duitse ruilflessen worden in het buitenland zelden geruild. Met de juiste adapters en een plan kom je er wel.",
+  "steps": [
+   "<b>Vertrek met twee volle flessen.</b> Dan heb je altijd een reserve.",
+   "<b>Adapterset mee</b> voor vulpunten: Dish (Frankrijk, Spanje, Italië), ACME (Duitsland, Oostenrijk, Zwitserland), Bayonet (VK, Ierland) en de Nederlandse bajonet.",
+   "<b>Winter: propaan.</b> Propaan werkt tot ± −42 °C; butaan stopt rond 0 °C.",
+   "<b>LPG-pomp (autogas)</b> kan in het zuiden veel butaan bevatten. Alleen vulbare tankflessen met 80 %-stop mogen daar gevuld worden.",
+   "<b>Ruilflessen</b> nooit zelf aan een LPG-pomp vullen.",
+   "<b>Lokale fles</b> kopen of huren is vaak het makkelijkst bij een langer verblijf. Controleer of hij in de gaskast past."
+  ],
+  "tips": [
+   "Grijze Duitse ruilflessen zijn al propaan. Zomer- en wintergas speelt vooral bij LPG uit de pomp.",
+   "Oostenrijkse flessen zijn gelijk aan de Duitse; ruilen lukt daar vaak wel."
+  ],
+  "videos": [
+   {
+    "url": "https://www.youtube.com/watch?v=czECoWKwvgQ",
+    "title": "Truma Heizung - Sommer- und Wintergas",
+    "lang": "de",
+    "channel": "help2camp"
+   }
+  ],
+  "sources": [
+   {
+    "kind": "extern",
+    "checked": true,
+    "ref": "https://www.promobil.de/tipps/gasversorgung-im-ausland-caravaning-tipps-helfen-in-jedem-land/"
+   },
+   {
+    "kind": "extern",
+    "checked": true,
+    "ref": "https://www.promobil.de/weitere-ratgeber/wohnmobil-gasflaschen-ratgeber/",
+    "note": "Grijze flessen zijn propaan"
+   },
+   {
+    "kind": "correctie",
+    "checked": true,
+    "ref": "external-research.md",
+    "note": "Zomer-/wintergas speelt vooral bij LPG, niet bij grijze propaanflessen."
+   },
+   {
+    "kind": "oude-app",
+    "checked": false,
+    "ref": "52-cwc-11-gas-in-europa-03-wichtige-adapter-unbedingt-dab.txt"
+   },
+   {
+    "kind": "oude-app",
+    "checked": false,
+    "ref": "52-cwc-11-gas-in-europa-01-achtung-bei-lpg-tankstellen.txt"
+   },
+   {
+    "kind": "eigen",
+    "checked": false,
+    "ref": "video-languages.md",
+    "note": "Video's: Engels of Nederlands waar mogelijk"
+   }
+  ]
+ },
+ {
+  "id": "alu-gasflessen",
+  "cat": "reis",
+  "icon": "flame",
+  "title": "Aluminium gasflessen in het buitenland",
+  "sum": "Licht, maar bijna nergens te ruilen. Zo plan je je gas.",
+  "intro": "Aluminium flessen (zoals Alugas 11 kg) zijn lichter dan staal, maar het ruilsysteem werkt vrijwel alleen in Duitsland. Op veel campings in het buitenland worden ze niet geruild.",
+  "steps": [
+   "<b>Vraag de camping vooraf</b> of ze aluminium flessen ruilen of vullen.",
+   "<b>Gasaansluiting op de plek?</b> Dan heb je geen flessen nodig. Vraag welk aansluitstuk na de drukregelaar nodig is.",
+   "<b>Anders: lokale stalen fles</b> kopen of huren bij de receptie. Check maat en aansluiting (adapter).",
+   "<b>Reken je verbruik uit.</b> De Combi gebruikt 160–460 g gas per uur; bij vorst is een fles van 11 kg in 1 tot 3 dagen leeg.",
+   "<b>Spaar gas</b> met de elektrische of mix-stand als de stroomaansluiting dat toelaat.",
+   "<b>Nooit</b> een ruil- of Alugas-fles aan een LPG-pomp vullen."
+  ],
+  "warn": "Twee volle flessen van 11 kg zijn bij vorst niet genoeg voor een week stoken op alleen gas. Regel vooraf hoe je aan gas komt.",
+  "sources": [
+   {
+    "kind": "extern",
+    "checked": true,
+    "ref": "https://camperstyle.de/gas-europa-camping/",
+    "note": "Duitse ruilflessen in het buitenland bijna nergens geruild"
+   },
+   {
+    "kind": "extern",
+    "checked": true,
+    "ref": "https://cdn.shopify.com/s/files/1/0590/9879/2085/files/truma-heating-combi-e-operating-en.pdf",
+    "note": "Verbruik 160–460 g/u"
+   },
+   {
+    "kind": "eigen",
+    "checked": false,
+    "ref": "campsite-research.md",
+    "note": "Campings ruilen vaak alleen grijze stalen flessen"
+   }
+  ],
+  "when": {
+   "vehicle": {
+    "gasBottles.material": [
+     "alu"
+    ]
+   }
+  }
+ },
+ {
+  "id": "verzekering",
+  "cat": "reis",
+  "icon": "shield",
+  "title": "Verzekering in het buitenland",
+  "sum": "Waar de NKC-camperverzekering geldt.",
+  "intro": "De NKC-camperverzekering (en de pechhulp) geldt in alle landen die op je Internationaal Motorrijtuigverzekeringsbewijs (IMV, vroeger groene kaart) staan en níet zijn doorgestreept, ook tijdens het rijden tussen die landen.",
+  "steps": [
+   "<b>Kosovo (RKS):</b> zit niet in het groenekaartsysteem. Je moet aan de grens een grensverzekering kopen; casco en pechhulp van NKC gelden er niet.",
+   "<b>Rusland en Wit-Rusland:</b> sinds juni 2023 zijn Nederlandse verzekeringsbewijzen daar ongeldig.",
+   "<b>Iran:</b> sinds 2024 geen lid meer van het systeem.",
+   "<b>Buiten de EU</b> (o.a. Bosnië, Montenegro, Albanië, Servië, Noord-Macedonië, Turkije, Marokko): neem het IMV op papier mee en controleer dat het landcode-vakje niet is doorgestreept.",
+   "<b>Langer dan 6 maanden</b> in het buitenland gestald: dan vervalt de verzekering."
+  ],
+  "tips": [
+   "Twijfel je over een land, bel NKC: 033 467 70 80.",
+   "Bij schade buiten de EU: altijd politierapport laten maken."
+  ],
+  "sources": [
+   {
+    "kind": "eigen",
+    "checked": false,
+    "ref": "legacy/index.html"
+   }
+  ]
+ },
+ {
+  "id": "papieren",
+  "cat": "reis",
+  "icon": "doc",
+  "title": "Buiten de EU: papieren & grens",
+  "sum": "Wat je bij een grenscontrole laat zien.",
+  "intro": "Rijd je naar een land buiten de EU, dan wordt er bij de grens gecontroleerd.",
+  "steps": [
+   "<b>Paspoort</b> of ID-kaart van iedereen (VK: alleen paspoort).",
+   "<b>Rijbewijs</b> en <b>kentekenbewijs</b>.",
+   "<b>IMV / groene kaart</b> op papier, landcode niet doorgestreept.",
+   "<b>Hesjes</b> voor alle inzittenden, gevarendriehoek, verbanddoos.",
+   "<b>Schade bij binnenkomst</b> laten noteren."
+  ],
+  "tips": [
+   "In Montenegro en sommige buurlanden moet je je binnen 24 uur registreren; campings regelen dat meestal."
+  ],
+  "sources": [
+   {
+    "kind": "eigen",
+    "checked": false,
+    "ref": "legacy/index.html"
+   }
+  ]
+ },
+ {
+  "id": "camping-vragen",
+  "cat": "reis",
+  "icon": "pin",
+  "title": "Vragen aan de camping",
+  "sum": "Stroom, water, afvoer en gas: vraag het vóór je boekt.",
+  "intro": "Op de site staat vaak niet alles. Een mailtje vooraf voorkomt verrassingen, zeker in de winter.",
+  "steps": [
+   "<b>Stroom</b>: hoeveel ampère (6, 10 of 16 A)? CEE- of Schuko-stekker? Bemeterd, en wat kost een kWh?",
+   "<b>Winterafvoer</b>: vraag een plek met een afvoer die ook in de winter werkt. Vaak kan dat maar in een deel van de camping.",
+   "<b>Water</b>: kraan op de plek, of in de winter alleen een centraal tappunt?",
+   "<b>Gas op de plek</b>: welk aansluitstuk is nodig na de drukregelaar (DuoControl), en op welke tijden sluiten ze aan?",
+   "<b>Gasflessen</b>: welke ruilen ze (staal of aluminium, welke maten), en wat kost een fles?",
+   "<b>Sneeuw</b>: worden plekken en wegen geruimd? Zelf een schep meenemen?",
+   "<b>Skibus</b>: waar is de halte en hoe laat gaat de eerste bus?",
+   "<b>Toeristenbelasting</b>: per persoon per nacht, en zijn kinderen vrijgesteld?",
+   "<b>Aankomst en vertrek</b>: vanaf hoe laat inchecken, tot hoe laat uitchecken?"
+  ],
+  "tips": [
+   "Houd de boekingsbevestiging in de cabine: in Tirol heb je die nodig bij de weekend-rijverboden.",
+   "Grotere (comfort)plekken hebben vaker 16 A, water en afvoer."
+  ],
+  "sources": [
+   {
+    "kind": "eigen",
+    "checked": false,
+    "ref": "campsite-research.md",
+    "note": "Algemene lessen uit campingonderzoek"
+   },
+   {
+    "kind": "extern",
+    "checked": true,
+    "ref": "https://www.tirol.gv.at/verkehr/verkehrs-und-seilbahnrecht/fahrverbote-an-reisetagen/"
+   }
+  ]
+ },
+ {
+  "id": "kinderen",
+  "cat": "reis",
+  "icon": "people",
+  "title": "Reizen met kinderen",
+  "sum": "Zitplaatsen, eigen taken en veilig op de camping.",
+  "intro": "Met een paar vaste afspraken is iedereen sneller klaar en blijft het onderweg ontspannen.",
+  "steps": [
+   "<b>Tijdens het rijden</b> zit iedereen op een plek met gordel, nooit achterin op bed.",
+   "<b>Kinderzitje</b> volgens de regels van het land (Oostenrijk: tot 14 jaar en 1,35 m).",
+   "<b>Eigen taken</b>: deurmat en opstap binnen, lampjes uit, eigen spullen opgeborgen.",
+   "<b>Eigen tas</b> met spelletjes, boek en een opgeladen tablet of telefoon.",
+   "<b>Op de camping</b>: afspreken waar je elkaar vindt, en niet achter de camper spelen bij manoeuvreren."
+  ],
+  "warn": "Laat kinderen nooit achter in een dichte camper in de zon.",
+  "videos": [
+   {
+    "url": "https://www.youtube.com/watch?v=MP6KBxfW6cY",
+    "title": "Carado How-to Videos - Travelling with kids",
+    "lang": "en",
+    "channel": "Carado GmbH"
+   }
+  ],
+  "sources": [
+   {
+    "kind": "eigen",
+    "checked": false
+   },
+   {
+    "kind": "extern",
+    "checked": true,
+    "ref": "https://www.freeontour.com/de/magazin/auf-einen-blick-mit-wohnwagen-und-wohnmobil-in-osterreich",
+    "note": "Kinderzitje Oostenrijk"
+   },
+   {
+    "kind": "oude-app",
+    "checked": false,
+    "ref": "carado-24c-travelling-with-children.txt"
+   },
+   {
+    "kind": "eigen",
+    "checked": false,
+    "ref": "video-languages.md",
+    "note": "Video's: Engels of Nederlands waar mogelijk"
+   }
+  ],
+  "when": {
+   "children": true
+  }
+ },
+ {
+  "id": "storing",
+  "cat": "veiligheid",
+  "icon": "tool",
+  "title": "Storing & noodgevallen",
+  "sum": "Gaslucht, stroomuitval, pech.",
+  "intro": "Rustig blijven en deze volgorde aanhouden.",
+  "steps": [
+   "<b>Gaslucht:</b> kraan dicht, ramen open, geen schakelaars, naar buiten.",
+   "<b>Geen stroom:</b> paneel, zekeringkast, campingpaal.",
+   "<b>Pech:</b> hesjes aan, driehoek plaatsen, iedereen achter de vangrail.",
+   "<b>Pechhulp NKC:</b> SOS International +31 33 467 70 88.",
+   "<b>Nood:</b> 112.",
+   "<b>Noodnummers per land</b>: zie Landen. Oostenrijk: politie 133."
+  ],
+  "tips": [
+   "Motorcontrolelampje aan? Rustig verder naar een veilige plek en de pechhulp bellen als hij knippert of de camper minder vermogen heeft."
+  ],
+  "videos": [
+   {
+    "url": "https://www.youtube.com/watch?v=I29j2uY9O9Q",
+    "title": "Engine Management Light and Fault Finding on our Fiat Ducato based motorhome",
+    "lang": "en",
+    "channel": "Motorhoming Adventures"
+   }
+  ],
+  "sources": [
+   {
+    "kind": "eigen",
+    "checked": false,
+    "ref": "legacy/index.html"
+   },
+   {
+    "kind": "correctie",
+    "checked": true,
+    "ref": "https://www.oesterreich.gv.at/de/themen/notfaelle_unfaelle_und_kriminalitaet/notrufnummern",
+    "note": "Politie Oostenrijk is 133, niet 113."
+   },
+   {
+    "kind": "eigen",
+    "checked": false,
+    "ref": "video-languages.md",
+    "note": "Video's: Engels of Nederlands waar mogelijk"
+   }
+  ]
+ },
+ {
+  "id": "onweer-hagel",
+  "cat": "veiligheid",
+  "icon": "alert",
+  "title": "Storm, onweer en hagel",
+  "sum": "Op tijd binnenhalen wat kan wegwaaien.",
+  "intro": "Valwinden voor een onweersbui komen vaak al minuten voor de eerste druppel. Wie de waarschuwing serieus neemt, voorkomt de meeste schade.",
+  "steps": [
+   "<b>Weer volgen</b>: zet waarschuwingen aan in een weer- of onweersradar-app. Je hebt vaak 20–30 minuten.",
+   "<b>Luifel in</b>, ook met stormbanden: een luifel is een zeil.",
+   "<b>Losse spullen weg</b>: stoelen, tafel, wasrek, mat, grill.",
+   "<b>Ramen en dakluiken dicht.</b>",
+   "<b>Plek</b>: niet onder één hoge of oude boom, niet op een heuveltop of in een laagte bij water.",
+   "<b>Stroomkabel</b> alleen loskoppelen als het onweer nog ver weg is.",
+   "<b>Tijdens onweer</b>: binnen blijven, geen metalen delen aanraken, niet douchen of afwassen. Een stenen gebouw dichtbij is veiliger als je er nog veilig komt.",
+   "<b>Daarna</b>: dak, dakluiken, luifel en drager nalopen en schade meteen fotograferen voor de verzekering."
+  ],
+  "tips": [
+   "Een camper met polyester opbouw is geen kooi van Faraday zoals een auto.",
+   "Hagelmatten helpen tegen kleine hagel, maar ga er niet meer voor naar buiten als de bui er al is."
+  ],
+  "warn": "Ga tijdens een onweersbui niet meer naar buiten om de luifel in te draaien. Je eigen veiligheid gaat voor.",
+  "sources": [
+   {
+    "kind": "oude-app",
+    "checked": false,
+    "ref": "52-cwc-05-unwetter-und-gewitter-01-sturm-auf-dem-campingplatz.txt"
+   },
+   {
+    "kind": "oude-app",
+    "checked": false,
+    "ref": "52-cwc-05-unwetter-und-gewitter-02-unwetter-allgemein.txt"
+   },
+   {
+    "kind": "oude-app",
+    "checked": false,
+    "ref": "52-cwc-05-unwetter-und-gewitter-03-hagel-kleine-korner-groe-schad.txt"
+   },
+   {
+    "kind": "oude-app",
+    "checked": false,
+    "ref": "52-cwc-05-unwetter-und-gewitter-04-gewitter-im-anmarsch-so-schutz.txt"
+   }
+  ]
+ },
+ {
+  "id": "diefstal",
+  "cat": "veiligheid",
+  "icon": "shield",
+  "title": "Diefstal voorkomen",
+  "sum": "Veilig overnachten en trucs op parkeerplaatsen.",
+  "intro": "De meeste diefstal gebeurt op snelwegparkeerplaatsen en in drukke steden. Een paar gewoontes helpen veel.",
+  "steps": [
+   "<b>Overnacht</b> op een camping of bewaakte camperplaats, niet op een snelwegparkeerplaats.",
+   "<b>Deuren op slot</b>, ook als je even buiten bent en tijdens het rijden in de stad.",
+   "<b>Niets zichtbaar</b> in de cabine laten liggen.",
+   "<b>Aangesproken op een parkeerplaats</b> (\"er is iets met je band\")? Sleutel uit het contact en camper op slot. Vaak leidt de één af terwijl de ander steelt.",
+   "<b>Na een stop</b>: rondje om de camper, vooral de banden.",
+   "<b>Documenten</b> kopiëren of scannen en het nummer om bankpassen te blokkeren bij de hand.",
+   "<b>Geld verdelen</b> over meerdere plekken."
+  ],
+  "tips": [
+   "De cabinedeuren kun je 's nachts extra vastzetten met een spanband tussen de handgrepen.",
+   "In steden: parkeer aan de rand (P+R) en neem het openbaar vervoer."
+  ],
+  "videos": [
+   {
+    "url": "https://www.youtube.com/watch?v=c199C7f4lnQ",
+    "title": "Carado How-to Videos - Safety tips",
+    "lang": "en",
+    "channel": "Carado GmbH"
+   }
+  ],
+  "sources": [
+   {
+    "kind": "oude-app",
+    "checked": false,
+    "ref": "50-tipps-30-sicherheit-im-urlaub.txt"
+   },
+   {
+    "kind": "oude-app",
+    "checked": false,
+    "ref": "carado-24b-safety-tips.txt"
+   },
+   {
+    "kind": "eigen",
+    "checked": false,
+    "ref": "video-languages.md",
+    "note": "Video's: Engels of Nederlands waar mogelijk"
+   }
+  ]
+ }
+]
