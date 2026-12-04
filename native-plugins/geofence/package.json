@@ -1,0 +1,24 @@
+{
+  "name": "@camperwijzer/geofence",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Capacitor-plugin: Android-geofences rond thuis en de stops; schrijft aankomst/vertrek naar Firestore (DESIGN §8.2).",
+  "type": "module",
+  "main": "js/index.js",
+  "module": "js/index.js",
+  "types": "js/index.d.ts",
+  "files": [
+    "js/",
+    "android/src/main/",
+    "android/build.gradle"
+  ],
+  "license": "MIT",
+  "peerDependencies": {
+    "@capacitor/core": ">=9.0.0"
+  },
+  "capacitor": {
+    "android": {
+      "src": "android"
+    }
+  }
+}

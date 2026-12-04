@@ -1,0 +1,45 @@
+// Geofence-plugin (Kotlin). AGP 9 compileert Kotlin zelf ("built-in Kotlin"); geen kotlin-plugin nodig.
+ext {
+    playServicesLocationVersion = rootProject.hasProperty('playServicesLocationVersion') ? rootProject.ext.playServicesLocationVersion : '21.3.0'
+    workVersion = rootProject.hasProperty('androidxWorkVersion') ? rootProject.ext.androidxWorkVersion : '2.10.5'
+    firebaseAuthVersion = rootProject.hasProperty('firebaseAuthVersion') ? rootProject.ext.firebaseAuthVersion : '24.0.1'
+    firebaseFirestoreVersion = rootProject.hasProperty('firebaseFirestoreVersion') ? rootProject.ext.firebaseFirestoreVersion : '26.1.0'
+}
+
+buildscript {
+    repositories {
+        google()
+        mavenCentral()
+    }
+    dependencies {
+        classpath 'com.android.tools.build:gradle:9.4.1'
+    }
+}
+
+apply plugin: 'com.android.library'
+
+android {
+    namespace = "eu.bleeken.camperwijzer.geofence"
+    compileSdk = rootProject.hasProperty('compileSdkVersion') ? rootProject.ext.compileSdkVersion : 37
+    defaultConfig {
+        minSdkVersion rootProject.hasProperty('minSdkVersion') ? rootProject.ext.minSdkVersion : 26
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_21
+        targetCompatibility JavaVersion.VERSION_21
+    }
+}
+
+repositories {
+    google()
+    mavenCentral()
+}
+
+dependencies {
+    implementation project(':capacitor-android')
+    implementation "androidx.appcompat:appcompat:${rootProject.hasProperty('androidxAppCompatVersion') ? rootProject.ext.androidxAppCompatVersion : '1.8.0'}"
+    implementation "com.google.android.gms:play-services-location:$playServicesLocationVersion"
+    implementation "androidx.work:work-runtime:$workVersion"
+    implementation "com.google.firebase:firebase-auth:$firebaseAuthVersion"
+    implementation "com.google.firebase:firebase-firestore:$firebaseFirestoreVersion"
+}

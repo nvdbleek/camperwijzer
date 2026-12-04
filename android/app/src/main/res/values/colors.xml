@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Kleuren uit src/ui/theme.css (licht). Donker: values-night/colors.xml. -->
+<resources>
+    <color name="cw_primary">#1F5F8B</color>
+    <color name="cw_surface">#F8F9FC</color>
+    <color name="ic_launcher_background">#1F5F8B</color>
+</resources>
