@@ -1,0 +1,27 @@
+{
+  "name": "camperwijzer-functions",
+  "private": true,
+  "description": "Cloud Functions voor Camperwijzer: geplande meldingen en tripgebeurtenissen (DESIGN §7, §8.2)",
+  "main": "lib/index.js",
+  "engines": {
+    "node": "22"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "serve": "npm run build && firebase emulators:start --only functions,firestore",
+    "deploy": "firebase deploy --only functions",
+    "logs": "firebase functions:log"
+  },
+  "dependencies": {
+    "firebase-admin": "^14.5.1",
+    "firebase-functions": "^7.4.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "esbuild": "^0.28.2",
+    "typescript": "~7.0.2",
+    "vitest": "^4.1.12"
+  }
+}
