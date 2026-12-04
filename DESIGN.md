@@ -1,0 +1,255 @@
+# Camperwijzer: ontwerp v2
+
+Status: voorstel, december 2026. Dit document beschrijft hoe Camperwijzer groeit van losse checklists naar een gezins-app met reistijdlijn, taken per persoon en pushmeldingen.
+
+## 1. Doel
+
+- **Eén plek** voor alles wat we over onze camper weten: handleidingen, checklists, landenregels en video's.
+- **De juiste taak op het juiste moment** bij de juiste persoon: inpakken, vertrekken, aankomen, tussenstop, weer vertrekken, thuiskomen.
+- **Samen afwerken**: iedereen in het gezin ziet live wat gedaan is, wie wat doet en wat nog open staat.
+- **Werkt onderweg**: installeerbaar op Android, bruikbaar zonder bereik in de bergen.
+
+## 2. Uitgangspunten
+
+- **Geen persoons- of reisgegevens in de repository.** De repo is openbaar. Namen, e-mailadressen, reisdata, campings en voertuignummers staan alleen in Firestore. Een openbare reisplanning verraadt wanneer het huis leeg staat.
+- **Toegang:** alleen geverifieerde Google-accounts op `@bleeken.eu` die lid zijn van de groep.
+- **Taal:** de app is Nederlands. Video's: Engels heeft de voorkeur, dan Nederlands, Duits alleen als er niets anders is (§9.3).
+- **Bronvermelding:** elk advies toont waar het vandaan komt en of het extern is gecontroleerd (§9.2).
+- **Klein houden:** statische site op GitHub Pages, Firebase (project `camperwijzer-cabc`) als enige backend. Geen eigen server.
+
+## 2a. Techniek
+
+- **Web-app:** React + TypeScript + Vite, routering met React Router, Firebase Web SDK (Auth, Firestore met offline-cache, Messaging). Opmaak in Material 3-stijl zonder zware UI-bibliotheek. Gebouwd door een GitHub Action en gepubliceerd op GitHub Pages (`camperwijzer.bleeken.eu`).
+- **Gedeelde logica:** `src/model` (datamodel) en `src/engine` (checklists en planning) zijn pure TypeScript zonder browser- of Firebase-code, zodat de Cloud Functions dezelfde code gebruiken.
+- **Backend:** Cloud Functions (2e generatie, europe-west1) voor geplande meldingen en het verwerken van locatiegebeurtenissen.
+- **Android (fase 2):** Capacitor-schil om dezelfde web-app. Zo klein mogelijk native deel: geofencing (eigen plugin, ± 150 regels Kotlin), native pushmeldingen met actieknoppen, native Google-inlog, terugknop, statusbalk en splash. React Native is overwogen maar valt af: volledige herbouw, zwaardere builds en een web-versie die minder goed werkt.
+- **Oude app:** de eerste versie staat in `legacy/` tot v2 live gaat.
+
+## 3. Gezin, leden en profielen
+
+### 3.1 Groep
+Een **groep** is het gezin. Alle trips, voertuigen en taken horen bij een groep. Eén persoon maakt de groep en nodigt de anderen uit op hun `@bleeken.eu`-adres. Na het eerste inloggen zijn ze lid.
+
+### 3.2 Leden
+Per lid: weergavenaam, e-mail, profielen, meldingsvoorkeuren, stille uren. Kinderen hebben een eigen account en telefoon en zijn gewoon lid.
+
+### 3.3 Profielen (rollen)
+Een **profiel** is een groep mensen waaraan je taken toewijst. Iemand kan meerdere profielen hebben.
+
+| Standaardprofiel | Voorbeeldtaken |
+|---|---|
+| **Iedereen** | Eigen tas inpakken, ski-spullen klaarzetten |
+| **Ouders** | Vignet, verzekering, campingmail, gas, stroom |
+| **Chauffeur** | Bandenspanning, kettingen, rondje om de camper, rijden met de automaat |
+| **Kinderen** | Eigen spullen, opstap/deurmat binnen, lampjes uit |
+| **Keuken** | Koelkast, boodschappen, water |
+
+Profielen zijn vrij aan te passen: toevoegen, hernoemen, leden wisselen.
+
+### 3.4 Toewijzen en oppakken
+- Elk checklistitem heeft een **standaardprofiel** uit de inhoud (bv. vignet → Ouders).
+- Per trip kun je een item **toewijzen** aan een ander profiel of aan één persoon.
+- Iedereen kan een open item **oppakken** ("Ik doe het"). Dan zien de anderen wie ermee bezig is en krijgen zij er geen melding meer over.
+- Afvinken blijft voor iedereen mogelijk; de app toont wie het deed en wanneer.
+- Filter in de lijst: **Mijn taken** · **Mijn profielen** · **Alles**.
+
+## 4. Voertuigprofiel
+
+Een groep kan meer voertuigen hebben; een trip kiest er één.
+
+- **Basis:** merk/model/jaar, toegestane massa, leeg gewicht en laadvermogen, lengte/breedte/hoogte, brandstof, versnellingsbak.
+- **Uitrusting als schakelaars:** verwarming (type, elektrisch vermogen), gas (flessen, type, DuoControl, EisEx, externe gasaansluiting), koelkast (absorber/compressor), accu (AGM/lithium), zonnepanelen, fietsendrager (max. gewicht), luifel, hefbed, TV/SAT, banden (3PMSF) en kettingen.
+- **Onderhoud met datums:** APK, gaskeuring, dichtheidstest, onderhoudsbeurt, brandblusser. Elk krijgt een jaarlijkse herinnering (§7.4).
+- **Geen chassis-, serie- of ordernummers** in de app.
+
+De inhoud gebruikt deze schakelaars als voorwaarde (§9.2). Gaat de accu later van AGM naar lithium, dan verandert het accu-advies vanzelf.
+
+## 5. Trips als tijdlijn
+
+### 5.1 Trip
+Naam, voertuig, seizoen, skitrip ja/nee, landen in volgorde, aantal volwassenen en kinderen, **vertrekdatum en -tijd**, terugkomstdatum.
+
+### 5.2 Stops
+Een trip heeft een lijst **stops**, elk met naam, plaats, aankomst en vertrek:
+
+| Type | Betekenis |
+|---|---|
+| **Tussenstop** | Eén nacht onderweg: snelle opstelling, kort vertreklijstje |
+| **Bestemming** | Meerdere nachten: volledige opstelling, dagelijkse controles |
+
+### 5.3 Campinggegevens per stop
+Optioneel per stop, en ze sturen de checklists:
+
+- stroom: ampère, bemeterd of inbegrepen, prijs per kWh, stekker (CEE/Schuko)
+- water: kraan op de plek ja/nee, in de winter alleen centraal
+- afvalwater op de plek (en in welke zones)
+- gas: aansluiting op de plek, flessenruil (staal/alu, maten)
+- skibus, toeristenbelasting, aankomst- en vertrektijden
+- notities en vragen aan de camping
+
+### 5.4 Fase van de trip
+De trip weet waar je bent: **voorbereiding → onderweg → op stop X → terug thuis**. De fase gaat vooruit op drie manieren, in deze volgorde van voorkeur:
+
+1. **Locatie** (vanaf fase 2, zie §8.2): de telefoon merkt dat je bij een stop aankomt of er wegrijdt, ook als de app dicht is.
+2. **Knoppen** in de app: **We vertrekken**, **Aangekomen**, **We vertrekken weer**, **Thuis**.
+3. **Planning**: zonder signaal schuift de fase op volgens de geplande tijden.
+
+Elke stop krijgt daarvoor een locatie (coördinaten, gekozen op een kaart of via het adres van de camping).
+
+## 6. Checklists per moment
+
+### 6.1 Momenten
+
+| Moment | Gepland op | Voorbeelden |
+|---|---|---|
+| Vooraf (14 / 7 / 2 dagen) | vóór vertrek | vignet (18-dagenregel!), camping mailen, kettingen passen, wegen |
+| Inpakken | dag vóór vertrek | paklijst op maat, eigen tas per persoon |
+| Vertrekochtend | vertrektijd − 2 u | rondje om de camper, water ± 20 l, EisEx aan |
+| Aankomst tussenstop | aankomst | korte opstelling |
+| Vertrek tussenstop | vertrek − 30 min | kort vertreklijstje + terugpakken |
+| Aankomst bestemming | aankomst | volledige opstelling, stroom/gas volgens campinggegevens |
+| Dagelijks op bestemming | elke avond 19:00 | winter: sneeuw op dak en schoorsteen, gasniveau, vuilwater |
+| Vertrek bestemming | vertrek − 2 u | opruimen, terugpakken, rondje om de camper |
+| Thuis | dag na terugkomst | legen, schoonmaken, stallingstips |
+
+### 6.2 Neerzetten → terugpakken (paren)
+Wat je bij aankomst buiten neerzet, moet bij vertrek mee. Zulke items zijn een **paar**: het aankomst-item heeft een vertrek-tegenhanger.
+
+- Voorbeelden: slotontdooier onder de camper, oprijblokken, CEE-kabel, gasslang van de plek, ruitisolatie, deurmat, sneeuwschep.
+- Wat je bij aankomst afvinkt, komt bij vertrek **verplicht** terug.
+- Eigen paren kun je toevoegen ("fietsslot aan het hek").
+- Staat er 30 minuten voor vertrek nog een paar open, dan volgt een extra melding (§7.3).
+
+### 6.3 Opbouw van een lijst
+Een lijst voor een moment = items uit de inhoud waarvan de voorwaarden kloppen (seizoen, ski, land, voertuiguitrusting, campinggegevens) + eigen items van de trip. Een item verschijnt nooit twee keer.
+
+## 7. Meldingen
+
+### 7.1 Techniek
+- **Firebase Cloud Messaging** (web push). Elk toestel registreert zich na toestemming; het token staat bij de gebruiker in Firestore.
+- Een **geplande Cloud Function** (europe-west1, elke 15 minuten) kijkt welke momenten aan de beurt zijn en stuurt meldingen. Een logboek per melding voorkomt dubbele meldingen.
+- Tikken op een melding opent precies die checklist.
+
+### 7.2 Wie krijgt wat
+- Een melding gaat naar leden met **open items** voor dat moment in hun profielen of op hun naam.
+- Opgepakte items gaan alleen naar wie ze oppakte.
+- Kinderen krijgen alleen hun eigen taken.
+- Per lid: welke soorten meldingen aan staan, en **stille uren** (standaard 22:00–07:00; dringende vertrekmeldingen gaan wel door).
+
+### 7.3 Herinneringen en escalatie
+- Eerste melding op het geplande moment.
+- Nog open na 1 uur (bij vertrek: 30 minuten vóór vertrektijd): één herinnering aan wie het item heeft, en een seintje aan **Ouders** dat er nog iets openstaat.
+- Paren die bij vertrek nog open staan, worden altijd gemeld.
+
+### 7.4 Meldingen buiten trips
+- Onderhoud uit het voertuigprofiel: 30 en 7 dagen vooraf.
+- Seizoen: voorjaarscheck (maart), wintercheck en stalling (oktober), winterbanden en kettingen (oktober).
+
+## 8. Installeerbare app (Android)
+
+- **Web-app-manifest** (naam, iconen 192/512 px en maskable, `display: standalone`, themakleur). Chrome op Android toont dan **App installeren**. De app krijgt een eigen icoon en opent zonder adresbalk.
+- **Service worker:** bewaart de app en alle inhoud, zodat handleidingen en checklists werken zonder bereik. Firestore bewaart gegevens lokaal en synchroniseert zodra er weer verbinding is.
+- De service worker ontvangt ook de pushmeldingen als de app dicht is.
+- HTTPS is er al via GitHub Pages (`camperwijzer.bleeken.eu`).
+- iPhone werkt ook, maar alleen na *Zet op beginscherm*.
+
+### 8.2 Locatietriggers (ook als de app dicht is)
+
+Een webapp, ook geïnstalleerd, kan **niet** op de achtergrond je locatie volgen: browsers geven alleen locatie terwijl de pagina open en zichtbaar is, en kennen geen geofences. Daarvoor is iets native nodig. Twee mogelijkheden:
+
+| | **A. Eigen Android-app om de webapp heen (voorkeur)** | **B. Home Assistant Companion-app** |
+|---|---|---|
+| Hoe | Dezelfde webapp in een kleine Android-schil (Capacitor). Die zet via Android **geofences** rond thuis en elke stop (straal ± 300 m). Bij binnenrijden of wegrijden schrijft de app een gebeurtenis naar Firestore; de Cloud Function stuurt de meldingen. | De HA-app op elke telefoon meldt de locatie aan Home Assistant. Een automatisering stuurt de positie naar een Cloud Function, die vergelijkt met de stops van de actieve trip. |
+| Voordelen | Werkt zonder extra systemen; zuinig (Android doet het geofencen); één app voor alles | Geen eigen Android-app nodig |
+| Nadelen | Bouwen en ondertekenen; installeren als APK buiten de Play Store (of via interne test in de Play Console, eenmalig $25); toestemming "locatie altijd" per telefoon | Home Assistant moet van buitenaf bereikbaar zijn; meer schakels die kunnen haperen; locatie loopt via een tweede systeem |
+
+Werking bij A:
+- **Thuis verlaten** op de vertrekdag → fase *onderweg*, vertrekchecklist sluit, eerste stop wordt actief.
+- **Stop binnenrijden** → fase *op stop X*, melding met de aankomstlijst (tussenstop: kort; bestemming: volledig).
+- **Stop verlaten** terwijl er nog paren of vertrekitems openstaan → direct melding "Slotontdooier nog onder de camper?". Rij je echt weg, dan is dit de laatste kans.
+- **Thuis binnenrijden** na de trip → thuislijst.
+- Eén telefoon in de camper is genoeg; de gebeurtenis geldt voor de hele groep. Dubbele meldingen van meerdere telefoons worden samengevoegd.
+- Privacy: alleen de gebeurtenis (stop, binnen/buiten, tijd) wordt opgeslagen, geen locatiespoor.
+
+## 9. Inhoud
+
+### 9.1 Uit de code, in databestanden
+Handleidingen, checklistitems en landenregels verhuizen van `index.html` naar `data/*.json`. Dat maakt de inhoud makkelijk te controleren en bij te werken zonder de app aan te raken.
+
+### 9.2 Vorm van een item
+```json
+{
+  "key": "slotontdooier",
+  "moment": "aankomst-bestemming",
+  "pair": "slotontdooier-terug",
+  "text": "Slotontdooier buiten onder de camper leggen",
+  "profile": "ouders",
+  "when": { "season": ["winter"], "stopType": ["bestemming"] },
+  "source": { "kind": "eigen", "checked": false },
+  "topic": "vorst"
+}
+```
+- `when` kan voorwaarden bevatten op seizoen, ski, land, stoptype, voertuiguitrusting (bv. `"vehicle.heating": "combi-e"`) en campinggegevens (bv. `"site.amps": {"lt": 16}`).
+- `source.kind`: `oude-app`, `extern`, `correctie` of `eigen`, met link of bestandsnaam.
+
+### 9.3 Video's
+- Per handleiding de video van het eigen model.
+- **Taalvoorkeur: Engels → Nederlands → Duits.** Een Duitse video blijft alleen als er geen gelijkwaardige Engelse of Nederlandse is. Het taalonderzoek staat in de lokale auditmap.
+- Video's openen in YouTube; ze worden niet in de app opgeslagen.
+
+### 9.4 Wat er inhoudelijk bij komt
+- **Correcties** uit de controle van de oude app (o.a. alarmnummer politie Oostenrijk 133, koelkaststand bij kou, winterafdekking onder 6 °C, 15-minutenregel na het parkeren, afremmen op de motor met de automaat).
+- **Nieuwe of uitgebreide onderwerpen:** elektrisch stoken (900/1800 W) en wat een aansluiting van 10 of 16 A aankan, EisEx, aluminium gasflessen in het buitenland, laadvermogen met vier personen, bedieningspaneel, TV/SAT, fietsendrager, onweer en hagel, diefstalpreventie, voorjaars- en wintercheck.
+- **Landen:** Oostenrijk (alleen digitaal vignet, prijzen 2027, winterbanden, sectorale rijverboden in Tirol, gesloten bergwegen), Zwitserland (vignet 2027, altijd licht aan), Italië (waarschuwingsbord voor fietsendrager, regionale winteruitrusting).
+
+## 10. Datamodel (Firestore)
+
+```
+groups/{groupId}                 naam, aangemaakt door
+  members/{uid}                  naam, e-mail, profielen[], meldingen{}, stilleUren
+  invites/{email}                uitnodiging, profielen[]
+  profiles/{profileId}           naam, kleur
+  vehicles/{vehicleId}           basis, uitrusting{}, onderhoud{}
+  trips/{tripId}                 naam, voertuig, seizoen, ski, landen[], personen{}, vertrek, terug, stops[], fase
+    checks/{itemKey}             klaar, door, om, toegewezenAan, opgepaktDoor
+    custom/{itemId}              tekst, moment, paar, profiel
+  places/home                    thuislocatie (coördinaten, straal)
+  events/{id}                    trip, stop, binnen/buiten, tijd, bron (locatie/knop/planning)
+  notifications/{id}             logboek: moment, trip, verstuurd, aan[]
+users/{uid}
+  tokens/{tokenId}               FCM-token, toestel, laatst gezien
+```
+
+- Item-sleutels bevatten het moment en, waar nodig, de stop (`aankomst:stop2:slotontdooier`), zodat dezelfde taak per stop apart afgevinkt wordt.
+- De bestaande `trips/` worden eenmalig naar `groups/{groupId}/trips/` gekopieerd.
+
+## 11. Beveiliging
+
+- Alleen leden van een groep lezen en schrijven in die groep. Lidmaatschap wordt gecontroleerd via `members/{uid}`; nieuwe leden komen binnen via een uitnodiging op hun e-mailadres.
+- Alleen het eigen e-mailadres kan een uitnodiging verzilveren, en alleen `@bleeken.eu` met geverifieerd e-mailadres.
+- Kinderen kunnen afvinken en oppakken, maar geen leden, profielen of voertuigen wijzigen.
+- FCM-tokens zijn alleen voor de eigenaar leesbaar; de Cloud Function leest ze met beheerrechten.
+- De regels worden geschreven door de Firestore-regelspecialist en met de emulator getest voordat ze live gaan.
+
+## 12. Kosten
+
+Blaze-abonnement met een budgetwaarschuwing van €5 per maand. Verwacht: €0.
+- FCM: gratis.
+- Cloud Functions: ± 3.000 aanroepen per maand (gratis tot 2 miljoen).
+- Cloud Scheduler: 1 taak (3 gratis).
+- Firestore: ruim binnen de dagelijkse gratis limieten.
+- Artifact Registry (opslag van de functie): opruimbeleid zodat het onder de gratis 0,5 GB blijft.
+
+## 13. Fasering
+
+| Fase | Inhoud | Klaar |
+|---|---|---|
+| **1. Eerste wintertrip** | Groep, leden, profielen, toewijzen/oppakken; voertuigprofiel; trip met stops en campinggegevens; checklists per moment met paren; pushmeldingen; installeerbaar op Android; winter- en Oostenrijk-inhoud en correcties | ± 11 december 2026, dan een week testen |
+| **2. Na de wintertrip** | Locatietriggers met de Android-app (§8.2); inhoud naar `data/*.json` met voorwaarden; alle nieuwe onderwerpen en video's (Engels waar mogelijk); onderhouds- en seizoensmeldingen; overige landen bijwerken | januari 2027 |
+| **3. Voorjaar 2027** | Accu naar lithium in het profiel en bijbehorend advies; zomerinhoud | vóór de eerste voorjaarstrip |
+
+## 14. Open punten
+
+- Welke standaardprofielen en wie in welk profiel: in te stellen in de app.
+- VAPID-sleutel voor webpush aanmaken in de Firebase-console (Cloud Messaging → Web Push-certificaten).
+- Of de oude losse `trips/` na de migratie weg mogen.

@@ -1,0 +1,342 @@
+/**
+ * Camperwijzer data model (see DESIGN.md §3–§10).
+ * This file is shared by the web app, the checklist engine and the Cloud Functions,
+ * so it must stay free of browser- and Firebase-specific imports.
+ */
+
+/** Milliseconds since epoch (UTC). Firestore stores these as numbers. */
+export type Millis = number;
+/** Calendar date + local time as ISO string without zone, e.g. "2026-12-18T07:00". Interpreted in the trip's timezone. */
+export type LocalDateTime = string;
+
+/* ---------------- Group, members, profiles ---------------- */
+
+export interface Group {
+  id: string;
+  name: string;
+  createdBy: string; // uid
+  created: Millis;
+  /** IANA timezone for home, e.g. "Europe/Amsterdam". */
+  timezone: string;
+}
+
+export type MemberRole = 'beheerder' | 'lid' | 'kind';
+
+export interface Member {
+  uid: string;
+  name: string;
+  email: string;
+  role: MemberRole;
+  /** Profile ids this member belongs to (e.g. ["ouders","chauffeur"]). */
+  profiles: string[];
+  notifications: NotificationPrefs;
+  joined: Millis;
+}
+
+export interface NotificationPrefs {
+  enabled: boolean;
+  /** Moments the member does not want pushes for. */
+  mutedMoments: MomentKind[];
+  quietHours: { start: string; end: string } | null; // "22:00" / "07:00"
+}
+
+export interface Invite {
+  email: string; // document id = lowercased email
+  role: MemberRole;
+  profiles: string[];
+  invitedBy: string;
+  created: Millis;
+}
+
+export interface Profile {
+  id: string; // slug, e.g. "ouders"
+  name: string;
+  color: string; // css color
+}
+
+/** Profiles created with a new group. "iedereen" is implicit: every member is in it. */
+export const DEFAULT_PROFILES: Profile[] = [
+  { id: 'iedereen', name: 'Iedereen', color: '#5f6368' },
+  { id: 'ouders', name: 'Ouders', color: '#1a73e8' },
+  { id: 'chauffeur', name: 'Chauffeur', color: '#e37400' },
+  { id: 'kinderen', name: 'Kinderen', color: '#188038' },
+  { id: 'keuken', name: 'Keuken', color: '#a142f4' },
+];
+
+/* ---------------- Vehicle ---------------- */
+
+export interface Vehicle {
+  id: string;
+  name: string; // e.g. "Carado I338"
+  make: string;
+  model: string;
+  year: number;
+  massKg: number; // technically permitted max mass
+  emptyKg?: number; // mass in running order
+  payloadKg?: number;
+  lengthM?: number;
+  widthM?: number;
+  heightM?: number;
+  fuel: 'diesel' | 'benzine';
+  gearbox: 'handmatig' | 'automaat';
+  equipment: VehicleEquipment;
+  maintenance: MaintenanceItem[];
+}
+
+export interface VehicleEquipment {
+  heating: 'combi-gas' | 'combi-e' | 'combi-diesel' | 'other';
+  heatingElectricW?: number[]; // e.g. [900, 1800]
+  gasBottles: { count: number; kg: number; material: 'staal' | 'alu' | 'composiet' };
+  duoControl: boolean;
+  eisEx: boolean;
+  externalGasInlet: boolean;
+  fridge: 'absorber' | 'compressor';
+  battery: 'agm' | 'gel' | 'lithium';
+  solar: boolean;
+  bikeRackMaxKg?: number;
+  awning: boolean;
+  dropDownBed: boolean;
+  tvSat: boolean;
+  tyres3pmsf: boolean;
+  snowChains: boolean;
+  electricParkingBrake: boolean;
+  insulatedWasteTank: boolean;
+}
+
+export interface MaintenanceItem {
+  key: 'apk' | 'gaskeuring' | 'dichtheid' | 'onderhoud' | 'brandblusser' | string;
+  label: string;
+  due: string; // YYYY-MM-DD
+  intervalMonths: number;
+}
+
+/* ---------------- Trips & stops ---------------- */
+
+export type Season = 'zomer' | 'winter' | 'tussen';
+export type StopType = 'tussenstop' | 'bestemming';
+
+export interface GeoPoint {
+  lat: number;
+  lng: number;
+  radiusM?: number; // geofence radius, default 300
+}
+
+export interface SiteFacts {
+  amps?: number;
+  metered?: boolean;
+  pricePerKwh?: number;
+  plug?: 'cee' | 'schuko' | 'onbekend';
+  waterAtPitch?: boolean;
+  waterAtPitchWinter?: boolean;
+  drainAtPitch?: boolean;
+  drainNote?: string; // e.g. "alleen zone E/F in de winter"
+  pitchGas?: boolean;
+  bottleExchange?: { steel: boolean; alu: boolean; sizesKg?: number[] };
+  skiBus?: string;
+  touristTaxPerAdultNight?: number;
+  checkIn?: string; // "13:00"
+  checkOut?: string; // "11:30"
+  notes?: string;
+  questions?: string[];
+}
+
+export interface Stop {
+  id: string; // stable id, e.g. "s1"
+  type: StopType;
+  name: string;
+  place?: string;
+  country?: string; // ISO code, matches Country.code
+  arrive: LocalDateTime;
+  depart: LocalDateTime;
+  location?: GeoPoint;
+  site?: SiteFacts;
+}
+
+/** Where the trip currently is (DESIGN §5.4). */
+export type TripPhase =
+  | { kind: 'voorbereiding' }
+  | { kind: 'onderweg'; nextStopId: string | null }
+  | { kind: 'op-stop'; stopId: string }
+  | { kind: 'thuis' };
+
+export interface Trip {
+  id: string;
+  name: string;
+  vehicleId: string | null;
+  season: Season;
+  ski: boolean;
+  countries: string[]; // route order
+  people: { adults: number; children: number };
+  depart: LocalDateTime;
+  returnHome: LocalDateTime;
+  timezone: string; // IANA tz used for LocalDateTime
+  stops: Stop[];
+  phase: TripPhase;
+  /** Per-item overrides of the default profile: itemKey → assignee. */
+  assignments: Record<string, Assignee>;
+  created: Millis;
+  createdBy: string;
+}
+
+/* ---------------- Moments, content & checks ---------------- */
+
+export type MomentKind =
+  | 'vooraf-14'
+  | 'vooraf-7'
+  | 'vooraf-2'
+  | 'inpakken'
+  | 'vertrek'
+  | 'aankomst-tussenstop'
+  | 'vertrek-tussenstop'
+  | 'aankomst-bestemming'
+  | 'dagelijks'
+  | 'vertrek-bestemming'
+  | 'thuis';
+
+/** A concrete moment in a trip: kind + (for stop moments) the stop, + (for daily) the date. */
+export interface MomentRef {
+  kind: MomentKind;
+  stopId?: string;
+  date?: string; // YYYY-MM-DD, only for 'dagelijks'
+}
+
+export type Assignee = { type: 'profile'; id: string } | { type: 'member'; uid: string };
+
+/** Condition on whether a content item applies (DESIGN §9.2). All given fields must match. */
+export interface ItemCondition {
+  season?: Season[];
+  ski?: boolean;
+  countries?: string[]; // any of these in the route
+  stopType?: StopType[];
+  /** Dotted path into VehicleEquipment → allowed values, e.g. {"heating":["combi-e"], "eisEx":[true]} */
+  vehicle?: Record<string, (string | number | boolean)[]>;
+  /** Conditions on the stop's SiteFacts, e.g. {"amps":{"lt":16}, "pitchGas":{"eq":true}} */
+  site?: Record<string, { lt?: number; gt?: number; eq?: string | number | boolean }>;
+  /** Only when the trip has children. */
+  children?: boolean;
+}
+
+export type SourceKind = 'oude-app' | 'extern' | 'correctie' | 'eigen' | 'camping';
+
+export interface Source {
+  kind: SourceKind;
+  checked: boolean;
+  ref?: string; // URL or audit file name
+  note?: string;
+}
+
+export interface ContentItem {
+  key: string; // unique, slug
+  moment: MomentKind;
+  text: string;
+  detail?: string;
+  profile: string; // default profile id
+  pair?: string; // key of the counterpart item (put out ↔ take back)
+  when?: ItemCondition;
+  source?: Source;
+  topic?: string; // Topic.id for "more info"
+  urgent?: boolean; // bypasses quiet hours
+}
+
+/** A checklist item as shown for a concrete moment. */
+export interface ListItem {
+  /** Firestore check id: `${momentKey}:${item.key}` (see momentKey()). */
+  checkId: string;
+  item: ContentItem;
+  own: boolean;
+  assignee: Assignee;
+  /** True when the item is the take-back half of a pair whose put-out half was ticked. */
+  mandatoryPair: boolean;
+}
+
+export interface Check {
+  done: boolean;
+  by: string | null; // uid
+  byName?: string;
+  at: Millis | null;
+  claimedBy?: string | null; // uid
+  claimedName?: string | null;
+}
+
+/** Trip-specific own item (Firestore: trips/{id}/custom/{id}). */
+export interface CustomItem {
+  id: string;
+  moment: MomentKind;
+  text: string;
+  profile: string;
+  pairText?: string; // if set, a take-back item is generated at the matching departure moment
+  stopId?: string; // limit to one stop
+  created: Millis;
+  createdBy: string;
+}
+
+/* ---------------- Guide content ---------------- */
+
+export type TopicCategory = 'basis' | 'zomer' | 'winter' | 'reis' | 'voertuig' | 'veiligheid';
+
+export interface Video {
+  url: string;
+  title: string;
+  lang: 'en' | 'nl' | 'de';
+  channel?: string;
+}
+
+export interface Topic {
+  id: string;
+  cat: TopicCategory;
+  icon: string;
+  title: string;
+  sum: string;
+  intro: string;
+  steps?: string[]; // may contain <b>…</b>
+  tips?: string[];
+  warn?: string;
+  videos?: Video[];
+  sources?: Source[];
+  when?: ItemCondition;
+}
+
+export interface Country {
+  code: string;
+  name: string;
+  eu: boolean;
+  toll: string;
+  alcohol: string;
+  lights: string;
+  winter: string;
+  overnight: string;
+  emergency?: string;
+  extra?: string[];
+  /** Pre-trip todo texts; become 'vooraf-14' items for trips through this country. */
+  todo?: string[];
+  winterTodo?: string[];
+  sources?: Source[];
+  updated?: string; // YYYY-MM-DD
+}
+
+/* ---------------- Notifications & events ---------------- */
+
+export interface ScheduledMoment {
+  ref: MomentRef;
+  /** When the first notification is due (UTC millis). */
+  at: Millis;
+  /** When the moment is overdue → reminder/escalation (UTC millis). */
+  remindAt: Millis;
+}
+
+export interface TripEvent {
+  id: string;
+  tripId: string;
+  stopId: string | 'home';
+  kind: 'enter' | 'exit';
+  at: Millis;
+  source: 'locatie' | 'knop' | 'planning';
+  by: string | null;
+}
+
+export interface FcmToken {
+  token: string;
+  platform: 'web' | 'android';
+  device?: string;
+  lastSeen: Millis;
+}

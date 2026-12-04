@@ -1,0 +1,26 @@
+/* Material 3–style tokens. Feature code uses only these variables and the primitives in src/ui. */
+:root {
+  --c-primary: #1f5f8b; --c-on-primary: #fff; --c-primary-container: #cde5ff; --c-on-primary-container: #001d32;
+  --c-secondary: #50606f; --c-surface: #f8f9fc; --c-surface-2: #eef1f6; --c-surface-3: #e3e8ef;
+  --c-on-surface: #191c1f; --c-on-surface-var: #42474e; --c-outline: #c2c7ce;
+  --c-ok: #1e7b34; --c-warn: #8a5300; --c-warn-bg: #fff1dc; --c-bad: #b3261e; --c-bad-bg: #fde7e5;
+  --c-winter: #2b6cb0; --c-zomer: #b7791f; --c-reis: #6b46c1;
+  --r-s: 8px; --r-m: 14px; --r-l: 22px; --sp: 16px;
+  --shadow-1: 0 1px 2px rgb(0 0 0 / .12), 0 1px 3px 1px rgb(0 0 0 / .06);
+  --font: "Roboto Flex", Roboto, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --bar-h: 64px; --nav-h: 72px;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --c-primary: #94ccff; --c-on-primary: #003352; --c-primary-container: #004b74; --c-on-primary-container: #cde5ff;
+    --c-surface: #111418; --c-surface-2: #1d2024; --c-surface-3: #272a2f; --c-on-surface: #e1e2e8; --c-on-surface-var: #c2c7ce;
+    --c-outline: #42474e; --c-warn-bg: #3a2a10; --c-bad-bg: #3b1513;
+  }
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body, #root { height: 100%; }
+body { margin: 0; font: 16px/1.45 var(--font); background: var(--c-surface); color: var(--c-on-surface); overscroll-behavior-y: none; }
+a { color: var(--c-primary); }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--c-primary); outline-offset: 2px; }
