@@ -1,0 +1,38 @@
+import { afterEach, describe, expect, it } from 'vitest';
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { createMemoryRouter, RouterProvider } from 'react-router-dom';
+import { guideRoutes } from './routes';
+import { countryRoutes } from '../countries/routes';
+
+const renderAt = (path: string) =>
+  render(<RouterProvider router={createMemoryRouter([...guideRoutes, ...countryRoutes].map(r => ({ ...r, path: '/' + r.path })), { initialEntries: [path] })} />);
+
+describe('guide and country screens', () => {
+  afterEach(cleanup);
+
+  it('lists topics by category and filters with search', () => {
+    renderAt('/gids');
+    expect(screen.getByRole('heading', { name: /Basis/ })).toBeTruthy();
+    expect(screen.getByText('Elektrisch stoken (Combi E)')).toBeTruthy();
+    fireEvent.change(screen.getByLabelText('Zoeken in de gids'), { target: { value: 'EisEx' } });
+    expect(screen.getByText('DuoControl CS en EisEx')).toBeTruthy();
+    expect(screen.queryByText('Hefbed')).toBeNull();
+  });
+
+  it('shows a topic with steps, videos and source badges', () => {
+    renderAt('/gids/koelkast-winter');
+    expect(screen.getByRole('heading', { name: 'Koelkast in de winter' })).toBeTruthy();
+    expect(screen.getAllByText('correctie').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('gecontroleerd').length).toBeGreaterThan(0);
+    const video = screen.getByText('Thetford Fridge Operation and Winter Vent Covers').closest('a');
+    expect(video?.getAttribute('href')).toMatch(/^https:\/\/www\.youtube\.com\/watch\?v=/);
+  });
+
+  it('lists countries and shows Austria with police 133', () => {
+    renderAt('/landen');
+    expect(screen.getByText('Oostenrijk')).toBeTruthy();
+    cleanup();
+    renderAt('/landen/AT');
+    expect(screen.getByText(/politie 133/)).toBeTruthy();
+  });
+});
