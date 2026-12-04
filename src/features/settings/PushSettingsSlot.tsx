@@ -1,11 +1,15 @@
 import type { ReactNode } from 'react';
+import { useSession } from '../../app/session';
+import { InstallPrompt, PushSettings } from '../../pwa';
 
-/**
- * SLOT FOR THE PWA/PUSH WORKSTREAM.
- * Placeholder where the push-notification controls (permission request, FCM token registration, test message)
- * will be rendered on the "Meldingen" screen. For now it only renders its children.
- * The push workstream may replace the body of this component; keep the export name and the element id.
- */
+/** Push-notification controls on the "Meldingen" screen (per device) plus the install button. */
 export function PushSettingsSlot({ children }: { children?: ReactNode }) {
-  return <div id="push-settings-slot">{children}</div>;
+  const { user } = useSession();
+  return (
+    <div id="push-settings-slot">
+      {user && <PushSettings uid={user.uid} />}
+      <InstallPrompt variant="button" />
+      {children}
+    </div>
+  );
 }

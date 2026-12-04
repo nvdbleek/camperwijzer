@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { useSession } from '../../app/session';
 import { AppBar, Empty, Icon, Note, Page, Sheet, haptic } from '../../ui';
 import type { Assignee, Check, ListItem } from '../../model/types';
@@ -27,6 +27,18 @@ export function MomentScreen() {
 
   const ref = useMemo(() => parseMomentKey(mk), [mk]);
   const list = m.input ? m.listFor(ref) : [];
+
+  // "Klaar" action from a push notification opens this screen with ?done=<checkId> (the service worker can't write).
+  const [params, setParams] = useSearchParams();
+  const doneParam = params.get('done');
+  useEffect(() => {
+    if (!doneParam || !g || !m.trip || !user) return;
+    const hit = list.find(l => l.checkId === doneParam);
+    if (hit && !m.checkMap[hit.checkId]?.done) {
+      setCheck(g, m.trip.id, hit.checkId, true, { uid: user.uid, name: me?.name || user.displayName || 'Iemand' }).then(() => haptic());
+    }
+    if (hit || !m.loading) setParams(p => { p.delete('done'); return p; }, { replace: true });
+  }, [doneParam, g, m.trip, m.loading, list, m.checkMap, user, me, setParams]);
 
   // Drop optimistic overrides once Firestore reflects them.
   useEffect(() => {

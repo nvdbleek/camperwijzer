@@ -1,4 +1,5 @@
-import { createBrowserRouter, NavLink, Outlet, RouterProvider, type RouteObject } from 'react-router-dom';
+import { createBrowserRouter, NavLink, Outlet, RouterProvider, useNavigate, type RouteObject } from 'react-router-dom';
+import { InstallPrompt, PushListener, UpdateToast } from '../pwa';
 import { SessionProvider, useSession } from './session';
 import { Icon, Page, Empty } from '../ui';
 import { tripRoutes } from '../features/trips/routes';
@@ -18,11 +19,14 @@ const NAV = [
 
 function Shell() {
   const s = useSession();
+  const navigate = useNavigate();
   if (s.authLoading) return <Page><Empty>Laden…</Empty></Page>;
   if (!s.user) return <Login />;
   if (!s.groupId) return <Onboarding />;
   return (
     <div className="shell">
+      <PushListener uid={s.user.uid} onOpen={url => navigate(url)} />
+      <InstallPrompt />
       <Outlet />
       <nav className="navbar" aria-label="Hoofdmenu">
         {NAV.map(n => (
@@ -60,5 +64,5 @@ const routes: RouteObject[] = [
 const router = createBrowserRouter(routes, { basename: import.meta.env.BASE_URL });
 
 export default function App() {
-  return <SessionProvider><RouterProvider router={router} /></SessionProvider>;
+  return <SessionProvider><RouterProvider router={router} /><UpdateToast /></SessionProvider>;
 }

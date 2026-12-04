@@ -16,6 +16,8 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npx vite build && cp dist/index.html dist/404.html
+        env:
+          VITE_FCM_VAPID_KEY: ${{ vars.VITE_FCM_VAPID_KEY }}
       - uses: actions/upload-pages-artifact@v3
         with: { path: dist }
   deploy:
