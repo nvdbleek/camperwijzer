@@ -66,9 +66,8 @@ export function useIsChild(): boolean {
 
 /* ---------------- Onboarding ---------------- */
 
-function newMember(me: Me, role: MemberRole, profiles: string[]): Member {
+function newMember(me: Me, role: MemberRole, profiles: string[]): Omit<Member, 'uid'> {
   return {
-    uid: me.uid,
     name: me.displayName || (me.email ?? '').split('@')[0] || 'Lid',
     email: normalizeEmail(me.email ?? ''),
     role,
