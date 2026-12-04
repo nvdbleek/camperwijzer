@@ -1,1 +1,704 @@
-[]
+[
+ {
+  "code": "NL",
+  "name": "Nederland",
+  "eu": true,
+  "toll": "Geen tol, behalve Westerscheldetunnel en Kiltunnel.",
+  "alcohol": "0,5 ‰ (beginners 0,2 ‰)",
+  "lights": "Geen dagrijlichtplicht.",
+  "winter": "Geen winterbandenplicht.",
+  "overnight": "Wildkamperen verboden. Veel camperplaatsen.",
+  "emergency": "112",
+  "sources": [
+   {
+    "kind": "eigen",
+    "checked": false,
+    "ref": "legacy/index.html"
+   }
+  ]
+ },
+ {
+  "code": "BE",
+  "name": "België",
+  "eu": true,
+  "toll": "Geen tol tot 3.500 kg, behalve de Liefkenshoektunnel.",
+  "alcohol": "0,5 ‰",
+  "lights": "Geen dagrijlichtplicht.",
+  "winter": "Geen winterbandenplicht.",
+  "overnight": "Wildkamperen verboden.",
+  "emergency": "112",
+  "extra": [
+   "Milieuzones (LEZ) in Antwerpen, Gent en Brussel: buitenlandse voertuigen moeten zich vooraf (gratis) registreren."
+  ],
+  "todo": [
+   "LEZ-registratie België als je door Antwerpen, Gent of Brussel rijdt"
+  ],
+  "sources": [
+   {
+    "kind": "eigen",
+    "checked": false,
+    "ref": "legacy/index.html"
+   }
+  ]
+ },
+ {
+  "code": "LU",
+  "name": "Luxemburg",
+  "eu": true,
+  "toll": "Geen tol.",
+  "alcohol": "0,5 ‰",
+  "lights": "Geen dagrijlichtplicht.",
+  "winter": "Winterbanden verplicht bij winterse omstandigheden.",
+  "overnight": "Wildkamperen verboden.",
+  "emergency": "112",
+  "extra": [
+   "Diesel is er meestal goedkoop: tank vol."
+  ],
+  "sources": [
+   {
+    "kind": "eigen",
+    "checked": false,
+    "ref": "legacy/index.html"
+   }
+  ]
+ },
+ {
+  "code": "DE",
+  "name": "Duitsland",
+  "eu": true,
+  "toll": "Geen tol tot 3.500 kg.",
+  "alcohol": "0,5 ‰",
+  "lights": "Geen dagrijlichtplicht.",
+  "winter": "Winterbanden (3PMSF) verplicht bij winterse omstandigheden. Sneeuw en ijs van het dak.",
+  "overnight": "Eén nacht op een parkeerplaats om uit te rusten wordt meestal gedoogd, zonder kampeergedrag (geen stoelen, luifel). Liever een Stellplatz.",
+  "emergency": "112",
+  "extra": [
+   "Groene Umweltplakette nodig in milieuzones (Umweltzonen).",
+   "Vorm een vluchtstrook (Rettungsgasse) bij file."
+  ],
+  "todo": [
+   "Groene Umweltplakette bestellen (Duitsland)"
+  ],
+  "sources": [
+   {
+    "kind": "eigen",
+    "checked": false,
+    "ref": "legacy/index.html"
+   }
+  ]
+ },
+ {
+  "code": "FR",
+  "name": "Frankrijk",
+  "eu": true,
+  "toll": "Péage per km. Camper tot 3.500 kg en hoger dan 2 m: klasse 2.",
+  "alcohol": "0,5 ‰",
+  "lights": "Geen dagrijlichtplicht.",
+  "winter": "1 nov – 31 mrt in berggebieden winterbanden, of kettingen aan boord (Loi Montagne).",
+  "overnight": "Veel aires de camping-car. Wildkamperen per gemeente vaak verboden.",
+  "emergency": "112",
+  "extra": [
+   "Crit'Air-vignet nodig in een aantal steden met milieuzone (ZFE). Bestel alleen via de officiële site certificat-air.gouv.fr.",
+   "Hesje binnen handbereik, gevarendriehoek verplicht. Flitspaalwaarschuwers verboden."
+  ],
+  "todo": [
+   "Crit'Air-vignet bestellen (Frankrijk, officiële site)"
+  ],
+  "winterTodo": [
+   "Kettingen of winterbanden voor Franse berggebieden"
+  ],
+  "sources": [
+   {
+    "kind": "eigen",
+    "checked": false,
+    "ref": "legacy/index.html"
+   }
+  ]
+ },
+ {
+  "code": "CH",
+  "name": "Zwitserland",
+  "eu": false,
+  "toll": "Vignet CHF 40, ook voor campers tot 3.500 kg. Het vignet 2027 geldt van 1 december 2026 tot en met 31 januari 2028. Het e-vignet (BAZG, \"Via\") geldt direct; het plakvignet wordt nog aan de grens verkocht. Vanaf 3,5 t: zwaarverkeerheffing (PSVA) in plaats van vignet. Extra tol alleen voor de Grote St.-Bernardtunnel en Munt la Schera.",
+  "alcohol": "0,5 ‰ (0,0 ‰ voor beginners < 3 jaar)",
+  "lights": "Altijd licht aan, ook overdag.",
+  "winter": "Geen algemene winterbandenplicht, maar met zomerbanden in winterse omstandigheden ben je strafbaar en aansprakelijk. Kettingen bij bord; regionaal strengere regels.",
+  "overnight": "Wildkamperen per kanton geregeld, meestal verboden.",
+  "emergency": "112 · politie 117 · brandweer 118 · ambulance 144",
+  "extra": [
+   "Gevarendriehoek binnen handbereik.",
+   "Geen EU: let op douane voor grote hoeveelheden levensmiddelen of alcohol.",
+   "Fietsen achterop: per kant max. 20 cm uitsteken, totale breedte max. 2 m."
+  ],
+  "todo": [
+   "E-vignet Zwitserland kopen (direct geldig)"
+  ],
+  "sources": [
+   {
+    "kind": "eigen",
+    "checked": false,
+    "ref": "legacy/index.html"
+   },
+   {
+    "kind": "extern",
+    "checked": true,
+    "ref": "https://www.freeontour.com/de/magazin/auf-einen-blick-mit-wohnwagen-und-wohnmobil-in-der-schweiz"
+   },
+   {
+    "kind": "extern",
+    "checked": true,
+    "ref": "https://www.bazg.admin.ch/de/pauschale-schwerverkehrsabgabe-psva",
+    "note": "PSVA boven 3,5 t"
+   },
+   {
+    "kind": "eigen",
+    "checked": false,
+    "note": "Nationale noodnummers 117/118/144: algemeen bekend, niet apart gecontroleerd"
+   }
+  ],
+  "updated": "2026-12-04"
+ },
+ {
+  "code": "AT",
+  "name": "Oostenrijk",
+  "eu": true,
+  "toll": "Vignet tot 3.500 kg, sinds 1 december 2026 alleen nog digitaal (geen plakvignet meer). Vignetprijzen 2027: 1 dag € 9,80 · 10 dagen € 13,10 · 2 maanden € 32,64 · jaar € 108,90. Een jaar- of 2-maandenvignet dat je online koopt, is pas na 18 dagen geldig; een 1- of 10-dagenvignet en een vignet van een verkooppunt gelden direct. Koop alleen via asfinag.at of officiële verkooppunten. Extra trajecttol: A9 Pyhrn, A10 Tauern, A11 Karawanken, A13 Brenner en S16 Arlberg. Boven 3.500 kg: GO-Box.",
+  "alcohol": "0,5 ‰ (beginners 0,1 ‰)",
+  "lights": "Geen dagrijlichtplicht.",
+  "winter": "1 nov – 15 apr: bij sneeuw, sneeuwbrij of ijs winterbanden (M+S of sneeuwvlok, min. 4 mm profiel) op alle wielen, of kettingen op twee aangedreven wielen bij een gesloten sneeuwdek. Bord \"Schneeketten vorgeschrieben\": kettingen verplicht, max. 50 km/u. Sneeuw en ijs van het dak vóór je wegrijdt (verplicht).",
+  "overnight": "Wildkamperen verboden in o.a. Tirol (hoge boetes) en Wenen; elders vaak beperkt. Op parkeerplaatsen bij skigebieden is overnachten meestal verboden.",
+  "emergency": "112 · politie 133 · brandweer 122 · ambulance 144 · bergredding 140 · huisartsenpost 141 · gaslek 128 · pechhulp ÖAMTC 120",
+  "extra": [
+   "Geen weegtolerantie: vanaf 2 % te zwaar kun je worden stilgezet tot je hebt uitgeladen. Op snelwegen staan weegstations.",
+   "Tirol: in de winter rijverboden op uitwijkroutes in het weekend (za/zo 7–19 uur). Vakantiegasten op weg naar hun verblijf zijn vrijgesteld; houd de boekingsbevestiging bij de hand.",
+   "Bergpassen zoals het Timmelsjoch en gletsjerwegen zijn in de winter dicht. Wegen kunnen dichtgaan door lawinegevaar: check lawinen.report en de verkeersinfo van ÖAMTC.",
+   "Verplicht aan boord: gevarendriehoek, verbanddoos en minstens één hesje (dragen bij pech). Een wielkeg is pas boven 3.500 kg verplicht.",
+   "Kinderzitje tot 14 jaar en 1,35 m. Bellen alleen handsfree.",
+   "Vluchtstrook (Rettungsgasse) bij file.",
+   "Steeds meer steden beperken de toegang met camera's: parkeer aan de rand (P+R) of op een camperplaats.",
+   "Winterdiesel al vanaf 1 oktober. Tank in de bergen ruim boven half vol.",
+   "Ook bij binnengrenzen kunnen controles zijn: ID of paspoort mee."
+  ],
+  "todo": [
+   "Vignet Oostenrijk: online jaar- of 2-maandenvignet ruim 18 dagen vooraf, of een 1- of 10-dagenvignet (direct geldig)"
+  ],
+  "winterTodo": [
+   "Winterbanden (min. 4 mm) en sneeuwkettingen aan boord voor Oostenrijk",
+   "Boekingsbevestiging afdrukken voor de rijverboden in Tirol"
+  ],
+  "sources": [
+   {
+    "kind": "eigen",
+    "checked": false,
+    "ref": "legacy/index.html"
+   },
+   {
+    "kind": "extern",
+    "checked": true,
+    "ref": "https://www.oesterreich.gv.at/themen/mobilitaet/kfz/10/Vignette-und-Maut/Vignette-fuer-Fahrzeuge-bis-3,5-t"
+   },
+   {
+    "kind": "extern",
+    "checked": true,
+    "ref": "https://www.freeontour.com/de/magazin/auf-einen-blick-mit-wohnwagen-und-wohnmobil-in-osterreich"
+   },
+   {
+    "kind": "extern",
+    "checked": true,
+    "ref": "https://www.adac.de/reise-freizeit/maut-vignette/oesterreich/"
+   },
+   {
+    "kind": "correctie",
+    "checked": true,
+    "ref": "https://www.oesterreich.gv.at/de/themen/notfaelle_unfaelle_und_kriminalitaet/notrufnummern",
+    "note": "Politie 133 (oude app: 113)"
+   },
+   {
+    "kind": "extern",
+    "checked": true,
+    "ref": "https://www.oeamtc.at/thema/vorschriften-strafen/winterausruestungspflicht-welche-bestimmungen-gelten-16186948"
+   },
+   {
+    "kind": "extern",
+    "checked": true,
+    "ref": "https://www.adac.de/reise-freizeit/camping/wohnmobil-ueberladen-strafen/"
+   },
+   {
+    "kind": "extern",
+    "checked": true,
+    "ref": "https://www.tirol.gv.at/verkehr/verkehrs-und-seilbahnrecht/fahrverbote-an-reisetagen/"
+   },
+   {
+    "kind": "extern",
+    "checked": true,
+    "ref": "https://www.oeamtc.at/thema/vorschriften-strafen/mitfuehrpflichten-in-oesterreich-16455483"
+   }
+  ],
+  "updated": "2026-12-04"
+ },
+ {
+  "code": "IT",
+  "name": "Italië",
+  "eu": true,
+  "toll": "Tol per km op de meeste snelwegen. Camper met hoogte boven de vooras > 1,30 m: klasse B. Free-flow-trajecten zonder tolpoort (o.a. A36, A33, A59, A60): vooraf online registreren en betalen. Stadstol in Milaan (voertuigen > 7,5 m geweerd; oudere diesels), Bologna en Palermo.",
+  "alcohol": "0,5 ‰ (0,0 ‰ voor beginners)",
+  "lights": "Op snelwegen en buiten de bebouwde kom het hele jaar licht aan.",
+  "winter": "Per regio geregeld. Aangeraden: 15 okt – 15 apr winterbanden of kettingen aan boord. Brenner–Affi en Bolzano: 15 nov – 15 apr winteruitrusting verplicht. In Zuid-Tirol kettingen het hele jaar aan boord.",
+  "overnight": "Aree di sosta voor campers. Buiten campings alleen waar de gemeente het toestaat; verboden in nationale parken en in veel noordelijke gemeenten.",
+  "emergency": "112",
+  "extra": [
+   "ZTL-zones in historische centra: niet inrijden, camera's beboeten automatisch.",
+   "Fietsendrager of lading die uitsteekt: rood-wit gestreept aluminium bord (50 × 50 cm) verplicht, ook als de drager is ingeklapt.",
+   "Op smalle bergwegen heeft stijgend verkeer voorrang (behalve bussen).",
+   "Italiaanse gasflessen en vulpunten gebruiken een andere aansluiting (Dish): adapter mee."
+  ],
+  "todo": [
+   "Rood-wit waarschuwingsbord voor de fietsendrager (Italië/Spanje)",
+   "Free-flow-tol registreren als je over de A36, A33, A59 of A60 rijdt"
+  ],
+  "winterTodo": [
+   "Kettingen of winterbanden voor Italiaanse bergwegen"
+  ],
+  "sources": [
+   {
+    "kind": "eigen",
+    "checked": false,
+    "ref": "legacy/index.html"
+   },
+   {
+    "kind": "extern",
+    "checked": true,
+    "ref": "https://www.freeontour.com/de/magazin/auf-einen-blick-mit-wohnwagen-und-wohnmobil-in-italien"
+   },
+   {
+    "kind": "extern",
+    "checked": true,
+    "ref": "https://www.adac.de/reise-freizeit/reiseplanung/reiseziele/italien/"
+   },
+   {
+    "kind": "oude-app",
+    "checked": false,
+    "ref": "52-cwc-11-gas-in-europa-04-fl-ussiggas-im-europ-aischen-a.txt"
+   }
+  ],
+  "updated": "2026-12-04"
+ },
+ {
+  "code": "ES",
+  "name": "Spanje",
+  "eu": true,
+  "toll": "Veel snelwegen zijn tolvrij geworden; op tolwegen betaalt een camper tot 3.500 kg met enkele achterwielen meestal het tarief voor lichte voertuigen.",
+  "alcohol": "0,5 ‰",
+  "lights": "Geen dagrijlichtplicht.",
+  "winter": "Kettingen of winterbanden waar aangegeven.",
+  "overnight": "In de camper overnachten op een gewone parkeerplek mag vaak; kampeergedrag (stoelen, luifel, steunen) niet.",
+  "emergency": "112",
+  "extra": [
+   "Milieuzones (ZBE) in grote steden; in o.a. Barcelona moet je een buitenlands kenteken registreren.",
+   "Uitstekende fietsendrager: rood-wit bord V-20 verplicht."
+  ],
+  "todo": [
+   "Rood-wit waarschuwingsbord voor de fietsendrager (Italië/Spanje)",
+   "ZBE-registratie als je Barcelona of Madrid in rijdt"
+  ],
+  "sources": [
+   {
+    "kind": "eigen",
+    "checked": false,
+    "ref": "legacy/index.html"
+   }
+  ]
+ },
+ {
+  "code": "PT",
+  "name": "Portugal",
+  "eu": true,
+  "toll": "Deels elektronische tol zonder tolpoort. Regel EASYToll bij de grens of een tolkastje. Campers met hoogte vooras ≥ 1,10 m: klasse 2.",
+  "alcohol": "0,5 ‰",
+  "lights": "Geen dagrijlichtplicht.",
+  "winter": "Geen winterbandenplicht.",
+  "overnight": "Wildkamperen en overnachten buiten aangewezen plekken verboden; max. 48 uur op toegestane plekken.",
+  "emergency": "112",
+  "todo": [
+   "Elektronische tol Portugal regelen (EASYToll of tolkastje)"
+  ],
+  "sources": [
+   {
+    "kind": "eigen",
+    "checked": false,
+    "ref": "legacy/index.html"
+   }
+  ]
+ },
+ {
+  "code": "GB",
+  "name": "Verenigd Koninkrijk",
+  "eu": false,
+  "toll": "Weinig tol. Dartford Crossing: online betalen. Londen: ULEZ en congestieheffing.",
+  "alcohol": "0,8 ‰ (Schotland 0,5 ‰)",
+  "lights": "Geen dagrijlichtplicht.",
+  "winter": "Geen winterbandenplicht.",
+  "overnight": "Wildkamperen verboden (behalve delen van Schotland, niet voor campers).",
+  "extra": [
+   "Links rijden.",
+   "Alleen paspoort, geen ID-kaart.",
+   "Elke reiziger heeft een UK ETA nodig (elektronische reistoestemming)."
+  ],
+  "todo": [
+   "UK ETA aanvragen voor elke reiziger",
+   "Paspoorten (ID-kaart geldt niet in het VK)"
+  ],
+  "sources": [
+   {
+    "kind": "eigen",
+    "checked": false,
+    "ref": "legacy/index.html"
+   }
+  ]
+ },
+ {
+  "code": "DK",
+  "name": "Denemarken",
+  "eu": true,
+  "toll": "Geen tol, behalve Storebæltbrug en Øresundbrug (voertuig langer dan 6 m betaalt meer).",
+  "alcohol": "0,5 ‰",
+  "lights": "Altijd licht aan.",
+  "winter": "Geen winterbandenplicht.",
+  "overnight": "Wildkamperen verboden.",
+  "emergency": "112",
+  "sources": [
+   {
+    "kind": "eigen",
+    "checked": false,
+    "ref": "legacy/index.html"
+   }
+  ]
+ },
+ {
+  "code": "SE",
+  "name": "Zweden",
+  "eu": true,
+  "toll": "Øresundbrug, enkele bruggen en congestieheffing in Stockholm en Göteborg (factuur via EPASS24).",
+  "alcohol": "0,2 ‰",
+  "lights": "Altijd licht aan.",
+  "winter": "1 dec – 31 mrt winterbanden bij winterse omstandigheden.",
+  "overnight": "Het allemansrecht geldt niet voor kamperen met de camper: overnachten waar parkeren is toegestaan.",
+  "emergency": "112",
+  "todo": [
+   "Registreren bij EPASS24 voor tol in Zweden/Noorwegen"
+  ],
+  "sources": [
+   {
+    "kind": "eigen",
+    "checked": false,
+    "ref": "legacy/index.html"
+   }
+  ]
+ },
+ {
+  "code": "NO",
+  "name": "Noorwegen",
+  "eu": false,
+  "toll": "Overal elektronische tol (AutoPASS) en veel veerboten. Registreer je kenteken bij EPASS24.",
+  "alcohol": "0,2 ‰",
+  "lights": "Altijd licht aan.",
+  "winter": "Winterbanden bij winterse omstandigheden; kettingen mee in de bergen.",
+  "overnight": "Het allemansrecht geldt niet voor campers op onverharde grond; overnachten waar het mag.",
+  "extra": [
+   "Geen EU: douane-limieten voor alcohol en levensmiddelen."
+  ],
+  "todo": [
+   "Registreren bij EPASS24 voor tol in Zweden/Noorwegen"
+  ],
+  "sources": [
+   {
+    "kind": "eigen",
+    "checked": false,
+    "ref": "legacy/index.html"
+   }
+  ]
+ },
+ {
+  "code": "PL",
+  "name": "Polen",
+  "eu": true,
+  "toll": "Tol op delen van de A1, A2 en A4. Staatsdelen via de e-TOLL-app, private delen bij de tolpoort.",
+  "alcohol": "0,2 ‰",
+  "lights": "Altijd licht aan.",
+  "winter": "Geen winterbandenplicht.",
+  "overnight": "Wildkamperen verboden, behalve op aangewezen plekken.",
+  "emergency": "112",
+  "extra": [
+   "Brandblusser aan boord aanbevolen."
+  ],
+  "sources": [
+   {
+    "kind": "eigen",
+    "checked": false,
+    "ref": "legacy/index.html"
+   }
+  ]
+ },
+ {
+  "code": "CZ",
+  "name": "Tsjechië",
+  "eu": true,
+  "toll": "E-vignet voor de snelweg (tot 3.500 kg).",
+  "alcohol": "0,0 ‰",
+  "lights": "Altijd licht aan.",
+  "winter": "1 nov – 31 mrt winterbanden bij winterse omstandigheden.",
+  "overnight": "Wildkamperen verboden.",
+  "emergency": "112",
+  "todo": [
+   "E-vignet Tsjechië kopen"
+  ],
+  "sources": [
+   {
+    "kind": "eigen",
+    "checked": false,
+    "ref": "legacy/index.html"
+   }
+  ]
+ },
+ {
+  "code": "SK",
+  "name": "Slowakije",
+  "eu": true,
+  "toll": "E-vignet voor de snelweg (tot 3.500 kg).",
+  "alcohol": "0,0 ‰",
+  "lights": "Altijd licht aan.",
+  "winter": "Winterbanden bij winterse omstandigheden.",
+  "overnight": "Wildkamperen verboden.",
+  "emergency": "112",
+  "todo": [
+   "E-vignet Slowakije kopen"
+  ],
+  "sources": [
+   {
+    "kind": "eigen",
+    "checked": false,
+    "ref": "legacy/index.html"
+   }
+  ]
+ },
+ {
+  "code": "HU",
+  "name": "Hongarije",
+  "eu": true,
+  "toll": "E-vignet (e-matrica), categorie D1 voor een camper tot 3.500 kg.",
+  "alcohol": "0,0 ‰",
+  "lights": "Buiten de bebouwde kom altijd licht aan.",
+  "winter": "Geen winterbandenplicht.",
+  "overnight": "Wildkamperen verboden.",
+  "emergency": "112",
+  "todo": [
+   "E-vignet Hongarije (D1) kopen"
+  ],
+  "sources": [
+   {
+    "kind": "eigen",
+    "checked": false,
+    "ref": "legacy/index.html"
+   }
+  ]
+ },
+ {
+  "code": "SI",
+  "name": "Slovenië",
+  "eu": true,
+  "toll": "E-vignet. Camper tot 3.500 kg: klasse 2A, ongeacht de hoogte.",
+  "alcohol": "0,5 ‰",
+  "lights": "Altijd licht aan.",
+  "winter": "15 nov – 15 mrt winterbanden, of zomerbanden met kettingen aan boord.",
+  "overnight": "Wildkamperen verboden, hoge boetes.",
+  "emergency": "112",
+  "todo": [
+   "E-vignet Slovenië klasse 2A kopen"
+  ],
+  "sources": [
+   {
+    "kind": "eigen",
+    "checked": false,
+    "ref": "legacy/index.html"
+   }
+  ]
+ },
+ {
+  "code": "HR",
+  "name": "Kroatië",
+  "eu": true,
+  "toll": "Tol per km bij de tolpoort. Camper hoger dan 1,90 m: categorie II. Euro, contant of kaart.",
+  "alcohol": "0,5 ‰ (0 ‰ onder 25 jaar)",
+  "lights": "Laatste zondag okt – laatste zondag mrt licht aan.",
+  "winter": "Winteruitrusting in het binnenland bij winterse omstandigheden.",
+  "overnight": "Wildkamperen verboden.",
+  "emergency": "112",
+  "extra": [
+   "Let op de bura langs de kust: bruggen gaan dicht voor campers."
+  ],
+  "sources": [
+   {
+    "kind": "eigen",
+    "checked": false,
+    "ref": "legacy/index.html"
+   }
+  ]
+ },
+ {
+  "code": "BA",
+  "name": "Bosnië en Herzegovina",
+  "eu": false,
+  "toll": "Tol op de A1-snelweg bij de tolpoort.",
+  "alcohol": "0,3 ‰",
+  "lights": "Altijd licht aan.",
+  "winter": "15 nov – 15 apr winteruitrusting verplicht.",
+  "overnight": "Campings en aangewezen plekken.",
+  "extra": [
+   "De kustweg bij Neum is ± 10 km Bosnisch: grenscontrole aan beide kanten."
+  ],
+  "todo": [
+   "Groene kaart / IMV op papier: BA niet doorgestreept"
+  ],
+  "sources": [
+   {
+    "kind": "eigen",
+    "checked": false,
+    "ref": "legacy/index.html"
+   }
+  ]
+ },
+ {
+  "code": "ME",
+  "name": "Montenegro",
+  "eu": false,
+  "toll": "Snelweg Smokovac–Mateševo en de Sozina-tunnel (camper ± € 5).",
+  "alcohol": "0,3 ‰",
+  "lights": "Altijd licht aan.",
+  "winter": "15 nov – 31 mrt winterbanden of kettingen bij winterse omstandigheden.",
+  "overnight": "Wildkamperen verboden; registratie binnen 24 uur (camping regelt dat).",
+  "extra": [
+   "Baai van Kotor: veerpont Kamenari–Lepetane scheelt een lange, smalle rit.",
+   "Euro als munt; neem contant geld mee.",
+   "Bij schade een politierapport, anders kun je het land niet uit."
+  ],
+  "todo": [
+   "Groene kaart / IMV op papier: ME niet doorgestreept"
+  ],
+  "sources": [
+   {
+    "kind": "eigen",
+    "checked": false,
+    "ref": "legacy/index.html"
+   }
+  ]
+ },
+ {
+  "code": "AL",
+  "name": "Albanië",
+  "eu": false,
+  "toll": "Weinig tol (o.a. Kalimash-tunnel richting Kosovo).",
+  "alcohol": "Zeer lage limiet: drink niet als je rijdt.",
+  "lights": "Altijd licht aan.",
+  "winter": "Kettingen in de bergen.",
+  "overnight": "Vrij overnachten wordt vaak gedoogd; vraag toestemming op privéterrein.",
+  "extra": [
+   "Wegen in het binnenland wisselend van kwaliteit; niet in het donker rijden."
+  ],
+  "todo": [
+   "Groene kaart / IMV op papier: AL niet doorgestreept"
+  ],
+  "sources": [
+   {
+    "kind": "eigen",
+    "checked": false,
+    "ref": "legacy/index.html"
+   }
+  ]
+ },
+ {
+  "code": "XK",
+  "name": "Kosovo",
+  "eu": false,
+  "toll": "Geen snelwegtol van betekenis.",
+  "alcohol": "0,5 ‰",
+  "lights": "Altijd licht aan.",
+  "winter": "Winteruitrusting in de bergen.",
+  "overnight": "Campings beperkt.",
+  "extra": [
+   "Je groene kaart en NKC-verzekering gelden hier niet. Koop aan de grens een verplichte grensverzekering.",
+   "Servië erkent de grens niet: ben je Kosovo vanuit Albanië, Montenegro of Noord-Macedonië binnengekomen, rijd dan niet door naar Servië."
+  ],
+  "todo": [
+   "Kosovo: geld klaar voor de verplichte grensverzekering (NKC geldt daar niet)",
+   "Groene kaart / IMV op papier: XK niet doorgestreept"
+  ],
+  "sources": [
+   {
+    "kind": "eigen",
+    "checked": false,
+    "ref": "legacy/index.html"
+   }
+  ]
+ },
+ {
+  "code": "RS",
+  "name": "Servië",
+  "eu": false,
+  "toll": "Tol op snelwegen bij de tolpoort.",
+  "alcohol": "0,2 ‰",
+  "lights": "Altijd licht aan.",
+  "winter": "1 nov – 1 apr winteruitrusting bij winterse omstandigheden.",
+  "overnight": "Campings en aangewezen plekken.",
+  "todo": [
+   "Groene kaart / IMV op papier: RS niet doorgestreept"
+  ],
+  "sources": [
+   {
+    "kind": "eigen",
+    "checked": false,
+    "ref": "legacy/index.html"
+   }
+  ]
+ },
+ {
+  "code": "MK",
+  "name": "Noord-Macedonië",
+  "eu": false,
+  "toll": "Tol op snelwegen bij de tolpoort (contant handig).",
+  "alcohol": "0,5 ‰",
+  "lights": "Altijd licht aan.",
+  "winter": "15 nov – 15 mrt winteruitrusting.",
+  "overnight": "Campings en aangewezen plekken.",
+  "todo": [
+   "Groene kaart / IMV op papier: MK niet doorgestreept"
+  ],
+  "sources": [
+   {
+    "kind": "eigen",
+    "checked": false,
+    "ref": "legacy/index.html"
+   }
+  ]
+ },
+ {
+  "code": "GR",
+  "name": "Griekenland",
+  "eu": true,
+  "toll": "Tol bij tolpoorten; een camper betaalt meestal klasse 2.",
+  "alcohol": "0,5 ‰ (beginners 0,2 ‰)",
+  "lights": "Geen dagrijlichtplicht.",
+  "winter": "Kettingen in de bergen bij bord.",
+  "overnight": "Wildkamperen officieel verboden.",
+  "emergency": "112",
+  "extra": [
+   "Veerboten vanuit Italië: reserveer een plek voor campers ruim vooraf."
+  ],
+  "sources": [
+   {
+    "kind": "eigen",
+    "checked": false,
+    "ref": "legacy/index.html"
+   }
+  ]
+ }
+]

@@ -1,7 +1,3377 @@
 [
-  {"key":"vignet-at","moment":"vooraf-14","text":"Oostenrijks vignet regelen (digitaal; jaarvignet pas na 18 dagen geldig)","profile":"ouders","when":{"countries":["AT"]},"source":{"kind":"extern","checked":true}},
-  {"key":"eigen-tas","moment":"inpakken","text":"Eigen tas inpakken","profile":"iedereen"},
-  {"key":"rondje","moment":"vertrek","text":"Rondje om de camper: luiken, opstap, kabels","profile":"chauffeur","urgent":true},
-  {"key":"slotontdooier","moment":"aankomst-bestemming","text":"Slotontdooier buiten onder de camper leggen","profile":"ouders","pair":"slotontdooier-terug","when":{"season":["winter"]}},
-  {"key":"slotontdooier-terug","moment":"vertrek-bestemming","text":"Slotontdooier onder de camper vandaan halen","profile":"ouders","pair":"slotontdooier","when":{"season":["winter"]},"urgent":true}
+ {
+  "key": "vignet-at",
+  "moment": "vooraf-14",
+  "text": "Oostenrijks vignet regelen (alleen digitaal; online jaar- of 2-maandenvignet pas na 18 dagen geldig)",
+  "detail": "1- en 10-dagenvignetten en vignetten van een verkooppunt gelden direct. Koop alleen via asfinag.at of een officieel verkooppunt.",
+  "profile": "ouders",
+  "when": {
+   "countries": [
+    "AT"
+   ]
+  },
+  "source": {
+   "kind": "extern",
+   "checked": true,
+   "ref": "https://www.oesterreich.gv.at/themen/mobilitaet/kfz/10/Vignette-und-Maut/Vignette-fuer-Fahrzeuge-bis-3,5-t"
+  },
+  "topic": "papieren"
+ },
+ {
+  "key": "imv-printen",
+  "moment": "vooraf-14",
+  "text": "IMV (verzekeringsbewijs) printen en controleren",
+  "profile": "ouders",
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "ref": "legacy/index.html"
+  },
+  "topic": "verzekering"
+ },
+ {
+  "key": "pechhulp-nummer",
+  "moment": "vooraf-14",
+  "text": "Pechhulp-nummer NKC in telefoon: +31 33 467 70 88",
+  "profile": "ouders",
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "ref": "legacy/index.html"
+  },
+  "topic": "storing"
+ },
+ {
+  "key": "reisverzekering",
+  "moment": "vooraf-14",
+  "text": "Reisverzekering en EHIC-pas",
+  "profile": "ouders",
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "ref": "legacy/index.html"
+  },
+  "topic": "verzekering"
+ },
+ {
+  "key": "apk-onderhoud",
+  "moment": "vooraf-14",
+  "text": "APK en onderhoud in orde",
+  "profile": "ouders",
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "ref": "legacy/index.html"
+  },
+  "topic": "voorjaarscheck"
+ },
+ {
+  "key": "gas-keuring",
+  "moment": "vooraf-14",
+  "text": "Gaskeuring geldig; drukregelaar en slangen jonger dan 10 jaar",
+  "profile": "ouders",
+  "source": {
+   "kind": "extern",
+   "checked": true,
+   "ref": "https://cdn.shopify.com/s/files/1/0590/9879/2085/files/truma-heating-combi-e-operating-en.pdf"
+  },
+  "topic": "gas"
+ },
+ {
+  "key": "camping-mailen",
+  "moment": "vooraf-14",
+  "text": "Camping mailen: stroom (ampère, stekker, bemeterd), water, afvoer, gas en flessenruil",
+  "profile": "ouders",
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "ref": "campsite-research.md"
+  },
+  "topic": "camping-vragen"
+ },
+ {
+  "key": "camping-winterafvoer",
+  "moment": "vooraf-14",
+  "text": "Vraag een plek met afvoer die ook in de winter werkt",
+  "detail": "In de winter werkt de afvoer op de plek vaak maar in een deel van de camping, en zijn kranen op de plek dicht.",
+  "profile": "ouders",
+  "when": {
+   "season": [
+    "winter"
+   ]
+  },
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "ref": "campsite-research.md"
+  },
+  "topic": "camping-vragen"
+ },
+ {
+  "key": "camping-16a",
+  "moment": "vooraf-14",
+  "text": "Vraag een plek met 16 A als je elektrisch wilt stoken",
+  "profile": "ouders",
+  "when": {
+   "season": [
+    "winter"
+   ],
+   "vehicle": {
+    "heating": [
+     "combi-e"
+    ]
+   }
+  },
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "ref": "campsite-research.md"
+  },
+  "topic": "combi-e"
+ },
+ {
+  "key": "camping-gas-aansluitstuk",
+  "moment": "vooraf-14",
+  "text": "Gas op de plek? Vraag welk aansluitstuk na de DuoControl nodig is (afsluitkraan en koppelstuk)",
+  "profile": "ouders",
+  "when": {
+   "season": [
+    "winter"
+   ],
+   "vehicle": {
+    "duoControl": [
+     true
+    ]
+   }
+  },
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "ref": "campsite-research.md"
+  },
+  "topic": "duocontrol"
+ },
+ {
+  "key": "camping-alu-ruil",
+  "moment": "vooraf-14",
+  "text": "Vraag of de camping aluminium gasflessen ruilt; zo niet, plan gas via de plek of een stalen fles ter plaatse",
+  "profile": "ouders",
+  "when": {
+   "vehicle": {
+    "gasBottles.material": [
+     "alu"
+    ]
+   }
+  },
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "ref": "campsite-research.md"
+  },
+  "topic": "alu-gasflessen"
+ },
+ {
+  "key": "kettingen-oefenen",
+  "moment": "vooraf-14",
+  "text": "Sneeuwkettingen thuis één keer oefenen (juiste maat, ≥ 50 mm ruimte, mogen ze op deze velgen?)",
+  "profile": "chauffeur",
+  "when": {
+   "season": [
+    "winter"
+   ]
+  },
+  "source": {
+   "kind": "extern",
+   "checked": true,
+   "ref": "https://carado.com/carado/0-website-relaunch/seiten/service/downloads/bedienungsanleitungen/en/carado_motorcaravan_bedienungsanleitung_en.pdf"
+  },
+  "topic": "kettingen"
+ },
+ {
+  "key": "winterbanden-profiel",
+  "moment": "vooraf-14",
+  "text": "Winterbanden controleren: sneeuwvlok of M+S, profiel minstens 4 mm",
+  "profile": "chauffeur",
+  "when": {
+   "season": [
+    "winter"
+   ]
+  },
+  "source": {
+   "kind": "extern",
+   "checked": true,
+   "ref": "https://www.oeamtc.at/thema/vorschriften-strafen/winterausruestungspflicht-welche-bestimmungen-gelten-16186948"
+  },
+  "topic": "winteruitrusting"
+ },
+ {
+  "key": "paspoorten-buiten-eu",
+  "moment": "vooraf-14",
+  "text": "Paspoorten (geldig) voor landen buiten de EU",
+  "profile": "ouders",
+  "when": {
+   "countries": [
+    "CH",
+    "GB",
+    "NO",
+    "BA",
+    "ME",
+    "AL",
+    "XK",
+    "RS",
+    "MK"
+   ]
+  },
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "ref": "legacy/index.html"
+  },
+  "topic": "papieren"
+ },
+ {
+  "key": "kosovo-grensverzekering",
+  "moment": "vooraf-14",
+  "text": "Kosovo zit niet in het groenekaartsysteem: je NKC-verzekering (WA, casco en pechhulp) geldt daar niet. Koop aan de grens een grensverzekering.",
+  "profile": "ouders",
+  "when": {
+   "countries": [
+    "XK"
+   ]
+  },
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "ref": "legacy/index.html"
+  },
+  "topic": "verzekering",
+  "urgent": true
+ },
+ {
+  "key": "vragen-dealer",
+  "moment": "vooraf-14",
+  "text": "Open vragen aan de dealer stellen (kettingen op velgen, software-update automaat)",
+  "profile": "ouders",
+  "when": {
+   "season": [
+    "winter"
+   ]
+  },
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "ref": "external-research.md"
+  },
+  "topic": "rijden"
+ },
+ {
+  "key": "land-be-lez",
+  "moment": "vooraf-14",
+  "text": "LEZ-registratie België als je door Antwerpen, Gent of Brussel rijdt",
+  "profile": "ouders",
+  "when": {
+   "countries": [
+    "BE"
+   ]
+  },
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "ref": "legacy/index.html"
+  },
+  "topic": "papieren"
+ },
+ {
+  "key": "land-de-umweltplakette",
+  "moment": "vooraf-14",
+  "text": "Groene Umweltplakette bestellen (Duitsland)",
+  "profile": "ouders",
+  "when": {
+   "countries": [
+    "DE"
+   ]
+  },
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "ref": "legacy/index.html"
+  },
+  "topic": "papieren"
+ },
+ {
+  "key": "land-fr-critair",
+  "moment": "vooraf-14",
+  "text": "Crit'Air-vignet bestellen (Frankrijk, officiële site)",
+  "profile": "ouders",
+  "when": {
+   "countries": [
+    "FR"
+   ]
+  },
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "ref": "legacy/index.html"
+  },
+  "topic": "papieren"
+ },
+ {
+  "key": "land-fr-winteruitrusting",
+  "moment": "vooraf-14",
+  "text": "Kettingen of winterbanden voor Franse berggebieden",
+  "profile": "ouders",
+  "when": {
+   "countries": [
+    "FR"
+   ],
+   "season": [
+    "winter"
+   ]
+  },
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "ref": "legacy/index.html"
+  },
+  "topic": "papieren"
+ },
+ {
+  "key": "land-ch-vignet",
+  "moment": "vooraf-14",
+  "text": "E-vignet Zwitserland kopen (direct geldig)",
+  "profile": "ouders",
+  "when": {
+   "countries": [
+    "CH"
+   ]
+  },
+  "source": {
+   "kind": "extern",
+   "checked": true,
+   "ref": "https://www.freeontour.com/de/magazin/auf-einen-blick-mit-wohnwagen-und-wohnmobil-in-der-schweiz"
+  },
+  "topic": "papieren"
+ },
+ {
+  "key": "land-it-es-fietsbord",
+  "moment": "vooraf-14",
+  "text": "Rood-wit waarschuwingsbord voor de fietsendrager (Italië/Spanje)",
+  "profile": "ouders",
+  "when": {
+   "countries": [
+    "IT",
+    "ES"
+   ]
+  },
+  "source": {
+   "kind": "extern",
+   "checked": true,
+   "ref": "https://www.freeontour.com/de/magazin/auf-einen-blick-mit-wohnwagen-und-wohnmobil-in-italien"
+  },
+  "topic": "papieren"
+ },
+ {
+  "key": "land-it-free-flow",
+  "moment": "vooraf-14",
+  "text": "Free-flow-tol registreren als je over de A36, A33, A59 of A60 rijdt",
+  "profile": "ouders",
+  "when": {
+   "countries": [
+    "IT"
+   ]
+  },
+  "source": {
+   "kind": "extern",
+   "checked": true,
+   "ref": "https://www.freeontour.com/de/magazin/auf-einen-blick-mit-wohnwagen-und-wohnmobil-in-italien"
+  },
+  "topic": "papieren"
+ },
+ {
+  "key": "land-it-winteruitrusting",
+  "moment": "vooraf-14",
+  "text": "Kettingen of winterbanden voor Italiaanse bergwegen",
+  "profile": "ouders",
+  "when": {
+   "countries": [
+    "IT"
+   ],
+   "season": [
+    "winter"
+   ]
+  },
+  "source": {
+   "kind": "extern",
+   "checked": true,
+   "ref": "https://www.freeontour.com/de/magazin/auf-einen-blick-mit-wohnwagen-und-wohnmobil-in-italien"
+  },
+  "topic": "papieren"
+ },
+ {
+  "key": "land-es-zbe",
+  "moment": "vooraf-14",
+  "text": "ZBE-registratie als je Barcelona of Madrid in rijdt",
+  "profile": "ouders",
+  "when": {
+   "countries": [
+    "ES"
+   ]
+  },
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "ref": "legacy/index.html"
+  },
+  "topic": "papieren"
+ },
+ {
+  "key": "land-pt-tol",
+  "moment": "vooraf-14",
+  "text": "Elektronische tol Portugal regelen (EASYToll of tolkastje)",
+  "profile": "ouders",
+  "when": {
+   "countries": [
+    "PT"
+   ]
+  },
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "ref": "legacy/index.html"
+  },
+  "topic": "papieren"
+ },
+ {
+  "key": "land-gb-eta",
+  "moment": "vooraf-14",
+  "text": "UK ETA aanvragen voor elke reiziger",
+  "profile": "ouders",
+  "when": {
+   "countries": [
+    "GB"
+   ]
+  },
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "ref": "legacy/index.html"
+  },
+  "topic": "papieren"
+ },
+ {
+  "key": "land-gb-paspoort",
+  "moment": "vooraf-14",
+  "text": "Paspoorten (ID-kaart geldt niet in het VK)",
+  "profile": "ouders",
+  "when": {
+   "countries": [
+    "GB"
+   ]
+  },
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "ref": "legacy/index.html"
+  },
+  "topic": "papieren"
+ },
+ {
+  "key": "land-se-no-epass24",
+  "moment": "vooraf-14",
+  "text": "Registreren bij EPASS24 voor tol in Zweden/Noorwegen",
+  "profile": "ouders",
+  "when": {
+   "countries": [
+    "SE",
+    "NO"
+   ]
+  },
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "ref": "legacy/index.html"
+  },
+  "topic": "papieren"
+ },
+ {
+  "key": "land-cz-vignet",
+  "moment": "vooraf-14",
+  "text": "E-vignet Tsjechië kopen",
+  "profile": "ouders",
+  "when": {
+   "countries": [
+    "CZ"
+   ]
+  },
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "ref": "legacy/index.html"
+  },
+  "topic": "papieren"
+ },
+ {
+  "key": "land-sk-vignet",
+  "moment": "vooraf-14",
+  "text": "E-vignet Slowakije kopen",
+  "profile": "ouders",
+  "when": {
+   "countries": [
+    "SK"
+   ]
+  },
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "ref": "legacy/index.html"
+  },
+  "topic": "papieren"
+ },
+ {
+  "key": "land-hu-vignet",
+  "moment": "vooraf-14",
+  "text": "E-vignet Hongarije (D1) kopen",
+  "profile": "ouders",
+  "when": {
+   "countries": [
+    "HU"
+   ]
+  },
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "ref": "legacy/index.html"
+  },
+  "topic": "papieren"
+ },
+ {
+  "key": "land-si-vignet",
+  "moment": "vooraf-14",
+  "text": "E-vignet Slovenië klasse 2A kopen",
+  "profile": "ouders",
+  "when": {
+   "countries": [
+    "SI"
+   ]
+  },
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "ref": "legacy/index.html"
+  },
+  "topic": "papieren"
+ },
+ {
+  "key": "land-ba-groene-kaart",
+  "moment": "vooraf-14",
+  "text": "Groene kaart / IMV op papier: BA niet doorgestreept",
+  "profile": "ouders",
+  "when": {
+   "countries": [
+    "BA"
+   ]
+  },
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "ref": "legacy/index.html"
+  },
+  "topic": "papieren"
+ },
+ {
+  "key": "land-me-groene-kaart",
+  "moment": "vooraf-14",
+  "text": "Groene kaart / IMV op papier: ME niet doorgestreept",
+  "profile": "ouders",
+  "when": {
+   "countries": [
+    "ME"
+   ]
+  },
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "ref": "legacy/index.html"
+  },
+  "topic": "papieren"
+ },
+ {
+  "key": "land-al-groene-kaart",
+  "moment": "vooraf-14",
+  "text": "Groene kaart / IMV op papier: AL niet doorgestreept",
+  "profile": "ouders",
+  "when": {
+   "countries": [
+    "AL"
+   ]
+  },
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "ref": "legacy/index.html"
+  },
+  "topic": "papieren"
+ },
+ {
+  "key": "land-xk-groene-kaart",
+  "moment": "vooraf-14",
+  "text": "Groene kaart / IMV op papier: XK niet doorgestreept",
+  "profile": "ouders",
+  "when": {
+   "countries": [
+    "XK"
+   ]
+  },
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "ref": "legacy/index.html"
+  },
+  "topic": "papieren"
+ },
+ {
+  "key": "land-rs-groene-kaart",
+  "moment": "vooraf-14",
+  "text": "Groene kaart / IMV op papier: RS niet doorgestreept",
+  "profile": "ouders",
+  "when": {
+   "countries": [
+    "RS"
+   ]
+  },
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "ref": "legacy/index.html"
+  },
+  "topic": "papieren"
+ },
+ {
+  "key": "land-mk-groene-kaart",
+  "moment": "vooraf-14",
+  "text": "Groene kaart / IMV op papier: MK niet doorgestreept",
+  "profile": "ouders",
+  "when": {
+   "countries": [
+    "MK"
+   ]
+  },
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "ref": "legacy/index.html"
+  },
+  "topic": "papieren"
+ },
+ {
+  "key": "kosovo-geld",
+  "moment": "vooraf-14",
+  "text": "Kosovo: geld klaar voor de verplichte grensverzekering (NKC geldt daar niet)",
+  "profile": "ouders",
+  "when": {
+   "countries": [
+    "XK"
+   ]
+  },
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "ref": "legacy/index.html"
+  },
+  "topic": "verzekering"
+ },
+ {
+  "key": "gasflessen-vol",
+  "moment": "vooraf-7",
+  "text": "Twee volle gasflessen",
+  "profile": "ouders",
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "ref": "legacy/index.html"
+  },
+  "topic": "gas"
+ },
+ {
+  "key": "gas-propaan",
+  "moment": "vooraf-7",
+  "text": "Winter: propaan, geen butaan (butaan stopt rond 0 °C)",
+  "profile": "ouders",
+  "when": {
+   "season": [
+    "winter"
+   ]
+  },
+  "source": {
+   "kind": "extern",
+   "checked": true,
+   "ref": "https://www.promobil.de/weitere-ratgeber/wohnmobil-gasflaschen-ratgeber/"
+  },
+  "topic": "gas-buitenland"
+ },
+ {
+  "key": "route-gepland",
+  "moment": "vooraf-7",
+  "text": "Route en eerste overnachting gepland",
+  "profile": "ouders",
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "ref": "legacy/index.html"
+  },
+  "topic": "rijden"
+ },
+ {
+  "key": "vloeistoffen",
+  "moment": "vooraf-7",
+  "text": "Olie, koelvloeistof en ruitensproeier (winter: antivries tot −20 °C) gecontroleerd",
+  "profile": "chauffeur",
+  "source": {
+   "kind": "oude-app",
+   "checked": false,
+   "ref": "50-tipps-14-vorbereitung-winter.txt"
+  },
+  "topic": "voorjaarscheck"
+ },
+ {
+  "key": "rubbers-verzorgen",
+  "moment": "vooraf-7",
+  "text": "Rubbers van deuren en kleppen insmeren tegen vastvriezen",
+  "profile": "ouders",
+  "when": {
+   "season": [
+    "winter"
+   ]
+  },
+  "source": {
+   "kind": "oude-app",
+   "checked": false,
+   "ref": "50-tipps-14-vorbereitung-winter.txt"
+  },
+  "topic": "onderhoud"
+ },
+ {
+  "key": "skipassen",
+  "moment": "vooraf-7",
+  "text": "Skipassen geregeld",
+  "profile": "ouders",
+  "when": {
+   "ski": true,
+   "season": [
+    "winter"
+   ]
+  },
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "ref": "legacy/index.html"
+  },
+  "topic": "ski"
+ },
+ {
+  "key": "documenten-kopie",
+  "moment": "vooraf-7",
+  "text": "Documenten kopiëren of scannen; nummer om bankpassen te blokkeren bij de hand",
+  "profile": "ouders",
+  "source": {
+   "kind": "oude-app",
+   "checked": false,
+   "ref": "50-tipps-30-sicherheit-im-urlaub.txt"
+  },
+  "topic": "diefstal"
+ },
+ {
+  "key": "thuis-geregeld",
+  "moment": "vooraf-7",
+  "text": "Thuis geregeld: post, planten, huisdieren, sleutel bij de buren",
+  "profile": "ouders",
+  "source": {
+   "kind": "oude-app",
+   "checked": false,
+   "ref": "50-tipps-13-packliste.txt"
+  }
+ },
+ {
+  "key": "kinderzitjes",
+  "moment": "vooraf-7",
+  "text": "Kinderzitjes en zitplaatsen met gordel voor de kinderen geregeld",
+  "profile": "ouders",
+  "when": {
+   "children": true
+  },
+  "source": {
+   "kind": "extern",
+   "checked": true,
+   "ref": "https://www.freeontour.com/de/magazin/auf-einen-blick-mit-wohnwagen-und-wohnmobil-in-osterreich"
+  },
+  "topic": "kinderen"
+ },
+ {
+  "key": "fietsen-gewicht",
+  "moment": "vooraf-7",
+  "text": "Fietsen mee? Drager en fietsen samen max. 60 kg; geen e-bikes",
+  "profile": "ouders",
+  "when": {
+   "season": [
+    "zomer",
+    "tussen"
+   ]
+  },
+  "source": {
+   "kind": "oude-app",
+   "checked": false,
+   "ref": "carado-i-23d-bicycle-carrier-load.txt"
+  },
+  "topic": "fietsendrager"
+ },
+ {
+  "key": "koelkast-winterafdekking-klaar",
+  "moment": "vooraf-7",
+  "text": "Winterafdekking voor de koelkastroosters klaarleggen",
+  "profile": "keuken",
+  "when": {
+   "season": [
+    "winter"
+   ],
+   "vehicle": {
+    "fridge": [
+     "absorber"
+    ]
+   }
+  },
+  "source": {
+   "kind": "correctie",
+   "checked": true,
+   "ref": "https://www.thetford.com/app/uploads/2024/09/UM_N4000_EN_691829_0424-V07.pdf"
+  },
+  "topic": "koelkast-winter"
+ },
+ {
+  "key": "accu-laden",
+  "moment": "vooraf-2",
+  "text": "Camper aan de stroom: woonaccu helemaal volladen",
+  "profile": "ouders",
+  "source": {
+   "kind": "extern",
+   "checked": true,
+   "ref": "https://www.promobil.de/tipps/muss-die-wohnmobil-batterie-im-winter-wirklich-raus-batterie-ratgeber-fuer-die-winterpause/"
+  },
+  "topic": "accu"
+ },
+ {
+  "key": "bandenspanning-vooraf",
+  "moment": "vooraf-2",
+  "text": "Bandenspanning op de waarde voor een volle camper",
+  "profile": "chauffeur",
+  "source": {
+   "kind": "extern",
+   "checked": true,
+   "ref": "https://www.continental-tires.com/at/de/tire-knowledge/richtige-wohnmobilreifen/"
+  },
+  "topic": "gewicht"
+ },
+ {
+  "key": "weer-wegen",
+  "moment": "vooraf-2",
+  "text": "Weer, wegsluitingen en rijverboden checken",
+  "profile": "chauffeur",
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "ref": "legacy/index.html"
+  },
+  "topic": "rijden"
+ },
+ {
+  "key": "lawinebericht",
+  "moment": "vooraf-2",
+  "text": "Lawinebericht en verkeersinfo voor de bergwegen checken",
+  "profile": "chauffeur",
+  "when": {
+   "season": [
+    "winter"
+   ],
+   "countries": [
+    "AT",
+    "CH",
+    "IT"
+   ]
+  },
+  "source": {
+   "kind": "extern",
+   "checked": true,
+   "ref": "https://lawinen.report"
+  },
+  "topic": "winteruitrusting"
+ },
+ {
+  "key": "boekingsbevestiging",
+  "moment": "vooraf-2",
+  "text": "Boekingsbevestiging afdrukken en in de cabine leggen (rijverboden Tirol)",
+  "profile": "ouders",
+  "when": {
+   "season": [
+    "winter"
+   ],
+   "countries": [
+    "AT"
+   ]
+  },
+  "source": {
+   "kind": "extern",
+   "checked": true,
+   "ref": "https://www.tirol.gv.at/verkehr/verkehrs-und-seilbahnrecht/fahrverbote-an-reisetagen/"
+  },
+  "topic": "camping-vragen"
+ },
+ {
+  "key": "adblue-diesel",
+  "moment": "vooraf-2",
+  "text": "Diesel tanken en AdBlue bijvullen tot onder de max (niet overvullen)",
+  "profile": "chauffeur",
+  "when": {
+   "season": [
+    "winter"
+   ]
+  },
+  "source": {
+   "kind": "extern",
+   "checked": true,
+   "ref": "https://aftersales.fiat.com/eLumData/EN/77/290_DUCATOMY19/77_290_DUCATOMY19_603.85.089_EN_01_12.19_L_LG/77_290_DUCATOMY19_603.85.089_EN_01_12.19_L_LG.pdf"
+  },
+  "topic": "diesel-adblue"
+ },
+ {
+  "key": "boodschappenlijst",
+  "moment": "vooraf-2",
+  "text": "Boodschappenlijst maken",
+  "profile": "keuken",
+  "source": {
+   "kind": "eigen",
+   "checked": false
+  }
+ },
+ {
+  "key": "offline-downloaden",
+  "moment": "vooraf-2",
+  "text": "Offline kaarten, muziek en films downloaden",
+  "profile": "iedereen",
+  "source": {
+   "kind": "eigen",
+   "checked": false
+  }
+ },
+ {
+  "key": "kinderen-tas-plan",
+  "moment": "vooraf-2",
+  "text": "Bedenken wat je mee wilt voor onderweg (spel, boek, oplader)",
+  "profile": "kinderen",
+  "when": {
+   "children": true
+  },
+  "source": {
+   "kind": "eigen",
+   "checked": false
+  },
+  "topic": "kinderen"
+ },
+ {
+  "key": "eigen-tas",
+  "moment": "inpakken",
+  "text": "Eigen tas inpakken",
+  "profile": "iedereen",
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "ref": "legacy/index.html"
+  }
+ },
+ {
+  "key": "pak-papieren",
+  "moment": "inpakken",
+  "text": "Kentekenbewijs, rijbewijs, paspoorten of ID",
+  "profile": "ouders",
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "ref": "legacy/index.html"
+  },
+  "topic": "papieren"
+ },
+ {
+  "key": "pak-veiligheid",
+  "moment": "inpakken",
+  "text": "Hesjes voor iedereen, gevarendriehoek, verbanddoos",
+  "profile": "chauffeur",
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "ref": "legacy/index.html"
+  },
+  "topic": "papieren"
+ },
+ {
+  "key": "pak-cee",
+  "moment": "inpakken",
+  "text": "CEE-kabel en verloopstekker",
+  "profile": "ouders",
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "ref": "legacy/index.html"
+  },
+  "topic": "stroom"
+ },
+ {
+  "key": "pak-waterslang",
+  "moment": "inpakken",
+  "text": "Waterslang en kraanadapters",
+  "profile": "ouders",
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "ref": "legacy/index.html"
+  },
+  "topic": "water"
+ },
+ {
+  "key": "pak-oprijblokken",
+  "moment": "inpakken",
+  "text": "Oprijblokken",
+  "profile": "chauffeur",
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "ref": "legacy/index.html"
+  },
+  "topic": "aankomst"
+ },
+ {
+  "key": "pak-toilet",
+  "moment": "inpakken",
+  "text": "Toiletmiddel en snel oplossend papier",
+  "profile": "ouders",
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "ref": "legacy/index.html"
+  },
+  "topic": "cassette"
+ },
+ {
+  "key": "pak-handschoenen",
+  "moment": "inpakken",
+  "text": "Wegwerphandschoenen",
+  "profile": "ouders",
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "ref": "legacy/index.html"
+  },
+  "topic": "cassette"
+ },
+ {
+  "key": "pak-zaklamp",
+  "moment": "inpakken",
+  "text": "Zaklamp en powerbank",
+  "profile": "iedereen",
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "ref": "legacy/index.html"
+  },
+  "topic": "storing"
+ },
+ {
+  "key": "pak-brandblusser",
+  "moment": "inpakken",
+  "text": "Brandblusser en CO-melder",
+  "profile": "ouders",
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "ref": "legacy/index.html"
+  },
+  "topic": "ventilatie"
+ },
+ {
+  "key": "pak-gasadapters",
+  "moment": "inpakken",
+  "text": "Europese gasadapterset",
+  "profile": "ouders",
+  "source": {
+   "kind": "oude-app",
+   "checked": false,
+   "ref": "52-cwc-11-gas-in-europa-03-wichtige-adapter-unbedingt-dab.txt"
+  },
+  "topic": "gas-buitenland"
+ },
+ {
+  "key": "pak-deurmat",
+  "moment": "inpakken",
+  "text": "Deurmat",
+  "profile": "kinderen",
+  "source": {
+   "kind": "eigen",
+   "checked": false
+  },
+  "topic": "aankomst"
+ },
+ {
+  "key": "pak-boodschappen",
+  "moment": "inpakken",
+  "text": "Boodschappen en drinken inladen",
+  "profile": "keuken",
+  "source": {
+   "kind": "eigen",
+   "checked": false
+  }
+ },
+ {
+  "key": "koelkast-voorkoelen",
+  "moment": "inpakken",
+  "text": "Koelkast aanzetten (8–12 uur voorkoelen), daarna pas vullen",
+  "profile": "keuken",
+  "source": {
+   "kind": "correctie",
+   "checked": true,
+   "ref": "https://www.thetford.com/app/uploads/2024/09/UM_N4000_EN_691829_0424-V07.pdf",
+   "note": "Thetford: 8 uur; 12 uur geeft marge"
+  },
+  "topic": "koelkast"
+ },
+ {
+  "key": "pak-kinderen-onderweg",
+  "moment": "inpakken",
+  "text": "Spelletjes, boek en opgeladen tablet of telefoon voor onderweg",
+  "profile": "kinderen",
+  "when": {
+   "children": true
+  },
+  "source": {
+   "kind": "eigen",
+   "checked": false
+  },
+  "topic": "kinderen"
+ },
+ {
+  "key": "pak-thermomatten",
+  "moment": "inpakken",
+  "text": "Thermomatten voor de ramen",
+  "profile": "ouders",
+  "when": {
+   "season": [
+    "zomer"
+   ]
+  },
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "ref": "legacy/index.html"
+  },
+  "topic": "hitte"
+ },
+ {
+  "key": "pak-horren",
+  "moment": "inpakken",
+  "text": "Horren gecontroleerd, anti-muggenmiddel",
+  "profile": "iedereen",
+  "when": {
+   "season": [
+    "zomer"
+   ]
+  },
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "ref": "legacy/index.html"
+  },
+  "topic": "hitte"
+ },
+ {
+  "key": "pak-zonnebrand",
+  "moment": "inpakken",
+  "text": "Zonnebrand, petten, drinkwater",
+  "profile": "iedereen",
+  "when": {
+   "season": [
+    "zomer"
+   ]
+  },
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "ref": "legacy/index.html"
+  },
+  "topic": "hitte"
+ },
+ {
+  "key": "pak-stoelen",
+  "moment": "inpakken",
+  "text": "Campingstoelen, tafel, grondzeil",
+  "profile": "ouders",
+  "when": {
+   "season": [
+    "zomer"
+   ]
+  },
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "ref": "legacy/index.html"
+  },
+  "topic": "zomercheck"
+ },
+ {
+  "key": "pak-haringen",
+  "moment": "inpakken",
+  "text": "Haringen en spanbanden voor de luifel",
+  "profile": "ouders",
+  "when": {
+   "season": [
+    "zomer"
+   ]
+  },
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "ref": "legacy/index.html"
+  },
+  "topic": "luifel"
+ },
+ {
+  "key": "pak-ventilator",
+  "moment": "inpakken",
+  "text": "12 V- of USB-ventilator",
+  "profile": "iedereen",
+  "when": {
+   "season": [
+    "zomer"
+   ]
+  },
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "ref": "legacy/index.html"
+  },
+  "topic": "hitte"
+ },
+ {
+  "key": "pak-winterbanden",
+  "moment": "inpakken",
+  "text": "Winterbanden (3PMSF) gecontroleerd",
+  "profile": "chauffeur",
+  "when": {
+   "season": [
+    "winter"
+   ]
+  },
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "ref": "legacy/index.html"
+  },
+  "topic": "winteruitrusting"
+ },
+ {
+  "key": "pak-kettingen",
+  "moment": "inpakken",
+  "text": "Sneeuwkettingen, thuis geoefend",
+  "profile": "chauffeur",
+  "when": {
+   "season": [
+    "winter"
+   ]
+  },
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "ref": "legacy/index.html"
+  },
+  "topic": "kettingen"
+ },
+ {
+  "key": "pak-propaan",
+  "moment": "inpakken",
+  "text": "Propaangas (geen butaan) + reservefles",
+  "profile": "ouders",
+  "when": {
+   "season": [
+    "winter"
+   ]
+  },
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "ref": "legacy/index.html"
+  },
+  "topic": "gas"
+ },
+ {
+  "key": "pak-antivries",
+  "moment": "inpakken",
+  "text": "Antivries in de ruitensproeier",
+  "profile": "chauffeur",
+  "when": {
+   "season": [
+    "winter"
+   ]
+  },
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "ref": "legacy/index.html"
+  },
+  "topic": "winteruitrusting"
+ },
+ {
+  "key": "pak-sneeuwschep",
+  "moment": "inpakken",
+  "text": "Sneeuwschep, bezem, ijskrabber",
+  "profile": "chauffeur",
+  "when": {
+   "season": [
+    "winter"
+   ]
+  },
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "ref": "legacy/index.html"
+  },
+  "topic": "winteruitrusting"
+ },
+ {
+  "key": "pak-startkabels",
+  "moment": "inpakken",
+  "text": "Startkabels en werkhandschoenen",
+  "profile": "chauffeur",
+  "when": {
+   "season": [
+    "winter"
+   ]
+  },
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "ref": "legacy/index.html"
+  },
+  "topic": "winteruitrusting"
+ },
+ {
+  "key": "pak-droogrek",
+  "moment": "inpakken",
+  "text": "Droogrek voor natte kleding",
+  "profile": "iedereen",
+  "when": {
+   "season": [
+    "winter"
+   ]
+  },
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "ref": "legacy/index.html"
+  },
+  "topic": "ventilatie"
+ },
+ {
+  "key": "pak-slotontdooier",
+  "moment": "inpakken",
+  "text": "Slotontdooier",
+  "profile": "ouders",
+  "when": {
+   "season": [
+    "winter"
+   ]
+  },
+  "source": {
+   "kind": "eigen",
+   "checked": false
+  },
+  "topic": "vorst"
+ },
+ {
+  "key": "pak-ruitisolatie",
+  "moment": "inpakken",
+  "text": "Isolatiemat voor de voorruit (buiten)",
+  "profile": "ouders",
+  "when": {
+   "season": [
+    "winter"
+   ]
+  },
+  "source": {
+   "kind": "extern",
+   "checked": true,
+   "ref": "https://carado.com/carado/0-website-relaunch/seiten/service/downloads/bedienungsanleitungen/en/carado_motorcaravan_bedienungsanleitung_en.pdf"
+  },
+  "topic": "winteruitrusting"
+ },
+ {
+  "key": "pak-lange-bezem",
+  "moment": "inpakken",
+  "text": "Lange bezem of telescopische sneeuwborstel voor het dak",
+  "profile": "chauffeur",
+  "when": {
+   "season": [
+    "winter"
+   ]
+  },
+  "source": {
+   "kind": "extern",
+   "checked": true,
+   "ref": "https://carado.com/carado/0-website-relaunch/seiten/service/downloads/bedienungsanleitungen/en/carado_motorcaravan_bedienungsanleitung_en.pdf"
+  },
+  "topic": "winteruitrusting"
+ },
+ {
+  "key": "pak-hoofdlamp",
+  "moment": "inpakken",
+  "text": "Hoofdlamp en knielmat voor de kettingen",
+  "profile": "chauffeur",
+  "when": {
+   "season": [
+    "winter"
+   ]
+  },
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "ref": "external-research.md"
+  },
+  "topic": "kettingen"
+ },
+ {
+  "key": "pak-wielkeggen",
+  "moment": "inpakken",
+  "text": "Wielkeggen (of blokken die als keg dienen)",
+  "profile": "chauffeur",
+  "when": {
+   "season": [
+    "winter"
+   ]
+  },
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "ref": "external-research.md"
+  },
+  "topic": "rijden"
+ },
+ {
+  "key": "pak-jerrycan",
+  "moment": "inpakken",
+  "text": "Jerrycan of korte drinkwaterslang voor het centrale tappunt",
+  "profile": "keuken",
+  "when": {
+   "season": [
+    "winter"
+   ]
+  },
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "ref": "campsite-research.md"
+  },
+  "topic": "water"
+ },
+ {
+  "key": "pak-koelkast-winterafdekking",
+  "moment": "inpakken",
+  "text": "Winterafdekking voor de koelkastroosters",
+  "profile": "keuken",
+  "when": {
+   "season": [
+    "winter"
+   ],
+   "vehicle": {
+    "fridge": [
+     "absorber"
+    ]
+   }
+  },
+  "source": {
+   "kind": "correctie",
+   "checked": true,
+   "ref": "https://www.thetford.com/app/uploads/2024/09/UM_N4000_EN_691829_0424-V07.pdf"
+  },
+  "topic": "koelkast-winter"
+ },
+ {
+  "key": "pak-regenkleding",
+  "moment": "inpakken",
+  "text": "Regenkleding en laarzen",
+  "profile": "iedereen",
+  "when": {
+   "season": [
+    "tussen"
+   ]
+  },
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "ref": "legacy/index.html"
+  }
+ },
+ {
+  "key": "pak-dekens",
+  "moment": "inpakken",
+  "text": "Extra dekens",
+  "profile": "iedereen",
+  "when": {
+   "season": [
+    "tussen"
+   ]
+  },
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "ref": "legacy/index.html"
+  },
+  "topic": "verwarming"
+ },
+ {
+  "key": "pak-thermomatten-koud",
+  "moment": "inpakken",
+  "text": "Thermomatten (koude nachten)",
+  "profile": "ouders",
+  "when": {
+   "season": [
+    "tussen"
+   ]
+  },
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "ref": "legacy/index.html"
+  },
+  "topic": "ventilatie"
+ },
+ {
+  "key": "pak-kettingen-passen",
+  "moment": "inpakken",
+  "text": "Sneeuwkettingen als je over hoge passen rijdt",
+  "profile": "chauffeur",
+  "when": {
+   "season": [
+    "tussen"
+   ]
+  },
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "ref": "legacy/index.html"
+  },
+  "topic": "kettingen"
+ },
+ {
+  "key": "pak-ski-garage",
+  "moment": "inpakken",
+  "text": "Ski's / boards vastgezet in de garage",
+  "profile": "chauffeur",
+  "when": {
+   "ski": true,
+   "season": [
+    "winter"
+   ]
+  },
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "ref": "legacy/index.html"
+  },
+  "topic": "ski"
+ },
+ {
+  "key": "pak-skischoenen",
+  "moment": "inpakken",
+  "text": "Skischoenen, helmen, brillen",
+  "profile": "iedereen",
+  "when": {
+   "ski": true,
+   "season": [
+    "winter"
+   ]
+  },
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "ref": "legacy/index.html"
+  },
+  "topic": "ski"
+ },
+ {
+  "key": "pak-weinig-water",
+  "moment": "inpakken",
+  "text": "Weinig water aan boord (± 20 L): let op gewicht",
+  "profile": "ouders",
+  "when": {
+   "ski": true,
+   "season": [
+    "winter"
+   ]
+  },
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "ref": "legacy/index.html"
+  },
+  "topic": "ski"
+ },
+ {
+  "key": "pak-skistandaard",
+  "moment": "inpakken",
+  "text": "Skistandaard of skirek",
+  "profile": "iedereen",
+  "when": {
+   "ski": true,
+   "season": [
+    "winter"
+   ]
+  },
+  "source": {
+   "kind": "eigen",
+   "checked": false
+  },
+  "topic": "ski"
+ },
+ {
+  "key": "rondje",
+  "moment": "vertrek",
+  "text": "Rondje om de camper: luiken, opstap, kabels, dakluik, SAT-antenne",
+  "profile": "chauffeur",
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "ref": "legacy/index.html"
+  },
+  "topic": "vertrek",
+  "urgent": true
+ },
+ {
+  "key": "dakluiken-dicht",
+  "moment": "vertrek",
+  "text": "Dakluiken en ramen dicht en vergrendeld",
+  "profile": "iedereen",
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "ref": "legacy/index.html"
+  },
+  "topic": "vertrek"
+ },
+ {
+  "key": "kastjes-slot",
+  "moment": "vertrek",
+  "text": "Kastjes, laden en koelkastdeur op slot",
+  "profile": "keuken",
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "ref": "legacy/index.html"
+  },
+  "topic": "vertrek"
+ },
+ {
+  "key": "losse-spullen",
+  "moment": "vertrek",
+  "text": "Losse spullen opgeborgen: tafel leeg, douchekop vast",
+  "profile": "kinderen",
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "ref": "legacy/index.html"
+  },
+  "topic": "vertrek"
+ },
+ {
+  "key": "hefbed-vergrendeld",
+  "moment": "vertrek",
+  "text": "Hefbed omhoog en vergrendeld",
+  "profile": "iedereen",
+  "when": {
+   "vehicle": {
+    "dropDownBed": [
+     true
+    ]
+   }
+  },
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "ref": "legacy/index.html"
+  },
+  "topic": "hefbed"
+ },
+ {
+  "key": "opstap-in",
+  "moment": "vertrek",
+  "text": "Opstap ingeschoven",
+  "profile": "kinderen",
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "ref": "legacy/index.html"
+  },
+  "topic": "vertrek",
+  "urgent": true
+ },
+ {
+  "key": "stroomkabel-thuis",
+  "moment": "vertrek",
+  "text": "Stroomkabel thuis los en opgeborgen",
+  "profile": "ouders",
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "ref": "legacy/index.html"
+  },
+  "topic": "stroom",
+  "urgent": true
+ },
+ {
+  "key": "toiletschuif",
+  "moment": "vertrek",
+  "text": "Toiletschuif dicht",
+  "profile": "kinderen",
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "ref": "legacy/index.html"
+  },
+  "topic": "cassette"
+ },
+ {
+  "key": "water-20l",
+  "moment": "vertrek",
+  "text": "Vuilwater leeg, max. ± 20 L vers water aan boord",
+  "profile": "ouders",
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "ref": "legacy/index.html"
+  },
+  "topic": "gewicht"
+ },
+ {
+  "key": "banden-spiegels",
+  "moment": "vertrek",
+  "text": "Bandenspanning en spiegels gecontroleerd",
+  "profile": "chauffeur",
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "ref": "legacy/index.html"
+  },
+  "topic": "vertrek"
+ },
+ {
+  "key": "achteruit-begeleiden",
+  "moment": "vertrek",
+  "text": "Iemand buiten om je achteruit te begeleiden",
+  "profile": "iedereen",
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "ref": "legacy/index.html"
+  },
+  "topic": "rijden"
+ },
+ {
+  "key": "gas-duocontrol-rijden",
+  "moment": "vertrek",
+  "text": "Beide gasflessen open, hendel op de bedrijfsfles; verwarming mag op gas aan blijven",
+  "profile": "ouders",
+  "when": {
+   "vehicle": {
+    "duoControl": [
+     true
+    ]
+   }
+  },
+  "source": {
+   "kind": "extern",
+   "checked": true,
+   "ref": "https://cdn.shopify.com/s/files/1/0590/9879/2085/files/truma-heating-combi-e-operating-en.pdf"
+  },
+  "topic": "duocontrol"
+ },
+ {
+  "key": "gas-dicht-rijden",
+  "moment": "vertrek",
+  "text": "Gasflessen dicht tijdens het rijden (geen crashsensor)",
+  "profile": "ouders",
+  "when": {
+   "vehicle": {
+    "duoControl": [
+     false
+    ]
+   }
+  },
+  "source": {
+   "kind": "extern",
+   "checked": true,
+   "ref": "https://cdn.shopify.com/s/files/1/0590/9879/2085/files/truma-heating-combi-e-operating-en.pdf"
+  },
+  "topic": "gas"
+ },
+ {
+  "key": "eisex-aan",
+  "moment": "vertrek",
+  "text": "EisEx aan (onder ± 5 °C)",
+  "profile": "ouders",
+  "when": {
+   "season": [
+    "winter"
+   ],
+   "vehicle": {
+    "eisEx": [
+     true
+    ]
+   }
+  },
+  "source": {
+   "kind": "extern",
+   "checked": true,
+   "ref": "https://carado.com/carado/0-website-relaunch/seiten/service/downloads/bedienungsanleitungen/en/carado_motorcaravan_bedienungsanleitung_en.pdf"
+  },
+  "topic": "duocontrol"
+ },
+ {
+  "key": "sneeuw-dak-thuis",
+  "moment": "vertrek",
+  "text": "Sneeuw en ijs van dak en ruiten",
+  "profile": "chauffeur",
+  "when": {
+   "season": [
+    "winter"
+   ]
+  },
+  "source": {
+   "kind": "extern",
+   "checked": true,
+   "ref": "https://carado.com/carado/0-website-relaunch/seiten/service/downloads/bedienungsanleitungen/en/carado_motorcaravan_bedienungsanleitung_en.pdf"
+  },
+  "topic": "winteruitrusting"
+ },
+ {
+  "key": "koelkast-12v",
+  "moment": "vertrek",
+  "text": "Koelkast op auto of 12 V voor onderweg",
+  "profile": "keuken",
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "ref": "legacy/index.html"
+  },
+  "topic": "koelkast"
+ },
+ {
+  "key": "huis-afsluiten",
+  "moment": "vertrek",
+  "text": "Huis: verwarming lager, kranen dicht, stekkers eruit, ramen dicht",
+  "profile": "ouders",
+  "source": {
+   "kind": "oude-app",
+   "checked": false,
+   "ref": "50-tipps-13-packliste.txt"
+  }
+ },
+ {
+  "key": "lampjes-uit",
+  "moment": "vertrek",
+  "text": "Lampjes binnen uit",
+  "profile": "kinderen",
+  "source": {
+   "kind": "eigen",
+   "checked": false
+  },
+  "topic": "lt100"
+ },
+ {
+  "key": "tus-parkeren",
+  "moment": "aankomst-tussenstop",
+  "text": "Eerst de handrem, dan P, motor uit",
+  "profile": "chauffeur",
+  "source": {
+   "kind": "correctie",
+   "checked": true,
+   "ref": "https://aftersales.fiat.com/eLumData/EN/77/290_DUCATOMY19/77_290_DUCATOMY19_603.85.089_EN_01_12.19_L_LG/77_290_DUCATOMY19_603.85.089_EN_01_12.19_L_LG.pdf"
+  },
+  "topic": "rijden"
+ },
+ {
+  "key": "tus-blokken",
+  "moment": "aankomst-tussenstop",
+  "text": "Oprijblokken onder de lage kant (alleen als het nodig is)",
+  "profile": "chauffeur",
+  "pair": "tus-blokken-terug",
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "ref": "legacy/index.html"
+  },
+  "topic": "aankomst"
+ },
+ {
+  "key": "tus-blokken-terug",
+  "moment": "vertrek-tussenstop",
+  "text": "Oprijblokken ingeladen",
+  "profile": "chauffeur",
+  "pair": "tus-blokken",
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "ref": "legacy/index.html"
+  },
+  "topic": "aankomst",
+  "urgent": true
+ },
+ {
+  "key": "tus-stroom",
+  "moment": "aankomst-tussenstop",
+  "text": "Stroomkabel aansluiten (helemaal afrollen)",
+  "profile": "ouders",
+  "pair": "tus-stroom-terug",
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "ref": "legacy/index.html"
+  },
+  "topic": "stroom"
+ },
+ {
+  "key": "tus-stroom-terug",
+  "moment": "vertrek-tussenstop",
+  "text": "Stroomkabel los: eerst de paal, dan de camper",
+  "profile": "ouders",
+  "pair": "tus-stroom",
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "ref": "legacy/index.html"
+  },
+  "topic": "stroom",
+  "urgent": true
+ },
+ {
+  "key": "tus-ruitisolatie",
+  "moment": "aankomst-tussenstop",
+  "text": "Isolatiemat voor de voorruit",
+  "profile": "ouders",
+  "pair": "tus-ruitisolatie-terug",
+  "when": {
+   "season": [
+    "winter"
+   ]
+  },
+  "source": {
+   "kind": "extern",
+   "checked": true,
+   "ref": "https://carado.com/carado/0-website-relaunch/seiten/service/downloads/bedienungsanleitungen/en/carado_motorcaravan_bedienungsanleitung_en.pdf"
+  },
+  "topic": "winteruitrusting"
+ },
+ {
+  "key": "tus-ruitisolatie-terug",
+  "moment": "vertrek-tussenstop",
+  "text": "Isolatiemat van de voorruit ingeladen",
+  "profile": "ouders",
+  "pair": "tus-ruitisolatie",
+  "when": {
+   "season": [
+    "winter"
+   ]
+  },
+  "source": {
+   "kind": "extern",
+   "checked": true,
+   "ref": "https://carado.com/carado/0-website-relaunch/seiten/service/downloads/bedienungsanleitungen/en/carado_motorcaravan_bedienungsanleitung_en.pdf"
+  },
+  "topic": "winteruitrusting",
+  "urgent": true
+ },
+ {
+  "key": "tus-koelkast",
+  "moment": "aankomst-tussenstop",
+  "text": "Koelkast op 230 V of gas (gas lukt pas 15 minuten na het parkeren)",
+  "profile": "keuken",
+  "source": {
+   "kind": "correctie",
+   "checked": true,
+   "ref": "https://www.thetford.com/app/uploads/2024/09/UM_N4000_EN_691829_0424-V07.pdf"
+  },
+  "topic": "koelkast"
+ },
+ {
+  "key": "tus-verwarming",
+  "moment": "aankomst-tussenstop",
+  "text": "Verwarming aan, minstens 15 °C bij vorst",
+  "profile": "ouders",
+  "when": {
+   "season": [
+    "winter"
+   ]
+  },
+  "source": {
+   "kind": "extern",
+   "checked": true,
+   "ref": "https://carado.com/carado/0-website-relaunch/seiten/service/downloads/bedienungsanleitungen/en/carado_motorcaravan_bedienungsanleitung_en.pdf"
+  },
+  "topic": "verwarming"
+ },
+ {
+  "key": "tus-slot",
+  "moment": "aankomst-tussenstop",
+  "text": "'s Nachts deuren op slot, niets zichtbaar in de cabine",
+  "profile": "iedereen",
+  "source": {
+   "kind": "oude-app",
+   "checked": false,
+   "ref": "50-tipps-30-sicherheit-im-urlaub.txt"
+  },
+  "topic": "diefstal"
+ },
+ {
+  "key": "tus-rondje",
+  "moment": "vertrek-tussenstop",
+  "text": "Rondje om de camper: luiken, opstap, dakluik",
+  "profile": "chauffeur",
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "ref": "legacy/index.html"
+  },
+  "topic": "vertrek",
+  "urgent": true
+ },
+ {
+  "key": "tus-vast",
+  "moment": "vertrek-tussenstop",
+  "text": "Kastjes, koelkastdeur en losse spullen vast",
+  "profile": "iedereen",
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "ref": "legacy/index.html"
+  },
+  "topic": "vertrek"
+ },
+ {
+  "key": "tus-sneeuw",
+  "moment": "vertrek-tussenstop",
+  "text": "Sneeuw en ijs van dak en ruiten",
+  "profile": "chauffeur",
+  "when": {
+   "season": [
+    "winter"
+   ]
+  },
+  "source": {
+   "kind": "extern",
+   "checked": true,
+   "ref": "https://carado.com/carado/0-website-relaunch/seiten/service/downloads/bedienungsanleitungen/en/carado_motorcaravan_bedienungsanleitung_en.pdf"
+  },
+  "topic": "winteruitrusting",
+  "urgent": true
+ },
+ {
+  "key": "tus-opstap",
+  "moment": "vertrek-tussenstop",
+  "text": "Opstap ingeschoven en deurmat binnen",
+  "profile": "kinderen",
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "ref": "legacy/index.html"
+  },
+  "topic": "vertrek",
+  "urgent": true
+ },
+ {
+  "key": "best-plek",
+  "moment": "aankomst-bestemming",
+  "text": "Plek kiezen: vlak, niet onder dode takken, niet tegen een sneeuwwal",
+  "profile": "chauffeur",
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "ref": "legacy/index.html"
+  },
+  "topic": "aankomst"
+ },
+ {
+  "key": "best-parkeren",
+  "moment": "aankomst-bestemming",
+  "text": "Eerst de (elektrische) handrem, dan P, motor uit",
+  "profile": "chauffeur",
+  "source": {
+   "kind": "correctie",
+   "checked": true,
+   "ref": "https://aftersales.fiat.com/eLumData/EN/77/290_DUCATOMY19/77_290_DUCATOMY19_603.85.089_EN_01_12.19_L_LG/77_290_DUCATOMY19_603.85.089_EN_01_12.19_L_LG.pdf"
+  },
+  "topic": "rijden"
+ },
+ {
+  "key": "best-blokken",
+  "moment": "aankomst-bestemming",
+  "text": "Oprijblokken onder de lage kant; waterpas op de vloer",
+  "profile": "chauffeur",
+  "pair": "best-blokken-terug",
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "ref": "legacy/index.html"
+  },
+  "topic": "aankomst"
+ },
+ {
+  "key": "best-blokken-terug",
+  "moment": "vertrek-bestemming",
+  "text": "Oprijblokken opgehaald en ingeladen",
+  "profile": "chauffeur",
+  "pair": "best-blokken",
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "ref": "legacy/index.html"
+  },
+  "topic": "aankomst",
+  "urgent": true
+ },
+ {
+  "key": "best-cee",
+  "moment": "aankomst-bestemming",
+  "text": "CEE-kabel helemaal afrollen en aansluiten: eerst de camper, dan de paal",
+  "detail": "In de winter de kabel zo leggen dat hij niet invriest of beschadigt bij het sneeuwruimen.",
+  "profile": "ouders",
+  "pair": "best-cee-terug",
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "ref": "legacy/index.html"
+  },
+  "topic": "stroom"
+ },
+ {
+  "key": "best-cee-terug",
+  "moment": "vertrek-bestemming",
+  "text": "CEE-kabel los (eerst de paal, dan de camper) en ingeladen",
+  "profile": "ouders",
+  "pair": "best-cee",
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "ref": "legacy/index.html"
+  },
+  "topic": "stroom",
+  "urgent": true
+ },
+ {
+  "key": "best-stroom-10a",
+  "moment": "aankomst-bestemming",
+  "text": "Minder dan 16 A op deze plek: Combi op 900 W (mix), geen kacheltje of waterkoker tegelijk",
+  "profile": "ouders",
+  "when": {
+   "vehicle": {
+    "heating": [
+     "combi-e"
+    ]
+   },
+   "site": {
+    "amps": {
+     "lt": 16
+    }
+   }
+  },
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "ref": "campsite-research.md"
+  },
+  "topic": "combi-e"
+ },
+ {
+  "key": "best-stroom-16a",
+  "moment": "aankomst-bestemming",
+  "text": "16 A: Combi 1800 W mag, maar niet samen met kacheltje én waterkoker",
+  "profile": "ouders",
+  "when": {
+   "vehicle": {
+    "heating": [
+     "combi-e"
+    ]
+   },
+   "site": {
+    "amps": {
+     "gt": 15
+    }
+   }
+  },
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "ref": "campsite-research.md"
+  },
+  "topic": "combi-e"
+ },
+ {
+  "key": "best-meterstand",
+  "moment": "aankomst-bestemming",
+  "text": "Stroom wordt gemeten: meterstand noteren (foto)",
+  "profile": "ouders",
+  "when": {
+   "site": {
+    "metered": {
+     "eq": true
+    }
+   }
+  },
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "ref": "campsite-research.md"
+  },
+  "topic": "combi-e"
+ },
+ {
+  "key": "best-gasslang",
+  "moment": "aankomst-bestemming",
+  "text": "Gasslang van de plek aansluiten (laat de camping dat doen; let op de aansluittijden)",
+  "profile": "ouders",
+  "pair": "best-gasslang-terug",
+  "when": {
+   "site": {
+    "pitchGas": {
+     "eq": true
+    }
+   }
+  },
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "ref": "campsite-research.md"
+  },
+  "topic": "duocontrol"
+ },
+ {
+  "key": "best-gasslang-terug",
+  "moment": "vertrek-bestemming",
+  "text": "Gasslang van de plek losgekoppeld en flessen weer open",
+  "profile": "ouders",
+  "pair": "best-gasslang",
+  "when": {
+   "site": {
+    "pitchGas": {
+     "eq": true
+    }
+   }
+  },
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "ref": "campsite-research.md"
+  },
+  "topic": "duocontrol",
+  "urgent": true
+ },
+ {
+  "key": "best-alu-niet-ruilen",
+  "moment": "aankomst-bestemming",
+  "text": "Deze camping ruilt geen aluminium gasflessen: gasniveau bewaken en tijdig een stalen fles of gas via de plek regelen",
+  "profile": "ouders",
+  "when": {
+   "vehicle": {
+    "gasBottles.material": [
+     "alu"
+    ]
+   },
+   "site": {
+    "bottleExchange.alu": {
+     "eq": false
+    }
+   }
+  },
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "ref": "campsite-research.md"
+  },
+  "topic": "alu-gasflessen"
+ },
+ {
+  "key": "best-gas-open",
+  "moment": "aankomst-bestemming",
+  "text": "Gas open; koelkast en verwarming aan",
+  "profile": "ouders",
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "ref": "legacy/index.html"
+  },
+  "topic": "gas"
+ },
+ {
+  "key": "best-koelkast",
+  "moment": "aankomst-bestemming",
+  "text": "Koelkast op 230 V (boven ± 1000 m ontsteekt gas soms slecht)",
+  "profile": "keuken",
+  "source": {
+   "kind": "extern",
+   "checked": true,
+   "ref": "https://www.thetford.com/app/uploads/2024/09/UM_N4000_EN_691829_0424-V07.pdf"
+  },
+  "topic": "koelkast"
+ },
+ {
+  "key": "best-koelkast-winter",
+  "moment": "aankomst-bestemming",
+  "text": "Koelkast: winterafdekking erop onder 6 °C en een lagere stand",
+  "profile": "keuken",
+  "when": {
+   "season": [
+    "winter"
+   ],
+   "vehicle": {
+    "fridge": [
+     "absorber"
+    ]
+   }
+  },
+  "source": {
+   "kind": "correctie",
+   "checked": true,
+   "ref": "https://www.thetford.com/app/uploads/2024/09/UM_N4000_EN_691829_0424-V07.pdf"
+  },
+  "topic": "koelkast-winter"
+ },
+ {
+  "key": "best-frostcontrol",
+  "moment": "aankomst-bestemming",
+  "text": "Eerst verwarming aan, dan FrostControl sluiten en de boiler vullen",
+  "profile": "ouders",
+  "when": {
+   "season": [
+    "winter"
+   ]
+  },
+  "source": {
+   "kind": "extern",
+   "checked": true,
+   "ref": "https://cdn.shopify.com/s/files/1/0590/9879/2085/files/truma-heating-combi-e-operating-en.pdf"
+  },
+  "topic": "water"
+ },
+ {
+  "key": "best-water",
+  "moment": "aankomst-bestemming",
+  "text": "Water bijvullen (in de winter vaak alleen bij het centrale tappunt)",
+  "profile": "keuken",
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "ref": "legacy/index.html"
+  },
+  "topic": "water"
+ },
+ {
+  "key": "slotontdooier",
+  "moment": "aankomst-bestemming",
+  "text": "Slotontdooier buiten onder de camper leggen",
+  "detail": "Bevriest het deurslot, dan kun je er van buiten bij. In de camper heb je er niets aan.",
+  "profile": "ouders",
+  "pair": "slotontdooier-terug",
+  "when": {
+   "season": [
+    "winter"
+   ]
+  },
+  "source": {
+   "kind": "eigen",
+   "checked": false
+  },
+  "topic": "vorst"
+ },
+ {
+  "key": "slotontdooier-terug",
+  "moment": "vertrek-bestemming",
+  "text": "Slotontdooier onder de camper vandaan halen",
+  "profile": "ouders",
+  "pair": "slotontdooier",
+  "when": {
+   "season": [
+    "winter"
+   ]
+  },
+  "source": {
+   "kind": "eigen",
+   "checked": false
+  },
+  "topic": "vorst",
+  "urgent": true
+ },
+ {
+  "key": "best-ruitisolatie",
+  "moment": "aankomst-bestemming",
+  "text": "Isolatiemat voor de voorruit",
+  "profile": "ouders",
+  "pair": "best-ruitisolatie-terug",
+  "when": {
+   "season": [
+    "winter"
+   ]
+  },
+  "source": {
+   "kind": "extern",
+   "checked": true,
+   "ref": "https://carado.com/carado/0-website-relaunch/seiten/service/downloads/bedienungsanleitungen/en/carado_motorcaravan_bedienungsanleitung_en.pdf"
+  },
+  "topic": "winteruitrusting"
+ },
+ {
+  "key": "best-ruitisolatie-terug",
+  "moment": "vertrek-bestemming",
+  "text": "Isolatiemat van de voorruit gehaald en ingeladen",
+  "profile": "ouders",
+  "pair": "best-ruitisolatie",
+  "when": {
+   "season": [
+    "winter"
+   ]
+  },
+  "source": {
+   "kind": "extern",
+   "checked": true,
+   "ref": "https://carado.com/carado/0-website-relaunch/seiten/service/downloads/bedienungsanleitungen/en/carado_motorcaravan_bedienungsanleitung_en.pdf"
+  },
+  "topic": "winteruitrusting",
+  "urgent": true
+ },
+ {
+  "key": "best-deurmat",
+  "moment": "aankomst-bestemming",
+  "text": "Deurmat buiten",
+  "profile": "kinderen",
+  "pair": "best-deurmat-terug",
+  "source": {
+   "kind": "eigen",
+   "checked": false
+  },
+  "topic": "aankomst"
+ },
+ {
+  "key": "best-deurmat-terug",
+  "moment": "vertrek-bestemming",
+  "text": "Deurmat binnen",
+  "profile": "kinderen",
+  "pair": "best-deurmat",
+  "source": {
+   "kind": "eigen",
+   "checked": false
+  },
+  "topic": "aankomst",
+  "urgent": true
+ },
+ {
+  "key": "best-sneeuwschep",
+  "moment": "aankomst-bestemming",
+  "text": "Sneeuwschep en bezem buiten klaarzetten",
+  "profile": "chauffeur",
+  "pair": "best-sneeuwschep-terug",
+  "when": {
+   "season": [
+    "winter"
+   ]
+  },
+  "source": {
+   "kind": "eigen",
+   "checked": false
+  },
+  "topic": "winteruitrusting"
+ },
+ {
+  "key": "best-sneeuwschep-terug",
+  "moment": "vertrek-bestemming",
+  "text": "Sneeuwschep en bezem ingeladen",
+  "profile": "chauffeur",
+  "pair": "best-sneeuwschep",
+  "when": {
+   "season": [
+    "winter"
+   ]
+  },
+  "source": {
+   "kind": "eigen",
+   "checked": false
+  },
+  "topic": "winteruitrusting",
+  "urgent": true
+ },
+ {
+  "key": "best-wielkeggen",
+  "moment": "aankomst-bestemming",
+  "text": "Vorst: keggen of blokken voor de wielen en de handrem los, zodat hij niet vastvriest (alleen vlak en in P)",
+  "profile": "chauffeur",
+  "pair": "best-wielkeggen-terug",
+  "when": {
+   "season": [
+    "winter"
+   ]
+  },
+  "source": {
+   "kind": "extern",
+   "checked": true,
+   "ref": "https://carado.com/carado/0-website-relaunch/seiten/service/downloads/bedienungsanleitungen/en/carado_motorcaravan_bedienungsanleitung_en.pdf",
+   "note": "Carado: handrem los bij vorst. Met elektrische handrem alleen vlak, in P en met keggen."
+  },
+  "topic": "rijden"
+ },
+ {
+  "key": "best-wielkeggen-terug",
+  "moment": "vertrek-bestemming",
+  "text": "Handrem erop en keggen weggehaald",
+  "profile": "chauffeur",
+  "pair": "best-wielkeggen",
+  "when": {
+   "season": [
+    "winter"
+   ]
+  },
+  "source": {
+   "kind": "extern",
+   "checked": true,
+   "ref": "https://carado.com/carado/0-website-relaunch/seiten/service/downloads/bedienungsanleitungen/en/carado_motorcaravan_bedienungsanleitung_en.pdf",
+   "note": "Carado: handrem los bij vorst. Met elektrische handrem alleen vlak, in P en met keggen."
+  },
+  "topic": "rijden",
+  "urgent": true
+ },
+ {
+  "key": "best-luifel",
+  "moment": "aankomst-bestemming",
+  "text": "Luifel uit (alleen als het windstil is)",
+  "profile": "ouders",
+  "pair": "best-luifel-terug",
+  "when": {
+   "season": [
+    "zomer",
+    "tussen"
+   ],
+   "vehicle": {
+    "awning": [
+     true
+    ]
+   }
+  },
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "ref": "legacy/index.html"
+  },
+  "topic": "luifel"
+ },
+ {
+  "key": "best-luifel-terug",
+  "moment": "vertrek-bestemming",
+  "text": "Luifel ingedraaid (later laten drogen)",
+  "profile": "ouders",
+  "pair": "best-luifel",
+  "when": {
+   "season": [
+    "zomer",
+    "tussen"
+   ],
+   "vehicle": {
+    "awning": [
+     true
+    ]
+   }
+  },
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "ref": "legacy/index.html"
+  },
+  "topic": "luifel",
+  "urgent": true
+ },
+ {
+  "key": "best-stoelen",
+  "moment": "aankomst-bestemming",
+  "text": "Campingstoelen, tafel en grondzeil buiten",
+  "profile": "iedereen",
+  "pair": "best-stoelen-terug",
+  "when": {
+   "season": [
+    "zomer",
+    "tussen"
+   ]
+  },
+  "source": {
+   "kind": "eigen",
+   "checked": false
+  },
+  "topic": "zomercheck"
+ },
+ {
+  "key": "best-stoelen-terug",
+  "moment": "vertrek-bestemming",
+  "text": "Stoelen, tafel en grondzeil ingeladen",
+  "profile": "iedereen",
+  "pair": "best-stoelen",
+  "when": {
+   "season": [
+    "zomer",
+    "tussen"
+   ]
+  },
+  "source": {
+   "kind": "eigen",
+   "checked": false
+  },
+  "topic": "zomercheck",
+  "urgent": true
+ },
+ {
+  "key": "best-skirek",
+  "moment": "aankomst-bestemming",
+  "text": "Skistandaard buiten neerzetten",
+  "profile": "iedereen",
+  "pair": "best-skirek-terug",
+  "when": {
+   "ski": true,
+   "season": [
+    "winter"
+   ]
+  },
+  "source": {
+   "kind": "eigen",
+   "checked": false
+  },
+  "topic": "ski"
+ },
+ {
+  "key": "best-skirek-terug",
+  "moment": "vertrek-bestemming",
+  "text": "Skistandaard ingeladen",
+  "profile": "iedereen",
+  "pair": "best-skirek",
+  "when": {
+   "ski": true,
+   "season": [
+    "winter"
+   ]
+  },
+  "source": {
+   "kind": "eigen",
+   "checked": false
+  },
+  "topic": "ski",
+  "urgent": true
+ },
+ {
+  "key": "best-sat",
+  "moment": "aankomst-bestemming",
+  "text": "SAT-antenne uitklappen (pas als de camper waterpas staat)",
+  "profile": "iedereen",
+  "pair": "best-sat-terug",
+  "when": {
+   "vehicle": {
+    "tvSat": [
+     true
+    ]
+   }
+  },
+  "source": {
+   "kind": "oude-app",
+   "checked": false,
+   "ref": "carado-25a-ts-sat-aerial.txt"
+  },
+  "topic": "tv-sat"
+ },
+ {
+  "key": "best-sat-terug",
+  "moment": "vertrek-bestemming",
+  "text": "SAT-antenne ingeklapt en TV vergrendeld",
+  "profile": "iedereen",
+  "pair": "best-sat",
+  "when": {
+   "vehicle": {
+    "tvSat": [
+     true
+    ]
+   }
+  },
+  "source": {
+   "kind": "oude-app",
+   "checked": false,
+   "ref": "carado-25a-ts-sat-aerial.txt"
+  },
+  "topic": "tv-sat",
+  "urgent": true
+ },
+ {
+  "key": "best-afvoerslang",
+  "moment": "aankomst-bestemming",
+  "text": "Afvoerslang van het grijze water op de afvoer aansluiten",
+  "profile": "ouders",
+  "pair": "best-afvoerslang-terug",
+  "when": {
+   "site": {
+    "drainAtPitch": {
+     "eq": true
+    }
+   }
+  },
+  "source": {
+   "kind": "eigen",
+   "checked": false
+  },
+  "topic": "vuilwater"
+ },
+ {
+  "key": "best-afvoerslang-terug",
+  "moment": "vertrek-bestemming",
+  "text": "Afvoerslang los, kraan dicht en slang ingeladen",
+  "profile": "ouders",
+  "pair": "best-afvoerslang",
+  "when": {
+   "site": {
+    "drainAtPitch": {
+     "eq": true
+    }
+   }
+  },
+  "source": {
+   "kind": "eigen",
+   "checked": false
+  },
+  "topic": "vuilwater",
+  "urgent": true
+ },
+ {
+  "key": "best-waterslang",
+  "moment": "aankomst-bestemming",
+  "text": "Waterslang aan de kraan op de plek",
+  "profile": "keuken",
+  "pair": "best-waterslang-terug",
+  "when": {
+   "season": [
+    "zomer",
+    "tussen"
+   ],
+   "site": {
+    "waterAtPitch": {
+     "eq": true
+    }
+   }
+  },
+  "source": {
+   "kind": "eigen",
+   "checked": false
+  },
+  "topic": "water"
+ },
+ {
+  "key": "best-waterslang-terug",
+  "moment": "vertrek-bestemming",
+  "text": "Waterslang los en ingeladen",
+  "profile": "keuken",
+  "pair": "best-waterslang",
+  "when": {
+   "season": [
+    "zomer",
+    "tussen"
+   ],
+   "site": {
+    "waterAtPitch": {
+     "eq": true
+    }
+   }
+  },
+  "source": {
+   "kind": "eigen",
+   "checked": false
+  },
+  "topic": "water",
+  "urgent": true
+ },
+ {
+  "key": "best-ventilatie",
+  "moment": "aankomst-bestemming",
+  "text": "Dakluik op een kier, ventilatieroosters vrij, schoorsteen sneeuwvrij",
+  "profile": "ouders",
+  "when": {
+   "season": [
+    "winter"
+   ]
+  },
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "ref": "legacy/index.html"
+  },
+  "topic": "ventilatie"
+ },
+ {
+  "key": "best-eisex",
+  "moment": "aankomst-bestemming",
+  "text": "EisEx aan laten en gaskast sneeuwvrij",
+  "profile": "ouders",
+  "when": {
+   "season": [
+    "winter"
+   ],
+   "vehicle": {
+    "eisEx": [
+     true
+    ]
+   }
+  },
+  "source": {
+   "kind": "extern",
+   "checked": true,
+   "ref": "https://carado.com/carado/0-website-relaunch/seiten/service/downloads/bedienungsanleitungen/en/carado_motorcaravan_bedienungsanleitung_en.pdf"
+  },
+  "topic": "duocontrol"
+ },
+ {
+  "key": "best-inchecken",
+  "moment": "aankomst-bestemming",
+  "text": "Inchecken: gastenkaart, skibus-info, toeristenbelasting",
+  "profile": "ouders",
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "ref": "campsite-research.md"
+  },
+  "topic": "camping-vragen"
+ },
+ {
+  "key": "dag-sneeuw-dak",
+  "moment": "dagelijks",
+  "text": "Sneeuw op het dak? Natte sneeuw is zwaar: op tijd ruimen",
+  "profile": "chauffeur",
+  "when": {
+   "season": [
+    "winter"
+   ]
+  },
+  "source": {
+   "kind": "extern",
+   "checked": true,
+   "ref": "https://carado.com/carado/0-website-relaunch/seiten/service/downloads/bedienungsanleitungen/en/carado_motorcaravan_bedienungsanleitung_en.pdf"
+  },
+  "topic": "winteruitrusting"
+ },
+ {
+  "key": "dag-schoorsteen",
+  "moment": "dagelijks",
+  "text": "Schoorsteen van de verwarming en ventilatieroosters sneeuw- en ijsvrij",
+  "profile": "ouders",
+  "when": {
+   "season": [
+    "winter"
+   ]
+  },
+  "source": {
+   "kind": "extern",
+   "checked": true,
+   "ref": "https://cdn.shopify.com/s/files/1/0590/9879/2085/files/truma-heating-combi-e-operating-en.pdf"
+  },
+  "topic": "ventilatie",
+  "urgent": true
+ },
+ {
+  "key": "dag-gasniveau",
+  "moment": "dagelijks",
+  "text": "Gasniveau checken; lege fles meteen wisselen",
+  "profile": "ouders",
+  "when": {
+   "season": [
+    "winter",
+    "tussen"
+   ]
+  },
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "ref": "legacy/index.html"
+  },
+  "topic": "gas"
+ },
+ {
+  "key": "dag-vuilwater",
+  "moment": "dagelijks",
+  "text": "Vuilwater legen voordat het bevriest",
+  "profile": "ouders",
+  "when": {
+   "season": [
+    "winter"
+   ]
+  },
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "ref": "legacy/index.html"
+  },
+  "topic": "vorst"
+ },
+ {
+  "key": "dag-eisex",
+  "moment": "dagelijks",
+  "text": "EisEx nog aan, gaskast sneeuwvrij",
+  "profile": "ouders",
+  "when": {
+   "season": [
+    "winter"
+   ],
+   "vehicle": {
+    "eisEx": [
+     true
+    ]
+   }
+  },
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "ref": "legacy/index.html"
+  },
+  "topic": "duocontrol"
+ },
+ {
+  "key": "dag-drogen",
+  "moment": "dagelijks",
+  "text": "Natte ski-kleding en schoenen drogen en goed ventileren tegen condens",
+  "profile": "iedereen",
+  "when": {
+   "ski": true,
+   "season": [
+    "winter"
+   ]
+  },
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "ref": "legacy/index.html"
+  },
+  "topic": "ventilatie"
+ },
+ {
+  "key": "dag-cassette",
+  "moment": "dagelijks",
+  "text": "Toiletcassette legen als de indicator oranje is",
+  "profile": "ouders",
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "ref": "legacy/index.html"
+  },
+  "topic": "cassette"
+ },
+ {
+  "key": "dag-weer",
+  "moment": "dagelijks",
+  "text": "Weerbericht en waarschuwingen checken (onweer, storm, sneeuw)",
+  "profile": "ouders",
+  "source": {
+   "kind": "oude-app",
+   "checked": false,
+   "ref": "52-cwc-05-unwetter-und-gewitter-02-unwetter-allgemein.txt"
+  },
+  "topic": "onweer-hagel"
+ },
+ {
+  "key": "dag-luifel-wind",
+  "moment": "dagelijks",
+  "text": "Wind of onweer voorspeld? Luifel inrollen en losse spullen weg",
+  "profile": "ouders",
+  "when": {
+   "season": [
+    "zomer",
+    "tussen"
+   ],
+   "vehicle": {
+    "awning": [
+     true
+    ]
+   }
+  },
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "ref": "legacy/index.html"
+  },
+  "topic": "onweer-hagel"
+ },
+ {
+  "key": "dag-hitte",
+  "moment": "dagelijks",
+  "text": "Overdag ramen dicht en thermomatten ervoor, 's avonds open met horren dicht",
+  "profile": "iedereen",
+  "when": {
+   "season": [
+    "zomer"
+   ]
+  },
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "ref": "legacy/index.html"
+  },
+  "topic": "hitte"
+ },
+ {
+  "key": "dag-water-verversen",
+  "moment": "dagelijks",
+  "text": "Vers water om de paar dagen verversen",
+  "profile": "keuken",
+  "when": {
+   "season": [
+    "zomer"
+   ]
+  },
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "ref": "legacy/index.html"
+  },
+  "topic": "drinkwater"
+ },
+ {
+  "key": "vb-sneeuw-dak",
+  "moment": "vertrek-bestemming",
+  "text": "Alle sneeuw en ijs van dak en ruiten (verplicht in Oostenrijk)",
+  "profile": "chauffeur",
+  "when": {
+   "season": [
+    "winter"
+   ]
+  },
+  "source": {
+   "kind": "extern",
+   "checked": true,
+   "ref": "https://www.oeamtc.at/thema/vorschriften-strafen/winterausruestungspflicht-welche-bestimmungen-gelten-16186948"
+  },
+  "topic": "winteruitrusting",
+  "urgent": true
+ },
+ {
+  "key": "vb-vuilwater",
+  "moment": "vertrek-bestemming",
+  "text": "Vuilwater en cassette legen; max. ± 20 L vers water",
+  "profile": "ouders",
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "ref": "legacy/index.html"
+  },
+  "topic": "gewicht"
+ },
+ {
+  "key": "vb-binnen-vast",
+  "moment": "vertrek-bestemming",
+  "text": "Kastjes, laden en koelkastdeur dicht; losse spullen opgeborgen",
+  "profile": "iedereen",
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "ref": "legacy/index.html"
+  },
+  "topic": "vertrek"
+ },
+ {
+  "key": "vb-dakluiken",
+  "moment": "vertrek-bestemming",
+  "text": "Dakluiken en ramen dicht en vergrendeld",
+  "profile": "iedereen",
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "ref": "legacy/index.html"
+  },
+  "topic": "vertrek"
+ },
+ {
+  "key": "vb-hefbed",
+  "moment": "vertrek-bestemming",
+  "text": "Hefbed omhoog en vergrendeld",
+  "profile": "iedereen",
+  "when": {
+   "vehicle": {
+    "dropDownBed": [
+     true
+    ]
+   }
+  },
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "ref": "legacy/index.html"
+  },
+  "topic": "hefbed"
+ },
+ {
+  "key": "vb-opstap",
+  "moment": "vertrek-bestemming",
+  "text": "Opstap ingeschoven",
+  "profile": "kinderen",
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "ref": "legacy/index.html"
+  },
+  "topic": "vertrek",
+  "urgent": true
+ },
+ {
+  "key": "vb-rondje",
+  "moment": "vertrek-bestemming",
+  "text": "Rondje om de camper: niets meer onder of naast de camper?",
+  "profile": "chauffeur",
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "ref": "legacy/index.html"
+  },
+  "topic": "vertrek",
+  "urgent": true
+ },
+ {
+  "key": "vb-afrekenen",
+  "moment": "vertrek-bestemming",
+  "text": "Afrekenen bij de receptie (stroom, toeristenbelasting)",
+  "profile": "ouders",
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "ref": "campsite-research.md"
+  },
+  "topic": "camping-vragen"
+ },
+ {
+  "key": "vb-meterstand",
+  "moment": "vertrek-bestemming",
+  "text": "Eindstand van de stroommeter noteren",
+  "profile": "ouders",
+  "when": {
+   "site": {
+    "metered": {
+     "eq": true
+    }
+   }
+  },
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "ref": "campsite-research.md"
+  },
+  "topic": "combi-e"
+ },
+ {
+  "key": "vb-koelkast",
+  "moment": "vertrek-bestemming",
+  "text": "Koelkast op auto of 12 V voor onderweg",
+  "profile": "keuken",
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "ref": "legacy/index.html"
+  },
+  "topic": "koelkast"
+ },
+ {
+  "key": "vb-gas-rijden",
+  "moment": "vertrek-bestemming",
+  "text": "Gasflessen dicht tijdens het rijden (geen crashsensor)",
+  "profile": "ouders",
+  "when": {
+   "vehicle": {
+    "duoControl": [
+     false
+    ]
+   }
+  },
+  "source": {
+   "kind": "extern",
+   "checked": true,
+   "ref": "https://cdn.shopify.com/s/files/1/0590/9879/2085/files/truma-heating-combi-e-operating-en.pdf"
+  },
+  "topic": "gas"
+ },
+ {
+  "key": "vb-banden",
+  "moment": "vertrek-bestemming",
+  "text": "Bandenspanning (koud) gecontroleerd",
+  "profile": "chauffeur",
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "ref": "legacy/index.html"
+  },
+  "topic": "vertrek"
+ },
+ {
+  "key": "th-koelkast",
+  "moment": "thuis",
+  "text": "Koelkast leeg, schoonmaken met azijnwater, deur in de ventilatiestand",
+  "profile": "keuken",
+  "source": {
+   "kind": "oude-app",
+   "checked": false,
+   "ref": "50-tipps-01-vom-urlaub-zur-uck.txt"
+  },
+  "topic": "wintercheck"
+ },
+ {
+  "key": "th-water-aftappen",
+  "moment": "thuis",
+  "text": "Vorst verwacht? Hele watersysteem aftappen (pomp uit, kranen in de middenstand, aftapkranen open)",
+  "profile": "ouders",
+  "when": {
+   "season": [
+    "winter",
+    "tussen"
+   ]
+  },
+  "source": {
+   "kind": "oude-app",
+   "checked": false,
+   "ref": "52-cwc-08-winter-check-02-wasseranlage-entleeren.txt"
+  },
+  "topic": "wintercheck"
+ },
+ {
+  "key": "th-cassette",
+  "moment": "thuis",
+  "text": "Toiletcassette legen, spoelen en laten drogen",
+  "profile": "ouders",
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "ref": "legacy/index.html"
+  },
+  "topic": "cassette"
+ },
+ {
+  "key": "th-vuilwater",
+  "moment": "thuis",
+  "text": "Vuilwatertank legen en naspoelen",
+  "profile": "ouders",
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "ref": "legacy/index.html"
+  },
+  "topic": "vuilwater"
+ },
+ {
+  "key": "th-beddengoed",
+  "moment": "thuis",
+  "text": "Beddengoed eraf, matrassen rechtop laten luchten",
+  "profile": "iedereen",
+  "source": {
+   "kind": "oude-app",
+   "checked": false,
+   "ref": "52-cwc-08-winter-check-07-matratzen-polster.txt"
+  },
+  "topic": "wintercheck"
+ },
+ {
+  "key": "th-uitruimen",
+  "moment": "thuis",
+  "text": "Eigen spullen uitruimen",
+  "profile": "kinderen",
+  "source": {
+   "kind": "eigen",
+   "checked": false
+  }
+ },
+ {
+  "key": "th-accu-agm",
+  "moment": "thuis",
+  "text": "AGM-accu volladen; in de stalling elke 6–8 weken bijladen",
+  "profile": "ouders",
+  "when": {
+   "vehicle": {
+    "battery": [
+     "agm",
+     "gel"
+    ]
+   }
+  },
+  "source": {
+   "kind": "extern",
+   "checked": true,
+   "ref": "https://www.promobil.de/tipps/muss-die-wohnmobil-batterie-im-winter-wirklich-raus-batterie-ratgeber-fuer-die-winterpause/"
+  },
+  "topic": "accu"
+ },
+ {
+  "key": "th-accu-lithium",
+  "moment": "thuis",
+  "text": "Lithium-accu op 40–60 % laten en uitschakelen bij langere stilstand",
+  "profile": "ouders",
+  "when": {
+   "vehicle": {
+    "battery": [
+     "lithium"
+    ]
+   }
+  },
+  "source": {
+   "kind": "extern",
+   "checked": true,
+   "ref": "https://carado.com/carado/0-website-relaunch/seiten/service/downloads/bedienungsanleitungen/en/carado_motorcaravan_bedienungsanleitung_en.pdf"
+  },
+  "topic": "accu"
+ },
+ {
+  "key": "th-gas",
+  "moment": "thuis",
+  "text": "Gasflessen dicht; lege fles laten vullen of ruilen",
+  "profile": "ouders",
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "ref": "legacy/index.html"
+  },
+  "topic": "gas"
+ },
+ {
+  "key": "th-tanken",
+  "moment": "thuis",
+  "text": "Diesel voltanken tegen condens; AdBlue niet boven de max",
+  "profile": "chauffeur",
+  "source": {
+   "kind": "extern",
+   "checked": true,
+   "ref": "https://aftersales.fiat.com/eLumData/EN/77/290_DUCATOMY19/77_290_DUCATOMY19_603.85.089_EN_01_12.19_L_LG/77_290_DUCATOMY19_603.85.089_EN_01_12.19_L_LG.pdf"
+  },
+  "topic": "diesel-adblue"
+ },
+ {
+  "key": "th-wassen",
+  "moment": "thuis",
+  "text": "Camper met de hand wassen (geen wasstraat); strooizout eraf",
+  "profile": "ouders",
+  "source": {
+   "kind": "oude-app",
+   "checked": false,
+   "ref": "carado-i-23e-vehicle-care.txt"
+  },
+  "topic": "onderhoud"
+ },
+ {
+  "key": "th-schade",
+  "moment": "thuis",
+  "text": "Schade en defecten noteren voor de garage",
+  "profile": "ouders",
+  "source": {
+   "kind": "eigen",
+   "checked": false
+  },
+  "topic": "onderhoud"
+ }
 ]
