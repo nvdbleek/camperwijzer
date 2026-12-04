@@ -311,11 +311,11 @@ service cloud.firestore {
 
     function isValidCheck(d) {
       return d.keys().hasOnly(['done', 'by', 'byName', 'at', 'claimedBy', 'claimedName'])
-        && d.keys().hasAll(['done', 'by', 'at'])
-        && d.done is bool
-        && (d.by == null || isId(d.by))
+        // A check may start as a claim only (claimedBy/claimedName), so done/by/at are optional.
+        && (!('done' in d) || d.done is bool)
+        && (!('by' in d) || d.by == null || isId(d.by))
         && isOptStrOrNull(d, 'byName', 80)
-        && (d.at == null || isMillis(d.at))
+        && (!('at' in d) || d.at == null || isMillis(d.at))
         && isOptStrOrNull(d, 'claimedBy', 100)
         && isOptStrOrNull(d, 'claimedName', 80);
     }

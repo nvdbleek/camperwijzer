@@ -307,6 +307,12 @@ describe('kid restrictions', () => {
     await assertFails(deleteDoc(doc(f, `groups/${G}/trips/t1`)));
   });
 
+  it('a claim can create a check document before it is ticked', async () => {
+    const c = doc(db(env, 'kid'), `groups/${G}/trips/t1/checks/vertrek:claim-only`);
+    await assertSucceeds(setDoc(c, { claimedBy: 'kid', claimedName: 'Kid' }, { merge: true }));
+    await assertFails(setDoc(doc(db(env, 'kid'), `groups/${G}/trips/t1/checks/vertrek:claim-other`), { claimedBy: 'mama', claimedName: 'Mama' }, { merge: true }));
+  });
+
   it('kid can tick and claim, but not on behalf of someone else', async () => {
     const f = db(env, 'kid');
     const c = doc(f, `groups/${G}/trips/t1/checks/vertrek:gas`);
