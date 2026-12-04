@@ -96,7 +96,7 @@ export async function createGroup(me: Me, name: string, timezone: string): Promi
   const b = writeBatch(db);
   b.set(doc(db, P.group(g)), { name: name.trim(), createdBy: me.uid, created: Date.now(), timezone });
   b.set(doc(db, P.member(g, me.uid)), newMember(me, 'beheerder', ['ouders']));
-  for (const p of DEFAULT_PROFILES) b.set(doc(db, P.profiles(g), p.id), { ...p });
+  for (const p of DEFAULT_PROFILES) b.set(doc(db, P.profiles(g), p.id), { name: p.name, color: p.color });
   b.set(doc(db, P.user(me.uid)), { groups: arrayUnion(g) }, { merge: true });
   await b.commit();
   return g;
@@ -170,7 +170,7 @@ export async function saveMyName(g: string, uid: string, name: string): Promise<
 
 /** set groups/{g}/profiles/{id} {id, name, color} (create or rename/recolour) */
 export async function saveProfile(g: string, p: Profile): Promise<void> {
-  await setDoc(doc(db, P.profiles(g), p.id), { id: p.id, name: p.name.trim(), color: p.color });
+  await setDoc(doc(db, P.profiles(g), p.id), { name: p.name.trim(), color: p.color });
 }
 
 /**

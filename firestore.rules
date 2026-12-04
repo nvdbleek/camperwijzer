@@ -222,8 +222,11 @@ service cloud.firestore {
     }
 
     function isValidInvite(d, emailId) {
-      return d.keys().hasOnly(['email', 'role', 'profiles', 'invitedBy', 'created'])
+      return d.keys().hasOnly(['email', 'role', 'profiles', 'invitedBy', 'created',
+                               'groupName', 'invitedByName'])
         && d.keys().hasAll(['email', 'role', 'profiles', 'invitedBy', 'created'])
+        && (!('groupName' in d) || isStr(d.groupName, 1, 80))
+        && (!('invitedByName' in d) || isStr(d.invitedByName, 1, 80))
         && d.email == emailId
         && isStr(emailId, 3, 254)
         && emailId == emailId.lower()
@@ -244,7 +247,8 @@ service cloud.firestore {
     function isValidVehicle(d) {
       return d.keys().hasOnly(['name', 'make', 'model', 'year', 'massKg', 'emptyKg',
                                'payloadKg', 'lengthM', 'widthM', 'heightM', 'fuel',
-                               'gearbox', 'equipment', 'maintenance'])
+                               'gearbox', 'equipment', 'maintenance',
+                               'bodyType', 'chassis', 'engine', 'gears'])
         && d.keys().hasAll(['name', 'make', 'model', 'year', 'massKg', 'fuel',
                             'gearbox', 'equipment', 'maintenance'])
         && isStr(d.name, 1, 80)

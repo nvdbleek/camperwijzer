@@ -46,6 +46,9 @@ export interface Invite {
   profiles: string[];
   invitedBy: string;
   created: Millis;
+  /** Copied in so the invitee can see it before they can read the group. */
+  groupName?: string;
+  invitedByName?: string;
 }
 
 export interface Profile {
@@ -77,6 +80,10 @@ export interface Vehicle {
   lengthM?: number;
   widthM?: number;
   heightM?: number;
+  bodyType?: 'integraal' | 'halfintegraal' | 'alkoof' | 'buscamper';
+  chassis?: string; // base vehicle type, e.g. "Fiat Ducato" (never a chassis number)
+  engine?: string; // e.g. "2.2 diesel, 140 pk"
+  gears?: number;
   fuel: 'diesel' | 'benzine';
   gearbox: 'handmatig' | 'automaat';
   equipment: VehicleEquipment;
