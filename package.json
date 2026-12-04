@@ -12,7 +12,9 @@
     "test:rules": "firebase emulators:exec --only firestore --project demo-camperwijzer \"npx vitest run -c vitest.rules.config.ts\"",
     "typecheck": "tsc -b",
     "android:sync": "vite build && cap sync android",
-    "android:apk": "npm run android:sync && cd android && ./gradlew assembleDebug"
+    "android:apk": "npm run android:sync && cd android && ./gradlew assembleDebug",
+    "dev:emu": "VITE_USE_EMULATORS=1 vite --port 5180",
+    "emulators": "firebase emulators:start --only auth,firestore --project camperwijzer-cabc"
   },
   "dependencies": {
     "firebase": "^13.4.0",

@@ -1,5 +1,7 @@
 import { createBrowserRouter, NavLink, Outlet, RouterProvider, useNavigate, type RouteObject } from 'react-router-dom';
 import { InstallPrompt, PushListener, UpdateToast } from '../pwa';
+import { NativeBridge } from './NativeBridge';
+import { isNative } from '../native';
 import { SessionProvider, useSession } from './session';
 import { Icon, Page, Empty } from '../ui';
 import { tripRoutes } from '../features/trips/routes';
@@ -25,8 +27,9 @@ function Shell() {
   if (!s.groupId) return <Onboarding />;
   return (
     <div className="shell">
-      <PushListener uid={s.user.uid} onOpen={url => navigate(url)} />
-      <InstallPrompt />
+      <NativeBridge />
+      {!isNative() && <PushListener uid={s.user.uid} onOpen={url => navigate(url)} />}
+      {!isNative() && <InstallPrompt />}
       <Outlet />
       <nav className="navbar" aria-label="Hoofdmenu">
         {NAV.map(n => (

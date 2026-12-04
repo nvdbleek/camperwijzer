@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
-import { onAuthStateChanged, signInWithPopup, signOut, type User } from 'firebase/auth';
+import { onAuthStateChanged, signInWithCredential, signInWithPopup, signOut, type User } from 'firebase/auth';
+import { isNative, nativeGoogleSignIn, nativeSignOut } from '../native';
 import { auth, googleProvider } from '../lib/firebase';
 import { useDoc } from '../lib/hooks';
 import { P } from '../model/paths';
@@ -28,8 +29,11 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   const me = useDoc<Member>(groupId && user ? P.member(groupId, user.uid) : null).data;
   const value: Session = {
     user, authLoading, groupId, group, me,
-    async login() { await signInWithPopup(auth, googleProvider); },
-    async logout() { await signOut(auth); },
+    async login() {
+      if (isNative()) await signInWithCredential(auth, await nativeGoogleSignIn());
+      else await signInWithPopup(auth, googleProvider);
+    },
+    async logout() { if (isNative()) await nativeSignOut(); await signOut(auth); },
   };
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }
