@@ -8,18 +8,14 @@ import {
   DEFAULT_PROFILES, type Assignee, type Check, type CustomItem, type Member, type Profile, type Trip,
   type TripEvent, type TripPhase, type Vehicle,
 } from '../../model/types';
-import { CONTENT_ITEMS, COUNTRIES } from '../../data';
-import { countryTodoItems } from '../../engine';
+import { CONTENT_ITEMS } from '../../data';
 import { clean, type PersonLite } from './tripUtils';
 
 export const newId = (path: string) => doc(collection(db, path)).id;
 
-/** Content items + country todos, computed once. */
+/** Content items. Country todos are already in items.json (keys land-*), same as the Cloud Functions use. */
 export function useContent() {
-  return useMemo(() => {
-    const keys = new Set(CONTENT_ITEMS.map(i => i.key));
-    return [...CONTENT_ITEMS, ...countryTodoItems(COUNTRIES).filter(i => !keys.has(i.key))];
-  }, []);
+  return CONTENT_ITEMS;
 }
 
 export const useTrips = (g: string | null) => useCollection<Trip>(g ? P.trips(g) : null);
