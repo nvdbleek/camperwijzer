@@ -1,10 +1,14 @@
 import type { RouteObject } from 'react-router-dom';
-import { AppBar, Page, Empty } from '../../ui';
+import { GezinPage } from './GezinPage';
+import { ProfilesPage } from './ProfilesPage';
+import { HomePage } from './HomePage';
 
 /** Shown when the signed-in user is not in a group yet: create one or accept an invite. */
-export function Onboarding() { return <Page><Empty>Nog geen gezin. (Aanmaken of uitnodiging accepteren volgt.)</Empty></Page>; }
+export { Onboarding } from './Onboarding';
 
 /** Routes owned by the group feature. Paths are relative to "/". */
 export const groupRoutes: RouteObject[] = [
-  { path: 'gezin', element: <><AppBar title="Gezin" /><Page><Empty>Nog in aanbouw.</Empty></Page></> },
+  { path: 'gezin', element: <GezinPage /> },
+  { path: 'gezin/profielen', element: <ProfilesPage /> },
+  { path: 'gezin/thuis', element: <HomePage /> },
 ];
