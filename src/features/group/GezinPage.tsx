@@ -1,0 +1,228 @@
+import { useState } from 'react';
+import { AppBar, Empty, Icon, Note, Page, SectionHeader, Sheet, haptic } from '../../ui';
+import { useSession } from '../../app/session';
+import {
+  createInvite, removeMember, renameGroup, revokeInvite, updateMember, useHome, useInvites, useIsAdmin, useMembers, useProfiles
+} from '../../lib/groupOps';
+import type { Member, MemberRole, Profile } from '../../model/types';
+import { ROLE_HELP, ROLE_LABEL, emailProblem, normalizeEmail, sortProfiles } from './helpers';
+import { Avatar, List, ProfileChips, Row, errText, useSnack } from './kit';
+
+const ROLES: MemberRole[] = ['beheerder', 'lid', 'kind'];
+
+export function GezinPage() {
+  const s = useSession();
+  const g = s.groupId!;
+  const admin = useIsAdmin();
+  const members = useMembers();
+  const invites = useInvites();
+  const profiles = sortProfiles(useProfiles().data);
+  const home = useHome().data;
+  const [snack, show] = useSnack();
+  const [editing, setEditing] = useState<Member | null>(null);
+  const [inviting, setInviting] = useState(false);
+  const [renaming, setRenaming] = useState(false);
+
+  const list = [...members.data].sort((a, b) => (a.uid === s.user?.uid ? -1 : b.uid === s.user?.uid ? 1 : a.name.localeCompare(b.name, 'nl')));
+  const admins = members.data.filter(m => m.role === 'beheerder').length;
+
+  return (<>
+    <AppBar title="Gezin" actions={admin ? <button className="icon-btn" aria-label="Naam van het gezin wijzigen" onClick={() => setRenaming(true)}><Icon name="edit" /></button> : undefined} />
+    <Page>
+      <p className="muted" style={{ margin: '0 4px 12px', fontSize: 14 }}>{s.group?.name}</p>
+      {members.error && <Note kind="bad">Leden konden niet geladen worden.</Note>}
+
+      <SectionHeader aside={`${members.data.length}`}>Leden</SectionHeader>
+      {members.loading ? <Empty>Laden…</Empty> : (
+        <List>
+          {list.map(m => (
+            <Row key={m.uid} lead={<Avatar name={m.name} />}
+              title={<>{m.name}{m.uid === s.user?.uid && <span className="muted"> (jij)</span>}</>}
+              sub={<>{ROLE_LABEL[m.role] ?? m.role} · {m.email}<ProfileChips ids={m.profiles ?? []} profiles={profiles} /></>}
+              onClick={admin ? () => setEditing(m) : undefined} />
+          ))}
+        </List>
+      )}
+
+      {admin && (<>
+        <SectionHeader aside={invites.data.length ? `${invites.data.length}` : undefined}>Uitnodigingen</SectionHeader>
+        <List>
+          {invites.data.map(i => (
+            <Row key={i.id} icon="bell" title={i.email}
+              sub={<>{ROLE_LABEL[i.role]} · wacht op eerste keer inloggen<ProfileChips ids={i.profiles ?? []} profiles={profiles} /></>}
+              trail={<button className="btn danger" onClick={async () => {
+                haptic(); try { await revokeInvite(g, i.email); show('Uitnodiging ingetrokken'); } catch (e) { show(errText(e)); }
+              }}>Intrekken</button>} />
+          ))}
+          <Row icon="plus" title="Iemand uitnodigen" sub="Op een @bleeken.eu-adres" onClick={() => setInviting(true)} />
+        </List>
+      </>)}
+
+      <SectionHeader>Instellingen</SectionHeader>
+      <List>
+        <Row icon="people" title="Profielen" sub={profiles.map(p => p.name).join(', ') || 'Nog geen profielen'} to="/gezin/profielen" />
+        <Row icon="pin" title="Thuislocatie" sub={home ? `${home.lat.toFixed(5)}, ${home.lng.toFixed(5)} · straal ${home.radiusM ?? 300} m` : 'Nog niet ingesteld'} to="/gezin/thuis" />
+        <Row icon="van" title="Camper" sub="Voertuigprofiel en onderhoud" to="/camper" />
+      </List>
+      {!admin && <p className="muted" style={{ fontSize: 14, margin: '0 4px' }}>Alleen een beheerder kan leden uitnodigen of wijzigen.</p>}
+    </Page>
+
+    {editing && <MemberSheet key={editing.uid} member={editing} profiles={profiles} myUid={s.user!.uid} lastAdmin={editing.role === 'beheerder' && admins <= 1}
+      onClose={() => setEditing(null)} onDone={msg => { setEditing(null); show(msg); }} g={g} />}
+    {inviting && <InviteSheet g={g} profiles={profiles} existing={[...members.data.map(m => m.email), ...invites.data.map(i => i.email)]}
+      onClose={() => setInviting(false)} onDone={msg => { setInviting(false); show(msg); }}
+      by={{ uid: s.user!.uid, name: s.me?.name ?? '' }} groupName={s.group?.name ?? ''} />}
+    {renaming && <RenameSheet g={g} name={s.group?.name ?? ''} onClose={() => setRenaming(false)} onDone={msg => { setRenaming(false); show(msg); }} />}
+    {snack}
+  </>);
+}
+
+function RoleRadios({ value, onChange, disabled }: { value: MemberRole; onChange(r: MemberRole): void; disabled?: MemberRole[] }) {
+  return (
+    <fieldset style={{ border: 0, padding: 0, margin: '0 0 12px' }}>
+      <legend className="muted" style={{ fontSize: 13, fontWeight: 500, marginBottom: 4 }}>Rol</legend>
+      {ROLES.map(r => (
+        <label key={r} className="k-radio">
+          <input type="radio" name="role" checked={value === r} disabled={disabled?.includes(r)} onChange={() => { haptic(); onChange(r); }} />
+          <span><b style={{ fontWeight: 500 }}>{ROLE_LABEL[r]}</b><span className="muted" style={{ display: 'block', fontSize: 13 }}>{ROLE_HELP[r]}</span></span>
+        </label>
+      ))}
+    </fieldset>
+  );
+}
+
+function ProfilePicker({ value, onChange, profiles }: { value: string[]; onChange(v: string[]): void; profiles: Profile[] }) {
+  return (
+    <div style={{ margin: '0 0 12px' }}>
+      <div className="muted" style={{ fontSize: 13, fontWeight: 500, marginBottom: 8 }}>Profielen</div>
+      <div className="chips">
+        {profiles.filter(p => p.id !== 'iedereen').map(p => {
+          const on = value.includes(p.id);
+          return (
+            <button key={p.id} type="button" className="chip" aria-pressed={on} style={{ minHeight: 40 }}
+              onClick={() => { haptic(); onChange(on ? value.filter(x => x !== p.id) : [...value, p.id]); }}>
+              <span className="k-dot" style={{ background: p.color, marginRight: 8 }} />{p.name}
+            </button>
+          );
+        })}
+      </div>
+      <div className="muted" style={{ fontSize: 12, marginTop: 6 }}>Iedereen hoort altijd bij het profiel Iedereen.</div>
+    </div>
+  );
+}
+
+function MemberSheet({ g, member, profiles, myUid, lastAdmin, onClose, onDone }: {
+  g: string; member: Member; profiles: Profile[]; myUid: string; lastAdmin: boolean; onClose(): void; onDone(msg: string): void;
+}) {
+  const [role, setRole] = useState<MemberRole>(member.role);
+  const [ps, setPs] = useState<string[]>(member.profiles ?? []);
+  const [confirm, setConfirm] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState<string | null>(null);
+  const self = member.uid === myUid;
+
+  async function save() {
+    setBusy(true); setErr(null);
+    try { await updateMember(g, member.uid, { role, profiles: ps }); onDone('Opgeslagen'); } catch (e) { setErr(errText(e)); setBusy(false); }
+  }
+  async function remove() {
+    setBusy(true); setErr(null); haptic(30);
+    try { await removeMember(g, member.uid, myUid); onDone(self ? 'Je hebt het gezin verlaten' : `${member.name} is verwijderd`); } catch (e) { setErr(errText(e)); setBusy(false); }
+  }
+
+  return (
+    <Sheet open onClose={onClose}>
+      <h2 className="k-sheet-h">{member.name}</h2>
+      <p className="muted" style={{ marginTop: -10 }}>{member.email}</p>
+      {err && <Note kind="bad">{err}</Note>}
+      {!confirm ? (<>
+        <RoleRadios value={role} onChange={setRole} disabled={lastAdmin ? ['lid', 'kind'] : undefined} />
+        {lastAdmin && <p className="muted" style={{ fontSize: 13, marginTop: -8 }}>Er moet minstens één beheerder zijn.</p>}
+        <ProfilePicker value={ps} onChange={setPs} profiles={profiles} />
+        <div className="k-sheet-actions">
+          <button className="btn danger" disabled={busy || lastAdmin} onClick={() => setConfirm(true)} style={{ marginRight: 'auto' }}>
+            {self ? 'Gezin verlaten' : 'Verwijderen'}
+          </button>
+          <button className="btn" disabled={busy} onClick={onClose}>Annuleren</button>
+          <button className="btn filled" disabled={busy} onClick={save}>{busy ? 'Opslaan…' : 'Opslaan'}</button>
+        </div>
+      </>) : (<>
+        <p>{self ? 'Weet je zeker dat je het gezin wilt verlaten? Je kunt pas terug na een nieuwe uitnodiging.'
+          : `${member.name} verwijderen uit het gezin? Die ziet de trips dan niet meer en kan pas terug na een nieuwe uitnodiging.`}</p>
+        <div className="k-sheet-actions">
+          <button className="btn" disabled={busy} onClick={() => setConfirm(false)}>Annuleren</button>
+          <button className="btn filled" style={{ background: 'var(--c-bad)' }} disabled={busy} onClick={remove}>{self ? 'Verlaten' : 'Verwijderen'}</button>
+        </div>
+      </>)}
+    </Sheet>
+  );
+}
+
+function InviteSheet({ g, profiles, existing, by, groupName, onClose, onDone }: {
+  g: string; profiles: Profile[]; existing: string[]; by: { uid: string; name: string }; groupName: string; onClose(): void; onDone(msg: string): void;
+}) {
+  const [email, setEmail] = useState('');
+  const [role, setRole] = useState<MemberRole>('lid');
+  const [ps, setPs] = useState<string[]>([]);
+  const [touched, setTouched] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState<string | null>(null);
+  const norm = normalizeEmail(email);
+  const problem = emailProblem(email) ?? (existing.map(normalizeEmail).includes(norm) ? 'Dit adres is al lid of uitgenodigd.' : null);
+
+  async function send() {
+    setTouched(true);
+    if (problem) return;
+    setBusy(true); setErr(null);
+    try {
+      await createInvite(g, { email: norm, role, profiles: ps }, by, groupName);
+      onDone(`${norm} is uitgenodigd`);
+    } catch (e) { setErr(errText(e)); setBusy(false); }
+  }
+
+  return (
+    <Sheet open onClose={onClose}>
+      <form onSubmit={e => { e.preventDefault(); void send(); }}>
+        <h2 className="k-sheet-h">Iemand uitnodigen</h2>
+        {err && <Note kind="bad">{err}</Note>}
+        <div className="field">
+          <label htmlFor="inv-email">E-mailadres</label>
+          <input id="inv-email" type="email" inputMode="email" autoComplete="off" autoCapitalize="none" value={email}
+            onChange={e => setEmail(e.target.value)} onBlur={() => setTouched(true)} placeholder="naam@bleeken.eu" />
+        </div>
+        {touched && problem && <div className="k-err">{problem}</div>}
+        <RoleRadios value={role} onChange={r => { setRole(r); if (r === 'kind' && !ps.length && profiles.some(p => p.id === 'kinderen')) setPs(['kinderen']); }} />
+        <ProfilePicker value={ps} onChange={setPs} profiles={profiles} />
+        <p className="muted" style={{ fontSize: 13 }}>Er wordt geen mail verstuurd. Laat de persoon zelf inloggen op de app met dit adres; de uitnodiging staat dan klaar.</p>
+        <div className="k-sheet-actions">
+          <button type="button" className="btn" disabled={busy} onClick={onClose}>Annuleren</button>
+          <button type="submit" className="btn filled" disabled={busy}>{busy ? 'Bezig…' : 'Uitnodigen'}</button>
+        </div>
+      </form>
+    </Sheet>
+  );
+}
+
+function RenameSheet({ g, name, onClose, onDone }: { g: string; name: string; onClose(): void; onDone(msg: string): void }) {
+  const [v, setV] = useState(name);
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState<string | null>(null);
+  return (
+    <Sheet open onClose={onClose}>
+      <form onSubmit={async e => {
+        e.preventDefault();
+        if (!v.trim()) return;
+        setBusy(true);
+        try { await renameGroup(g, v); onDone('Naam gewijzigd'); } catch (x) { setErr(errText(x)); setBusy(false); }
+      }}>
+        <h2 className="k-sheet-h">Naam van het gezin</h2>
+        {err && <Note kind="bad">{err}</Note>}
+        <div className="field"><label htmlFor="g-rename">Naam</label><input id="g-rename" value={v} maxLength={60} onChange={e => setV(e.target.value)} /></div>
+        <div className="k-sheet-actions">
+          <button type="button" className="btn" onClick={onClose}>Annuleren</button>
+          <button type="submit" className="btn filled" disabled={busy || !v.trim()}>Opslaan</button>
+        </div>
+      </form>
+    </Sheet>
+  );
+}
