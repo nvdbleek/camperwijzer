@@ -15,15 +15,17 @@ describe('guide and country screens', () => {
     expect(screen.getByRole('heading', { name: /Basis/ })).toBeTruthy();
     expect(screen.getByText('Elektrisch stoken (Combi E)')).toBeTruthy();
     fireEvent.change(screen.getByLabelText('Zoeken in de gids'), { target: { value: 'EisEx' } });
-    expect(screen.getByText('DuoControl CS en EisEx')).toBeTruthy();
+    expect(screen.getByText('Gas, DuoControl CS & EisEx')).toBeTruthy();
+    expect(screen.queryByText('DuoControl CS en EisEx')).toBeNull();
     expect(screen.queryByText('Hefbed')).toBeNull();
   });
 
-  it('shows a topic with steps, videos and source badges', () => {
+  it('shows a topic with steps and videos, without sources', () => {
     renderAt('/gids/koelkast-winter');
     expect(screen.getByRole('heading', { name: 'Koelkast in de winter' })).toBeTruthy();
-    expect(screen.getAllByText('correctie').length).toBeGreaterThan(0);
-    expect(screen.getAllByText('gecontroleerd').length).toBeGreaterThan(0);
+    expect(screen.queryByText('correctie')).toBeNull();
+    expect(screen.queryByText('gecontroleerd')).toBeNull();
+    expect(screen.queryByText('Bronnen')).toBeNull();
     const video = screen.getByText('Thetford Fridge Operation and Winter Vent Covers').closest('a');
     expect(video?.getAttribute('href')).toMatch(/^https:\/\/www\.youtube\.com\/watch\?v=/);
   });

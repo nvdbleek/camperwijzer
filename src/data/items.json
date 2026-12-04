@@ -149,7 +149,7 @@
    "checked": false,
    "ref": "campsite-research.md"
   },
-  "topic": "duocontrol"
+  "topic": "gas"
  },
  {
   "key": "camping-alu-ruil",
@@ -1795,7 +1795,7 @@
    "checked": true,
    "ref": "https://cdn.shopify.com/s/files/1/0590/9879/2085/files/truma-heating-combi-e-operating-en.pdf"
   },
-  "topic": "duocontrol"
+  "topic": "gas"
  },
  {
   "key": "gas-dicht-rijden",
@@ -1836,7 +1836,7 @@
    "checked": true,
    "ref": "https://carado.com/carado/0-website-relaunch/seiten/service/downloads/bedienungsanleitungen/en/carado_motorcaravan_bedienungsanleitung_en.pdf"
   },
-  "topic": "duocontrol"
+  "topic": "gas"
  },
  {
   "key": "sneeuw-dak-thuis",
@@ -2253,7 +2253,7 @@
    "checked": false,
    "ref": "campsite-research.md"
   },
-  "topic": "duocontrol"
+  "topic": "gas"
  },
  {
   "key": "best-gasslang-terug",
@@ -2273,7 +2273,7 @@
    "checked": false,
    "ref": "campsite-research.md"
   },
-  "topic": "duocontrol",
+  "topic": "gas",
   "urgent": true
  },
  {
@@ -2834,7 +2834,7 @@
    "checked": true,
    "ref": "https://carado.com/carado/0-website-relaunch/seiten/service/downloads/bedienungsanleitungen/en/carado_motorcaravan_bedienungsanleitung_en.pdf"
   },
-  "topic": "duocontrol"
+  "topic": "gas"
  },
  {
   "key": "best-inchecken",
@@ -2938,7 +2938,7 @@
    "checked": false,
    "ref": "legacy/index.html"
   },
-  "topic": "duocontrol"
+  "topic": "gas"
  },
  {
   "key": "dag-drogen",

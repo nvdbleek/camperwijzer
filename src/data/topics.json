@@ -283,27 +283,38 @@
   "id": "gas",
   "cat": "basis",
   "icon": "flame",
-  "title": "Gas & DuoControl CS",
-  "sum": "Twee flessen, automatisch omschakelen, ook tijdens het rijden.",
-  "intro": "Kookplaat, verwarming en boiler draaien op gas uit twee flessen. De Truma DuoControl CS schakelt automatisch over naar de reservefles als de eerste leeg is. Dankzij de crashsensor mag de verwarming ook tijdens het rijden op gas aan blijven.",
+  "title": "Gas, DuoControl CS & EisEx",
+  "sum": "Twee flessen, automatisch omschakelen, gas tijdens het rijden en EisEx bij vorst.",
+  "intro": "Kookplaat, verwarming en boiler draaien op gas uit twee flessen. De Truma DuoControl CS schakelt automatisch om naar de reservefles en heeft een crashsensor, zodat de verwarming ook tijdens het rijden op gas aan mag blijven. EisEx is een verwarmingselement in de drukregelaar, zodat die bij vorst niet bevriest.",
   "steps": [
    "<b>Beide flessen open</b> en de omschakelhendel naar de fles die je eerst gebruikt (de bedrijfsfles).",
    "<b>Indicator rood:</b> de bedrijfsfles is leeg en de DuoControl gebruikt nu de reservefles.",
    "<b>Hendel omzetten</b> naar de volle fles. Die wordt de nieuwe bedrijfsfles en de indicator gaat weer op groen.",
    "<b>Kraan van de lege fles dicht</b> en de slang losdraaien. Meestal een <i>linkse</i> draad: losdraaien gaat met de klok mee.",
    "<b>Volle fles erin</b>, rubberen ring controleren, slang vastdraaien (tegen de klok in) en de fles vastzetten.",
-   "<b>Kraan open</b> en lekzoeken met zeepsop of lekspray: belletjes = lek."
+   "<b>Kraan open</b> en lekzoeken met zeepsop of lekspray: belletjes = lek.",
+   "<b>Gas tijdens het rijden</b> mag in heel Europa alleen met een crashsensor zoals de DuoControl CS. Zonder crashsensor: flessen dicht tijdens het rijden.",
+   "<b>Tanken, veerboot, garage</b>: gastoestellen uit, ook met crashsensor. Volg op de boot de regels van de rederij.",
+   "<b>EisEx aan</b> zodra het onder ± 5 °C komt (Carado-advies). Op de afstandsbediening: stand winter, gele led.",
+   "<b>Stroom</b>: EisEx gebruikt ± 160 mA, ongeveer 4 Ah per dag. Zonder walstroom merk je dat aan de accu.",
+   "<b>Geen gas na een klap of noodstop?</b> De crashsensor heeft het gas afgesloten. Controleer of alles in orde is en reset volgens de handleiding.",
+   "<b>Gaskast sneeuwvrij</b> houden, zodat de omschakeling en de ventilatie blijven werken."
   ],
   "tips": [
-   "Verwarming en boiler mogen tijdens het rijden op gas aan blijven: handig in de winter.",
-   "Zet gastoestellen uit bij het tanken en volg op veerboten de regels van de rederij (vaak gas dicht).",
    "Vervang een lege fles meteen: dan heb je altijd een volle reserve.",
-   "In het buitenland kun je Nederlandse flessen meestal niet omwisselen: vertrek met twee volle.",
-   "Vervang drukregelaar, crashsensor en slangen uiterlijk 10 jaar na de productiedatum.",
-   "Kook je op gas? Test af en toe de vlambeveiliging: kookplaat aan, gas dichtdraaien; na ± 20 seconden hoor je een klik."
+   "In het buitenland kun je Nederlandse flessen meestal niet omwisselen, en aluminium flessen bijna nergens: vertrek met twee volle.",
+   "Kook je op gas? Test af en toe de vlambeveiliging: kookplaat aan, gas dichtdraaien; na ± 20 seconden hoor je een klik.",
+   "Truma noemt 0 °C als grens voor EisEx, Carado 5 °C. Met 5 °C zit je altijd goed.",
+   "Een gasaansluiting op de camping heeft na de DuoControl een afsluitkraan en een aansluitstuk nodig. Vraag vooraf welk."
   ],
-  "warn": "Na een flinke klap of noodstop sluit de crashsensor het gas af. Geen gas meer na hard remmen? Controleer of alles in orde is en reset de DuoControl volgens de handleiding.",
+  "warn": "Na 10 jaar moeten drukregelaar, crashsensor en slangen vervangen worden. Kijk naar de datum op de regelaar.",
   "videos": [
+   {
+    "url": "https://www.youtube.com/watch?v=tsXVFn8z-1A",
+    "title": "How does the Truma DuoControl CS work?",
+    "lang": "en",
+    "channel": "Truma"
+   },
    {
     "url": "https://www.youtube.com/watch?v=Eu3V6wXeZ80",
     "title": "How to operate the DuoControl CS",
@@ -345,30 +356,7 @@
     "checked": false,
     "ref": "video-languages.md",
     "note": "Video's: Engels of Nederlands waar mogelijk"
-   }
-  ]
- },
- {
-  "id": "duocontrol",
-  "cat": "basis",
-  "icon": "flame",
-  "title": "DuoControl CS en EisEx",
-  "sum": "Gas tijdens het rijden, crashsensor en de regelaarverwarming.",
-  "intro": "De Truma DuoControl CS schakelt automatisch om naar de reservefles en heeft een crashsensor. EisEx is een verwarmingselement in de drukregelaar, zodat die bij vorst niet bevriest.",
-  "steps": [
-   "<b>Gas tijdens het rijden</b> mag in heel Europa alleen met een crashsensor zoals de DuoControl CS. Zonder crashsensor: flessen dicht tijdens het rijden.",
-   "<b>Tanken, veerboot, garage</b>: gastoestellen uit, ook met crashsensor. Volg op de boot de regels van de rederij.",
-   "<b>EisEx aan</b> zodra het onder ± 5 °C komt (Carado-advies). Op de afstandsbediening: stand winter, gele led.",
-   "<b>Stroom</b>: EisEx gebruikt ± 160 mA, ongeveer 4 Ah per dag. Zonder walstroom merk je dat aan de accu.",
-   "<b>Geen gas na een klap of noodstop?</b> De crashsensor heeft het gas afgesloten. Controleer of alles in orde is en reset volgens de handleiding.",
-   "<b>Gaskast sneeuwvrij</b> houden, zodat de omschakeling en de ventilatie blijven werken."
-  ],
-  "tips": [
-   "Truma noemt 0 °C als grens voor EisEx, Carado 5 °C. Met 5 °C zit je altijd goed.",
-   "Een gasaansluiting op de camping heeft na de DuoControl een afsluitkraan en een aansluitstuk nodig. Vraag vooraf welk."
-  ],
-  "warn": "Na 10 jaar moeten drukregelaar, crashsensor en slangen vervangen worden. Kijk naar de datum op de regelaar.",
-  "sources": [
+   },
    {
     "kind": "extern",
     "checked": true,
@@ -386,33 +374,6 @@
     "checked": false,
     "ref": "campsite-research.md",
     "note": "Gasaansluiting op de plek"
-   },
-   {
-    "kind": "eigen",
-    "checked": false,
-    "ref": "video-languages.md",
-    "note": "Video's: Engels of Nederlands waar mogelijk"
-   }
-  ],
-  "when": {
-   "vehicle": {
-    "duoControl": [
-     true
-    ]
-   }
-  },
-  "videos": [
-   {
-    "url": "https://www.youtube.com/watch?v=tsXVFn8z-1A",
-    "title": "How does the Truma DuoControl CS work?",
-    "lang": "en",
-    "channel": "Truma"
-   },
-   {
-    "url": "https://www.youtube.com/watch?v=Eu3V6wXeZ80",
-    "title": "How to operate the DuoControl CS",
-    "lang": "en",
-    "channel": "TrumaUK"
    }
   ]
  },

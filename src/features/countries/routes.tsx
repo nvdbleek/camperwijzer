@@ -2,7 +2,6 @@ import { Link, useParams, useSearchParams, type RouteObject } from 'react-router
 import { AppBar, Empty, Icon, Page, SectionHeader } from '../../ui';
 import { COUNTRIES, countryByCode } from '../../data';
 import type { Country } from '../../model/types';
-import { SourceList } from '../guide/parts';
 
 const byName = (a: Country, b: Country) => a.name.localeCompare(b.name, 'nl');
 
@@ -98,7 +97,6 @@ function CountryDetail() {
         <Bullets title="Goed om te weten" items={c.extra} />
         <Bullets title="Vooraf regelen" items={c.todo} />
         <Bullets title="Extra in de winter" items={c.winterTodo} />
-        <SourceList sources={c.sources} />
       </Page>
     </>
   );

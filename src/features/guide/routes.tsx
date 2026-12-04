@@ -2,7 +2,7 @@ import { Link, useParams, useSearchParams, type RouteObject } from 'react-router
 import { AppBar, Empty, Icon, Note, Page, SectionHeader } from '../../ui';
 import { TOPICS, topicById } from '../../data';
 import type { ItemCondition, Topic, TopicCategory } from '../../model/types';
-import { plain, Rich, SourceList, VideoList } from './parts';
+import { plain, Rich, VideoList } from './parts';
 
 export const CATEGORIES: { id: TopicCategory; label: string }[] = [
   { id: 'basis', label: 'Basis' },
@@ -105,15 +105,12 @@ function TopicDetail() {
   const t = topicById(id);
   if (!t) return <><AppBar title="Gids" back="/gids" /><Page><Empty>Dit onderwerp bestaat niet (meer).</Empty></Page></>;
   const cond = conditionLabel(t.when);
-  const checked = t.sources?.some(s => s.checked);
   return (
     <>
       <AppBar title={t.title} back="/gids" />
       <Page>
         <div className="row" style={{ gap: 6, margin: '8px 0 12px' }}>
           <span className="badge">{CATEGORIES.find(c => c.id === t.cat)?.label}</span>
-          {checked && <span className="badge" style={{ background: 'var(--c-primary-container)', color: 'var(--c-on-primary-container)' }}>gecontroleerd</span>}
-          {t.sources?.some(s => s.kind === 'correctie') && <span className="badge" style={{ background: 'var(--c-warn-bg)' }}>correctie</span>}
           {cond && <span className="badge">{cond}</span>}
         </div>
         <p style={{ marginTop: 0 }}>{t.intro}</p>
@@ -135,7 +132,6 @@ function TopicDetail() {
           </>
         ) : null}
         <VideoList videos={t.videos} />
-        <SourceList sources={t.sources} />
       </Page>
     </>
   );
