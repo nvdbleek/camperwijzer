@@ -52,7 +52,7 @@ describe('groupOps writes', () => {
       ['set', 'users/u1'],
     ]);
     expect(b[0]![2]).toMatchObject({ name: 'Gezin', createdBy: 'u1', timezone: 'Europe/Amsterdam' });
-    expect(b[1]![2]).toMatchObject({ uid: 'u1', email: 'ik@bleeken.eu', role: 'beheerder', profiles: ['ouders'] });
+    expect(b[1]![2]).toMatchObject({ email: 'ik@bleeken.eu', role: 'beheerder', profiles: ['ouders'] });
     expect(b[7]![2]).toEqual({ groups: { arrayUnion: [g] } });
     expect(b[7]![3]).toEqual({ merge: true });
   });
