@@ -11,3 +11,4 @@ SPEC-old-app.md
 android/app/google-services.json
 *.keystore
 *.jks
+native-plugins/*/android/build/

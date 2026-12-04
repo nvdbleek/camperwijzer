@@ -8,6 +8,7 @@ android {
 }
 
 dependencies {
+    implementation project(':camperwijzer-geofence')
     implementation project(':capacitor-firebase-authentication')
     implementation project(':capacitor-firebase-messaging')
     implementation project(':capacitor-app')

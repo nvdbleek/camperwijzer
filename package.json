@@ -9,9 +9,12 @@
     "lint": "oxlint",
     "preview": "vite preview",
     "test": "vitest run",
-    "typecheck": "tsc -b"
+    "typecheck": "tsc -b",
+    "android:sync": "vite build && cap sync android",
+    "android:apk": "npm run android:sync && cd android && ./gradlew assembleDebug"
   },
   "dependencies": {
+    "@camperwijzer/geofence": "file:native-plugins/geofence",
     "@capacitor-firebase/authentication": "^8.7.0",
     "@capacitor-firebase/messaging": "^8.7.0",
     "@capacitor/android": "^9.0.0",
