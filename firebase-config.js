@@ -1,9 +1,9 @@
-// Firebase-config van het project "camperwijzer" (niet geheim: toegang wordt geregeld in firestore.rules).
+// Firebase-config van het project "camperwijzer-cabc" (niet geheim: toegang wordt geregeld in firestore.rules).
 window.FIREBASE_CONFIG = {
-  apiKey: "AIzaSyD25wI4ETPbqBuv6fH2siUw-ztWsnaXWvw",
-  authDomain: "camperwijzer.firebaseapp.com",
-  projectId: "camperwijzer",
-  storageBucket: "camperwijzer.firebasestorage.app",
-  messagingSenderId: "721052723548",
-  appId: "1:721052723548:web:b24aa4eac8aa24a3e67999"
+  apiKey: "AIzaSyDv2x9eCKo0y2F8X0_Nii7eVepomxeBkJc",
+  authDomain: "camperwijzer-cabc.firebaseapp.com",
+  projectId: "camperwijzer-cabc",
+  storageBucket: "camperwijzer-cabc.firebasestorage.app",
+  messagingSenderId: "208722944416",
+  appId: "1:208722944416:web:580c60a6f99bfe967604c5"
 };
