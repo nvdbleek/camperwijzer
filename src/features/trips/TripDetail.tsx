@@ -1,0 +1,131 @@
+import { useState, type ReactNode } from 'react';
+import { Link, useParams } from 'react-router-dom';
+import { useSession } from '../../app/session';
+import { AppBar, Empty, Icon, Note, Page, Sheet, haptic } from '../../ui';
+import type { MomentRef, Trip } from '../../model/types';
+import { currentMoment, momentKey, momentLabel, PRE_TRIP_KINDS, scheduleByKey, tripTimezone } from '../../engine';
+import { setPhase } from './data';
+import { ProgressPill, RouteChips, StickyActions } from './components';
+import { countryName } from './countries';
+import { allPhases, fmtLocalDate, fmtWhen, nextPhaseStep, phaseLabel, samePhase } from './tripUtils';
+import { useTripModel } from './useTripModel';
+
+export function TripDetail() {
+  const { id } = useParams();
+  const { groupId: g, group, user } = useSession();
+  const m = useTripModel(g, id, group?.timezone);
+  const [phaseSheet, setPhaseSheet] = useState(false);
+  const [now] = useState(() => Date.now());
+
+  if (!g) return null;
+  if (m.loading) return <><AppBar title="Trip" back="/" /><Page><Empty>Laden…</Empty></Page></>;
+  if (!m.trip) return <><AppBar title="Trip" back="/" /><Page><Empty>{m.error ? `Laden mislukt (${m.error}).` : 'Deze trip bestaat niet (meer).'}</Empty></Page></>;
+  const trip = m.trip;
+  const tz = tripTimezone(trip, group);
+  const byKey = scheduleByKey(m.sched);
+  const current = currentMoment(trip, now);
+  const currentKey = current ? momentKey(current) : '';
+  const step = nextPhaseStep(trip);
+
+  const go = (phase: Trip['phase'], event: { stopId: string; kind: 'enter' | 'exit' } | null) => {
+    haptic(20);
+    setPhase(g, trip, phase, event, user?.uid ?? null).catch(e => alert(`Opslaan mislukt: ${e.message}`));
+  };
+
+  // Group the timeline: preparation, each stop, home.
+  const groups: { key: string; title: ReactNode; refs: MomentRef[] }[] = [];
+  for (const ref of m.moments) {
+    const gk = PRE_TRIP_KINDS.includes(ref.kind) ? 'pre' : ref.stopId ?? 'home';
+    let grp = groups.find(x => x.key === gk);
+    if (!grp) {
+      const stop = trip.stops.find(s => s.id === ref.stopId);
+      const title = gk === 'pre' ? <><Icon name="bag" size={18} />Voorbereiding</>
+        : stop ? <><Icon name={stop.type === 'bestemming' ? 'pin' : 'map'} size={18} />{stop.name}{stop.country ? ` · ${countryName(stop.country)}` : ''}</>
+          : <><Icon name="van" size={18} />Thuis</>;
+      grp = { key: gk, title, refs: [] };
+      groups.push(grp);
+    }
+    grp.refs.push(ref);
+  }
+
+  return (
+    <>
+      <AppBar title={trip.name || 'Trip'} back="/" actions={
+        <Link to={`/trips/${trip.id}/bewerken`} className="icon-btn" aria-label="Trip bewerken" style={{ color: 'inherit' }}><Icon name="edit" /></Link>
+      } />
+      <Page>
+        <div className="trip-hero">
+          <span className="phase"><Icon name="trips" size={16} />{phaseLabel(trip)}</span>
+          <div className="dates">
+            {fmtLocalDate(trip.depart)} – {fmtLocalDate(trip.returnHome)} · {trip.people.adults} volw.{trip.people.children ? `, ${trip.people.children} kind.` : ''}
+            {trip.ski ? ' · ski' : ''}
+          </div>
+          <RouteChips countries={trip.countries} />
+          {current && (
+            <Link to={`/trips/${trip.id}/${currentKey}`} className="btn filled big" style={{ marginTop: 14, width: '100%', textDecoration: 'none' }}>
+              Nu: {momentLabel(current, trip)}
+            </Link>
+          )}
+        </div>
+        {!trip.vehicleId && <Note>Geen voertuig gekozen: taken die van de uitrusting afhangen ontbreken. <Link to={`/trips/${trip.id}/bewerken`}>Kies een voertuig</Link>.</Note>}
+        {m.vehicleMissing && <Note>Het gekozen voertuig bestaat niet meer. Kies een ander voertuig.</Note>}
+        {trip.stops.length === 0 && <Note>Nog geen stops. <Link to={`/trips/${trip.id}/bewerken`}>Voeg je bestemming toe</Link> voor de aankomst- en vertreklijsten.</Note>}
+
+        <ol className="timeline" aria-label="Tijdlijn">
+          {groups.map(grp => (
+            <TimelineGroup key={grp.key} title={grp.title}>
+              {grp.refs.map(ref => {
+                const k = momentKey(ref);
+                const s = byKey.get(k);
+                const list = m.listFor(ref);
+                const done = list.filter(l => m.checkMap[l.checkId]?.done).length;
+                const isCurrent = k === currentKey;
+                const cls = [isCurrent && 'current', list.length > 0 && done === list.length && 'complete', s && s.at < now && 'past'].filter(Boolean).join(' ');
+                return (
+                  <li key={k} className={cls} aria-current={isCurrent ? 'step' : undefined}>
+                    <span className="dot" />
+                    <Link to={`/trips/${trip.id}/${k}`} className="tl-item">
+                      <span className="grow">
+                        <div className="t">{momentLabel(ref, trip)}</div>
+                        <div className="s">{s ? fmtWhen(s.at, tz) : 'Geen tijd gepland'}</div>
+                      </span>
+                      <ProgressPill done={done} total={list.length} />
+                    </Link>
+                  </li>
+                );
+              })}
+            </TimelineGroup>
+          ))}
+        </ol>
+
+        <StickyActions>
+          <button type="button" className="btn" onClick={() => setPhaseSheet(true)}>Fase aanpassen</button>
+          {step && <button type="button" className="btn filled" onClick={() => go(step.phase, step.event)}>{step.label}</button>}
+        </StickyActions>
+      </Page>
+
+      <Sheet open={phaseSheet} onClose={() => setPhaseSheet(false)}>
+        <h3>Waar zijn jullie?</h3>
+        <p className="muted" style={{ marginTop: -6 }}>Alleen nodig om een vergissing te herstellen; de knop onderaan zet de volgende stap.</p>
+        <ul className="sheet-list">
+          {allPhases(trip).map(p => (
+            <li key={JSON.stringify(p.phase)}>
+              <button aria-current={samePhase(p.phase, trip.phase)} onClick={() => { go(p.phase, null); setPhaseSheet(false); }}>
+                {samePhase(p.phase, trip.phase) ? <Icon name="check" /> : <span style={{ width: 24 }} />}{p.label}
+              </button>
+            </li>
+          ))}
+        </ul>
+      </Sheet>
+    </>
+  );
+}
+
+function TimelineGroup({ title, children }: { title: ReactNode; children: ReactNode }) {
+  return (
+    <>
+      <li className="grp" aria-hidden="true"><div className="stop-h">{title}</div></li>
+      {children}
+    </>
+  );
+}
