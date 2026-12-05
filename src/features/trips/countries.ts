@@ -1,4 +1,4 @@
-import { COUNTRIES } from '../../data';
+import { COUNTRIES } from '../../data/countries';
 
 /** Fallback when src/data/countries.json is still empty: codes + names from the legacy app. */
 const LEGACY: [string, string][] = [

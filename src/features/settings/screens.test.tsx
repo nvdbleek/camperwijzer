@@ -42,29 +42,29 @@ function at(path: string) {
 }
 
 describe('screens', () => {
-  it('Gezin lists members and invites', () => {
+  it('Gezin lists members and invites', async () => {
     at('/gezin');
-    expect(screen.getByText('Ouder Een')).toBeTruthy();
+    expect(await screen.findByText('Ouder Een')).toBeTruthy();
     expect(screen.getByText('kind@bleeken.eu')).toBeTruthy();
   });
-  it('Profielen and Thuis render', () => {
+  it('Profielen and Thuis render', async () => {
     at('/gezin/profielen');
-    expect(screen.getByText('Chauffeur')).toBeTruthy();
+    expect(await screen.findByText('Chauffeur')).toBeTruthy();
     at('/gezin/thuis');
-    expect(screen.getAllByText('Thuislocatie').length).toBeGreaterThan(0);
+    expect((await screen.findAllByText('Thuislocatie')).length).toBeGreaterThan(0);
   });
-  it('new vehicle: template fills the form and shows the save bar', () => {
+  it('new vehicle: template fills the form and shows the save bar', async () => {
     at('/camper/nieuw');
-    fireEvent.click(screen.getByText(/Snel invullen/));
+    fireEvent.click(await screen.findByText(/Snel invullen/));
     expect((screen.getByLabelText('Merk') as HTMLInputElement).value).toBe('Carado');
     expect(screen.getByText('Opslaan')).toBeTruthy();
   });
-  it('Meer and Meldingen render', () => {
+  it('Meer and Meldingen render', async () => {
     at('/meer');
-    expect(screen.getByText('Uitloggen')).toBeTruthy();
+    expect(await screen.findByText('Uitloggen')).toBeTruthy();
     at('/meer/meldingen');
+    expect(await screen.findByText('Vertrekochtend')).toBeTruthy();
     expect(document.getElementById('push-settings-slot')).toBeTruthy();
-    expect(screen.getByText('Vertrekochtend')).toBeTruthy();
   });
   it('Onboarding offers a new group', async () => {
     render(<MemoryRouter><Onboarding /></MemoryRouter>);

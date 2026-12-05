@@ -1,6 +1,8 @@
 import type { RouteObject } from 'react-router-dom';
-import { MeerPage } from './MeerPage';
-import { MeldingenPage } from './MeldingenPage';
+import { lazyScreen } from '../../ui/lazy';
+
+const MeerPage = lazyScreen(() => import('./MeerPage'), 'MeerPage');
+const MeldingenPage = lazyScreen(() => import('./MeldingenPage'), 'MeldingenPage');
 
 export { PushSettingsSlot } from './PushSettingsSlot';
 

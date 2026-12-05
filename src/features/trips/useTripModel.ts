@@ -1,7 +1,8 @@
 import { useMemo } from 'react';
 import type { Check, Trip } from '../../model/types';
 import { listFor, momentsOf, schedule, type EngineInput } from '../../engine';
-import { useChecks, useContent, useCustom, useTrip, useVehicle } from './data';
+import { useChecks, useCustom, useTrip, useVehicle } from './data';
+import { useContent } from './content';
 
 /** Everything the engine needs for one trip, live from Firestore. */
 export function useTripModel(g: string | null, id: string | undefined, groupTz?: string) {

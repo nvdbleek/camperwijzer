@@ -1,9 +1,12 @@
 import type { RouteObject } from 'react-router-dom';
 import './trips.css';
+import { lazyScreen } from '../../ui/lazy';
 import { TripsList } from './TripsList';
-import { TripEditor } from './TripEditor';
-import { TripDetail } from './TripDetail';
-import { MomentScreen } from './MomentScreen';
+
+// The start screen (TripsList) stays in the main bundle; the other trip screens load on demand.
+const TripEditor = lazyScreen(() => import('./TripEditor'), 'TripEditor');
+const TripDetail = lazyScreen(() => import('./TripDetail'), 'TripDetail');
+const MomentScreen = lazyScreen(() => import('./MomentScreen'), 'MomentScreen');
 
 /** Routes owned by the trips feature. Paths are relative to "/". */
 export const tripRoutes: RouteObject[] = [

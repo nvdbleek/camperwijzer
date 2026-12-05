@@ -8,15 +8,9 @@ import {
   DEFAULT_PROFILES, type Assignee, type Check, type CustomItem, type Member, type Profile, type Trip,
   type TripEvent, type TripPhase, type Vehicle,
 } from '../../model/types';
-import { CONTENT_ITEMS } from '../../data';
 import { clean, type PersonLite } from './tripUtils';
 
 export const newId = (path: string) => doc(collection(db, path)).id;
-
-/** Content items. Country todos are already in items.json (keys land-*), same as the Cloud Functions use. */
-export function useContent() {
-  return CONTENT_ITEMS;
-}
 
 export const useTrips = (g: string | null) => useCollection<Trip>(g ? P.trips(g) : null);
 export const useTrip = (g: string | null, id: string | undefined) => useDoc<Trip>(g && id ? P.trip(g, id) : null);
