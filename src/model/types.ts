@@ -247,6 +247,8 @@ export interface ItemCondition {
   site?: Record<string, { lt?: number; gt?: number; eq?: string | number | boolean; ne?: string | number | boolean }>;
   /** Only when the trip has children. */
   children?: boolean;
+  /** Only when the weather forecast for this (travel) moment has one of these flags (src/model/weather.ts). */
+  weather?: ('sneeuw' | 'gladheid' | 'storm')[];
 }
 
 export type SourceKind = 'oude-app' | 'extern' | 'correctie' | 'eigen' | 'camping';

@@ -24,7 +24,11 @@ function vehicleValue(vehicle: Vehicle, path: string): unknown {
   return fromEquipment !== undefined ? fromEquipment : getPath(vehicle, p);
 }
 
-export interface ConditionContext { trip: Trip; vehicle: Vehicle | null; stop?: Stop }
+export interface ConditionContext {
+  trip: Trip; vehicle: Vehicle | null; stop?: Stop;
+  /** Forecast flags of the moment being listed (see ItemCondition.weather). */
+  weather?: string[];
+}
 
 /** Route countries: trip.countries plus the countries of the stops. */
 export function routeCountries(trip: Trip): string[] {
@@ -52,6 +56,8 @@ export function matches(when: ItemCondition | undefined, ctx: ConditionContext):
     const ok = stop ? when.stopType.includes(stop.type) : (trip.stops ?? []).some(s => when.stopType!.includes(s.type));
     if (!ok) return false;
   }
+  // Unknown weather ≠ match: weather items only appear when the forecast says so.
+  if (when.weather?.length && !when.weather.some(f => (ctx.weather ?? []).includes(f))) return false;
   if (when.children !== undefined && ((trip.people?.children ?? 0) > 0) !== when.children) return false;
   if (when.vehicle && Object.keys(when.vehicle).length) {
     if (!vehicle) return false;
@@ -134,9 +140,9 @@ export function listFor(ref: MomentRef, input: EngineInput): ListItem[] {
   const done = input.done ?? {};
   const stop = stopOf(trip, ref);
   if (ref.stopId && !stop) return [];
-  const ctx: ConditionContext = { trip, vehicle, stop };
-  const moments = momentsOf(trip);
   const refKey = momentKey(ref);
+  const ctx: ConditionContext = { trip, vehicle, stop, weather: input.weather?.[refKey] };
+  const moments = momentsOf(trip);
 
   /** Moments of `kind` (respecting a stop limit) whose next departure is `ref`. */
   const putOutRefs = (kind: ContentItem['moment'], onlyStop?: string): MomentRef[] =>

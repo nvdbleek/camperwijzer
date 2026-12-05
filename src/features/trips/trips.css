@@ -111,3 +111,32 @@ details.sub[open] > summary::after { content: "▴"; }
 .errors { margin: 0; padding-left: 18px; }
 .hint { font-size: 12px; color: var(--c-on-surface-var); }
 .loc-ok { color: var(--c-ok); font-size: 13px; }
+/* Weather and road warnings (weather.tsx) */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.wx-card { background: var(--c-surface-2); border-radius: var(--r-m); padding: 2px 16px 12px; margin: 0 0 16px; }
+.wx-card .section-h { margin: 12px 0 8px; }
+.wx-empty { margin: 0 0 8px; }
+.wx-warnings { list-style: none; margin: 0 0 8px; padding: 0; }
+.wx-warn { display: flex; gap: 10px; padding: 10px 12px; border-radius: var(--r-s); margin-bottom: 6px; background: var(--c-surface); border-left: 4px solid var(--c-outline); }
+.wx-warn.let-op { background: var(--c-warn-bg); border-left-color: var(--c-warn); }
+.wx-warn.let-op > svg { color: var(--c-warn); }
+.wx-warn.gevaar { background: var(--c-bad-bg); border-left-color: var(--c-bad); }
+.wx-warn.gevaar > svg { color: var(--c-bad); }
+.wx-warn .grow { flex: 1; min-width: 0; }
+.wx-warn .t { font-weight: 500; }
+.wx-warn .lvl { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .4px; margin-right: 6px; color: var(--c-on-surface-var); }
+.wx-warn.let-op .lvl { color: var(--c-warn); }
+.wx-warn.gevaar .lvl { color: var(--c-bad); }
+.wx-warn .d { font-size: 14px; }
+.wx-warn .s { font-size: 12px; color: var(--c-on-surface-var); }
+.wx-rows { list-style: none; margin: 0 0 4px; padding: 0; }
+.wx-rows li { display: flex; align-items: center; gap: 8px; min-height: 40px; border-bottom: 1px solid var(--c-surface-3); font-size: 14px; }
+.wx-rows li:last-child { border-bottom: 0; }
+.wx-rows .grow { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.wx-day { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.wx-day .snow { display: inline-flex; align-items: center; gap: 2px; color: var(--c-winter); font-weight: 500; }
+.wx-links { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 8px; }
+.wx-banner { margin: 0 0 12px; }
+.wx-banner .wx-links { margin-top: 0; }
+.badge.weather { background: var(--c-primary-container); color: var(--c-on-primary-container); }
+.item.weather .txt { font-weight: 500; }

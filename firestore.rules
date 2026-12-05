@@ -44,6 +44,8 @@ rules_version = '2';
 //           lastSwapAt?: int }   (field of the trip doc; see isValidTripGas())
 //   custom/{id}                     moment, text ≤ 200, profile, pairText?,
 //                                   stopId?, created: int, createdBy: uid
+//   weather/{id}                    written only by Cloud Functions (current
+//                                   forecast + warnings, src/model/weather.ts)
 // groups/{g}/events/{id}            tripId, stopId, kind: 'enter'|'exit',
 //                                   at: int, source: 'locatie'|'knop'|'planning',
 //                                   by: uid (== author); append-only
@@ -532,6 +534,11 @@ service cloud.firestore {
             && (resource.data.createdBy == request.auth.uid || notKid(g));
           allow delete: if isWriter(g)
             && (resource.data.createdBy == request.auth.uid || notKid(g));
+        }
+
+        // Weather and road warnings (Cloud Functions only, admin SDK): members read, nobody writes.
+        match /weather/{id} {
+          allow read: if isMember(g);
         }
       }
 

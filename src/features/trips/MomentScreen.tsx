@@ -8,6 +8,8 @@ import { addCustom, deleteCustom, setAssignment, setCheck, setClaim, useMembers,
 import { AssigneeChip, Field, Progress, StickyActions, Switch } from './components';
 import { fmtWhen, visibleFor, type Filter } from './tripUtils';
 import { useTripModel } from './useTripModel';
+import { WeatherBanner } from './weather';
+import { warningsForMoment } from '../../model/weather';
 
 const FILTERS: { id: Filter; label: string }[] = [
   { id: 'mine', label: 'Mijn taken' }, { id: 'profiles', label: 'Mijn profielen' }, { id: 'all', label: 'Alles' },
@@ -103,6 +105,7 @@ export function MomentScreen() {
           <b aria-live="polite">{doneCount}/{list.length} klaar</b>
         </div>
         <Progress done={doneCount} total={list.length} />
+        {isDeparture(ref.kind) && <WeatherBanner warnings={warningsForMoment(m.weather, momentKey(ref))} trip={trip} />}
         {openMandatory > 0 && <Note kind="bad"><b>{openMandatory} {openMandatory === 1 ? 'ding staat' : 'dingen staan'} nog buiten.</b> Eerst terugpakken, dan pas wegrijden.</Note>}
         {stop && isArrival(ref.kind) && (stop.site?.notes || stop.site?.questions?.length) && (
           <Note>
@@ -125,7 +128,7 @@ export function MomentScreen() {
             const claimedByMe = !!c.claimedBy && c.claimedBy === uid;
             const customId = l.own && l.item.key.startsWith('eigen-') && !l.item.key.endsWith('-terug') ? l.item.key.slice('eigen-'.length) : null;
             return (
-              <div role="listitem" key={l.checkId} className={`item ${done ? 'done' : ''} ${l.mandatoryPair ? 'mandatory' : ''}`}>
+              <div role="listitem" key={l.checkId} className={`item ${done ? 'done' : ''} ${l.mandatoryPair ? 'mandatory' : ''} ${l.item.when?.weather ? 'weather' : ''}`}>
                 <button className="tick" role="checkbox" aria-checked={done} aria-label={l.item.text} onClick={() => toggle(l)}>
                   <span className="box">{done && <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12l5 5 9-10" /></svg>}</span>
                 </button>
@@ -136,6 +139,7 @@ export function MomentScreen() {
                   <div className="meta">
                     {l.mandatoryPair && <span className="badge pair">Terugpakken!</span>}
                     {l.item.urgent && !l.mandatoryPair && !done && <span className="badge urgent">Belangrijk</span>}
+                    {l.item.when?.weather && <span className="badge weather">Weerbericht</span>}
                     <AssigneeChip a={l.assignee} profiles={profiles} members={members} onClick={() => setAssignFor(l)} />
                     {!done && (c.claimedBy && !claimedByMe
                       ? <span className="byline"><Icon name="hand" size={14} /> {c.claimedName ?? 'Iemand'} doet het</span>

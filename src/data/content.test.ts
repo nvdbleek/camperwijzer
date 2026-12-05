@@ -85,6 +85,9 @@ describe('content items', () => {
       for (const [field, cond] of Object.entries(w.site ?? {})) {
         expect(Object.keys(cond).length > 0, `${i.key}: site.${field}`).toBe(true);
       }
+      for (const f of w.weather ?? []) expect(['sneeuw', 'gladheid', 'storm'], `${i.key}: weather`).toContain(f);
+      // Weather flags are only computed for travel (departure) moments.
+      if (w.weather) expect(['vertrek', 'vertrek-tussenstop', 'vertrek-bestemming'], i.key).toContain(i.moment);
     }
   });
 

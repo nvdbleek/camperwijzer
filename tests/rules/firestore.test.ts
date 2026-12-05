@@ -409,6 +409,27 @@ describe('notifications', () => {
   });
 });
 
+describe('trip weather', () => {
+  const path = `groups/${G}/trips/t1/weather/current`;
+  beforeEach(async () => {
+    await env.withSecurityRulesDisabled(async (ctx) => {
+      await setDoc(doc(ctx.firestore(), path), { fetchedAt: 1, points: [], legs: [], warnings: [] });
+    });
+  });
+  it('members (also kids) read; nobody writes, not even the beheerder', async () => {
+    await assertSucceeds(getDoc(doc(db(env, 'kid'), path)));
+    await assertSucceeds(getDocs(collection(db(env, 'papa'), `groups/${G}/trips/t1/weather`)));
+    await assertFails(setDoc(doc(db(env, 'mama'), path), { fetchedAt: 2, points: [], legs: [], warnings: [] }));
+    await assertFails(updateDoc(doc(db(env, 'mama'), path), { warnings: [] }));
+    await assertFails(deleteDoc(doc(db(env, 'mama'), path)));
+    await assertFails(setDoc(doc(db(env, 'papa'), `groups/${G}/trips/t1/weather/other`), { a: 1 }));
+  });
+  it('non-members cannot read', async () => {
+    await assertFails(getDoc(doc(db(env, 'stranger'), path)));
+    await assertFails(getDoc(doc(db(env, 'mama', { email: 'mama@example.org' }), path)));
+  });
+});
+
 describe('users and tokens', () => {
   it('token privacy', async () => {
     await assertSucceeds(getDoc(doc(db(env, 'mama'), 'users/mama/tokens/tk1')));

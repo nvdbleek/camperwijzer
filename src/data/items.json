@@ -3830,5 +3830,167 @@
    "note": "Algemeen advies handrem bij vorst (niet Ducato-specifiek); met elektrische handrem: instructieboek volgen"
   },
   "topic": "rijden"
+ },
+ {
+  "key": "weer-kettingen-vertrek",
+  "moment": "vertrek",
+  "text": "Sneeuw of gladheid voorspeld: sneeuwkettingen, handschoenen, knielmat en hoofdlamp bovenop leggen",
+  "detail": "In Oostenrijk geldt van 1 november tot 15 april de situatieve winteruitrustingsplicht; bij het bord 'Schneeketten' zijn kettingen verplicht.",
+  "profile": "chauffeur",
+  "when": {
+   "weather": [
+    "sneeuw",
+    "gladheid"
+   ]
+  },
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "note": "Verschijnt alleen als de weersverwachting voor deze reisdag het aangeeft (weer-waarschuwingen)."
+  },
+  "topic": "kettingen"
+ },
+ {
+  "key": "weer-reistijd-vertrek",
+  "moment": "vertrek",
+  "text": "Winterse route: extra reistijd plannen, tank vol en ruitensproeier met antivries",
+  "profile": "chauffeur",
+  "when": {
+   "weather": [
+    "sneeuw",
+    "gladheid"
+   ]
+  },
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "note": "Verschijnt alleen als de weersverwachting voor deze reisdag het aangeeft (weer-waarschuwingen)."
+  },
+  "topic": "rijden"
+ },
+ {
+  "key": "weer-wind-vertrek",
+  "moment": "vertrek",
+  "text": "Harde windstoten voorspeld: rustig rijden, let op bruggen en open stukken",
+  "profile": "chauffeur",
+  "when": {
+   "weather": [
+    "storm"
+   ]
+  },
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "note": "Verschijnt alleen als de weersverwachting voor deze reisdag het aangeeft (weer-waarschuwingen)."
+  },
+  "topic": "rijden"
+ },
+ {
+  "key": "weer-kettingen-tus",
+  "moment": "vertrek-tussenstop",
+  "text": "Sneeuw of gladheid voorspeld: sneeuwkettingen, handschoenen, knielmat en hoofdlamp bovenop leggen",
+  "detail": "In Oostenrijk geldt van 1 november tot 15 april de situatieve winteruitrustingsplicht; bij het bord 'Schneeketten' zijn kettingen verplicht.",
+  "profile": "chauffeur",
+  "when": {
+   "weather": [
+    "sneeuw",
+    "gladheid"
+   ]
+  },
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "note": "Verschijnt alleen als de weersverwachting voor deze reisdag het aangeeft (weer-waarschuwingen)."
+  },
+  "topic": "kettingen"
+ },
+ {
+  "key": "weer-reistijd-tus",
+  "moment": "vertrek-tussenstop",
+  "text": "Winterse route: extra reistijd plannen, tank vol en ruitensproeier met antivries",
+  "profile": "chauffeur",
+  "when": {
+   "weather": [
+    "sneeuw",
+    "gladheid"
+   ]
+  },
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "note": "Verschijnt alleen als de weersverwachting voor deze reisdag het aangeeft (weer-waarschuwingen)."
+  },
+  "topic": "rijden"
+ },
+ {
+  "key": "weer-wind-tus",
+  "moment": "vertrek-tussenstop",
+  "text": "Harde windstoten voorspeld: rustig rijden, let op bruggen en open stukken",
+  "profile": "chauffeur",
+  "when": {
+   "weather": [
+    "storm"
+   ]
+  },
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "note": "Verschijnt alleen als de weersverwachting voor deze reisdag het aangeeft (weer-waarschuwingen)."
+  },
+  "topic": "rijden"
+ },
+ {
+  "key": "weer-kettingen-best",
+  "moment": "vertrek-bestemming",
+  "text": "Sneeuw of gladheid voorspeld: sneeuwkettingen, handschoenen, knielmat en hoofdlamp bovenop leggen",
+  "detail": "In Oostenrijk geldt van 1 november tot 15 april de situatieve winteruitrustingsplicht; bij het bord 'Schneeketten' zijn kettingen verplicht.",
+  "profile": "chauffeur",
+  "when": {
+   "weather": [
+    "sneeuw",
+    "gladheid"
+   ]
+  },
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "note": "Verschijnt alleen als de weersverwachting voor deze reisdag het aangeeft (weer-waarschuwingen)."
+  },
+  "topic": "kettingen"
+ },
+ {
+  "key": "weer-reistijd-best",
+  "moment": "vertrek-bestemming",
+  "text": "Winterse route: extra reistijd plannen, tank vol en ruitensproeier met antivries",
+  "profile": "chauffeur",
+  "when": {
+   "weather": [
+    "sneeuw",
+    "gladheid"
+   ]
+  },
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "note": "Verschijnt alleen als de weersverwachting voor deze reisdag het aangeeft (weer-waarschuwingen)."
+  },
+  "topic": "rijden"
+ },
+ {
+  "key": "weer-wind-best",
+  "moment": "vertrek-bestemming",
+  "text": "Harde windstoten voorspeld: rustig rijden, let op bruggen en open stukken",
+  "profile": "chauffeur",
+  "when": {
+   "weather": [
+    "storm"
+   ]
+  },
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "note": "Verschijnt alleen als de weersverwachting voor deze reisdag het aangeeft (weer-waarschuwingen)."
+  },
+  "topic": "rijden"
  }
 ]

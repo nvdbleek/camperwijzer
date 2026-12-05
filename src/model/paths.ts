@@ -13,7 +13,9 @@ export const P = {
   checks: (g: string, t: string) => `groups/${g}/trips/${t}/checks`,
   check: (g: string, t: string, c: string) => `groups/${g}/trips/${t}/checks/${c}`,
   custom: (g: string, t: string) => `groups/${g}/trips/${t}/custom`,
-  home: (g: string) => `groups/${g}/places/home`,
+  /** Weather and road warnings, written only by the Cloud Functions (src/model/weather.ts). */
+  weather: (g: string, t: string) => `groups/${g}/trips/${t}/weather/current`,
+  home: (g: string) =>`groups/${g}/places/home`,
   events: (g: string) => `groups/${g}/events`,
   notifications: (g: string) => `groups/${g}/notifications`,
   /** users/{uid}: { groups: string[] } — index of the groups a user is in. */

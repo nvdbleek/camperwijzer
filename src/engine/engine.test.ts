@@ -308,3 +308,23 @@ describe('labels & api object', () => {
     expect(engine.currentMoment(skiTrip({ phase: { kind: 'thuis' } }), 0)).toEqual({ kind: 'thuis' });
   });
 });
+
+describe('weather conditions', () => {
+  const ketting = { key: 'weer-ketting', moment: 'vertrek-tussenstop' as const, text: 'Kettingen bovenop', profile: 'chauffeur', when: { weather: ['sneeuw' as const, 'gladheid' as const] } };
+  const ref: MomentRef = { kind: 'vertrek-tussenstop', stopId: 's1' };
+  const withItem = (weather?: Record<string, string[]>) => itemKeys(ref, { content: [...content, ketting], weather });
+
+  it('weather items stay hidden without a forecast', () => {
+    expect(withItem()).not.toContain('weer-ketting');
+    expect(withItem({})).not.toContain('weer-ketting');
+  });
+  it('appear when the moment has a matching flag, only for that moment', () => {
+    expect(withItem({ 'vertrek-tussenstop@s1': ['gladheid'] })).toContain('weer-ketting');
+    expect(withItem({ 'vertrek-tussenstop@s1': ['storm'] })).not.toContain('weer-ketting');
+    expect(withItem({ vertrek: ['sneeuw'] })).not.toContain('weer-ketting');
+  });
+  it('matches() treats unknown weather as no match', () => {
+    expect(matches({ weather: ['sneeuw'] }, { trip: skiTrip(), vehicle })).toBe(false);
+    expect(matches({ weather: ['sneeuw'] }, { trip: skiTrip(), vehicle, weather: ['sneeuw'] })).toBe(true);
+  });
+});

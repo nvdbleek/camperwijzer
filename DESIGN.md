@@ -158,6 +158,16 @@ Een lijst voor een moment = items uit de inhoud waarvan de voorwaarden kloppen (
 - Onderhoud uit het voertuigprofiel: 30 en 7 dagen vooraf.
 - Seizoen: voorjaarscheck (maart), wintercheck en stalling (oktober), winterbanden en kettingen (oktober).
 
+### 7.5 Weer en wegen
+- **Bronnen.** Weer: **Open-Meteo** (gratis, geen sleutel, fair use < 10.000 aanroepen per dag). Wegen in Duitsland: de officiële **Autobahn-API** (`verkehr.autobahn.de/o/autobahn`, meldingen en afsluitingen per snelweg, geen zoeken op locatie). Voor Oostenrijk is er geen vrije open API: daar gelden regels (situatieve winteruitrustingsplicht 1 november – 15 april) en links naar ÖAMTC, ASFINAG en Land Tirol. Geen scraping.
+- **Punten.** Elke stop met coördinaten, plus 1–3 punten op de rechte lijn per rit. Thuis gaat **nooit** naar buiten: op ritten van of naar huis tellen alleen punten op minstens 30 km van huis (of alleen de stop als er geen thuislocatie is). Coördinaten afgerond op ± 1 km. Punten op de lijn krijgen een begrensde hoogte (max. de hoogste kant van de rit, minstens 1000 m), anders zouden bergtoppen onder de lijn steeds "veel sneeuw" geven.
+- **Wanneer.** Functie `weather` om 7, 11, 15 en 18 uur, alleen voor trips die binnen 7 dagen vertrekken of onderweg zijn; per trip twee aanroepen (hoogte + verwachting voor alle punten), niet vaker dan eens per 2 uur. De Autobahn-API alleen als een rit door Duitsland vandaag of morgen is (22 snelwegen × meldingen/afsluitingen, binnen 20 km van de lijn).
+- **Opslag.** `groups/{g}/trips/{t}/weather/current`: `fetchedAt`, punten met dagverwachting, ritten (reisdag, vertrekmoment, vlaggen `sneeuw`/`gladheid`/`storm`) en waarschuwingen `{level: info|let-op|gevaar, title, detail, day, stopId, moment, source}`. Alleen de functie schrijft; leden lezen.
+- **Meldingen.** Om 18 uur de avond voor een reisdag één melding aan de volwassenen als er let-op/gevaar op de route staat ("Morgen sneeuw op de route"); onderweg een melding als er een nieuw gevaar bijkomt. Logboek in `notifications` (`{trip}_weer_{datum}`, `{trip}_weer_gevaar_{id}`), stille uren tellen.
+- **Checklist.** Voorwaarde `when.weather` (bv. `["sneeuw","gladheid"]`) op vertrekitems: het item verschijnt alleen als de verwachting voor die rit het zegt (kettingen bovenop, extra reistijd, wind). Zonder weerbericht verschijnen ze niet.
+- **App.** Kaart *Weer en wegen* op het tripscherm (waarschuwingen in kleur, reisdagen, dagen per stop, live links) en een banner op de vertreklijsten.
+- **Grenzen.** Rechte lijn ≠ echte route (passen en tunnels kunnen anders zijn); het weer is een modelverwachting; Autobahn-meldingen zijn live en kunnen bij vertrek al anders zijn. Altijd de live bronnen checken.
+
 ## 8. Installeerbare app (Android)
 
 - **Web-app-manifest** (naam, iconen 192/512 px en maskable, `display: standalone`, themakleur). Chrome op Android toont dan **App installeren**. De app krijgt een eigen icoon en opent zonder adresbalk.
@@ -226,6 +236,7 @@ groups/{groupId}                 naam, aangemaakt door
   trips/{tripId}                 naam, voertuig, seizoen, ski, landen[], personen{}, vertrek, terug, stops[], fase, gas{}
     checks/{itemKey}             klaar, door, om, toegewezenAan, opgepaktDoor
     custom/{itemId}              tekst, moment, paar, profiel
+    weather/current              weer en waarschuwingen (alleen Cloud Functions, §7.5)
   places/home                    thuislocatie (coördinaten, straal)
   events/{id}                    trip, stop, binnen/buiten, tijd, bron (locatie/knop/planning)
   notifications/{id}             logboek: moment, trip, verstuurd, aan[]

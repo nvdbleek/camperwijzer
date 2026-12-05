@@ -12,6 +12,7 @@ import { logger } from 'firebase-functions';
 import { P } from '../../src/model/paths';
 import type { Check, CustomItem, Group, Member, MomentRef, Trip, Vehicle } from '../../src/model/types';
 import { CONTENT_ITEMS } from '../../src/data/index';
+import { weatherFlagsByMoment, type TripWeather } from '../../src/model/weather';
 import { engine, momentKey } from './engineAdapter';
 import { planPhase, type Phase, type Plan, type TripCtx } from './plan';
 import { sendToUsers } from './send';
@@ -29,11 +30,12 @@ export async function loadGroup(db: Firestore, groupId: string): Promise<Group |
 
 /** Everything the planner needs for one trip. Reads members, checks, custom items and the vehicle. */
 export async function loadTripCtx(db: Firestore, groupId: string, trip: Trip, timezone: string): Promise<TripCtx> {
-  const [members, checks, custom, vehicle] = await Promise.all([
+  const [members, checks, custom, vehicle, weather] = await Promise.all([
     db.collection(P.members(groupId)).get(),
     db.collection(P.checks(groupId, trip.id)).get(),
     db.collection(P.custom(groupId, trip.id)).get(),
     trip.vehicleId ? db.doc(P.vehicle(groupId, trip.vehicleId)).get() : Promise.resolve(null),
+    db.doc(P.weather(groupId, trip.id)).get(),
   ]);
   const checkMap: Record<string, Check> = Object.fromEntries(checks.docs.map(d => [d.id, d.data() as Check]));
   const done: Record<string, boolean> = Object.fromEntries(Object.entries(checkMap).map(([id, c]) => [id, !!c.done]));
@@ -43,6 +45,8 @@ export async function loadTripCtx(db: Firestore, groupId: string, trip: Trip, ti
     content: CONTENT_ITEMS,
     custom: custom.docs.map(d => ({ ...(d.data() as CustomItem), id: d.id })),
     done,
+    // Forecast flags per travel moment: weather items (ItemCondition.weather) join those lists.
+    weather: weatherFlagsByMoment(weather.exists ? (weather.data() as TripWeather) : null),
   };
   return {
     trip,

@@ -10,6 +10,7 @@ import { countryName } from './countries';
 import { allPhases, fmtLocalDate, fmtWhen, nextPhaseStep, phaseLabel, samePhase } from './tripUtils';
 import { useTripModel } from './useTripModel';
 import { GasCard } from './GasCard';
+import { WeatherCard } from './weather';
 
 export function TripDetail() {
   const { id } = useParams();
@@ -73,6 +74,8 @@ export function TripDetail() {
         {trip.stops.length === 0 && <Note>Nog geen stops. <Link to={`/trips/${trip.id}/bewerken`}>Voeg je bestemming toe</Link> voor de aankomst- en vertreklijsten.</Note>}
 
         <GasCard g={g} trip={trip} vehicle={m.input?.vehicle ?? null} tz={tz} />
+        <WeatherCard trip={trip} weather={m.weather} loading={m.weatherLoading} tz={tz} />
+
         <ol className="timeline" aria-label="Tijdlijn">
           {groups.map(grp => (
             <TimelineGroup key={grp.key} title={grp.title}>

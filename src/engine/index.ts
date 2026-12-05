@@ -21,6 +21,8 @@ export interface EngineInput {
   custom: CustomItem[];
   /** checkId → done, used for mandatory pairs. */
   done: Record<string, boolean>;
+  /** momentKey → forecast flags (weatherFlagsByMoment of the trip's weather doc). Missing = no weather items. */
+  weather?: Record<string, string[]>;
 }
 
 export interface EngineApi {
