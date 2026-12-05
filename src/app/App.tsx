@@ -28,12 +28,20 @@ function Shell() {
   useEffect(() => { void initNative(path => navigate(path)); }, [navigate]);
   if (s.authLoading) return <Page><Empty>Laden…</Empty></Page>;
   if (!s.user) return <Login />;
+  const user = s.user;
+  const g = s.groupId;
+  // Tick a task straight from the in-app push snackbar (loaded lazily: keeps the trips code out of the shell).
+  const tick = async (tripId: string, checkId: string) => {
+    if (!g) return;
+    const { setCheck } = await import('../features/trips/data');
+    await setCheck(g, tripId, checkId, true, { uid: user.uid, name: s.me?.name || user.displayName || 'Iemand' });
+  };
   if (!s.groupId) return <Onboarding />;
   return (
     <div className="shell">
       <NativeBridge />
       <PermissionNudge />
-      <PushListener uid={s.user.uid} onOpen={url => navigate(url)} source={isNative() ? onNativeForegroundPush : undefined} />
+      <PushListener uid={s.user.uid} onOpen={url => navigate(url)} source={isNative() ? onNativeForegroundPush : undefined} onTick={tick} />
       {!isNative() && <InstallPrompt />}
       <Outlet />
       <nav className="navbar" aria-label="Hoofdmenu">

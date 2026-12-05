@@ -3,8 +3,10 @@
  * Service worker (DESIGN §8): app shell offline, runtime caches, SPA fallback and
  * background push via Firebase Cloud Messaging. Built by vite-plugin-pwa (injectManifest).
  *
- * Push payloads are DATA-ONLY (see functions/src/send.ts): { title, body, url, tag, urgent?, checkId? }.
- * We show the notification ourselves so we control the actions and the deep link.
+ * Push payloads are DATA-ONLY (see functions/src/send.ts): { title, body, url, tag, urgent?, checkId?, checks? }.
+ * We show the notification ourselves so we control the actions and the deep link. A push about several
+ * tasks gets a tick button per task (as many as Notification.maxActions allows); ticking opens the list
+ * with ?done=<checkId> (no Firestore auth here) and re-shows the notification with the remaining tasks.
  */
 import { cleanupOutdatedCaches, createHandlerBoundToURL, precacheAndRoute } from 'workbox-precaching';
 import { NavigationRoute, registerRoute } from 'workbox-routing';
@@ -14,7 +16,7 @@ import { CacheableResponsePlugin } from 'workbox-cacheable-response';
 import { initializeApp } from 'firebase/app';
 import { getMessaging, onBackgroundMessage } from 'firebase/messaging/sw';
 import { firebaseConfig } from '../lib/firebaseConfig';
-import { notificationFromData, urlForAction, type PushData } from './notification';
+import { checkIdForAction, notificationAfterDone, notificationFromData, urlForAction, type NotificationState, type PushData } from './notification';
 
 declare const self: ServiceWorkerGlobalScope & { __WB_MANIFEST: Array<string | { url: string; revision: string | null }> };
 
@@ -44,17 +46,24 @@ self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
 
 /* ---------- Push ---------- */
 const messaging = getMessaging(initializeApp(firebaseConfig));
+const maxActions = () => (typeof Notification !== 'undefined' && (Notification as unknown as { maxActions?: number }).maxActions) || 2;
+
 onBackgroundMessage(messaging, payload => {
-  const n = notificationFromData((payload.data ?? {}) as Partial<PushData>);
+  const n = notificationFromData((payload.data ?? {}) as Partial<PushData>, maxActions());
   return self.registration.showNotification(n.title, n.options);
 });
 
 self.addEventListener('notificationclick', e => {
-  const data = e.notification.data as { url?: string; checkId?: string; FCM_MSG?: unknown } | null;
+  const data = e.notification.data as (NotificationState & { FCM_MSG?: unknown }) | null;
   if (!data || data.FCM_MSG) return; // notifications shown by the Firebase SDK handle themselves
   e.notification.close();
   const target = new URL(urlForAction(data, e.action), self.location.origin).href;
-  e.waitUntil(openOrFocus(target));
+  const done = checkIdForAction(data, e.action);
+  const next = done && data.checks?.length ? notificationAfterDone(data, done, maxActions()) : null;
+  e.waitUntil(Promise.all([
+    openOrFocus(target),
+    next ? self.registration.showNotification(next.title, next.options) : Promise.resolve(),
+  ]));
 });
 
 async function openOrFocus(url: string) {

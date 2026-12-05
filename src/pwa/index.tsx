@@ -17,6 +17,7 @@ import {
 } from '../lib/messaging';
 import { applyUpdate, dismissSw, ensureServiceWorker, subscribeSw, swState } from './register';
 import { installState, promptInstall, subscribeInstall } from './install';
+import { parseChecks, type PushCheck, type PushData } from './notification';
 import './pwa.css';
 
 export { ensureServiceWorker } from './register';
@@ -47,38 +48,69 @@ export function UpdateToast() {
 
 /* ---------------- PushListener ---------------- */
 
-interface Snack { title: string; body: string; url: string }
+interface Snack { title: string; body: string; url: string; tasks: PushCheck[] }
+
+/** Fields of a foreground push the snackbar uses (web: FCM data; Android: notification data). */
+export type ForegroundPush = Partial<Pick<PushData, 'title' | 'body' | 'url' | 'checkId' | 'checks'>>;
+
+/** Tasks to tick from the snackbar: the single task ("Klaar") or the listed ones of a multi-task push. */
+export function snackTasks(d: ForegroundPush): PushCheck[] {
+  if (d.checkId) return [{ id: d.checkId, t: 'Klaar' }];
+  return parseChecks(d.checks).slice(0, 3).map(c => ({ id: c.id, t: `✓ ${c.t}` }));
+}
+
+/** Trip id of an app path like "/trips/abc/vertrek". */
+export const tripIdOf = (url: string) => /^\/trips\/([^/?#]+)/.exec(url)?.[1] ?? null;
 
 /**
  * Keeps this device's push token fresh (lastSeen) and shows pushes that arrive while the app is open.
  * `onOpen` navigates in-app (pass react-router's navigate); default is a full page load.
+ * `onTick` ticks a task of the push off (setCheck); without it the snackbar has no tick buttons.
  */
-export function PushListener({ uid, onOpen, source }: {
+export function PushListener({ uid, onOpen, onTick, source }: {
   uid: string;
   onOpen?: (url: string) => void;
+  onTick?: (tripId: string, checkId: string) => Promise<void>;
   /** Android app: native foreground pushes instead of web push (the native token is kept fresh by NativeBridge). */
-  source?: (cb: (d: { title?: string; body?: string; url?: string }) => void) => Promise<() => void>;
+  source?: (cb: (d: ForegroundPush) => void) => Promise<() => void>;
 }) {
   const [snack, setSnack] = useState<Snack | null>(null);
   useEffect(() => { if (!source) refreshPushToken(uid).catch(() => {}); }, [uid, source]);
   useEffect(() => {
     let off = () => {};
     let alive = true;
-    void (source ?? onForegroundPush)(d => setSnack({ title: d.title ?? 'Camperwijzer', body: d.body ?? '', url: d.url ?? '/' }))
-      .then(u => { if (alive) off = u; else u(); });
+    void (source ?? onForegroundPush)((d: ForegroundPush) => setSnack({
+      title: d.title ?? 'Camperwijzer', body: d.body ?? '', url: d.url ?? '/', tasks: snackTasks(d),
+    })).then(u => { if (alive) off = u; else u(); });
     return () => { alive = false; off(); };
   }, [source]);
   useEffect(() => {
     if (!snack) return;
-    const t = setTimeout(() => setSnack(null), 10000);
+    const t = setTimeout(() => setSnack(null), snack.tasks.length ? 20000 : 10000);
     return () => clearTimeout(t);
   }, [snack]);
   if (!snack) return null;
   const open = () => { setSnack(null); if (onOpen) onOpen(snack.url); else window.location.assign(snack.url); };
+  const tripId = tripIdOf(snack.url);
+  const tasks = onTick && tripId ? snack.tasks : [];
+  const tick = (id: string) => {
+    if (!onTick || !tripId) return;
+    void onTick(tripId, id).catch(() => {});
+    setSnack(s => {
+      if (!s) return s;
+      const rest = s.tasks.filter(t => t.id !== id);
+      return rest.length ? { ...s, tasks: rest } : null;
+    });
+  };
   return (
     <div className="pwa-snackbar pwa-push" role="alert">
       <Icon name="bell" size={20} />
-      <span className="pwa-snack-text"><b>{snack.title}</b>{snack.body && <small>{snack.body}</small>}</span>
+      <span className="pwa-snack-text">
+        <b>{snack.title}</b>{snack.body && <small>{snack.body}</small>}
+        {tasks.length > 0 && <span className="pwa-snack-tasks">
+          {tasks.map(t => <button key={t.id} className="pwa-snack-btn pwa-snack-task" onClick={() => tick(t.id)}>{t.t}</button>)}
+        </span>}
+      </span>
       <button className="pwa-snack-btn" onClick={open}>Openen</button>
       <button className="icon-btn pwa-snack-close" aria-label="Sluiten" onClick={() => setSnack(null)}><Icon name="close" size={20} /></button>
     </div>

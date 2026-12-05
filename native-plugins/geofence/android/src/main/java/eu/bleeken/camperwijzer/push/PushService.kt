@@ -14,18 +14,31 @@ import com.google.firebase.messaging.FirebaseMessagingService
 import com.google.firebase.messaging.RemoteMessage
 import eu.bleeken.camperwijzer.geofence.R
 import io.capawesome.capacitorjs.plugins.firebase.messaging.FirebaseMessagingPlugin
+import org.json.JSONArray
+import org.json.JSONObject
 
 /**
  * Vervangt de MessagingService van @capacitor-firebase/messaging (zie AndroidManifest van de app).
  * De server stuurt data-only berichten (functions/src/send.ts). Is de app open, dan toont de web-app
  * een snackbar; anders bouwt deze service de melding zelf: tik → juiste scherm, "Klaar" → afvinken
- * zonder de app te openen (alleen bij een melding over één taak, zoals op het web).
+ * zonder de app te openen. Bij een melding over meerdere taken (veld `checks`) een lijst met de taken en
+ * een knop "✓ <taak>" per taak (max. 3, de grens van Android); na een tik komt dezelfde melding terug met
+ * de overige taken. De toestand zit in de extras van de PendingIntents, er is geen eigen opslag.
  */
 class PushService : FirebaseMessagingService() {
     companion object {
         private const val TAG = "CwPush"
         const val CHANNEL = "taken"
         const val ORIGIN = "https://camperwijzer.bleeken.eu"
+
+        /** Data-velden van een push die we in de PendingIntents meenemen om de melding opnieuw te bouwen. */
+        val KEYS = listOf("title", "body", "url", "tag", "urgent", "checkId", "groupId", "checks", "checksMore")
+
+        /** Android toont maximaal 3 knoppen. */
+        private const val MAX_ACTIONS = 3
+        private const val MAX_LINES = 6
+
+        data class TaskCheck(val id: String, val text: String)
 
         fun ensureChannel(ctx: Context) {
             val nm = ctx.getSystemService(NotificationManager::class.java)
@@ -37,6 +50,33 @@ class PushService : FirebaseMessagingService() {
 
         fun notificationId(tag: String?) = (tag ?: "camperwijzer").hashCode()
 
+        /** `checks` = JSON [{"id": checkId, "t": tekst}]; kapotte of ontbrekende JSON → geen taken. */
+        fun parseChecks(json: String?): List<TaskCheck> {
+            if (json.isNullOrBlank()) return emptyList()
+            return try {
+                val a = JSONArray(json)
+                (0 until a.length()).mapNotNull { i ->
+                    val o = a.optJSONObject(i) ?: return@mapNotNull null
+                    val id = o.optString("id")
+                    if (id.isEmpty()) null else TaskCheck(id, o.optString("t"))
+                }
+            } catch (e: Exception) {
+                emptyList()
+            }
+        }
+
+        fun checksJson(list: List<TaskCheck>): String =
+            JSONArray().apply { list.forEach { put(JSONObject().put("id", it.id).put("t", it.text)) } }.toString()
+
+        fun tripIdOf(path: String): String? = Regex("^/trips/([^/?#]+)").find(path)?.groupValues?.get(1)
+
+        /** "a · b · c en nog 2". */
+        fun listText(texts: List<String>, more: Int, max: Int = 3): String {
+            val rest = texts.size - minOf(max, texts.size) + more
+            val head = texts.take(max).joinToString(" · ")
+            return if (rest > 0) "$head en nog $rest" else head
+        }
+
         /** Tik op de melding: app openen op `path` (de web-app krijgt de URL via App 'appUrlOpen'). */
         fun openIntent(ctx: Context, path: String, requestCode: Int): PendingIntent {
             val open = ctx.packageManager.getLaunchIntentForPackage(ctx.packageName)!!.apply {
@@ -45,6 +85,62 @@ class PushService : FirebaseMessagingService() {
                 flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP
             }
             return PendingIntent.getActivity(ctx, requestCode, open, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
+        }
+
+        /**
+         * Toont (of vervangt, zelfde tag/id) de melding voor data `d`. `silent` bij opnieuw tonen na een
+         * afgevinkte taak: geen geluid of trilling meer.
+         */
+        fun show(ctx: Context, d: Map<String, String>, silent: Boolean = false) {
+            ensureChannel(ctx)
+            val title = d["title"] ?: return
+            val body = d["body"] ?: ""
+            val tag = d["tag"]
+            val id = notificationId(tag)
+            val urgent = d["urgent"] == "1"
+            val path = d["url"] ?: "/"
+            val b = NotificationCompat.Builder(ctx, CHANNEL)
+                .setSmallIcon(R.drawable.cw_ic_notification)
+                .setColor(0xFF1F5F8B.toInt())
+                .setContentTitle(title)
+                .setContentText(body)
+                .setContentIntent(openIntent(ctx, path, id))
+                .setAutoCancel(true)
+                .setSilent(silent)
+                .setPriority(NotificationCompat.PRIORITY_HIGH)
+                .setCategory(if (urgent) NotificationCompat.CATEGORY_ALARM else NotificationCompat.CATEGORY_REMINDER)
+
+            val checkId = d["checkId"]
+            val groupId = d["groupId"]
+            val tripId = tripIdOf(path)
+            val checks = if (checkId == null && groupId != null && tripId != null) parseChecks(d["checks"]) else emptyList()
+            var actions = 0
+            if (checks.isNotEmpty()) {
+                // Meerdere taken: lijst + een knop per taak; tik op de melding zelf opent de lijst.
+                val more = d["checksMore"]?.toIntOrNull() ?: 0
+                val inbox = NotificationCompat.InboxStyle().setBigContentTitle(title)
+                checks.take(MAX_LINES).forEach { inbox.addLine("• ${it.text}") }
+                val rest = maxOf(0, checks.size - MAX_LINES) + more
+                if (rest > 0) inbox.setSummaryText("en nog $rest")
+                b.setStyle(inbox)
+                checks.take(MAX_ACTIONS).forEach { c ->
+                    b.addAction(0, "✓ ${c.text}", PushActionReceiver.tickIntent(ctx, d, tripId!!, c.id))
+                    actions++
+                }
+            } else {
+                b.setStyle(NotificationCompat.BigTextStyle().bigText(body))
+                if (checkId != null && groupId != null && tripId != null) {
+                    b.addAction(0, "Klaar", PushActionReceiver.doneIntent(ctx, id, tag, groupId, tripId, checkId))
+                    actions++
+                }
+            }
+            if (actions < MAX_ACTIONS) b.addAction(0, "Openen", openIntent(ctx, path, id + 1))
+
+            try {
+                NotificationManagerCompat.from(ctx).notify(tag, id, b.build())
+            } catch (e: SecurityException) {
+                Log.w(TAG, "Geen toestemming voor meldingen", e)
+            }
         }
     }
 
@@ -60,46 +156,15 @@ class PushService : FirebaseMessagingService() {
             FirebaseMessagingPlugin.onMessageReceived(message)
             return
         }
-        val d = message.data
-        val title = d["title"] ?: message.notification?.title ?: return
-        show(title, d["body"] ?: message.notification?.body ?: "", d)
+        val d = message.data.toMutableMap()
+        d["title"] = d["title"] ?: message.notification?.title ?: return
+        d["body"] = d["body"] ?: message.notification?.body ?: ""
+        show(this, d)
     }
 
     private fun appInForeground(): Boolean {
         val info = ActivityManager.RunningAppProcessInfo()
         ActivityManager.getMyMemoryState(info)
         return info.importance == ActivityManager.RunningAppProcessInfo.IMPORTANCE_FOREGROUND
-    }
-
-    private fun show(title: String, body: String, d: Map<String, String>) {
-        ensureChannel(this)
-        val tag = d["tag"]
-        val id = notificationId(tag)
-        val urgent = d["urgent"] == "1"
-        val path = d["url"] ?: "/"
-        val b = NotificationCompat.Builder(this, CHANNEL)
-            .setSmallIcon(R.drawable.cw_ic_notification)
-            .setColor(0xFF1F5F8B.toInt())
-            .setContentTitle(title)
-            .setContentText(body)
-            .setStyle(NotificationCompat.BigTextStyle().bigText(body))
-            .setContentIntent(openIntent(this, path, id))
-            .setAutoCancel(true)
-            .setPriority(NotificationCompat.PRIORITY_HIGH)
-            .setCategory(if (urgent) NotificationCompat.CATEGORY_ALARM else NotificationCompat.CATEGORY_REMINDER)
-
-        val checkId = d["checkId"]
-        val groupId = d["groupId"]
-        val tripId = Regex("^/trips/([^/?#]+)").find(path)?.groupValues?.get(1)
-        if (checkId != null && groupId != null && tripId != null) {
-            b.addAction(0, "Klaar", PushActionReceiver.doneIntent(this, id, tag, groupId, tripId, checkId))
-        }
-        b.addAction(0, "Openen", openIntent(this, path, id + 1))
-
-        try {
-            NotificationManagerCompat.from(this).notify(tag, id, b.build())
-        } catch (e: SecurityException) {
-            Log.w(TAG, "Geen toestemming voor meldingen", e)
-        }
     }
 }

@@ -142,6 +142,10 @@ Een lijst voor een moment = items uit de inhoud waarvan de voorwaarden kloppen (
 - **Firebase Cloud Messaging** (web push). Elk toestel registreert zich na toestemming; het token staat bij de gebruiker in Firestore.
 - Een **geplande Cloud Function** (europe-west1, elke 15 minuten) kijkt welke momenten aan de beurt zijn en stuurt meldingen. Een logboek per melding voorkomt dubbele meldingen.
 - Tikken op een melding opent precies die checklist.
+- **Afvinken vanuit de melding.** Over één taak: knop "Klaar" (`checkId`). Over meerdere taken stuurt de server `checks` mee: JSON `[{id, t}]` met de eerste open taken van de ontvanger (max. 8, tekst max. 40 tekens, max. 1500 bytes; `checksMore` = aantal dat niet in de lijst past), ruim onder de 4 KB van FCM.
+  - Android: lijst in de melding en een knop "✓ taak" voor de eerste 3 taken; afvinken op de achtergrond (CompleteWorker), daarna komt dezelfde melding terug met de rest, of verdwijnt ze. De resterende lijst zit in de knoppen zelf (PendingIntent-extras), niet in opslag.
+  - Web: zoveel taakknoppen als de browser toelaat (`Notification.maxActions`, vaak 2). De service worker kan niet in Firestore schrijven, dus de knop opent de checklist met `?done=<checkId>` en toont de melding opnieuw met de overige taken.
+  - App open: de snackbar toont de taken (max. 3) met een afvinkknop.
 
 ### 7.2 Wie krijgt wat
 - Een melding gaat naar leden met **open items** voor dat moment in hun profielen of op hun naam.
