@@ -59,7 +59,8 @@ Een groep kan meer voertuigen hebben; een trip kiest er één.
 
 - **Basis:** merk/model/jaar, toegestane massa, leeg gewicht en laadvermogen, lengte/breedte/hoogte, brandstof, versnellingsbak.
 - **Uitrusting als schakelaars:** verwarming (type, elektrisch vermogen), gas (flessen, type, DuoControl, EisEx, externe gasaansluiting), koelkast (absorber/compressor), accu (AGM/lithium), zonnepanelen, fietsendrager (max. gewicht), luifel, hefbed, TV/SAT, banden (3PMSF) en kettingen.
-- **Onderhoud met datums:** APK, gaskeuring, dichtheidstest, onderhoudsbeurt, brandblusser. Elk krijgt een jaarlijkse herinnering (§7.4).
+- **Onderhoud met datums:** standaardpunten APK, gaskeuring, dichtheidscontrole, onderhoudsbeurt chassis, Truma-onderhoud, gasdrukregelaar en slangen, banden (leeftijd), accu, brandblusser, verbanddoos en hesjes; elk met vervaldatum, interval in maanden en (na **Gedaan**) `lastDone`. Data blijven leeg: het gezin vult de echte datums in; intervallen en bronnen staan in `src/model/maintenance.ts`. Punten zijn te wijzigen, toe te voegen en te verwijderen. Statuschip: *Te laat* · *Vandaag* · *Binnen 30 dagen* · *Ok*. **Gedaan** zet `lastDone` op vandaag en schuift de vervaldatum een interval op (meteen opgeslagen).
+- **Elders in de app:** één regel op het tripsoverzicht als iets te laat is of binnen 30 dagen vervalt (tik → voertuig), en op de trip en de voorbereidingsmomenten wat vóór de terugkomst verloopt ("Gaskeuring verloopt tijdens de reis").
 - **Geen chassis-, serie- of ordernummers** in de app.
 
 De inhoud gebruikt deze schakelaars als voorwaarde (§9.2). Gaat de accu later van AGM naar lithium, dan verandert het accu-advies vanzelf.
@@ -155,7 +156,7 @@ Een lijst voor een moment = items uit de inhoud waarvan de voorwaarden kloppen (
 - Paren die bij vertrek nog open staan, worden altijd gemeld.
 
 ### 7.4 Meldingen buiten trips
-- Onderhoud uit het voertuigprofiel: 30 en 7 dagen vooraf.
+- Onderhoud uit het voertuigprofiel: 30 dagen en 7 dagen vooraf en op de vervaldatum (tot 3 dagen te laat), elk één keer, aan beheerders en Ouders. In de 15-minutentick, maar voertuigen worden per groep hooguit één keer per dag gelezen (logboek `onderhoud_{datum}`); per punt `onderhoud_{voertuig}_{key}_{vervaldatum}_{30d|7d|vandaag}`. Stille uren: wachten tot een volgende tick (vanaf 12 uur gaat de melding naar wie dan wakker is). Eén melding voor alle punten van die dag, tik → voertuigscherm.
 - Seizoen: voorjaarscheck (maart), wintercheck en stalling (oktober), winterbanden en kettingen (oktober).
 
 ### 7.5 Weer en wegen

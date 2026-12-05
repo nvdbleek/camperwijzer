@@ -115,6 +115,7 @@ export interface MaintenanceItem {
   label: string;
   due: string; // YYYY-MM-DD
   intervalMonths: number;
+  lastDone?: string; // YYYY-MM-DD, set by "Gedaan"
 }
 
 /* ---------------- Trips & stops ---------------- */
