@@ -1,11 +1,11 @@
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { doc, setDoc } from 'firebase/firestore';
 import { db } from '../lib/firebase';
 import { useCollection, useDoc } from '../lib/hooks';
 import { deviceLabel, tokenId } from '../lib/messaging';
 import { P } from '../model/paths';
 import type { FcmToken, GeoPoint, Trip } from '../model/types';
-import { isNative, registerNativePush, syncGeofences } from '../native';
+import { PERMISSIONS_CHANGED, isNative, registerNativePush, syncGeofences } from '../native';
 import { useSession } from './session';
 
 /** The trip geofences should follow: one under way, else the next one that hasn't finished. */
@@ -24,15 +24,24 @@ export function NativeBridge() {
   const home = useDoc<GeoPoint>(native && groupId ? P.home(groupId) : null).data;
   const trip = useMemo(() => activeTrip(trips), [trips]);
 
+  // Register for push now, and again when permissions may have changed (e.g. notifications allowed later).
+  const [permTick, setPermTick] = useState(0);
+  useEffect(() => {
+    if (!native) return;
+    const bump = () => setPermTick(t => t + 1);
+    window.addEventListener(PERMISSIONS_CHANGED, bump);
+    return () => window.removeEventListener(PERMISSIONS_CHANGED, bump);
+  }, [native]);
   useEffect(() => {
     if (!native || !user) return;
     let off: (() => void) | undefined;
+    let cancelled = false;
     void registerNativePush(async token => {
       const data: FcmToken = { token, platform: 'android', device: deviceLabel(), lastSeen: Date.now() };
       await setDoc(doc(db, P.tokens(user.uid), await tokenId(token)), data);
-    }).then(f => { off = f; });
-    return () => off?.();
-  }, [native, user]);
+    }).then(f => { if (cancelled) f(); else off = f; });
+    return () => { cancelled = true; off?.(); };
+  }, [native, user, permTick]);
 
   useEffect(() => {
     if (!native || !groupId) return;

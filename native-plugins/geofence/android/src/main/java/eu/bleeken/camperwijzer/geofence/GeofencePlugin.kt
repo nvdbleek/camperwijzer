@@ -98,6 +98,17 @@ class GeofencePlugin : Plugin() {
     @PluginMethod
     fun getStatus(call: PluginCall) = call.resolve(status())
 
+    /** Opent de app-instellingen (als een toestemming eerder is geweigerd, vraagt Android niet opnieuw). */
+    @PluginMethod
+    fun openSettings(call: PluginCall) {
+        val intent = android.content.Intent(
+            android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+            android.net.Uri.fromParts("package", context.packageName, null),
+        ).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
+        activity.startActivity(intent)
+        call.resolve()
+    }
+
     private fun status(): JSObject {
         val cfg = Geofences.load(context)
         return permissions().apply {

@@ -157,6 +157,16 @@ export async function requestLocationPermissions() {
   return Geofence.requestPermissions();
 }
 
+/** Opent de Android-instellingen van de app, voor toestemmingen die eerder zijn geweigerd. */
+export async function openAppSettings(): Promise<void> {
+  if (!isNative()) return;
+  const { Geofence } = await import('@camperwijzer/geofence');
+  await Geofence.openSettings();
+}
+
+/** Seintje dat toestemmingen kunnen zijn gewijzigd (NativeBridge registreert dan opnieuw voor push). */
+export const PERMISSIONS_CHANGED = 'cw:permissions-changed';
+
 export async function geofenceStatus(): Promise<GeofenceStatus | null> {
   if (!isNative()) return null;
   const { Geofence } = await import('@camperwijzer/geofence');

@@ -48,6 +48,8 @@ export interface GeofencePlugin {
   /** Verwijdert alle geofences en de bewaarde configuratie. */
   clear(): Promise<void>;
   getStatus(): Promise<GeofenceStatus>;
+  /** Opent de app-instellingen van Android (na een eerdere weigering). */
+  openSettings(): Promise<void>;
 }
 
 export declare const Geofence: GeofencePlugin;

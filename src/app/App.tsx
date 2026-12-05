@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { createBrowserRouter, NavLink, Outlet, RouterProvider, useNavigate, type RouteObject } from 'react-router-dom';
 import { InstallPrompt, PushListener, UpdateToast } from '../pwa';
 import { NativeBridge } from './NativeBridge';
+import { PermissionNudge } from '../features/settings/NativePermissions';
 import { initNative, isNative } from '../native';
 import { SessionProvider, useSession } from './session';
 import { Icon, Page, Empty } from '../ui';
@@ -31,6 +32,7 @@ function Shell() {
   return (
     <div className="shell">
       <NativeBridge />
+      <PermissionNudge />
       {!isNative() && <PushListener uid={s.user.uid} onOpen={url => navigate(url)} />}
       {!isNative() && <InstallPrompt />}
       <Outlet />
