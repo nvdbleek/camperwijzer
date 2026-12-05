@@ -6,7 +6,8 @@
 import { logger } from 'firebase-functions';
 import { P } from '../../src/model/paths';
 import type { Assignee, ListItem, Member, Trip, Vehicle } from '../../src/model/types';
-import { estimateGas, gasReminderDue, type GasEstimate } from '../../src/engine/gas';
+import { estimateGas, gasReminderDue, tempsFromWeather, type GasEstimate } from '../../src/engine/gas';
+import type { TripWeather } from '../../src/model/weather';
 import type { PushData } from './messages';
 import type { Plan } from './plan';
 import { inQuietHours, prefsOf, responsibleFor } from './routing';
@@ -82,7 +83,9 @@ export async function runGasCheck(env: Env, groupId: string, trip: Trip, tz: str
   if (!vSnap.exists) return;
   const vehicle = vSnap.data() as Vehicle;
   const tripTz = trip.timezone || tz;
-  const est = estimateGas({ trip, vehicle, now, timezone: tripTz });
+  const wSnap = await db.doc(P.weather(groupId, trip.id)).get();
+  const temps = tempsFromWeather(trip, wSnap.exists ? (wSnap.data() as TripWeather) : null);
+  const est = estimateGas({ trip, vehicle, now, timezone: tripTz, temps });
   if (!est || !gasReminderDue(est, now)) return;
   const id = gasLogId(trip.id, est);
   if ((await db.doc(`${P.notifications(groupId)}/${id}`).get()).exists) return;

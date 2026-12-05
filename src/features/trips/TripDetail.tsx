@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react';
+import { useMemo, useState, type ReactNode } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useSession } from '../../app/session';
 import { AppBar, Empty, Icon, Note, Page, Sheet, haptic } from '../../ui';
@@ -10,6 +10,7 @@ import { countryName } from './countries';
 import { allPhases, fmtLocalDate, fmtWhen, nextPhaseStep, phaseLabel, samePhase } from './tripUtils';
 import { useTripModel } from './useTripModel';
 import { GasCard } from './GasCard';
+import { tempsFromWeather } from '../../engine/gas';
 import { WeatherCard } from './weather';
 
 export function TripDetail() {
@@ -18,6 +19,8 @@ export function TripDetail() {
   const m = useTripModel(g, id, group?.timezone);
   const [phaseSheet, setPhaseSheet] = useState(false);
   const [now] = useState(() => Date.now());
+  // Forecast temperatures feed the gas estimate (falls back to season defaults without weather).
+  const gasTemps = useMemo(() => (m.trip ? tempsFromWeather(m.trip, m.weather) : undefined), [m.trip, m.weather]);
 
   if (!g) return null;
   if (m.loading) return <><AppBar title="Trip" back="/" /><Page><Empty>Laden…</Empty></Page></>;
@@ -73,7 +76,7 @@ export function TripDetail() {
         {m.vehicleMissing && <Note>Het gekozen voertuig bestaat niet meer. Kies een ander voertuig.</Note>}
         {trip.stops.length === 0 && <Note>Nog geen stops. <Link to={`/trips/${trip.id}/bewerken`}>Voeg je bestemming toe</Link> voor de aankomst- en vertreklijsten.</Note>}
 
-        <GasCard g={g} trip={trip} vehicle={m.input?.vehicle ?? null} tz={tz} />
+        <GasCard g={g} trip={trip} vehicle={m.input?.vehicle ?? null} tz={tz} temps={gasTemps} />
         <WeatherCard trip={trip} weather={m.weather} loading={m.weatherLoading} tz={tz} />
 
         <ol className="timeline" aria-label="Tijdlijn">

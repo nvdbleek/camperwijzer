@@ -17,6 +17,7 @@
  */
 import type { HeatingMode, Millis, Season, Stop, Trip, TripGas, Vehicle } from '../model/types';
 import { DAY, HOUR, isValidLocal, localToUtc, wallClock } from './time';
+import type { TripWeather } from '../model/weather';
 
 /* ---------------- Tunable assumptions ---------------- */
 
@@ -54,6 +55,29 @@ export const GAS = {
 export interface DayTemp { min: number; max: number }
 /** Local date "YYYY-MM-DD" → min/max °C (e.g. from the trip's weather docs). */
 export type DailyTemps = Record<string, DayTemp>;
+
+/**
+ * Daily temperatures for the gas estimate from the trip's weather doc: per date the forecast of the
+ * stop where the camper spends that day (arrive date ≤ date < depart date); dates without such a stop
+ * (travel days, before departure) take the coldest stop forecast of that date. Unknown dates are left
+ * out, so the estimate falls back to season defaults there.
+ */
+export function tempsFromWeather(trip: Pick<Trip, 'stops'>, weather: Pick<TripWeather, 'points'> | null | undefined): DailyTemps {
+  const out: DailyTemps = {};
+  if (!weather?.points?.length) return out;
+  const stopPoints = weather.points.filter(p => p.kind === 'stop' && p.stopId);
+  const dayOf = (stopId: string, date: string) =>
+    stopPoints.find(p => p.stopId === stopId)?.days.find(d => d.date === date && d.min != null && d.max != null);
+  const dates = new Set(stopPoints.flatMap(p => p.days.map(d => d.date)));
+  for (const date of dates) {
+    const here = trip.stops.find(s => s.arrive.slice(0, 10) <= date && date < s.depart.slice(0, 10));
+    const d = here ? dayOf(here.id, date) : undefined;
+    if (d) { out[date] = { min: d.min!, max: d.max! }; continue; }
+    const all = stopPoints.map(p => p.days.find(x => x.date === date)).filter(x => x && x.min != null && x.max != null);
+    if (all.length) out[date] = { min: Math.min(...all.map(x => x!.min!)), max: Math.min(...all.map(x => x!.max!)) };
+  }
+  return out;
+}
 
 /** Countries where a stop counts as "in the Alps" for the season defaults. */
 export const ALPINE_COUNTRIES = ['AT', 'CH', 'LI'];

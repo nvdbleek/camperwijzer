@@ -4,7 +4,7 @@ import type { MomentRef, Stop, Trip, Vehicle } from '../model/types';
 import { CONTENT_ITEMS } from '../data/items';
 import {
   daysUntil, electricW, estimateGas, gasAfterRefill, gasAfterSwap, gasReminderDue, gasState, heatingModeOf, hourTemp,
-  kgPerDay, listFor, localToUtc, seasonTemp, type DailyTemps,
+  kgPerDay, listFor, localToUtc, seasonTemp, tempsFromWeather, type DailyTemps,
 } from './index';
 import { skiTrip, vehicle } from './fixtures';
 
@@ -232,5 +232,29 @@ describe('estimateGas', () => {
   it('days until: a day', () => {
     expect(daysUntil(DAY * 3, DAY)).toBe(2);
     expect(daysUntil(null, 0)).toBeNull();
+  });
+});
+
+describe('tempsFromWeather', () => {
+  const trip = { stops: [
+    { id: 's1', type: 'tussenstop', name: 'A', arrive: '2030-01-04T20:00', depart: '2030-01-05T08:00' },
+    { id: 's2', type: 'bestemming', name: 'B', arrive: '2030-01-05T15:00', depart: '2030-01-08T10:00' },
+  ] } as unknown as Parameters<typeof tempsFromWeather>[0];
+  const day = (date: string, min: number, max: number) => ({ date, min, max, snowCm: 0, precipMm: 0, gustKmh: 0, code: 0 });
+  const weather = { points: [
+    { id: 's1', kind: 'stop', label: 'A', stopId: 's1', days: [day('2030-01-04', 2, 8), day('2030-01-05', 1, 7)] },
+    { id: 's2', kind: 'stop', label: 'B', stopId: 's2', days: [day('2030-01-04', -9, -1), day('2030-01-05', -8, 0), day('2030-01-06', -12, -3)] },
+    { id: 'leg', kind: 'onderweg', label: 'x', days: [day('2030-01-05', -30, -20)] },
+  ] } as unknown as Parameters<typeof tempsFromWeather>[1];
+
+  it('uses the stop where the camper stays that day, the coldest stop otherwise, and ignores route points', () => {
+    const t = tempsFromWeather(trip, weather);
+    expect(t['2030-01-04']).toEqual({ min: 2, max: 8 }); // night at s1
+    expect(t['2030-01-05']).toEqual({ min: -8, max: 0 }); // at s2 from the 5th
+    expect(t['2030-01-06']).toEqual({ min: -12, max: -3 });
+  });
+
+  it('returns nothing without weather', () => {
+    expect(tempsFromWeather(trip, null)).toEqual({});
   });
 });
