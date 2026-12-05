@@ -4,7 +4,7 @@ import { useSession } from '../../app/session';
 import { saveMyNotifications } from '../../lib/groupOps';
 import type { NotificationPrefs } from '../../model/types';
 import { List, SaveBar, SwitchRow, errText, useSnack } from '../group/kit';
-import { MOMENT_LABELS, isClock, normalizePrefs, quietSummary } from './helpers';
+import { CLOCK_STEPS, MOMENT_LABELS, WEATHER_NOTICES, isClock, normalizePrefs, quietSummary } from './helpers';
 import { PushSettingsSlot } from './PushSettingsSlot';
 
 /** My notification preferences, stored in my Member doc (DESIGN §7.2). */
@@ -44,14 +44,25 @@ export function MeldingenPage() {
         <SwitchRow title="Stille uren" sub={q ? quietSummary(q) + ' · dringende vertrekmeldingen komen wel door' : 'Uit'} disabled={!draft.enabled}
           checked={!!q} onChange={on => setDraft({ ...draft, quietHours: on ? { start: '22:00', end: '07:00' } : null })} />
         {q && (
-          <div className="k-row k-static">
-            <span className="k-main k-t">Van</span>
-            <input type="time" aria-label="Stille uren vanaf" value={q.start} disabled={!draft.enabled} onChange={e => setDraft({ ...draft, quietHours: { ...q, start: e.target.value } })} />
+          <div className="k-row k-static k-quiet">
+            <span className="k-t">Van</span>
+            <ClockSelect label="Stille uren vanaf" value={q.start} disabled={!draft.enabled} onChange={start => setDraft({ ...draft, quietHours: { ...q, start } })} />
             <span className="k-t">tot</span>
-            <input type="time" aria-label="Stille uren tot" value={q.end} disabled={!draft.enabled} onChange={e => setDraft({ ...draft, quietHours: { ...q, end: e.target.value } })} />
+            <ClockSelect label="Stille uren tot" value={q.end} disabled={!draft.enabled} onChange={end => setDraft({ ...draft, quietHours: { ...q, end } })} />
           </div>
         )}
       </List>
+
+      {s.me.role !== 'kind' && (<>
+        <SectionHeader>Weer en wegen</SectionHeader>
+        <List>
+          {WEATHER_NOTICES.map(m => (
+            <SwitchRow key={m.kind} title={m.label} sub={m.hint} disabled={!draft.enabled}
+              checked={!draft.mutedMoments.includes(m.kind)}
+              onChange={on => setDraft({ ...draft, mutedMoments: on ? draft.mutedMoments.filter(k => k !== m.kind) : [...draft.mutedMoments, m.kind] })} />
+          ))}
+        </List>
+      </>)}
 
       <SectionHeader>Welke momenten</SectionHeader>
       <List>
@@ -66,4 +77,14 @@ export function MeldingenPage() {
     <SaveBar dirty={dirty} busy={busy} onSave={save} onReset={() => setDraft(stored)} />
     {snack}
   </>);
+}
+
+/** 24-hour time picker (the native time input follows the phone language and shows AM/PM). */
+function ClockSelect({ label, value, disabled, onChange }: { label: string; value: string; disabled?: boolean; onChange(v: string): void }) {
+  const opts = CLOCK_STEPS.includes(value) ? CLOCK_STEPS : [...CLOCK_STEPS, value].sort();
+  return (
+    <select aria-label={label} value={value} disabled={disabled} onChange={e => onChange(e.target.value)}>
+      {opts.map(t => <option key={t} value={t}>{t}</option>)}
+    </select>
+  );
 }

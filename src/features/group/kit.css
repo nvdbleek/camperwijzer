@@ -27,6 +27,9 @@
   font: inherit; min-height: 44px; padding: 8px 10px; border-radius: var(--r-s); border: 1px solid var(--c-outline); background: var(--c-surface); color: inherit; max-width: 52vw;
 }
 .k-row input[type="number"] { width: 110px; text-align: right; }
+.k-row.k-quiet { display: grid; grid-template-columns: auto minmax(0, 1fr) auto minmax(0, 1fr); gap: 12px; }
+.k-row.k-quiet .k-t { white-space: nowrap; overflow-wrap: normal; }
+.k-row.k-quiet select { width: 100%; max-width: none; }
 .k-unit { font-size: 14px; color: var(--c-on-surface-var); min-width: 22px; }
 
 /* Segmented buttons */

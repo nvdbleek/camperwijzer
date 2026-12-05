@@ -84,10 +84,12 @@ export function LiveLinks({ trip }: { trip: Pick<Trip, 'countries' | 'stops'> })
 export function WeatherCard({ trip, weather, loading, tz }: { trip: Trip; weather: TripWeather | null; loading: boolean; tz: string }) {
   if (loading) return null;
   const stopName = (id: string | null | undefined) => trip.stops.find(s => s.id === id)?.name ?? '';
+  // Unfolded: the stop you are at, else the (first) destination.
+  const openStop = trip.phase.kind === 'op-stop' ? trip.phase.stopId : trip.stops.find(s => s.type === 'bestemming')?.id;
   return (
     <section className="wx-card" aria-label="Weer en wegen">
       <h2 className="section-h"><span>Weer en wegen</span>{weather?.fetchedAt ? <small className="muted">bijgewerkt {fmtWhen(weather.fetchedAt, tz)}</small> : null}</h2>
-      {!weather && <p className="muted wx-empty">Nog geen weerbericht. Dat komt vanaf 7 dagen voor vertrek en wordt een paar keer per dag bijgewerkt.</p>}
+      {!weather && <p className="muted wx-empty">Nog geen weerbericht. Dat komt vanaf 14 dagen voor vertrek (de eerste dagen van de trip) en wordt een paar keer per dag bijgewerkt.</p>}
       {weather?.error && <p className="hint">{weather.error}</p>}
       {weather && weather.warnings.length > 0 && <WarningList warnings={weather.warnings} />}
       {weather && weather.legs.length > 0 && (
@@ -101,7 +103,7 @@ export function WeatherCard({ trip, weather, loading, tz }: { trip: Trip; weathe
         </ul>
       )}
       {weather?.points.filter(p => p.kind === 'stop' && p.days.length > 0).map(p => (
-        <details key={p.id} className="sub wx-stop">
+        <details key={p.id} className="sub wx-stop" open={p.stopId === openStop}>
           <summary>{stopName(p.stopId) || p.label}{p.elevation != null ? ` · ± ${Math.round(p.elevation)} m` : ''}</summary>
           <ul className="wx-rows">
             {p.days.map(d => <li key={d.date}><span className="grow">{shortDate(d.date)}</span><DayCell d={d} /></li>)}

@@ -1,14 +1,14 @@
 /** Which trips get weather, and which weather pushes go out (DESIGN §7.5). Pure. */
-import type { Member, Trip } from '../../../src/model/types';
-import { LEVEL_ORDER, type TripWeather, type WeatherWarning } from '../../../src/model/weather';
+import type { Member, Trip, WeatherNotice } from '../../../src/model/types';
+import { LEVEL_ORDER, weatherCodeInfo, type TripWeather, type WeatherLeg, type WeatherWarning } from '../../../src/model/weather';
 import { addDays, dateOf, isValidLocal } from '../../../src/engine/time';
 import type { PushData } from '../messages';
 import { listText } from '../messages';
 import { inQuietHours, prefsOf } from '../routing';
 import { localDate, localMinutes } from '../time';
 
-/** Fetch only from this many days before departure. */
-export const DAYS_AHEAD = 7;
+/** Fetch from this many days before departure (Open-Meteo reaches 16 days). */
+export const DAYS_AHEAD = 14;
 /** Open-Meteo forecasts reach 16 days. */
 const FORECAST_DAYS = 15;
 /** Do not refetch within this time (overlapping or retried runs). */
@@ -52,12 +52,27 @@ export function underway(trip: Pick<Trip, 'phase' | 'depart' | 'returnHome'>, to
   return dateOf(trip.depart) <= today && today <= end;
 }
 
-/** Grown-ups with notifications on and not in their quiet hours. Children get no road warnings. */
-export function weatherRecipients(members: Member[], now: number, tz: string): string[] {
+export interface WeatherAudience { uid: string; info: boolean; alarm: boolean }
+
+/**
+ * Grown-ups with notifications on, outside their quiet hours, and which weather pushes they want:
+ * info = the evening forecast before a travel day (incl. "let op"), alarm = danger warnings.
+ * Children get no weather pushes.
+ */
+export function weatherAudience(members: Member[], now: number, tz: string): WeatherAudience[] {
   return members
     .filter(m => m.role !== 'kind')
-    .filter(m => { const p = prefsOf(m); return p.enabled && !inQuietHours(now, tz, p.quietHours); })
-    .map(m => m.uid);
+    .map(m => ({ m, p: prefsOf(m) }))
+    .filter(({ p }) => p.enabled && !inQuietHours(now, tz, p.quietHours))
+    .map(({ m, p }) => ({ uid: m.uid, info: !p.mutedMoments.includes('weer-info'), alarm: !p.mutedMoments.includes('weer-alarm') }))
+    .filter(a => a.info || a.alarm);
+}
+
+/** Uids that want this kind of weather push (all weather pushes without a kind). */
+export function weatherRecipients(members: Member[], now: number, tz: string, kind?: WeatherNotice): string[] {
+  return weatherAudience(members, now, tz)
+    .filter(a => !kind || (kind === 'weer-info' ? a.info : a.alarm))
+    .map(a => a.uid);
 }
 
 const lcFirst = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
@@ -74,6 +89,28 @@ export function eveningMessage(tripId: string, warnings: WeatherWarning[]): Push
     tag: `${tripId}_weer`,
     ...(top.level === 'gevaar' ? { urgent: '1' as const } : {}),
   };
+}
+
+/** "Morgen reisdag: A → B" with the forecast, when there is nothing to warn about. */
+export function forecastMessage(tripId: string, legs: Pick<WeatherLeg, 'label' | 'min' | 'max' | 'snowCm' | 'code'>[]): PushData {
+  const deg = (n: number | null) => (n == null ? '?' : `${Math.round(n)}°`);
+  const line = (l: (typeof legs)[number]) => {
+    const snow = l.snowCm != null && l.snowCm >= 0.5 ? `, ${Math.round(l.snowCm)} cm sneeuw` : '';
+    return `${weatherCodeInfo(l.code).text}, ${deg(l.min)} tot ${deg(l.max)}${snow}`;
+  };
+  return {
+    title: `Morgen reisdag: ${legs.map(l => l.label).join(', ')}`,
+    body: `${legs.map(line).join('. ')}. Geen weerswaarschuwingen.`,
+    url: `/trips/${tripId}`,
+    tag: `${tripId}_weer`,
+  };
+}
+
+/** The evening push for one person: the warnings they want, else (info on) the plain forecast, else nothing. */
+export function eveningFor(a: WeatherAudience, tripId: string, warnings: WeatherWarning[], legs: WeatherLeg[]): PushData | null {
+  const wanted = warnings.filter(w => (w.level === 'gevaar' ? a.alarm : a.info));
+  if (wanted.length) return eveningMessage(tripId, wanted);
+  return a.info && legs.length ? forecastMessage(tripId, legs) : null;
 }
 
 /** A new danger warning while under way. */

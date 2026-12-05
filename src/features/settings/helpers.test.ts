@@ -21,3 +21,14 @@ describe('notification settings', () => {
     expect(new Set(MOMENT_LABELS.map(m => m.kind)).size).toBe(11);
   });
 });
+
+describe('weather notices and 24h clock steps', () => {
+  it('two weather switches, half-hour steps', async () => {
+    const { WEATHER_NOTICES, CLOCK_STEPS } = await import('./helpers');
+    expect(WEATHER_NOTICES.map(n => n.kind)).toEqual(['weer-info', 'weer-alarm']);
+    expect(CLOCK_STEPS).toHaveLength(48);
+    expect(CLOCK_STEPS.slice(0, 3)).toEqual(['00:00', '00:30', '01:00']);
+    expect(CLOCK_STEPS).toContain('22:00');
+    expect(CLOCK_STEPS.at(-1)).toBe('23:30');
+  });
+});

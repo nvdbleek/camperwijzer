@@ -1,5 +1,5 @@
 /**
- * Scheduled weather refresh (DESIGN §7.5): for trips that leave within 7 days or are under way,
+ * Scheduled weather refresh (DESIGN §7.5): for trips that leave within 14 days or are under way,
  * fetch Open-Meteo (+ Autobahn around German travel days), write groups/{g}/trips/{t}/weather/current
  * and send the weather pushes (evening before a travel day; new danger while under way).
  */
@@ -13,8 +13,8 @@ import { localDate } from '../time';
 import { fetchRoadItems, roadWarnings, touchesGermany, type RoadItem } from './autobahn';
 import { fetchElevations, fetchForecasts, roadElevation, type Fetch } from './openmeteo';
 import {
-  dangerMessage, eveningMessage, isEveningRun, MIN_REFRESH_MS, newDangers, travelWarnings, underway,
-  weatherRecipients, weatherWindow,
+  dangerMessage, eveningFor, isEveningRun, MIN_REFRESH_MS, newDangers, travelWarnings, underway,
+  weatherAudience, weatherRecipients, weatherWindow,
 } from './plan';
 import { buildRoute, type LatLng, type Route } from './route';
 import { evaluate } from './rules';
@@ -122,18 +122,18 @@ export async function sendWeatherPushes(
   env: Env, groupId: string, trip: { id: string; phase: TripPhase; depart: string; returnHome: string },
   prev: TripWeather | null, doc: TripWeather, today: string, now: number, tz: string, members: () => Promise<Member[]>,
 ): Promise<void> {
-  const plan = async (data: ReturnType<typeof eveningMessage>, open: number) => {
-    const to = weatherRecipients(await members(), now, tz);
-    return { messages: to.map(uid => ({ uid, data })), deferred: [] as string[], open };
-  };
   let announced = new Set<string>();
   if (isEveningRun(now, tz)) {
     const tomorrow = addDays(today, 1);
     const ws = travelWarnings(doc, tomorrow);
-    if (ws.length) {
+    const legs = (doc.legs ?? []).filter(l => l.date === tomorrow);
+    if (ws.length || legs.length) {
+      const messages = weatherAudience(await members(), now, tz)
+        .map(a => ({ uid: a.uid, data: eveningFor(a, trip.id, ws, legs) }))
+        .filter((m): m is { uid: string; data: NonNullable<typeof m.data> } => m.data != null);
       const sent = await runOnce(env, groupId, `${trip.id}_weer_${tomorrow}`,
         { tripId: trip.id, moment: 'weer', phase: 'weer-avond', day: tomorrow, warnings: ws.map(w => w.id) },
-        await plan(eveningMessage(trip.id, ws), ws.length));
+        { messages, deferred: [], open: ws.length });
       if (sent) announced = new Set(ws.map(w => w.id));
     }
   }
@@ -142,6 +142,6 @@ export async function sendWeatherPushes(
   for (const w of dangers) {
     await runOnce(env, groupId, `${trip.id}_weer_gevaar_${w.id}`,
       { tripId: trip.id, moment: 'weer', phase: 'weer-gevaar', day: w.day, warning: w.id },
-      await plan(dangerMessage(trip.id, w, today), 1));
+      { messages: weatherRecipients(await members(), now, tz, 'weer-alarm').map(uid => ({ uid, data: dangerMessage(trip.id, w, today) })), deferred: [], open: 1 });
   }
 }

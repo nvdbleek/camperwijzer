@@ -33,10 +33,13 @@ export interface Member {
   joined: Millis;
 }
 
+/** Weather pushes the member can switch off: the evening forecast before a travel day, and danger alerts. */
+export type WeatherNotice = 'weer-info' | 'weer-alarm';
+
 export interface NotificationPrefs {
   enabled: boolean;
-  /** Moments the member does not want pushes for. */
-  mutedMoments: MomentKind[];
+  /** Moments (and weather notice kinds) the member does not want pushes for. */
+  mutedMoments: (MomentKind | WeatherNotice)[];
   quietHours: { start: string; end: string } | null; // "22:00" / "07:00"
 }
 

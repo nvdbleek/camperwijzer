@@ -5,7 +5,7 @@ Backend voor de meldingen (DESIGN §7) en locatiegebeurtenissen (§8.2). 2e gene
 | Functie | Trigger | Wat |
 |---|---|---|
 | `tick` | elke 15 minuten (Europe/Amsterdam) | Momenten die aan de beurt zijn → eerste melding; op `remindAt` → herinnering + overzicht voor Ouders |
-| `weather` | 07, 11, 15 en 18 uur (Europe/Amsterdam) | Trips binnen 7 dagen of onderweg: Open-Meteo (+ Autobahn-API rond Duitse reisdagen) → `trips/{t}/weather/current`; om 18 uur een melding voor morgen bij let-op/gevaar, onderweg een melding bij een nieuw gevaar (DESIGN §7.5) |
+| `weather` | 07, 11, 15 en 18 uur (Europe/Amsterdam) | Trips binnen 14 dagen of onderweg: Open-Meteo (+ Autobahn-API rond Duitse reisdagen) → `trips/{t}/weather/current`; om 18 uur voor een reisdag het weerbericht (`weer-info`, met let-op) of de gevaar-waarschuwing (`weer-alarm`), onderweg een melding bij een nieuw gevaar (`weer-alarm`); beide per lid uit te zetten (DESIGN §7.5) |
 | `onTripEvent` | `groups/{g}/events/{id}` aangemaakt | Fase bijwerken (alleen bron `locatie`), dubbele gebeurtenissen samenvoegen, bij wegrijden met open terugpak-items een dringende melding, bij aankomst de aankomstlijst |
 | `sendTestPush` | callable (ingelogd) | Testmelding naar al je eigen toestellen (knop in Instellingen) |
 

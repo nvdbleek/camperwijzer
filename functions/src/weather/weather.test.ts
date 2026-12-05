@@ -9,7 +9,7 @@ import { buildRoute, distanceKm, HOME_MARGIN_KM, intermediateCount, interpolate 
 import { evaluate, evaluateLeg, inAustrianWinterPeriod, type Forecasts } from './rules';
 import { forecastUrl, parseDaily, roadElevation, type Fetch } from './openmeteo';
 import { roadWarnings, touchesGermany } from './autobahn';
-import { dangerMessage, eveningMessage, isEveningRun, newDangers, travelWarnings, underway, weatherRecipients, weatherWindow } from './plan';
+import { dangerMessage, eveningFor, eveningMessage, forecastMessage, isEveningRun, newDangers, travelWarnings, underway, weatherAudience, weatherRecipients, weatherWindow } from './plan';
 import { buildTripWeather, sendWeatherPushes } from './refresh';
 
 /* Fictional trip: home in the Netherlands, one night in Germany, a week in an Alpine valley. */
@@ -136,8 +136,9 @@ describe('autobahn', () => {
 });
 
 describe('which trips and pushes', () => {
-  it('weather window: from 7 days before departure until return', () => {
-    expect(weatherWindow(trip, at('2030-12-12T12:00'), TZ)).toBeNull();
+  it('weather window: from 14 days before departure until return, at most 15 days ahead', () => {
+    expect(weatherWindow(trip, at('2030-12-05T12:00'), TZ)).toBeNull();
+    expect(weatherWindow(trip, at('2030-12-06T12:00'), TZ)).toEqual({ start: '2030-12-20', end: '2030-12-21', today: '2030-12-06' });
     expect(weatherWindow(trip, at('2030-12-13T12:00'), TZ)).toEqual({ start: '2030-12-20', end: '2030-12-28', today: '2030-12-13' });
     expect(weatherWindow(trip, at('2030-12-24T12:00'), TZ)).toEqual({ start: '2030-12-24', end: '2030-12-28', today: '2030-12-24' });
     expect(weatherWindow(trip, at('2030-12-29T12:00'), TZ)).toBeNull();
@@ -175,6 +176,27 @@ describe('which trips and pushes', () => {
     const ms = [member('a', 'beheerder', ['ouders']), member('k', 'kind', ['kinderen']), member('b', 'lid', ['ouders'], { enabled: false })];
     expect(weatherRecipients(ms, at('2030-12-19T18:00'), TZ)).toEqual(['a']);
     expect(weatherRecipients(ms, at('2030-12-19T23:00'), TZ)).toEqual([]);
+  });
+  it('info and alarm can be switched off separately', () => {
+    const ms = [
+      member('a', 'beheerder', ['ouders']),
+      member('i', 'lid', ['ouders'], { mutedMoments: ['weer-alarm'] }),
+      member('x', 'lid', ['ouders'], { mutedMoments: ['weer-info'] }),
+      member('n', 'lid', ['ouders'], { mutedMoments: ['weer-info', 'weer-alarm'] }),
+    ];
+    const now = at('2030-12-19T18:00');
+    expect(weatherAudience(ms, now, TZ).map(a => a.uid)).toEqual(['a', 'i', 'x']);
+    expect(weatherRecipients(ms, now, TZ, 'weer-alarm')).toEqual(['a', 'x']);
+    expect(weatherRecipients(ms, now, TZ, 'weer-info')).toEqual(['a', 'i']);
+    const leg = { moment: 'vertrek', date: '2030-12-21', fromStopId: null, toStopId: 's1', label: 'Thuis → Tussenstop', pointIds: [], flags: [], min: -4.2, max: 0.4, snowCm: 3, gustKmh: 30, code: 73 };
+    const [a, i, x] = weatherAudience(ms, now, TZ);
+    const t = travelWarnings({ warnings: ws }, '2030-12-21');
+    expect(eveningFor(a!, 't1', t, [leg])!.title).toBe('Morgen veel sneeuw op de route');
+    expect(eveningFor(i!, 't1', t, [leg])!.title).toBe('Morgen: Oostenrijk: winterbanden verplicht, kettingen mogelijk');
+    expect(eveningFor(x!, 't1', t, [leg])!.urgent).toBe('1');
+    expect(eveningFor(x!, 't1', [], [leg])).toBeNull();
+    expect(eveningFor(i!, 't1', [], [leg])).toEqual(forecastMessage('t1', [leg]));
+    expect(forecastMessage('t1', [leg])).toMatchObject({ title: 'Morgen reisdag: Thuis → Tussenstop', body: 'Sneeuw, -4° tot 0°, 3 cm sneeuw. Geen weerswaarschuwingen.' });
   });
 });
 
@@ -267,5 +289,19 @@ describe('sendWeatherPushes', () => {
     const f = fakeEnv();
     await sendWeatherPushes(f.env, 'g', trip, doc([]), doc([snow]), '2030-12-15', at('2030-12-15T11:00'), TZ, members);
     expect(f.sent).toHaveLength(0);
+    // Alarm switched off → no danger push.
+    const m = fakeEnv();
+    await sendWeatherPushes(m.env, 'g', trip, doc([]), doc([later]), '2030-12-23', at('2030-12-23T11:00'), TZ,
+      async () => [member('a', 'beheerder', ['ouders'], { mutedMoments: ['weer-alarm'] })]);
+    expect(m.sent).toHaveLength(0);
+  });
+  it('evening before a travel day without warnings: forecast for those who want info', async () => {
+    const { env, sent } = fakeEnv();
+    const leg = { moment: 'vertrek', date: '2030-12-20', fromStopId: null, toStopId: 's1', label: 'Thuis → Tussenstop', pointIds: [], flags: [], min: 1, max: 6, snowCm: 0, gustKmh: 20, code: 3 };
+    await sendWeatherPushes(env, 'g', trip, null, { ...doc([]), legs: [leg] }, '2030-12-19', at('2030-12-19T18:00'), TZ,
+      async () => [member('a', 'beheerder', ['ouders']), member('b', 'lid', ['ouders'], { mutedMoments: ['weer-info'] })]);
+    expect(sent).toHaveLength(1);
+    expect(sent[0]!.tokens).toEqual(['tok-a']);
+    expect(sent[0]!.data).toMatchObject({ title: 'Morgen reisdag: Thuis → Tussenstop', body: 'Bewolkt, 1° tot 6°. Geen weerswaarschuwingen.' });
   });
 });
