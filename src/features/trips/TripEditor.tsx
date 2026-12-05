@@ -3,8 +3,8 @@ import { useNavigate, useParams } from 'react-router-dom';
 import { useSession } from '../../app/session';
 import { AppBar, Empty, Icon, Note, Page, SectionHeader, Sheet, haptic } from '../../ui';
 import { P } from '../../model/paths';
-import type { SiteFacts, Stop, StopType, Trip } from '../../model/types';
-import { DEFAULT_TZ } from '../../engine';
+import type { HeatingMode, SiteFacts, Stop, StopType, Trip, Vehicle } from '../../model/types';
+import { DEFAULT_TZ, electricStepsW, electricW, heatingModeOf } from '../../engine';
 import { deleteTrip, newId, saveTrip, useTrip, useVehicles } from './data';
 import { Counter, Field, NumberInput, StickyActions, Switch, TriState } from './components';
 import { countryName, countryOptions } from './countries';
@@ -81,6 +81,8 @@ export function TripEditor() {
       id: id ?? newId(P.trips(g)),
       phase: base?.phase ?? { kind: 'voorbereiding' },
       assignments: base?.assignments ?? {},
+      // Gas state is set from the trip page; keep the live value (setDoc replaces the whole doc).
+      gas: existing.data?.gas,
       created: base?.created ?? Date.now(),
       createdBy: base?.createdBy ?? user?.uid ?? '',
     };
@@ -91,6 +93,7 @@ export function TripEditor() {
   };
 
   const options = countryOptions();
+  const vehicle = vehicles.data.find(v => v.id === draft.vehicleId) ?? null;
   const available = options.filter(c => !draft.countries.includes(c.code));
 
   return (
@@ -159,7 +162,7 @@ export function TripEditor() {
         <SectionHeader aside={`${draft.stops.length}`}>Stops</SectionHeader>
         {draft.stops.length === 0 && <p className="muted" style={{ margin: '0 4px 12px' }}>Voeg de tussenstops en de bestemming toe, in volgorde.</p>}
         {draft.stops.map((s, i) => (
-          <StopCard key={s.id} stop={s} index={i} count={draft.stops.length} open={openStop === s.id} countries={options}
+          <StopCard key={s.id} stop={s} index={i} count={draft.stops.length} open={openStop === s.id} countries={options} vehicle={vehicle}
             onToggle={() => setOpenStop(openStop === s.id ? null : s.id)}
             onChange={patch => setStop(s.id, patch)}
             onMove={d => moveStop(i, d)}
@@ -197,8 +200,8 @@ export function TripEditor() {
   );
 }
 
-function StopCard({ stop, index, count, open, countries, onToggle, onChange, onMove, onDelete }: {
-  stop: Stop; index: number; count: number; open: boolean; countries: { code: string; name: string }[];
+function StopCard({ stop, index, count, open, countries, vehicle, onToggle, onChange, onMove, onDelete }: {
+  stop: Stop; index: number; count: number; open: boolean; countries: { code: string; name: string }[]; vehicle: Vehicle | null;
   onToggle(): void; onChange(p: Partial<Stop>): void; onMove(d: -1 | 1): void; onDelete(): void;
 }) {
   const [locText, setLocText] = useState('');
@@ -252,6 +255,7 @@ function StopCard({ stop, index, count, open, countries, onToggle, onChange, onM
           <details className="sub">
             <summary>Campinggegevens</summary>
             <SiteFactsForm site={stop.site ?? {}} onChange={site => onChange({ site })} />
+            <HeatingChoice stop={stop} vehicle={vehicle} onChange={heating => onChange({ heating })} />
           </details>
 
           <div className="sheet-actions">
@@ -283,7 +287,7 @@ function SiteFactsForm({ site, onChange }: { site: SiteFacts; onChange(s: SiteFa
       <TriState label="Water op de plek in de winter" value={site.waterAtPitchWinter} onChange={waterAtPitchWinter => set({ waterAtPitchWinter })} />
       <TriState label="Afvalwater op de plek" value={site.drainAtPitch} onChange={drainAtPitch => set({ drainAtPitch })} />
       <Field label="Afvalwater: toelichting"><input value={site.drainNote ?? ''} onChange={e => set({ drainNote: e.target.value || undefined })} placeholder="bv. alleen in bepaalde zones" /></Field>
-      <TriState label="Gasaansluiting op de plek" value={site.pitchGas} onChange={pitchGas => set({ pitchGas })} />
+      <TriState label="Aangesloten op gasnet (gas op de plek)" value={site.pitchGas} onChange={pitchGas => set({ pitchGas })} />
       <div className="field">
         <span className="l">Gasflessen ruilen</span>
         <div className="chips">
@@ -325,6 +329,33 @@ function SiteFactsForm({ site, onChange }: { site: SiteFacts; onChange(s: SiteFa
           <button type="button" className="icon-btn" aria-label="Vraag toevoegen" disabled={!q.trim()} onClick={() => { set({ questions: [...(site.questions ?? []), q.trim()] }); setQ(''); }}><Icon name="plus" /></button>
         </div>
       </div>
+    </div>
+  );
+}
+
+const HEATING: { id: HeatingMode; label: string }[] = [
+  { id: 'gas', label: 'Gas' }, { id: 'gas-elektrisch', label: 'Gas + elektrisch' }, { id: 'elektrisch', label: 'Elektrisch' },
+];
+
+/** Heating mode at the stop (only for a Combi E): drives the gas estimate. Unset = derived from the amps. */
+function HeatingChoice({ stop, vehicle, onChange }: { stop: Stop; vehicle: Vehicle | null; onChange(h: HeatingMode | undefined): void }) {
+  if (!electricStepsW(vehicle).length) return null;
+  const derived = heatingModeOf({ ...stop, heating: undefined }, vehicle);
+  const w = electricW(stop, vehicle);
+  return (
+    <div className="field">
+      <span className="l">Stoken op deze stop</span>
+      <div className="chips">
+        {HEATING.map(h => (
+          <button type="button" key={h.id} className="chip" aria-pressed={(stop.heating ?? derived) === h.id}
+            onClick={() => onChange(stop.heating === h.id ? undefined : h.id)}>{h.label}</button>
+        ))}
+      </div>
+      <span className="hint">
+        {stop.heating ? 'Zelf gekozen; tik nogmaals om het automatisch te laten bepalen.' : 'Automatisch op basis van de ampère.'}
+        {w > 0 ? ` Elektrisch tot ${w} W.` : ' Te weinig stroom om elektrisch te stoken.'}
+        {stop.site?.pitchGas ? ' Op het gasnet gaan de flessen hier niet open.' : ''}
+      </span>
     </div>
   );
 }

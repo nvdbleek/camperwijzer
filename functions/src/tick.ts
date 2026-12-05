@@ -5,6 +5,7 @@ import type { ScheduledMoment, Trip } from '../../src/model/types';
 import { engine } from './engineAdapter';
 import { DEFAULT_TZ, lazy, loadTripCtx, runPhase, tripFromDoc, type Env } from './notify';
 import { localDate } from './time';
+import { runGasCheck } from './gas';
 
 const MIN = 60 * 1000;
 const HOUR = 60 * MIN;
@@ -48,6 +49,7 @@ export async function runTick(env: Env, now = Date.now()): Promise<void> {
             await runPhase(env, g.id, ctx, trip, sm.ref, due.phase, now, due);
           }
         }
+        await runGasCheck(env, g.id, trip, tz, now);
       } catch (e) {
         logger.error('Tick mislukt voor trip', { groupId: g.id, tripId: trip.id, error: String(e) });
       }

@@ -13,9 +13,10 @@ vi.mock('../../src/lib/firebase', () => ({
 }));
 
 import { acceptInvite, createGroup, createInvite, findMyInvites, saveHome, saveProfile, saveVehicle, saveMyNotifications } from '../../src/lib/groupOps';
-import { addCustom, saveTrip, setAssignment, setCheck, setClaim, setPhase } from '../../src/features/trips/data';
+import { addCustom, saveTrip, setAssignment, setCheck, setClaim, setGas, setPhase } from '../../src/features/trips/data';
 import { caradoI338Template, cleanVehicle, emptyVehicle } from '../../src/features/vehicle/helpers';
 import type { Trip } from '../../src/model/types';
+import { gasAfterSwap } from '../../src/engine/gas';
 
 let env: RulesTestEnvironment;
 const as = (uid: string) => { cur.db = dbFor(env, uid) as Firestore; };
@@ -61,6 +62,8 @@ describe('client writes pass the rules', () => {
     as('partner');
     await saveTrip(g, trip);
     await setAssignment(g, 't1', 'vignet-at', { type: 'member', uid: 'partner' });
+    await setGas(g, 't1', gasAfterSwap(undefined, caradoI338Template(emptyVehicle('v1')), 5));
+    await saveTrip(g, { ...trip, gas: { bottlesFull: 1, inUseSince: 6, startLevel: 0.75 }, stops: trip.stops.map(s => ({ ...s, heating: 'gas-elektrisch' as const })) });
     await addCustom(g, 't1', { moment: 'aankomst-bestemming', text: 'Fietsslot aan het hek', profile: 'iedereen', pairText: 'Fietsslot terug', stopId: 's2', created: 2, createdBy: 'partner' });
   });
   it('kid: claim, tick, untick, custom item, phase + event', async () => {

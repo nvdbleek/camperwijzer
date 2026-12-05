@@ -137,6 +137,7 @@ export interface SiteFacts {
   waterAtPitchWinter?: boolean;
   drainAtPitch?: boolean;
   drainNote?: string; // e.g. "alleen zone E/F in de winter"
+  /** Connected to the campsite's gas grid on the pitch ("aangesloten op het gasnet"): bottles are not used here. */
   pitchGas?: boolean;
   bottleExchange?: { steel: boolean; alu: boolean; sizesKg?: number[] };
   skiBus?: string;
@@ -157,6 +158,26 @@ export interface Stop {
   depart: LocalDateTime;
   location?: GeoPoint;
   site?: SiteFacts;
+  /** How we heat at this stop (family choice). Unset = derived: gas+electric when the amps allow it (Combi E), else gas. */
+  heating?: HeatingMode;
+}
+
+/** Heating at a stop: gas only, electric first with gas topping up (Combi E mix mode), or electric only. */
+export type HeatingMode = 'gas' | 'gas-elektrisch' | 'elektrisch';
+
+/**
+ * Gas bottles during a trip (set by the family, see src/engine/gas.ts).
+ * Without this field: all bottles full at departure, one in use from departure.
+ */
+export interface TripGas {
+  /** Full spare bottles, NOT counting the one in use. */
+  bottlesFull: number;
+  /** Since when the bottle in use is in use (it was `startLevel` full then). Unset = trip departure. */
+  inUseSince?: Millis;
+  /** Fill level (0..1) of the bottle in use at `inUseSince`. Default 1 (full). */
+  startLevel?: number;
+  /** Last time a bottle was swapped ("Fles gewisseld"). */
+  lastSwapAt?: Millis;
 }
 
 /** Where the trip currently is (DESIGN §5.4). */
@@ -181,6 +202,8 @@ export interface Trip {
   phase: TripPhase;
   /** Per-item overrides of the default profile: itemKey → assignee. */
   assignments: Record<string, Assignee>;
+  /** Gas bottle state; absent = all full at departure. */
+  gas?: TripGas;
   created: Millis;
   createdBy: string;
 }
@@ -217,8 +240,11 @@ export interface ItemCondition {
   stopType?: StopType[];
   /** Dotted path into VehicleEquipment → allowed values, e.g. {"heating":["combi-e"], "eisEx":[true]} */
   vehicle?: Record<string, (string | number | boolean)[]>;
-  /** Conditions on the stop's SiteFacts, e.g. {"amps":{"lt":16}, "pitchGas":{"eq":true}} */
-  site?: Record<string, { lt?: number; gt?: number; eq?: string | number | boolean }>;
+  /**
+   * Conditions on the stop's SiteFacts, e.g. {"amps":{"lt":16}, "pitchGas":{"eq":true}}.
+   * lt/gt/eq need a known value; `ne` also holds when the value is unknown (e.g. {"pitchGas":{"ne":true}}).
+   */
+  site?: Record<string, { lt?: number; gt?: number; eq?: string | number | boolean; ne?: string | number | boolean }>;
   /** Only when the trip has children. */
   children?: boolean;
 }

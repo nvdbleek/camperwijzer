@@ -2895,7 +2895,12 @@
    "season": [
     "winter",
     "tussen"
-   ]
+   ],
+   "site": {
+    "pitchGas": {
+     "ne": true
+    }
+   }
   },
   "source": {
    "kind": "eigen",

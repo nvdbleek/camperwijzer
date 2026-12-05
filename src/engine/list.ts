@@ -36,7 +36,8 @@ export function routeCountries(trip: Trip): string[] {
 /**
  * Does a condition hold? All given fields must match.
  * - stopType on a non-stop moment: holds if the trip has any stop of that type.
- * - vehicle conditions fail without a vehicle; site conditions fail without site facts (unknown ≠ match).
+ * - vehicle conditions fail without a vehicle; site conditions lt/gt/eq fail without site facts (unknown ≠ match),
+ *   `ne` holds when the value is unknown.
  */
 export function matches(when: ItemCondition | undefined, ctx: ConditionContext): boolean {
   if (!when) return true;
@@ -62,9 +63,11 @@ export function matches(when: ItemCondition | undefined, ctx: ConditionContext):
   }
   if (when.site && Object.keys(when.site).length) {
     const site = stop?.site;
-    if (!site) return false;
     for (const [path, c] of Object.entries(when.site)) {
-      const v = getPath(site, path);
+      const v = site ? getPath(site, path) : undefined;
+      // `ne` holds for unknown values too ("not on the gas grid" includes "don't know").
+      if (c.ne !== undefined && v === c.ne) return false;
+      if (c.lt === undefined && c.gt === undefined && c.eq === undefined) continue;
       if (v === undefined || v === null) return false;
       if (c.lt !== undefined && !(typeof v === 'number' && v < c.lt)) return false;
       if (c.gt !== undefined && !(typeof v === 'number' && v > c.gt)) return false;

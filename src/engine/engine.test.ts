@@ -197,6 +197,16 @@ describe('conditions', () => {
     expect(matches({ stopType: ['bestemming'] }, { trip: skiTrip(), vehicle, stop: skiTrip().stops[0] })).toBe(false);
   });
 
+  it('site fact ne: holds when different or unknown', () => {
+    const [s1, s2] = skiTrip().stops; // s2 has pitchGas: true, s1 no value
+    const notGrid = { site: { pitchGas: { ne: true } } };
+    expect(matches(notGrid, { trip: skiTrip(), vehicle, stop: s2 })).toBe(false);
+    expect(matches(notGrid, { trip: skiTrip(), vehicle, stop: s1 })).toBe(true);
+    expect(matches(notGrid, { trip: skiTrip(), vehicle, stop: { ...s2, site: { pitchGas: false } } })).toBe(true);
+    expect(matches(notGrid, { trip: skiTrip(), vehicle, stop: { ...s2, site: undefined } })).toBe(true);
+    expect(matches({ site: { pitchGas: { ne: true }, amps: { gt: 10 } } }, { trip: skiTrip(), vehicle, stop: { ...s2, site: { amps: 16 } } })).toBe(true);
+  });
+
   it('unknown stop → empty list', () => {
     expect(listFor({ kind: 'aankomst-bestemming', stopId: 'nope' }, input())).toEqual([]);
   });

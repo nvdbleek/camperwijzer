@@ -305,6 +305,7 @@ describe('kid restrictions', () => {
     await assertFails(updateDoc(doc(f, `groups/${G}/trips/t1`), { name: 'Disney' }));
     await assertFails(setDoc(doc(f, `groups/${G}/trips/t2`), trip('kid')));
     await assertFails(deleteDoc(doc(f, `groups/${G}/trips/t1`)));
+    await assertFails(updateDoc(doc(f, `groups/${G}/trips/t1`), { gas: { bottlesFull: 1 } }));
   });
 
   it('a claim can create a check document before it is ticked', async () => {
@@ -366,6 +367,19 @@ describe('trips, profiles, vehicles', () => {
     await assertFails(
       updateDoc(doc(f, `groups/${G}/trips/t1`), { stops: Array.from({ length: 31 }, () => ({})) }),
     );
+  });
+
+  it('trip gas state is validated', async () => {
+    const f = db(env, 'papa');
+    const t = `groups/${G}/trips/t1`;
+    await assertSucceeds(updateDoc(doc(f, t), { gas: { bottlesFull: 1, inUseSince: 1000, startLevel: 0.5, lastSwapAt: 900 } }));
+    await assertSucceeds(updateDoc(doc(f, t), { gas: { bottlesFull: 0 } }));
+    await assertFails(updateDoc(doc(f, t), { gas: { inUseSince: 1000 } }));
+    await assertFails(updateDoc(doc(f, t), { gas: { bottlesFull: 11 } }));
+    await assertFails(updateDoc(doc(f, t), { gas: { bottlesFull: 1.5 } }));
+    await assertFails(updateDoc(doc(f, t), { gas: { bottlesFull: 1, startLevel: 2 } }));
+    await assertFails(updateDoc(doc(f, t), { gas: { bottlesFull: 1, inUseSince: -1 } }));
+    await assertFails(updateDoc(doc(f, t), { gas: { bottlesFull: 1, kg: 11 } }));
   });
 
   it('profile iedereen cannot be deleted', async () => {

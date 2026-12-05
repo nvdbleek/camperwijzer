@@ -6,7 +6,7 @@ import { useCollection, useDoc } from '../../lib/hooks';
 import { P } from '../../model/paths';
 import {
   DEFAULT_PROFILES, type Assignee, type Check, type CustomItem, type Member, type Profile, type Trip,
-  type TripEvent, type TripPhase, type Vehicle,
+  type TripEvent, type TripGas, type TripPhase, type Vehicle,
 } from '../../model/types';
 import { clean, type PersonLite } from './tripUtils';
 
@@ -76,4 +76,9 @@ export async function addCustom(g: string, t: string, item: Omit<CustomItem, 'id
 
 export async function deleteCustom(g: string, t: string, id: string) {
   await deleteDoc(doc(db, `${P.custom(g, t)}/${id}`));
+}
+
+/** Gas bottle state of the trip (only this field, so a concurrent trip edit is not overwritten). */
+export async function setGas(g: string, t: string, gas: TripGas) {
+  await updateDoc(doc(db, P.trip(g, t)), { gas: clean(gas) });
 }

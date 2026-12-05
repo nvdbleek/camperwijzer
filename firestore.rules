@@ -40,6 +40,8 @@ rules_version = '2';
 //   checks/{c}   (id ≤ 200)         done: bool, by: uid|null, byName?: string ≤ 80,
 //                                   at: int|null, claimedBy?: uid|null,
 //                                   claimedName?: string ≤ 80 | null
+//   gas?: { bottlesFull: int 0..10, inUseSince?: int, startLevel?: 0..1,
+//           lastSwapAt?: int }   (field of the trip doc; see isValidTripGas())
 //   custom/{id}                     moment, text ≤ 200, profile, pairText?,
 //                                   stopId?, created: int, createdBy: uid
 // groups/{g}/events/{id}            tripId, stopId, kind: 'enter'|'exit',
@@ -284,10 +286,21 @@ service cloud.firestore {
         && isOptStrOrNull(p, 'stopId', 100);
     }
 
+    // Gas bottles during the trip (src/engine/gas.ts): full spares + the bottle in use.
+    function isValidTripGas(x) {
+      return x is map
+        && x.keys().hasOnly(['bottlesFull', 'inUseSince', 'startLevel', 'lastSwapAt'])
+        && x.keys().hasAll(['bottlesFull'])
+        && x.bottlesFull is int && x.bottlesFull >= 0 && x.bottlesFull <= 10
+        && (!('inUseSince' in x) || isMillis(x.inUseSince))
+        && (!('lastSwapAt' in x) || isMillis(x.lastSwapAt))
+        && isOptNum(x, 'startLevel', 0, 1);
+    }
+
     function isValidTrip(d) {
       return d.keys().hasOnly(['name', 'vehicleId', 'season', 'ski', 'countries', 'people',
                                'depart', 'returnHome', 'timezone', 'stops', 'phase',
-                               'assignments', 'created', 'createdBy'])
+                               'assignments', 'gas', 'created', 'createdBy'])
         && d.keys().hasAll(['name', 'season', 'ski', 'countries', 'people', 'depart',
                             'returnHome', 'timezone', 'stops', 'phase', 'created', 'createdBy'])
         && isStr(d.name, 1, 80)
@@ -305,6 +318,7 @@ service cloud.firestore {
         && isList(d.stops, 30)
         && isValidPhase(d.phase)
         && (!('assignments' in d) || (d.assignments is map && d.assignments.size() <= 500))
+        && (!('gas' in d) || isValidTripGas(d.gas))
         && isMillis(d.created)
         && isId(d.createdBy);
     }

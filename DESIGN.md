@@ -83,7 +83,8 @@ Optioneel per stop, en ze sturen de checklists:
 - stroom: ampère, bemeterd of inbegrepen, prijs per kWh, stekker (CEE/Schuko)
 - water: kraan op de plek ja/nee, in de winter alleen centraal
 - afvalwater op de plek (en in welke zones)
-- gas: aansluiting op de plek, flessenruil (staal/alu, maten)
+- gas: aangesloten op het gasnet (gas op de plek), flessenruil (staal/alu, maten)
+- stoken op deze stop: gas, gas + elektrisch of elektrisch (alleen Combi E; standaard volgens de ampère)
 - skibus, toeristenbelasting, aankomst- en vertrektijden
 - notities en vragen aan de camping
 
@@ -95,6 +96,18 @@ De trip weet waar je bent: **voorbereiding → onderweg → op stop X → terug 
 3. **Planning**: zonder signaal schuift de fase op volgens de geplande tijden.
 
 Elke stop krijgt daarvoor een locatie (coördinaten, gekozen op een kaart of via het adres van de camping).
+
+### 5.5 Gasverbruik en flessen
+De trip houdt bij hoeveel **volle reserveflessen** er zijn en sinds wanneer de fles in gebruik open staat (`trip.gas`). Knoppen op de tripkaart: **Fles gewisseld** (de volgende fles is nu in gebruik) en **Fles bijgevuld/omgeruild** (een volle reservefles erbij); **Aanpassen** zet het aantal en de vulgraad van de fles in gebruik. Zonder gegevens: alle flessen vol bij vertrek.
+
+De schatting (`src/engine/gas.ts`, gedeeld met de Cloud Functions) rekent per uur over de trip:
+- **Waar:** thuis geen gas; op een stop volgens de stookwijze; tussen stops rijden (half de warmtevraag op gas). De fase van de trip corrigeert de planning vanaf nu.
+- **Temperatuur:** min/max per dag uit weergegevens als die er zijn, anders seizoensgemiddelden (winter Alpen −5/+3 °C, elders −1/+6 °C), als dagcurve met het koudste moment om 04:00.
+- **Warmtevraag** ≈ 67 W per graad onder 18 °C (± 7 m integraal). Op gas alleen: ≈ 1,3 kg/dag bij +10 °C, ≈ 2,7 kg bij 0 °C, ≈ 4,1 kg bij −10 °C. **Elektrisch** (Combi E 900/1800 W, de grootste stap die past bij ampère × 230 V − 450 W) gaat eerst; gas vult aan. Met 1800 W is in de Alpen-winter bijna geen gas nodig voor verwarmen; bij strenge vorst ('s nachts) wel.
+- **Overig:** koken ≈ 0,08 kg/dag, warm water ≈ 0,1 kg/dag (alleen in de stand gas), absorptiekoelkast ≈ 0,3 kg/dag alleen op een plek zonder stroom.
+- **Gasnet** op de plek: de flessen worden op die stop niet gebruikt.
+
+Alle aannames staan als constanten (`GAS`, `SEASON_TEMPS`) bovenaan het bestand. De kaart toont kg en dagen over in de fles in gebruik en in totaal, de datum waarop de fles waarschijnlijk leeg is, en "Gasnet: flessen worden niet gebruikt" op een stop met gasnet. De tick stuurt één melding **"Gasfles bijna leeg — wissel of ruil om"** als de fles in gebruik binnen een dag leeg is (niet op het gasnet), aan wie *Gasniveau checken* heeft (standaard Ouders), met de flessenruil van de camping; stille uren gelden tot het minder dan 3 uur is.
 
 ## 6. Checklists per moment
 
@@ -189,7 +202,7 @@ Handleidingen, checklistitems en landenregels verhuizen van `index.html` naar `d
   "topic": "vorst"
 }
 ```
-- `when` kan voorwaarden bevatten op seizoen, ski, land, stoptype, voertuiguitrusting (bv. `"vehicle.heating": "combi-e"`) en campinggegevens (bv. `"site.amps": {"lt": 16}`).
+- `when` kan voorwaarden bevatten op seizoen, ski, land, stoptype, voertuiguitrusting (bv. `"vehicle.heating": "combi-e"`) en campinggegevens (bv. `"site.amps": {"lt": 16}`). `lt`/`gt`/`eq` vragen een bekende waarde; `ne` geldt ook als de waarde onbekend is (bv. `"site.pitchGas": {"ne": true}`: gasniveau checken behalve op het gasnet).
 - `source.kind`: `oude-app`, `extern`, `correctie` of `eigen`, met link of bestandsnaam.
 
 ### 9.3 Video's
@@ -210,7 +223,7 @@ groups/{groupId}                 naam, aangemaakt door
   invites/{email}                uitnodiging, profielen[]
   profiles/{profileId}           naam, kleur
   vehicles/{vehicleId}           basis, uitrusting{}, onderhoud{}
-  trips/{tripId}                 naam, voertuig, seizoen, ski, landen[], personen{}, vertrek, terug, stops[], fase
+  trips/{tripId}                 naam, voertuig, seizoen, ski, landen[], personen{}, vertrek, terug, stops[], fase, gas{}
     checks/{itemKey}             klaar, door, om, toegewezenAan, opgepaktDoor
     custom/{itemId}              tekst, moment, paar, profiel
   places/home                    thuislocatie (coördinaten, straal)

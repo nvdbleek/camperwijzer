@@ -36,3 +36,8 @@ export interface EngineApi {
 
 /** The engine as one object (satisfies EngineApi). */
 export const engine: EngineApi = { momentsOf, listFor, schedule, currentMoment };
+export {
+  estimateGas, gasState, gasAfterSwap, gasAfterRefill, gasReminderDue, daysUntil, heatingModeOf, electricW, electricStepsW,
+  hasPower, kgPerDay, kgPerHour, hourTemp, heatDemandKw, seasonTemp, GAS, SEASON_TEMPS, ALPINE_COUNTRIES,
+  type GasEstimate, type GasEstimateInput, type GasState, type DailyTemps, type DayTemp, type Where,
+} from './gas';
