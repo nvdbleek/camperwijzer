@@ -9,6 +9,8 @@ export interface PushData {
   tag: string;
   urgent?: '1';
   checkId?: string;
+  /** Set at delivery; the Android app needs it to write the check from the "Klaar" button. */
+  groupId?: string;
 }
 
 /** Heading used in the first notification of a moment (when it is due). */

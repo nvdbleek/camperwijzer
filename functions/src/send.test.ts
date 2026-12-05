@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { Firestore } from 'firebase-admin/firestore';
 import type { Messaging, MulticastMessage } from 'firebase-admin/messaging';
-import { ANDROID_CHANNEL, sendToUsers } from './send';
+import { sendToUsers } from './send';
 
 function fakeDb(tokens: { id: string; token: string; platform: string }[]) {
   const deleted: string[] = [];
@@ -27,7 +27,7 @@ function fakeMessaging(fail: Record<string, string> = {}) {
 const msg = { uid: 'u1', data: { title: 'Test', body: 'Hallo', url: '/meer', tag: 'test' } };
 
 describe('sendToUsers', () => {
-  it('sends web tokens data-only and android tokens as a notification on the taken channel', async () => {
+  it('sends data-only to web and android (the app builds the notification), android with high priority', async () => {
     const { db } = fakeDb([{ id: 'w', token: 'tw', platform: 'web' }, { id: 'a', token: 'ta', platform: 'android' }]);
     const { messaging, calls } = fakeMessaging();
     const r = await sendToUsers(db, messaging, [msg]);
@@ -36,8 +36,9 @@ describe('sendToUsers', () => {
     const android = calls.find(c => c.tokens.includes('ta'))!;
     expect(web.notification).toBeUndefined();
     expect(web.data?.url).toBe('/meer');
-    expect(android.notification).toEqual({ title: 'Test', body: 'Hallo' });
-    expect(android.android?.notification?.channelId).toBe(ANDROID_CHANNEL);
+    expect(android.notification).toBeUndefined();
+    expect(android.android?.priority).toBe('high');
+    expect(android.data?.title).toBe('Test');
     expect(android.data?.url).toBe('/meer');
   });
 

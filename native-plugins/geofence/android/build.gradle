@@ -42,4 +42,7 @@ dependencies {
     implementation "androidx.work:work-runtime:$workVersion"
     implementation "com.google.firebase:firebase-auth:$firebaseAuthVersion"
     implementation "com.google.firebase:firebase-firestore:$firebaseFirestoreVersion"
+    // Pushmeldingen met "Klaar"-knop (eu.bleeken.camperwijzer.push), vervangt de service van de messaging-plugin.
+    implementation project(':capacitor-firebase-messaging')
+    implementation "com.google.firebase:firebase-messaging:${rootProject.hasProperty('firebaseMessagingVersion') ? rootProject.ext.firebaseMessagingVersion : '25.0.1'}"
 }

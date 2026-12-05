@@ -16,5 +16,17 @@
                 <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
             </intent-filter>
         </receiver>
+
+        <!-- Pushmeldingen: eigen service (data-only berichten → melding met "Klaar") en de knop zelf. -->
+        <service
+            android:name="eu.bleeken.camperwijzer.push.PushService"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.google.firebase.MESSAGING_EVENT" />
+            </intent-filter>
+        </service>
+        <receiver
+            android:name="eu.bleeken.camperwijzer.push.PushActionReceiver"
+            android:exported="false" />
     </application>
 </manifest>

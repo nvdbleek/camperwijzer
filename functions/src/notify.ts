@@ -57,9 +57,10 @@ export const tripFromDoc = (d: DocumentSnapshot): Trip => ({ ...(d.data() as Tri
 
 export const logId = (tripId: string, ref: MomentRef, suffix: string) => `${tripId}_${momentKey(ref)}_${suffix}`;
 
-async function deliver(env: Env, plan: Plan): Promise<string[]> {
+async function deliver(env: Env, groupId: string, plan: Plan): Promise<string[]> {
   if (plan.messages.length === 0) return [];
-  const r = await sendToUsers(env.db, env.messaging, plan.messages);
+  // groupId lets the Android app tick an item off from the notification ("Klaar") without opening.
+  const r = await sendToUsers(env.db, env.messaging, plan.messages.map(m => ({ ...m, data: { ...m.data, groupId } })));
   return r.reached;
 }
 
@@ -86,7 +87,7 @@ export async function runPhase(
       if ((e as { code?: number }).code === ALREADY_EXISTS) return; // another run got there first
       throw e;
     }
-    const reached = await deliver(env, plan);
+    const reached = await deliver(env, groupId, plan);
     await logRef.update({ sent: true, sentAt: Date.now(), reached });
     logger.info('Melding', { groupId, tripId: trip.id, moment: momentKey(ref), phase, to: plan.messages.length, deferred: plan.deferred.length });
     return;
@@ -105,7 +106,7 @@ export async function runPhase(
     if ((e as { code?: number }).code === FAILED_PRECONDITION) return; // changed concurrently
     throw e;
   }
-  await deliver(env, plan);
+  await deliver(env, groupId, plan);
   logger.info('Uitgestelde melding', { groupId, tripId: trip.id, moment: momentKey(ref), phase, to: plan.messages.length });
 }
 
@@ -118,7 +119,7 @@ export async function runOnce(env: Env, groupId: string, id: string, meta: Recor
     if ((e as { code?: number }).code === ALREADY_EXISTS) return false;
     throw e;
   }
-  const reached = await deliver(env, plan);
+  const reached = await deliver(env, groupId, plan);
   await logRef.update({ sent: true, sentAt: Date.now(), reached });
   return true;
 }

@@ -9,9 +9,6 @@ import type { PushData } from './messages';
 /** Error codes that mean "this token is dead": delete it. */
 const DEAD = new Set(['messaging/registration-token-not-registered', 'messaging/invalid-registration-token']);
 
-/** Android notification channel, created by MainActivity. */
-export const ANDROID_CHANNEL = 'taken';
-
 type Tok = { id: string; token: string; platform?: FcmToken['platform'] };
 
 export interface OutMessage { uid: string; data: PushData }
@@ -29,8 +26,8 @@ export async function sendToUsers(db: Firestore, messaging: Messaging, messages:
     }
     if (tokens.length === 0) continue;
     const data: Record<string, string> = Object.fromEntries(Object.entries(m.data).filter(([, v]) => v !== undefined)) as Record<string, string>;
-    // Web: data-only, the service worker builds the notification (actions + deep link).
-    // Android app: a real notification, shown by the system on the "taken" channel (the app has no service worker).
+    // Data-only everywhere: the web service worker and the Android app (PushService) build the
+    // notification themselves, with a "Klaar" button and a deep link.
     const web = tokens.filter(t => t.platform !== 'android');
     const android = tokens.filter(t => t.platform === 'android');
     const sends: Promise<BatchResponse>[] = [];
@@ -42,12 +39,8 @@ export async function sendToUsers(db: Firestore, messaging: Messaging, messages:
     if (android.length) sends.push(messaging.sendEachForMulticast({
       tokens: android.map(t => t.token),
       data,
-      notification: { title: m.data.title, body: m.data.body },
-      android: {
-        priority: 'high',
-        ttl: (m.data.urgent ? 6 : 24) * 3600 * 1000,
-        notification: { channelId: ANDROID_CHANNEL, tag: m.data.tag, icon: 'cw_ic_notification', color: '#1F5F8B' },
-      },
+      // High priority wakes the app so it can show the notification even in Doze.
+      android: { priority: 'high', ttl: (m.data.urgent ? 6 : 24) * 3600 * 1000 },
     }));
     const batches = await Promise.all(sends);
     const ordered = [...web, ...android];
