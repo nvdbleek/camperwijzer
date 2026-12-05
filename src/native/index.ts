@@ -29,12 +29,23 @@ function pathOf(url: string | undefined | null): string | null {
  * Eenmalig bij het opstarten (na de eerste render): terugknop, systeembalken, splash,
  * en deeplinks uit meldingen. `navigate` is de navigate-functie van React Router.
  */
+let started = false;
 export async function initNative(navigate: (path: string) => void): Promise<void> {
-  if (!isNative()) return;
-  const [{ App }, { StatusBar, Style }, { SplashScreen }, { FirebaseMessaging }] = await Promise.all([
+  if (!isNative() || started) return;
+  started = true;
+  try {
+    await setupNative(navigate);
+  } finally {
+    // Never leave the splash up, even if a listener could not be registered.
+    const { SplashScreen } = await import('@capacitor/splash-screen');
+    await SplashScreen.hide({ fadeOutDuration: 200 }).catch(() => {});
+  }
+}
+
+async function setupNative(navigate: (path: string) => void): Promise<void> {
+  const [{ App }, { StatusBar, Style }, { FirebaseMessaging }] = await Promise.all([
     import('@capacitor/app'),
     import('@capacitor/status-bar'),
-    import('@capacitor/splash-screen'),
     import('@capacitor-firebase/messaging'),
   ]);
 
@@ -63,8 +74,6 @@ export async function initNative(navigate: (path: string) => void): Promise<void
     const p = pathOf((data.link ?? data.url ?? data.path) as string | undefined);
     if (p) navigate(p);
   });
-
-  await SplashScreen.hide({ fadeOutDuration: 200 });
 }
 
 /**

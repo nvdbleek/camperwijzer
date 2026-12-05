@@ -1,7 +1,8 @@
+import { useEffect } from 'react';
 import { createBrowserRouter, NavLink, Outlet, RouterProvider, useNavigate, type RouteObject } from 'react-router-dom';
 import { InstallPrompt, PushListener, UpdateToast } from '../pwa';
 import { NativeBridge } from './NativeBridge';
-import { isNative } from '../native';
+import { initNative, isNative } from '../native';
 import { SessionProvider, useSession } from './session';
 import { Icon, Page, Empty } from '../ui';
 import { tripRoutes } from '../features/trips/routes';
@@ -22,6 +23,8 @@ const NAV = [
 function Shell() {
   const s = useSession();
   const navigate = useNavigate();
+  // Native start-up (splash, back button, deep links) must also run on the login screen.
+  useEffect(() => { void initNative(path => navigate(path)); }, [navigate]);
   if (s.authLoading) return <Page><Empty>Laden…</Empty></Page>;
   if (!s.user) return <Login />;
   if (!s.groupId) return <Onboarding />;
