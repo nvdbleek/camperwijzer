@@ -20,8 +20,12 @@ export function activeTrip(trips: Trip[]): Trip | null {
 export function NativeBridge() {
   const native = isNative();
   const { user, groupId } = useSession();
-  const trips = useCollection<Trip>(native && groupId ? P.trips(groupId) : null).data;
-  const home = useDoc<GeoPoint>(native && groupId ? P.home(groupId) : null).data;
+  const tripsLive = useCollection<Trip>(native && groupId ? P.trips(groupId) : null);
+  const homeLive = useDoc<GeoPoint>(native && groupId ? P.home(groupId) : null);
+  const trips = tripsLive.data;
+  const home = homeLive.data;
+  // Only sync once both have really loaded: an empty list while loading would clear the geofences.
+  const ready = !tripsLive.loading && !homeLive.loading && !tripsLive.error && !homeLive.error;
   const trip = useMemo(() => activeTrip(trips), [trips]);
 
   // Register for push now, and again when permissions may have changed (e.g. notifications allowed later).
@@ -44,9 +48,9 @@ export function NativeBridge() {
   }, [native, user, permTick]);
 
   useEffect(() => {
-    if (!native || !groupId) return;
+    if (!native || !groupId || !ready) return;
     void syncGeofences(groupId, trip, home ? { lat: home.lat, lng: home.lng, radiusM: home.radiusM } : null);
-  }, [native, groupId, trip, home]);
+  }, [native, groupId, trip, home, ready]);
 
   return null;
 }
