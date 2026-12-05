@@ -3,12 +3,12 @@ import { useNavigate, useParams } from 'react-router-dom';
 import { AppBar, Empty, Icon, Note, Page, SectionHeader, Sheet, haptic } from '../../ui';
 import { useSession } from '../../app/session';
 import { deleteVehicle, newVehicleId, saveVehicle, useIsAdmin, useIsChild, useVehicle } from '../../lib/groupOps';
-import type { MaintenanceItem, VehicleEquipment } from '../../model/types';
-import { List, NumberRow, Row, SaveBar, SelectRow, SwitchRow, TextRow, errText, useSnack } from '../group/kit';
+import type { VehicleEquipment } from '../../model/types';
+import { List, NumberRow, SaveBar, SelectRow, SwitchRow, TextRow, errText, useSnack } from '../group/kit';
 import {
-  BODY_TYPE_LABEL, caradoI338Template, cleanVehicle, dueInfo, emptyVehicle, isoDate, markDone, type VehicleDoc, type VehicleExtra,
+  BODY_TYPE_LABEL, caradoI338Template, cleanVehicle, emptyVehicle, isoDate, markDone, type VehicleDoc, type VehicleExtra,
 } from './helpers';
-import { DueBadge } from './DueBadge';
+import { MaintenanceSection, fmtDate } from './MaintenanceSection';
 
 const HEATING: { value: VehicleEquipment['heating']; label: string }[] = [
   { value: 'combi-gas', label: 'Truma Combi (gas)' },
@@ -52,7 +52,6 @@ export function VehicleEditor() {
   const v = draft;
   const set = (patch: Partial<VehicleDoc>) => setDraft({ ...v, ...patch });
   const eq = (patch: Partial<VehicleEquipment>) => setDraft({ ...v, equipment: { ...v.equipment, ...patch } });
-  const setMaint = (i: number, patch: Partial<MaintenanceItem>) => setDraft({ ...v, maintenance: v.maintenance.map((m, j) => (j === i ? { ...m, ...patch } : m)) });
   const dis = !canEdit;
 
   async function save() {
@@ -66,6 +65,21 @@ export function VehicleEditor() {
       if (isNew) nav(`/camper/${v.id}`, { replace: true });
     } catch (e) { show(errText(e)); }
     setBusy(false);
+  }
+
+  /** "Gedaan": for a stored vehicle saved at once (only this item; other edits stay in the draft). */
+  function done(key: string) {
+    haptic(20);
+    const mark = (x: VehicleDoc): VehicleDoc => ({ ...x, maintenance: x.maintenance.map(m => (m.key === key ? markDone(m, today) : m)) });
+    const next = mark(v);
+    setDraft(next);
+    const item = next.maintenance.find(m => m.key === key);
+    if (isNew || !base || !base.maintenance.some(m => m.key === key)) return;
+    const stored = mark(base);
+    setBase(stored);
+    saveVehicle(g, stored)
+      .then(() => show(`${item?.label ?? 'Onderhoud'} gedaan. Volgende keer vóór ${item ? fmtDate(item.due) : ''}.`))
+      .catch(e => show(errText(e)));
   }
 
   async function remove() {
@@ -162,15 +176,8 @@ export function VehicleEditor() {
         <SwitchRow icon="chain" title="Sneeuwkettingen aan boord" checked={v.equipment.snowChains} disabled={dis} onChange={snowChains => eq({ snowChains })} />
       </List>
 
-      <SectionHeader aside="herinnering 30 en 7 dagen vooraf">Onderhoud</SectionHeader>
-      <List>
-        {v.maintenance.map((m, i) => (
-          <MaintenanceRow key={m.key + i} item={m} today={today} disabled={dis}
-            onChange={p => setMaint(i, p)} onDone={() => { haptic(20); setMaint(i, markDone(m, today)); }}
-            onRemove={['apk', 'gaskeuring', 'dichtheid', 'onderhoud', 'brandblusser'].includes(m.key) ? undefined : () => set({ maintenance: v.maintenance.filter((_, j) => j !== i) })} />
-        ))}
-        {canEdit && <Row icon="plus" title="Onderhoudspunt toevoegen" onClick={() => set({ maintenance: [...v.maintenance, { key: `eigen-${Date.now().toString(36)}`, label: 'Nieuw onderhoudspunt', due: '', intervalMonths: 12 }] })} />}
-      </List>
+      <MaintenanceSection items={v.maintenance} today={today} disabled={dis}
+        onChange={maintenance => set({ maintenance })} onDone={done} />
       <p className="muted" style={{ fontSize: 13, margin: '0 4px' }}>Chassis-, serie- en ordernummers horen niet in de app.</p>
     </Page>
 
@@ -191,39 +198,4 @@ export function VehicleEditor() {
 function parseWatts(t: string): number[] | undefined {
   const ws = t.split(/[^\d]+/).filter(Boolean).map(Number).filter(n => n > 0 && n < 10000);
   return ws.length ? ws : undefined;
-}
-
-function MaintenanceRow({ item, today, disabled, onChange, onDone, onRemove }: {
-  item: MaintenanceItem; today: string; disabled: boolean; onChange(p: Partial<MaintenanceItem>): void; onDone(): void; onRemove?: () => void;
-}) {
-  const info = dueInfo(item, today);
-  const custom = !!onRemove;
-  return (
-    <div className="k-row k-static" style={{ flexDirection: 'column', alignItems: 'stretch', gap: 10 }}>
-      <div className="row" style={{ justifyContent: 'space-between', flexWrap: 'nowrap' }}>
-        {custom && !disabled
-          ? <input type="text" aria-label="Naam onderhoudspunt" value={item.label} onChange={e => onChange({ label: e.target.value })} style={{ flex: 1, maxWidth: 'none' }} />
-          : <span className="k-t">{item.label}</span>}
-        <DueBadge info={info} />
-      </div>
-      <div className="row" style={{ flexWrap: 'wrap' }}>
-        <label className="row" style={{ gap: 6, flex: '1 1 auto' }}>
-          <span className="k-s">Vóór</span>
-          <input type="date" value={item.due} disabled={disabled} onChange={e => onChange({ due: e.target.value })} />
-        </label>
-        <label className="row" style={{ gap: 6 }}>
-          <span className="k-s">elke</span>
-          <input type="number" inputMode="numeric" min={1} max={120} step={1} value={item.intervalMonths} disabled={disabled} style={{ width: 70 }}
-            aria-label="Interval in maanden" onChange={e => onChange({ intervalMonths: Math.max(1, Number(e.target.value) || 12) })} />
-          <span className="k-s">mnd</span>
-        </label>
-      </div>
-      {!disabled && (
-        <div className="row">
-          <button type="button" className="btn" style={{ minHeight: 40 }} onClick={onDone}>Vandaag gedaan</button>
-          {onRemove && <button type="button" className="btn danger" style={{ minHeight: 40 }} onClick={onRemove}>Verwijderen</button>}
-        </div>
-      )}
-    </div>
-  );
 }

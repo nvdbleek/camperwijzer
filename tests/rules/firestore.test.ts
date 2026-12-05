@@ -398,6 +398,20 @@ describe('trips, profiles, vehicles', () => {
     await assertSucceeds(setDoc(doc(f, `groups/${G}/vehicles/carado`), v));
     await assertFails(setDoc(doc(f, `groups/${G}/vehicles/x`), { ...v, fuel: 'kerosine' }));
   });
+
+  it('vehicle maintenance: items with lastDone, at most 30', async () => {
+    const f = db(env, 'papa');
+    const item = (i: number) => ({ key: `k${i}`, label: `Punt ${i}`, due: '2027-01-04', intervalMonths: 12, lastDone: '2026-01-04' });
+    const v = {
+      name: 'Camper', make: 'Merk', model: 'Model', year: 2025, massKg: 3500,
+      fuel: 'diesel', gearbox: 'automaat', equipment: { heating: 'combi-gas' }, maintenance: [item(1)],
+    };
+    await assertSucceeds(setDoc(doc(f, `groups/${G}/vehicles/onderhoud`), v));
+    await assertSucceeds(setDoc(doc(f, `groups/${G}/vehicles/onderhoud`), { ...v, maintenance: Array.from({ length: 30 }, (_, i) => item(i)) }));
+    await assertFails(setDoc(doc(f, `groups/${G}/vehicles/onderhoud`), { ...v, maintenance: Array.from({ length: 31 }, (_, i) => item(i)) }));
+    await assertFails(setDoc(doc(f, `groups/${G}/vehicles/onderhoud`), { ...v, maintenance: { apk: item(1) } }));
+    await assertFails(setDoc(doc(db(env, 'kid'), `groups/${G}/vehicles/onderhoud`), v));
+  });
 });
 
 describe('notifications', () => {

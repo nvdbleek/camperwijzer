@@ -6,6 +6,7 @@ import { engine } from './engineAdapter';
 import { DEFAULT_TZ, lazy, loadTripCtx, runPhase, tripFromDoc, type Env } from './notify';
 import { localDate } from './time';
 import { runGasCheck } from './gas';
+import { runMaintenanceCheck } from './maintenance';
 
 const MIN = 60 * 1000;
 const HOUR = 60 * MIN;
@@ -37,6 +38,12 @@ export async function runTick(env: Env, now = Date.now()): Promise<void> {
   const groups = await env.db.collection('groups').get();
   for (const g of groups.docs) {
     const tz: string = g.get('timezone') || DEFAULT_TZ;
+    // Maintenance reminders (§7.4): vehicles read at most once a day per group.
+    try {
+      await runMaintenanceCheck(env, g.id, tz, now);
+    } catch (e) {
+      logger.error('Onderhoudscontrole mislukt', { groupId: g.id, error: String(e) });
+    }
     const since = localDate(now - DAYS_AFTER_RETURN * 24 * HOUR, tz);
     // LocalDateTime strings ("2026-12-28T18:00") compare correctly against a date prefix.
     const trips = await env.db.collection(P.trips(g.id)).where('returnHome', '>=', since).get();

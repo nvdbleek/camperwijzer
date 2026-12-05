@@ -13,6 +13,7 @@ import { GasCard } from './GasCard';
 import { tempsFromWeather } from '../../engine/gas';
 import { WeatherCard } from './weather';
 import { ShoppingCard } from './ShoppingCard';
+import { TripMaintenanceNote } from './maintenance';
 
 export function TripDetail() {
   const { id } = useParams();
@@ -77,6 +78,7 @@ export function TripDetail() {
         {m.vehicleMissing && <Note>Het gekozen voertuig bestaat niet meer. Kies een ander voertuig.</Note>}
         {trip.stops.length === 0 && <Note>Nog geen stops. <Link to={`/trips/${trip.id}/bewerken`}>Voeg je bestemming toe</Link> voor de aankomst- en vertreklijsten.</Note>}
 
+        <TripMaintenanceNote trip={trip} vehicle={m.input?.vehicle ?? null} />
         <GasCard g={g} trip={trip} vehicle={m.input?.vehicle ?? null} tz={tz} temps={gasTemps} />
         <WeatherCard trip={trip} weather={m.weather} loading={m.weatherLoading} tz={tz} />
         <ShoppingCard g={g} tripId={trip.id} />

@@ -3,12 +3,13 @@ import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { useSession } from '../../app/session';
 import { AppBar, Empty, Icon, Note, Page, Sheet, haptic } from '../../ui';
 import type { Assignee, Check, ListItem } from '../../model/types';
-import { isArrival, isDeparture, momentKey, momentLabel, parseMomentKey, scheduleByKey, stopOf, tripTimezone } from '../../engine';
+import { PRE_TRIP_KINDS, isArrival, isDeparture, momentKey, momentLabel, parseMomentKey, scheduleByKey, stopOf, tripTimezone } from '../../engine';
 import { addCustom, deleteCustom, setAssignment, setCheck, setClaim, useMembers, useProfiles } from './data';
 import { AssigneeChip, Field, Progress, StickyActions, Switch } from './components';
 import { fmtWhen, visibleFor, type Filter } from './tripUtils';
 import { useTripModel } from './useTripModel';
 import { WeatherBanner } from './weather';
+import { TripMaintenanceNote } from './maintenance';
 import { warningsForMoment } from '../../model/weather';
 
 const FILTERS: { id: Filter; label: string }[] = [
@@ -106,6 +107,7 @@ export function MomentScreen() {
         </div>
         <Progress done={doneCount} total={list.length} />
         {isDeparture(ref.kind) && <WeatherBanner warnings={warningsForMoment(m.weather, momentKey(ref))} trip={trip} />}
+        {PRE_TRIP_KINDS.includes(ref.kind) && <TripMaintenanceNote trip={trip} vehicle={m.input?.vehicle ?? null} />}
         {openMandatory > 0 && <Note kind="bad"><b>{openMandatory} {openMandatory === 1 ? 'ding staat' : 'dingen staan'} nog buiten.</b> Eerst terugpakken, dan pas wegrijden.</Note>}
         {stop && isArrival(ref.kind) && (stop.site?.notes || stop.site?.questions?.length) && (
           <Note>

@@ -3,7 +3,8 @@ import { useSession } from '../../app/session';
 import { AppBar, Empty, Icon, Note, Page, SectionHeader } from '../../ui';
 import type { Trip } from '../../model/types';
 import { isValidLocal } from '../../engine';
-import { useTrips } from './data';
+import { useTrips, useVehicles } from './data';
+import { MaintenanceNote } from './maintenance';
 import { RouteChips } from './components';
 import { bucketOf, fmtLocalDate, phaseLabel, type TripBucket } from './tripUtils';
 
@@ -15,6 +16,7 @@ export function TripsList() {
   const { groupId } = useSession();
   const nav = useNavigate();
   const trips = useTrips(groupId);
+  const vehicles = useVehicles(groupId);
   const now = Date.now();
   const groups: Record<TripBucket, Trip[]> = { nu: [], gepland: [], voorbij: [] };
   for (const t of trips.data) groups[bucketOf(t, now)].push(t);
@@ -26,6 +28,7 @@ export function TripsList() {
     <>
       <AppBar title="Trips" />
       <Page>
+        <MaintenanceNote vehicles={vehicles.data} />
         {trips.error && <Note kind="bad">Trips laden lukt niet ({trips.error}).</Note>}
         {trips.loading && !trips.data.length && <Empty>Laden…</Empty>}
         {!trips.loading && !trips.data.length && !trips.error && (
