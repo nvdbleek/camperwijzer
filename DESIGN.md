@@ -236,6 +236,7 @@ groups/{groupId}                 naam, aangemaakt door
   trips/{tripId}                 naam, voertuig, seizoen, ski, landen[], personen{}, vertrek, terug, stops[], fase, gas{}
     checks/{itemKey}             klaar, door, om, toegewezenAan, opgepaktDoor
     custom/{itemId}              tekst, moment, paar, profiel
+    shopping/{itemId}            boodschappenlijst: tekst, aantal?, categorie?, gekocht (door, om), opgepaktDoor ("ik koop het"), stop?, aangemaakt door
     weather/current              weer en waarschuwingen (alleen Cloud Functions, §7.5)
   places/home                    thuislocatie (coördinaten, straal)
   events/{id}                    trip, stop, binnen/buiten, tijd, bron (locatie/knop/planning)
@@ -245,6 +246,7 @@ users/{uid}
 ```
 
 - Item-sleutels bevatten het moment en, waar nodig, de stop (`aankomst:stop2:slotontdooier`), zodat dezelfde taak per stop apart afgevinkt wordt.
+- De boodschappenlijst (`/trips/:id/boodschappen`) is één gedeelde lijst per trip: iedereen, ook kinderen, voegt toe, vinkt af en pakt op ("Ik koop het"); tekst aanpassen of verwijderen mag alleen wie het item maakte of een volwassene, en alleen volwassenen wissen alle afgevinkte items. "2x melk" wordt aantal 2 + "melk".
 - De bestaande `trips/` worden eenmalig naar `groups/{groupId}/trips/` gekopieerd.
 
 ## 11. Beveiliging

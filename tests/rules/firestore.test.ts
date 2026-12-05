@@ -464,3 +464,74 @@ describe('legacy trips', () => {
     await assertFails(deleteDoc(doc(f, 'trips/legacy1/checks/x')));
   });
 });
+
+describe('trip shopping list', () => {
+  const col = `groups/${G}/trips/t1/shopping`;
+  const item = (createdBy: string, extra = {}) => ({ text: 'Melk', qty: '2', category: 'boodschappen', done: false, createdBy, created: 1, ...extra });
+  beforeEach(async () => {
+    await env.withSecurityRulesDisabled(async (ctx) => {
+      await setDoc(doc(ctx.firestore(), `${col}/s1`), item('mama'));
+    });
+  });
+
+  it('members (also kids) read; non-members do not', async () => {
+    await assertSucceeds(getDocs(collection(db(env, 'kid'), col)));
+    await assertFails(getDocs(collection(db(env, 'stranger'), col)));
+    await assertFails(getDoc(doc(db(env, 'mama', { email: 'mama@example.org' }), `${col}/s1`)));
+  });
+
+  it('writers (kids too) add items as themselves', async () => {
+    await assertSucceeds(setDoc(doc(db(env, 'kid'), `${col}/k1`), item('kid', { stopId: 's1' })));
+    await assertSucceeds(setDoc(doc(db(env, 'papa'), `${col}/p1`), { text: 'Brood', done: false, createdBy: 'papa', created: 2 }));
+    await assertFails(setDoc(doc(db(env, 'kid'), `${col}/k2`), item('mama')));
+    await assertFails(setDoc(doc(db(env, 'stranger'), `${col}/x1`), item('stranger')));
+  });
+
+  it('shape and size limits', async () => {
+    const f = db(env, 'papa');
+    await assertFails(setDoc(doc(f, `${col}/a`), item('papa', { text: '' })));
+    await assertFails(setDoc(doc(f, `${col}/b`), item('papa', { text: 'x'.repeat(121) })));
+    await assertSucceeds(setDoc(doc(f, `${col}/c`), item('papa', { text: 'x'.repeat(120), qty: 'q'.repeat(20) })));
+    await assertFails(setDoc(doc(f, `${col}/d`), item('papa', { qty: 'q'.repeat(21) })));
+    await assertFails(setDoc(doc(f, `${col}/e`), item('papa', { category: 'c'.repeat(41) })));
+    await assertFails(setDoc(doc(f, `${col}/f`), item('papa', { done: 'nee' })));
+    await assertFails(setDoc(doc(f, `${col}/g`), item('papa', { prijs: 3 })));
+    await assertFails(setDoc(doc(f, `${col}/h`), { text: 'Melk', createdBy: 'papa', created: 1 }));
+    await assertFails(setDoc(doc(f, `${col}/i`), item('papa', { created: 'gisteren' })));
+    await assertFails(updateDoc(doc(f, `${col}/s1`), { createdBy: 'papa' }));
+    await assertFails(updateDoc(doc(f, `${col}/s1`), { created: 2 }));
+  });
+
+  it('kid ticks and claims as self only', async () => {
+    const c = doc(db(env, 'kid'), `${col}/s1`);
+    await assertSucceeds(updateDoc(c, { claimedBy: 'kid', claimedName: 'Kid' }));
+    await assertSucceeds(updateDoc(c, { done: true, by: 'kid', byName: 'Kid', at: 3 }));
+    await assertSucceeds(updateDoc(c, { done: false, by: null, byName: null, at: null }));
+    await assertFails(updateDoc(c, { done: true, by: 'papa', byName: 'Papa', at: 3 }));
+    await assertFails(setDoc(doc(db(env, 'kid'), `${col}/k3`), item('kid', { done: true, by: 'papa', at: 1 })));
+    await assertFails(setDoc(doc(db(env, 'kid'), `${col}/k4`), item('kid', { claimedBy: 'mama', claimedName: 'Mama' })));
+  });
+
+  it('kid cannot release or take over someone else\'s claim, lid can', async () => {
+    const p = `${col}/s1`;
+    await assertSucceeds(updateDoc(doc(db(env, 'mama'), p), { claimedBy: 'mama', claimedName: 'Mama' }));
+    await assertFails(updateDoc(doc(db(env, 'kid'), p), { claimedBy: null, claimedName: null }));
+    await assertFails(updateDoc(doc(db(env, 'kid'), p), { claimedBy: 'kid', claimedName: 'Kid' }));
+    await assertSucceeds(updateDoc(doc(db(env, 'papa'), p), { claimedBy: null, claimedName: null }));
+  });
+
+  it('only the creator or a non-kid edits the content or deletes', async () => {
+    const kid = db(env, 'kid');
+    await assertFails(updateDoc(doc(kid, `${col}/s1`), { text: 'Chips' }));
+    await assertFails(updateDoc(doc(kid, `${col}/s1`), { qty: '10' }));
+    await assertFails(updateDoc(doc(kid, `${col}/s1`), { category: 'snoep' }));
+    await assertFails(updateDoc(doc(kid, `${col}/s1`), { stopId: 's2' }));
+    await assertFails(deleteDoc(doc(kid, `${col}/s1`)));
+    await assertSucceeds(setDoc(doc(kid, `${col}/k1`), item('kid')));
+    await assertSucceeds(updateDoc(doc(kid, `${col}/k1`), { text: 'Chips', category: 'snoep' }));
+    await assertSucceeds(deleteDoc(doc(kid, `${col}/k1`)));
+    await assertSucceeds(updateDoc(doc(db(env, 'papa'), `${col}/s1`), { text: 'Volle melk' }));
+    await assertSucceeds(deleteDoc(doc(db(env, 'papa'), `${col}/s1`)));
+    await assertFails(deleteDoc(doc(db(env, 'stranger'), `${col}/s1`)));
+  });
+});

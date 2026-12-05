@@ -140,3 +140,13 @@ details.sub[open] > summary::after { content: "▴"; }
 .wx-banner .wx-links { margin-top: 0; }
 .badge.weather { background: var(--c-primary-container); color: var(--c-on-primary-container); }
 .item.weather .txt { font-weight: 500; }
+
+/* Shopping list (ShoppingScreen, ShoppingCard) */
+.shop-card { display: flex; align-items: center; gap: 12px; }
+.shop-card .grow { flex: 1; min-width: 0; }
+.shop-add { display: flex; gap: 8px; margin: 4px 0 8px; }
+.shop-add input { flex: 1; min-width: 0; min-height: 48px; font: inherit; font-size: 16px; padding: 12px 14px; border-radius: var(--r-s); border: 1px solid var(--c-outline); background: var(--c-surface); color: inherit; }
+.shop-add .btn { min-width: 56px; padding: 0 12px; }
+.item .qty { font-weight: 600; }
+.item .badge svg { margin-right: 3px; }
+.item > .icon-btn { flex: none; color: var(--c-on-surface-var); }

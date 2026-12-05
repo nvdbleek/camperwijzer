@@ -7,6 +7,7 @@ import { TripsList } from './TripsList';
 const TripEditor = lazyScreen(() => import('./TripEditor'), 'TripEditor');
 const TripDetail = lazyScreen(() => import('./TripDetail'), 'TripDetail');
 const MomentScreen = lazyScreen(() => import('./MomentScreen'), 'MomentScreen');
+const ShoppingScreen = lazyScreen(() => import('./ShoppingScreen'), 'ShoppingScreen');
 
 /** Routes owned by the trips feature. Paths are relative to "/". */
 export const tripRoutes: RouteObject[] = [
@@ -14,5 +15,6 @@ export const tripRoutes: RouteObject[] = [
   { path: 'trips/nieuw', element: <TripEditor key="new" /> },
   { path: 'trips/:id', element: <TripDetail /> },
   { path: 'trips/:id/bewerken', element: <TripEditor key="edit" /> },
+  { path: 'trips/:id/boodschappen', element: <ShoppingScreen /> },
   { path: 'trips/:id/:momentKey', element: <MomentScreen /> },
 ];

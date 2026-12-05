@@ -536,6 +536,68 @@ service cloud.firestore {
             && (resource.data.createdBy == request.auth.uid || notKid(g));
         }
 
+        // Shared shopping list (src/model/shopping.ts):
+        //   text: string 1..120, qty?: string 1..20, category?: string 1..40,
+        //   done: bool, by?: uid|null, byName?: string ≤ 80|null, at?: int|null,
+        //   claimedBy?: uid|null, claimedName?: string ≤ 80|null,
+        //   stopId?: string 1..100, createdBy: uid (== creator), created: int.
+        // Writers (kids too) add, tick and claim; only the creator or a non-kid
+        // edits the content or deletes the item.
+        match /shopping/{id} {
+          function isValidShopping(d) {
+            return d.keys().hasOnly(['text', 'qty', 'category', 'done', 'by', 'byName', 'at',
+                                     'claimedBy', 'claimedName', 'stopId', 'createdBy', 'created'])
+              && d.keys().hasAll(['text', 'done', 'createdBy', 'created'])
+              && isStr(d.text, 1, 120)
+              && (!('qty' in d) || isStr(d.qty, 1, 20))
+              && (!('category' in d) || isStr(d.category, 1, 40))
+              && d.done is bool
+              && (!('by' in d) || d.by == null || isId(d.by))
+              && isOptStrOrNull(d, 'byName', 80)
+              && (!('at' in d) || d.at == null || isMillis(d.at))
+              && (!('claimedBy' in d) || d.claimedBy == null || isId(d.claimedBy))
+              && isOptStrOrNull(d, 'claimedName', 80)
+              && (!('stopId' in d) || isStr(d.stopId, 1, 100))
+              && isId(d.createdBy)
+              && isMillis(d.created);
+          }
+
+          // by / claimedBy: only yourself, null, or unchanged.
+          function shopSetsOnlySelf(k) {
+            let v = request.resource.data.get(k, null);
+            return v == null || v == request.auth.uid
+              || (resource != null && v == resource.data.get(k, null));
+          }
+
+          // Releasing/overriding someone else's claim needs a non-kid.
+          function shopClaimOk() {
+            let me = request.auth.uid;
+            let oldC = resource.data.get('claimedBy', null);
+            let newC = request.resource.data.get('claimedBy', null);
+            return newC == oldC || oldC == null || oldC == me || notKid(g);
+          }
+
+          function isShopOwnerOrAdult() {
+            return resource.data.createdBy == request.auth.uid || notKid(g);
+          }
+
+          allow read: if isMember(g);
+          allow create: if isWriter(g)
+            && isStr(id, 1, 100)
+            && isValidShopping(request.resource.data)
+            && request.resource.data.createdBy == request.auth.uid
+            && shopSetsOnlySelf('by')
+            && shopSetsOnlySelf('claimedBy');
+          allow update: if isWriter(g)
+            && isValidShopping(request.resource.data)
+            && unchanged(['createdBy', 'created'])
+            && shopSetsOnlySelf('by')
+            && shopSetsOnlySelf('claimedBy')
+            && shopClaimOk()
+            && (unchanged(['text', 'qty', 'category', 'stopId']) || isShopOwnerOrAdult());
+          allow delete: if isWriter(g) && isShopOwnerOrAdult();
+        }
+
         // Weather and road warnings (Cloud Functions only, admin SDK): members read, nobody writes.
         match /weather/{id} {
           allow read: if isMember(g);

@@ -14,6 +14,7 @@ vi.mock('../../src/lib/firebase', () => ({
 
 import { acceptInvite, createGroup, createInvite, findMyInvites, saveHome, saveProfile, saveVehicle, saveMyNotifications } from '../../src/lib/groupOps';
 import { addCustom, saveTrip, setAssignment, setCheck, setClaim, setGas, setPhase } from '../../src/features/trips/data';
+import { addShopping, clearShopping, deleteShopping, editShopping, setShoppingClaim, setShoppingDone } from '../../src/features/trips/shoppingData';
 import { caradoI338Template, cleanVehicle, emptyVehicle } from '../../src/features/vehicle/helpers';
 import type { Trip } from '../../src/model/types';
 import { gasAfterSwap } from '../../src/engine/gas';
@@ -73,5 +74,27 @@ describe('client writes pass the rules', () => {
     await setCheck(g, 't1', 'inpakken:eigen-tas', false, { uid: 'kind', name: 'kind' });
     await addCustom(g, 't1', { moment: 'inpakken', text: 'Knuffel', profile: 'kinderen', created: 3, createdBy: 'kind' });
     await setPhase(g, trip, { kind: 'op-stop', stopId: 's1' }, { stopId: 's1', kind: 'enter' }, 'kind');
+  });
+  it('shopping list: add, claim, tick, edit, delete, clear', async () => {
+    const kind = { uid: 'kind', name: 'kind' };
+    const partner = { uid: 'partner', name: 'partner' };
+    as('partner');
+    const melk = addShopping(g, 't1', { text: 'melk', qty: '2', category: 'boodschappen', stopId: 's1' }, partner);
+    await melk.written;
+    as('kind');
+    const chips = addShopping(g, 't1', { text: 'chips' }, kind);
+    await chips.written;
+    await setShoppingClaim(g, 't1', melk.id, kind);
+    await setShoppingDone(g, 't1', melk.id, true, kind);
+    await setShoppingDone(g, 't1', melk.id, false, kind);
+    await setShoppingClaim(g, 't1', melk.id, null);
+    await editShopping(g, 't1', chips.id, { text: 'paprikachips', category: 'snoep' });
+    await expect(editShopping(g, 't1', melk.id, { text: 'cola' })).rejects.toThrow();
+    await expect(deleteShopping(g, 't1', melk.id)).rejects.toThrow();
+    await deleteShopping(g, 't1', chips.id);
+    as('partner');
+    await editShopping(g, 't1', melk.id, { text: 'volle melk', qty: '' });
+    await setShoppingDone(g, 't1', melk.id, true, partner);
+    await clearShopping(g, 't1', [melk.id]);
   });
 });

@@ -12,6 +12,7 @@ import { useTripModel } from './useTripModel';
 import { GasCard } from './GasCard';
 import { tempsFromWeather } from '../../engine/gas';
 import { WeatherCard } from './weather';
+import { ShoppingCard } from './ShoppingCard';
 
 export function TripDetail() {
   const { id } = useParams();
@@ -78,6 +79,7 @@ export function TripDetail() {
 
         <GasCard g={g} trip={trip} vehicle={m.input?.vehicle ?? null} tz={tz} temps={gasTemps} />
         <WeatherCard trip={trip} weather={m.weather} loading={m.weatherLoading} tz={tz} />
+        <ShoppingCard g={g} tripId={trip.id} />
 
         <ol className="timeline" aria-label="Tijdlijn">
           {groups.map(grp => (
