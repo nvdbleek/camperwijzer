@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { CONTENT_ITEMS, COUNTRIES, TOPICS } from './index';
 import { DEFAULT_PROFILES, type MomentKind, type Source } from '../model/types';
+import { listFor } from '../engine';
+import { skiTrip, vehicle } from '../engine/fixtures';
 
 const MOMENTS: MomentKind[] = [
   'vooraf-14', 'vooraf-7', 'vooraf-2', 'inpakken', 'vertrek',
@@ -153,5 +155,38 @@ describe('privacy (the repository is public)', () => {
     for (const { where, text } of all) expect(text, where).not.toMatch(/Längenfeld|Laengenfeld|Ötztal|Oetztal|Sölden|Soelden/i);
     const json = JSON.stringify([CONTENT_ITEMS, TOPICS, COUNTRIES]);
     expect(json).not.toMatch(/camping-oetztal|soelden\.com/i);
+  });
+});
+
+describe('daily winter routine', () => {
+  const routine = CONTENT_ITEMS.filter(i => i.key.startsWith('dag-w-'));
+  const daily = (trip: ReturnType<typeof skiTrip>) =>
+    listFor({ kind: 'dagelijks', stopId: 's2', date: '2030-01-07' }, { trip, vehicle, content: CONTENT_ITEMS, custom: [], done: {} })
+      .map(l => l.item.key);
+
+  it('has a winter guide topic and routine items on the daily moment', () => {
+    expect(TOPICS.find(t => t.id === 'winter-dagelijks')?.cat).toBe('winter');
+    expect(routine.length).toBeGreaterThanOrEqual(10);
+    for (const i of routine) {
+      expect(i.moment, i.key).toBe('dagelijks');
+      expect(i.when?.season, i.key).toEqual(['winter']);
+      expect(i.when?.stopType, i.key).toEqual(['bestemming']);
+    }
+  });
+
+  it('shows on a daily moment of a winter destination stop, not in summer', () => {
+    const winter = daily(skiTrip());
+    for (const k of ['dag-w-co-melder', 'dag-w-luchten', 'dag-w-skischoenen', 'dag-w-opstap', 'dag-schoorsteen']) {
+      expect(winter, k).toContain(k);
+    }
+    const summer = daily(skiTrip({ season: 'zomer', ski: false }));
+    expect(summer.filter(k => k.startsWith('dag-w-'))).toEqual([]);
+    expect(summer).not.toContain('dag-schoorsteen');
+  });
+
+  it('gives children their own tasks only when there are children', () => {
+    const noKids = daily(skiTrip({ people: { adults: 2, children: 0 } }));
+    expect(noKids).not.toContain('dag-w-skischoenen');
+    expect(noKids).toContain('dag-w-luchten');
   });
 });
