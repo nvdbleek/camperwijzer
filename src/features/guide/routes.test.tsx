@@ -10,9 +10,9 @@ const renderAt = (path: string) =>
 describe('guide and country screens', () => {
   afterEach(cleanup);
 
-  it('lists topics by category and filters with search', () => {
+  it('lists topics by category and filters with search', async () => {
     renderAt('/gids');
-    expect(screen.getByRole('heading', { name: /Basis/ })).toBeTruthy();
+    expect(await screen.findByRole('heading', { name: /Basis/ })).toBeTruthy();
     expect(screen.getByText('Elektrisch stoken (Combi E)')).toBeTruthy();
     fireEvent.change(screen.getByLabelText('Zoeken in de gids'), { target: { value: 'EisEx' } });
     expect(screen.getByText('Gas, DuoControl CS & EisEx')).toBeTruthy();
@@ -20,9 +20,9 @@ describe('guide and country screens', () => {
     expect(screen.queryByText('Hefbed')).toBeNull();
   });
 
-  it('shows a topic with steps and videos, without sources', () => {
+  it('shows a topic with steps and videos, without sources', async () => {
     renderAt('/gids/koelkast-winter');
-    expect(screen.getByRole('heading', { name: 'Koelkast in de winter' })).toBeTruthy();
+    expect(await screen.findByRole('heading', { name: 'Koelkast in de winter' })).toBeTruthy();
     expect(screen.queryByText('correctie')).toBeNull();
     expect(screen.queryByText('gecontroleerd')).toBeNull();
     expect(screen.queryByText('Bronnen')).toBeNull();
@@ -30,11 +30,11 @@ describe('guide and country screens', () => {
     expect(video?.getAttribute('href')).toMatch(/^https:\/\/www\.youtube\.com\/watch\?v=/);
   });
 
-  it('lists countries and shows Austria with police 133', () => {
+  it('lists countries and shows Austria with police 133', async () => {
     renderAt('/landen');
-    expect(screen.getByText('Oostenrijk')).toBeTruthy();
+    expect(await screen.findByText('Oostenrijk')).toBeTruthy();
     cleanup();
     renderAt('/landen/AT');
-    expect(screen.getByText(/politie 133/)).toBeTruthy();
+    expect(await screen.findByText(/politie 133/)).toBeTruthy();
   });
 });

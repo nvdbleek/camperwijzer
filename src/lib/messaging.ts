@@ -4,12 +4,14 @@
  * them with admin rights and delete tokens that FCM reports as unregistered.
  */
 import { deleteDoc, doc, setDoc } from 'firebase/firestore';
-import { deleteToken, getMessaging, getToken, isSupported, onMessage, type MessagePayload } from 'firebase/messaging';
-import { getFunctions, httpsCallable } from 'firebase/functions';
+import type { MessagePayload } from 'firebase/messaging';
 import { app, db } from './firebase';
 import { P } from '../model/paths';
 import type { FcmToken } from '../model/types';
 import { ensureServiceWorker } from '../pwa/register';
+
+// firebase/messaging and firebase/functions are loaded on first use, so they stay out of the start bundle.
+const messagingSdk = () => import('firebase/messaging');
 
 /** Public VAPID key (Firebase console → Project settings → Cloud Messaging → Web Push certificates). */
 const VAPID_KEY: string | undefined = import.meta.env.VITE_FCM_VAPID_KEY || undefined;
@@ -24,7 +26,7 @@ let supported: Promise<boolean> | null = null;
 /** True when this browser can receive web push (service worker + Push API + Notification). */
 export function pushSupported(): Promise<boolean> {
   supported ??= (typeof window !== 'undefined' && 'Notification' in window && 'serviceWorker' in navigator)
-    ? isSupported().catch(() => false)
+    ? messagingSdk().then(m => m.isSupported()).catch(() => false)
     : Promise.resolve(false);
   return supported;
 }
@@ -57,6 +59,7 @@ async function currentToken(): Promise<string> {
   const reg = await ensureServiceWorker();
   if (!reg) throw new Error('Geen service worker: meldingen werken alleen in de geïnstalleerde of gepubliceerde app.');
   await navigator.serviceWorker.ready;
+  const { getMessaging, getToken } = await messagingSdk();
   return getToken(getMessaging(app), { vapidKey: VAPID_KEY, serviceWorkerRegistration: reg });
 }
 
@@ -83,7 +86,12 @@ export async function enablePush(uid: string): Promise<void> {
 /** Unregister this device: delete the FCM token and its Firestore doc. */
 export async function disablePush(uid: string): Promise<void> {
   const id = thisDeviceTokenId();
-  try { if (await pushSupported()) await deleteToken(getMessaging(app)); } catch { /* token already gone */ }
+  try {
+    if (await pushSupported()) {
+      const { deleteToken, getMessaging } = await messagingSdk();
+      await deleteToken(getMessaging(app));
+    }
+  } catch { /* token already gone */ }
   if (id) await deleteDoc(doc(db, P.tokens(uid), id));
   localStorage.removeItem(LS_KEY);
 }
@@ -106,11 +114,13 @@ export async function refreshPushToken(uid: string): Promise<void> {
 /** Messages that arrive while the app is open and visible (the service worker handles the rest). */
 export async function onForegroundPush(cb: (data: Record<string, string>, payload: MessagePayload) => void): Promise<() => void> {
   if (!(await pushSupported())) return () => {};
+  const { getMessaging, onMessage } = await messagingSdk();
   return onMessage(getMessaging(app), p => cb(p.data ?? {}, p));
 }
 
 /** Ask the backend to push a test notification to all my devices (callable function `sendTestPush`). */
 export async function sendTestPush(): Promise<{ sent: number; failed: number }> {
+  const { getFunctions, httpsCallable } = await import('firebase/functions');
   const call = httpsCallable<void, { sent: number; failed: number }>(getFunctions(app, FUNCTIONS_REGION), 'sendTestPush');
   return (await call()).data;
 }

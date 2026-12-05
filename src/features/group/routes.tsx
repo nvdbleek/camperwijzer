@@ -1,10 +1,12 @@
 import type { RouteObject } from 'react-router-dom';
-import { GezinPage } from './GezinPage';
-import { ProfilesPage } from './ProfilesPage';
-import { HomePage } from './HomePage';
+import { lazyScreen } from '../../ui/lazy';
+
+const GezinPage = lazyScreen(() => import('./GezinPage'), 'GezinPage');
+const ProfilesPage = lazyScreen(() => import('./ProfilesPage'), 'ProfilesPage');
+const HomePage = lazyScreen(() => import('./HomePage'), 'HomePage');
 
 /** Shown when the signed-in user is not in a group yet: create one or accept an invite. */
-export { Onboarding } from './Onboarding';
+export const Onboarding = lazyScreen(() => import('./Onboarding'), 'Onboarding');
 
 /** Routes owned by the group feature. Paths are relative to "/". */
 export const groupRoutes: RouteObject[] = [

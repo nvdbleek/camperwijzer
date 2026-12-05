@@ -51,5 +51,24 @@ export default defineConfig({
     }),
   ],
   base: '/',
+  build: {
+    rolldownOptions: {
+      output: {
+        // Stable vendor chunks: an app change does not bust the cached Firebase/React code.
+        // Keep the patterns narrow: a group pulls in every matching module, also ones that are
+        // only imported dynamically (firebase/messaging, firebase/functions, Capacitor plugins stay lazy).
+        codeSplitting: {
+          // Higher priority is taken first; a group also takes the dependencies of its modules, so the
+          // shared Firebase core goes first, else it ends up inside the Firestore chunk.
+          groups: [
+            { name: 'firebase-app', test: /node_modules[\\/](@firebase[\\/](app|component|logger|util)|firebase[\\/]app|idb)[\\/]/, priority: 4 },
+            { name: 'react', test: /node_modules[\\/](react|react-dom|scheduler|react-router|react-router-dom)[\\/]/, priority: 3 },
+            { name: 'firebase-firestore', test: /node_modules[\\/]@firebase[\\/](firestore|webchannel-wrapper)[\\/]/, priority: 2 },
+            { name: 'firebase-auth', test: /node_modules[\\/]@firebase[\\/]auth[\\/]/, priority: 2 },
+          ],
+        },
+      },
+    },
+  },
   test: { environment: 'jsdom', include: ['src/**/*.test.{ts,tsx}'] },
 });
