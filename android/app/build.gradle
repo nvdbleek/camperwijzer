@@ -7,14 +7,17 @@ def junitVersion = rootProject.ext.junitVersion
 def androidxJunitVersion = rootProject.ext.androidxJunitVersion
 def androidxEspressoCoreVersion = rootProject.ext.androidxEspressoCoreVersion
 
+// Elke commit een hoger versienummer, zodat Android (en App Distribution) de app kan bijwerken.
+def commitCount = providers.exec { commandLine 'git', 'rev-list', '--count', 'HEAD' }.standardOutput.asText.get().trim().toInteger()
+
 android {
     namespace = "eu.bleeken.camperwijzer"
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
         applicationId "eu.bleeken.camperwijzer"
         minSdkVersion rootProject.ext.minSdkVersion
-        versionCode 1
-        versionName "1.0"
+        versionCode commitCount
+        versionName "1.0.${commitCount}"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
