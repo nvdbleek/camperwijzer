@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Opstartscherm: ronde scène met besneeuwde bergen; de camper (groep "camper") rijdt binnen via splash_icon.xml.
+     240×240 dp, alles binnen de cirkel van 160 dp (Android 12 SplashScreen-API). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="240dp"
+    android:height="240dp"
+    android:viewportWidth="240"
+    android:viewportHeight="240">
+    <group android:name="scene">
+        <clip-path android:pathData="M120,40a80,80 0 1,1 0,160a80,80 0 1,1 0,-160z" />
+        <path android:fillColor="#FF2B73A5" android:pathData="M40,40h160v160h-160z" />
+        <!-- Bergen -->
+        <path android:fillColor="#FF4F8FBD" android:pathData="M84,160L142,62L210,160Z" />
+        <path android:fillColor="#FFFFFFFF" android:pathData="M142,62L155.9,82L149,78L142,84L135,78L130.2,82Z" />
+        <path android:fillColor="#FF6BA6CF" android:pathData="M30,160L82,92L128,160Z" />
+        <path android:fillColor="#FFFFFFFF" android:pathData="M82,92L91.5,106L86.5,103L82,107L77.5,103L71.3,106Z" />
+        <!-- Weg -->
+        <path android:fillColor="#FF174A6C" android:pathData="M30,160h180v50h-180z" />
+        <path android:fillColor="#66FFFFFF" android:pathData="M48,178h22v4h-22zM88,178h22v4h-22zM128,178h22v4h-22zM168,178h22v4h-22z" />
+        <group android:name="camper" android:translateX="81.6" android:translateY="101" android:scaleX="3.2" android:scaleY="3.2">
+            <path
+                android:fillColor="#FFFFFFFF"
+                android:fillType="evenOdd"
+                android:pathData="M3,4.5H16L20,8.5H21A1,1 0,0 1,22 9.5V14A1,1 0,0 1,21 15H3A1,1 0,0 1,2 14V5.5A1,1 0,0 1,3 4.5ZM4.5,6.5H10V9.5H4.5ZM11.5,6.5H14V13H11.5ZM15.5,6.5L17.5,8.5H15.5Z" />
+            <path
+                android:fillColor="#FFFFFFFF"
+                android:pathData="M4.5,17a2,2 0,1 0,4 0a2,2 0,1 0,-4 0ZM14.5,17a2,2 0,1 0,4 0a2,2 0,1 0,-4 0Z" />
+        </group>
+    </group>
+</vector>

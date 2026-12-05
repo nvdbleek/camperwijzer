@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Geanimeerd opstarticoon: de camper rijdt van links de scène in en remt af. -->
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:drawable="@drawable/splash_scene">
+    <target android:name="camper" android:animation="@animator/splash_drive_in" />
+</animated-vector>

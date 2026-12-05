@@ -1,10 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Opstartscherm (ook gebruikt door @capacitor/splash-screen op oudere Android-versies). -->
+<!-- Opstartscherm voor oudere Android-versies (@capacitor/splash-screen): dezelfde scène, stilstaand. -->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:drawable="@color/ic_launcher_background" />
     <item
-        android:width="160dp"
-        android:height="160dp"
-        android:drawable="@drawable/ic_launcher_foreground"
+        android:width="240dp"
+        android:height="240dp"
+        android:drawable="@drawable/splash_scene"
         android:gravity="center" />
+    <item
+        android:width="200dp"
+        android:height="80dp"
+        android:bottom="48dp"
+        android:drawable="@drawable/splash_brand"
+        android:gravity="bottom|center_horizontal" />
 </layer-list>
