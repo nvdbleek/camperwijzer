@@ -2870,6 +2870,7 @@
   "key": "dag-schoorsteen",
   "moment": "dagelijks",
   "text": "Schoorsteen van de verwarming en ventilatieroosters sneeuw- en ijsvrij",
+  "detail": "De afvoer en luchtaanzuiging van de Truma zitten in de zijwand: houd daar een ruime plek vrij, ook van sneeuw die van het dak valt of die je zelf wegschept. Geen sneeuwwal tegen de camper.",
   "profile": "ouders",
   "when": {
    "season": [
@@ -2888,6 +2889,7 @@
   "key": "dag-gasniveau",
   "moment": "dagelijks",
   "text": "Gasniveau checken; lege fles meteen wisselen",
+  "detail": "Gas stoken kost in de bergen al snel een paar kilo per dag. Staat de DuoControl op reserve, regel dan meteen een volle fles (flessenruil of gasaansluiting).",
   "profile": "ouders",
   "when": {
    "season": [
@@ -2906,6 +2908,7 @@
   "key": "dag-vuilwater",
   "moment": "dagelijks",
   "text": "Vuilwater legen voordat het bevriest",
+  "detail": "Bij strenge vorst de kraan open laten met een emmer eronder en de emmer elke dag legen. Bevroren kraan? Niet forceren; ontdooien met warm water of een föhn, nooit met een open vlam.",
   "profile": "ouders",
   "when": {
    "season": [
@@ -2945,6 +2948,7 @@
   "key": "dag-drogen",
   "moment": "dagelijks",
   "text": "Natte ski-kleding en schoenen drogen en goed ventileren tegen condens",
+  "detail": "Niet direct op de warmeluchtuitblazer van de verwarming leggen. Heeft de camping een droogruimte? Gebruik die: minder condens in de camper.",
   "profile": "iedereen",
   "when": {
    "ski": true,
@@ -3374,5 +3378,452 @@
    "checked": false
   },
   "topic": "onderhoud"
+ },
+ {
+  "key": "dag-w-co-melder",
+  "moment": "dagelijks",
+  "text": "CO-melder en rookmelder werken (lampje aan)",
+  "detail": "Om de paar dagen de testknop indrukken. Piept de CO-melder: verwarming en gas uit, deur en ramen open, iedereen naar buiten.",
+  "profile": "ouders",
+  "when": {
+   "season": [
+    "winter"
+   ],
+   "stopType": [
+    "bestemming"
+   ]
+  },
+  "source": {
+   "kind": "extern",
+   "checked": true,
+   "ref": "https://carado.com/carado/0-website-relaunch/seiten/service/downloads/bedienungsanleitungen/en/carado_motorcaravan_bedienungsanleitung_en.pdf",
+   "note": "CO-melder aan en getest"
+  },
+  "topic": "winter-dagelijks",
+  "urgent": true
+ },
+ {
+  "key": "dag-w-luchten",
+  "moment": "dagelijks",
+  "text": "'s Ochtends en 's avonds 5 minuten flink luchten: ramen en dakluik wijd open",
+  "detail": "Kort en flink luchten droogt beter dan een raam de hele dag op een kier. Ook na koken en douchen.",
+  "profile": "iedereen",
+  "when": {
+   "season": [
+    "winter"
+   ],
+   "stopType": [
+    "bestemming"
+   ]
+  },
+  "source": {
+   "kind": "extern",
+   "checked": true,
+   "ref": "https://wandering-bird.com/winter-motorhome-living/",
+   "note": "Elke dag een raam open, ook bij kou"
+  },
+  "topic": "winter-dagelijks"
+ },
+ {
+  "key": "dag-w-dakluik",
+  "moment": "dagelijks",
+  "text": "Dakluik op een kier; isolatiekussens nooit over de vaste ventilatieopeningen",
+  "detail": "Isolatiekussens in de dakluiken mogen, maar de gedwongen ventilatie moet altijd vrij blijven (koolmonoxide en condens).",
+  "profile": "ouders",
+  "when": {
+   "season": [
+    "winter"
+   ],
+   "stopType": [
+    "bestemming"
+   ]
+  },
+  "source": {
+   "kind": "extern",
+   "checked": true,
+   "ref": "https://carado.com/carado/0-website-relaunch/seiten/service/downloads/bedienungsanleitungen/en/carado_motorcaravan_bedienungsanleitung_en.pdf",
+   "note": "Ventilatieopeningen nooit afdekken"
+  },
+  "topic": "ventilatie"
+ },
+ {
+  "key": "dag-w-condens",
+  "moment": "dagelijks",
+  "text": "Condens van de ramen vegen met de trekker of een doek",
+  "detail": "Natte doek daarna buiten of in de droogruimte van de camping drogen, niet binnen.",
+  "profile": "kinderen",
+  "when": {
+   "season": [
+    "winter"
+   ],
+   "stopType": [
+    "bestemming"
+   ],
+   "children": true
+  },
+  "source": {
+   "kind": "extern",
+   "checked": true,
+   "ref": "https://wandering-bird.com/winter-motorhome-living/",
+   "note": "Ramen drooghouden tegen condens"
+  },
+  "topic": "winter-dagelijks"
+ },
+ {
+  "key": "dag-w-vocht-check",
+  "moment": "dagelijks",
+  "text": "Om de paar dagen: onder matrassen, kussens en in hoekkasten voelen of het vochtig is",
+  "detail": "Vochtig? Matras overdag rechtop of op een kant, kastjes op een kier, beddengoed niet tegen de buitenwand.",
+  "profile": "ouders",
+  "when": {
+   "season": [
+    "winter"
+   ],
+   "stopType": [
+    "bestemming"
+   ]
+  },
+  "source": {
+   "kind": "eigen",
+   "checked": false
+  },
+  "topic": "winter-dagelijks"
+ },
+ {
+  "key": "dag-w-koelkastroosters",
+  "moment": "dagelijks",
+  "text": "Koelkastroosters met winterafdekking sneeuwvrij houden",
+  "detail": "Afdekking eraf zodra het boven 6 °C is.",
+  "profile": "keuken",
+  "when": {
+   "season": [
+    "winter"
+   ],
+   "stopType": [
+    "bestemming"
+   ],
+   "vehicle": {
+    "fridge": [
+     "absorber"
+    ]
+   }
+  },
+  "source": {
+   "kind": "correctie",
+   "checked": true,
+   "ref": "https://www.thetford.com/app/uploads/2024/09/UM_N4000_EN_691829_0424-V07.pdf",
+   "note": "Afdekking onder 6 °C"
+  },
+  "topic": "koelkast-winter"
+ },
+ {
+  "key": "dag-w-ijspegels",
+  "moment": "dagelijks",
+  "text": "IJspegels en sneeuwrand boven de deur en langs de dakrand voorzichtig wegslaan",
+  "detail": "Doe dit voordat de kinderen eronder lopen. Niet hakken op de dakrand of het dak.",
+  "profile": "chauffeur",
+  "when": {
+   "season": [
+    "winter"
+   ],
+   "stopType": [
+    "bestemming"
+   ]
+  },
+  "source": {
+   "kind": "eigen",
+   "checked": false
+  },
+  "topic": "winter-dagelijks"
+ },
+ {
+  "key": "dag-w-opstap",
+  "moment": "dagelijks",
+  "text": "Sneeuw van de opstap, de deurmat en het pad naar de deur vegen",
+  "detail": "Glad? Een handje zand of strooizout van de camping helpt.",
+  "profile": "kinderen",
+  "when": {
+   "season": [
+    "winter"
+   ],
+   "stopType": [
+    "bestemming"
+   ],
+   "children": true
+  },
+  "source": {
+   "kind": "eigen",
+   "checked": false
+  },
+  "topic": "winter-dagelijks"
+ },
+ {
+  "key": "dag-w-water",
+  "moment": "dagelijks",
+  "text": "Schoonwatertank checken en bijvullen met de jerrycan bij het tappunt",
+  "detail": "In de winter staat de kraan op de plek vaak dicht; het centrale tappunt is wel open. Een slang buiten bevriest snel.",
+  "profile": "keuken",
+  "when": {
+   "season": [
+    "winter"
+   ],
+   "stopType": [
+    "bestemming"
+   ]
+  },
+  "source": {
+   "kind": "eigen",
+   "checked": false
+  },
+  "topic": "water"
+ },
+ {
+  "key": "dag-w-waterslang",
+  "moment": "dagelijks",
+  "text": "Na het vullen de waterslang leeg laten lopen en binnen bewaren",
+  "profile": "keuken",
+  "when": {
+   "season": [
+    "winter"
+   ],
+   "stopType": [
+    "bestemming"
+   ],
+   "site": {
+    "waterAtPitchWinter": {
+     "eq": true
+    }
+   }
+  },
+  "source": {
+   "kind": "eigen",
+   "checked": false
+  },
+  "topic": "water"
+ },
+ {
+  "key": "dag-w-stroomkabel",
+  "moment": "dagelijks",
+  "text": "CEE-stekker en kabel droog en vrij van sneeuw; kabel niet onder een sneeuwhoop",
+  "detail": "Pas op met de schep: een beschadigde kabel direct vervangen of laten nakijken.",
+  "profile": "ouders",
+  "when": {
+   "season": [
+    "winter"
+   ],
+   "stopType": [
+    "bestemming"
+   ]
+  },
+  "source": {
+   "kind": "extern",
+   "checked": true,
+   "ref": "https://carado.com/carado/0-website-relaunch/seiten/service/downloads/bedienungsanleitungen/en/carado_motorcaravan_bedienungsanleitung_en.pdf",
+   "note": "Kabel niet laten invriezen"
+  },
+  "topic": "stroom"
+ },
+ {
+  "key": "dag-w-stroombudget",
+  "moment": "dagelijks",
+  "text": "Stroom binnen de ampère van de paal: niet alles tegelijk aan",
+  "detail": "Elektrisch stoken, kacheltje, waterkoker en föhn samen laten de zekering springen. Zie Elektrisch stoken voor 10 en 16 A.",
+  "profile": "ouders",
+  "when": {
+   "season": [
+    "winter"
+   ],
+   "stopType": [
+    "bestemming"
+   ]
+  },
+  "source": {
+   "kind": "extern",
+   "checked": true,
+   "ref": "https://wandering-bird.com/winter-motorhome-living/",
+   "note": "Niet meerdere grote verbruikers tegelijk"
+  },
+  "topic": "combi-e"
+ },
+ {
+  "key": "dag-w-kacheltje",
+  "moment": "dagelijks",
+  "text": "Elektrisch kacheltje uit bij weggaan en voor het slapen",
+  "detail": "Brandgevaar: niet onbeheerd laten branden, niet via een haspel en weg van beddengoed en gordijnen.",
+  "profile": "ouders",
+  "when": {
+   "season": [
+    "winter"
+   ],
+   "stopType": [
+    "bestemming"
+   ]
+  },
+  "source": {
+   "kind": "eigen",
+   "checked": false
+  },
+  "topic": "combi-e",
+  "urgent": true
+ },
+ {
+  "key": "dag-w-accu",
+  "moment": "dagelijks",
+  "text": "Accuspanning op het paneel checken",
+  "detail": "Op walstroom moet de lader laden (± 13 V of meer). Zonder lader: AGM rond 12,7 V is vol; onder ± 12,2 V bijladen.",
+  "profile": "ouders",
+  "when": {
+   "season": [
+    "winter"
+   ],
+   "stopType": [
+    "bestemming"
+   ],
+   "vehicle": {
+    "battery": [
+     "agm",
+     "gel"
+    ]
+   }
+  },
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "note": "Rustspanning AGM: 12,7 V vol, ± 12,2 V half"
+  },
+  "topic": "accu"
+ },
+ {
+  "key": "dag-w-verwarming-weg",
+  "moment": "dagelijks",
+  "text": "Bij weggaan: verwarming aan op minstens 15 °C en kastdeurtjes op een kier",
+  "detail": "Zo bevriest er geen water in leidingen en boiler, en laat de FrostControl de boiler niet leeglopen.",
+  "profile": "ouders",
+  "when": {
+   "season": [
+    "winter"
+   ],
+   "stopType": [
+    "bestemming"
+   ]
+  },
+  "source": {
+   "kind": "extern",
+   "checked": true,
+   "ref": "https://carado.com/carado/0-website-relaunch/seiten/service/downloads/bedienungsanleitungen/en/carado_motorcaravan_bedienungsanleitung_en.pdf",
+   "note": "≥ 15 °C"
+  },
+  "topic": "vorst"
+ },
+ {
+  "key": "dag-w-skischoenen",
+  "moment": "dagelijks",
+  "text": "Eigen skischoenen open, binnenschoenen eruit en met handschoenen te drogen zetten",
+  "detail": "Niet direct op de warmeluchtuitblazer van de verwarming. Heeft de camping een droogruimte? Dan daar.",
+  "profile": "kinderen",
+  "when": {
+   "season": [
+    "winter"
+   ],
+   "stopType": [
+    "bestemming"
+   ],
+   "ski": true,
+   "children": true
+  },
+  "source": {
+   "kind": "extern",
+   "checked": true,
+   "ref": "https://wandering-bird.com/winter-motorhome-living/",
+   "note": "Droogruimte van de camping gebruiken"
+  },
+  "topic": "winter-dagelijks"
+ },
+ {
+  "key": "dag-w-ski-klaar",
+  "moment": "dagelijks",
+  "text": "Skipas, helm, bril en handschoenen klaarleggen voor morgen",
+  "profile": "kinderen",
+  "when": {
+   "season": [
+    "winter"
+   ],
+   "stopType": [
+    "bestemming"
+   ],
+   "ski": true,
+   "children": true
+  },
+  "source": {
+   "kind": "eigen",
+   "checked": false
+  },
+  "topic": "ski"
+ },
+ {
+  "key": "dag-w-kettingen",
+  "moment": "dagelijks",
+  "text": "Sneeuwkettingen en schep bereikbaar, niet ondergesneeuwd",
+  "detail": "Vooral als je de volgende dag wegrijdt of als er veel sneeuw komt.",
+  "profile": "chauffeur",
+  "when": {
+   "season": [
+    "winter"
+   ],
+   "stopType": [
+    "bestemming"
+   ],
+   "vehicle": {
+    "snowChains": [
+     true
+    ]
+   }
+  },
+  "source": {
+   "kind": "eigen",
+   "checked": false
+  },
+  "topic": "kettingen"
+ },
+ {
+  "key": "dag-w-ruitisolatie",
+  "moment": "dagelijks",
+  "text": "Isolatiemat voor de voorruit zit nog goed vast",
+  "profile": "chauffeur",
+  "when": {
+   "season": [
+    "winter"
+   ],
+   "stopType": [
+    "bestemming"
+   ]
+  },
+  "source": {
+   "kind": "eigen",
+   "checked": false
+  },
+  "topic": "winteruitrusting"
+ },
+ {
+  "key": "dag-w-wielen",
+  "moment": "dagelijks",
+  "text": "Keggen nog goed voor de wielen en de camper staat stil",
+  "detail": "Bij strenge vorst de handrem liefst niet gebruiken: hij kan vastvriezen (alleen vlak, in P en met keggen). Zit hij vast, niet forceren of wegtrekken: eerst laten ontdooien. Bij twijfel het instructieboek van de Ducato volgen.",
+  "profile": "chauffeur",
+  "when": {
+   "season": [
+    "winter"
+   ],
+   "stopType": [
+    "bestemming"
+   ]
+  },
+  "source": {
+   "kind": "extern",
+   "checked": true,
+   "ref": "https://ownersmanual.kia.com/full_webhelp/BDm/2024/en_US/topics/t00431.html",
+   "note": "Algemeen advies handrem bij vorst (niet Ducato-specifiek); met elektrische handrem: instructieboek volgen"
+  },
+  "topic": "rijden"
  }
 ]

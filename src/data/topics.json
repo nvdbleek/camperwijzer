@@ -1623,6 +1623,68 @@
   ]
  },
  {
+  "id": "winter-dagelijks",
+  "cat": "winter",
+  "icon": "snow",
+  "title": "Wintercampen: dagelijkse routine",
+  "sum": "Elke dag even langs sneeuw, lucht, water, gas en stroom.",
+  "intro": "Een week op een wintercamping gaat goed als je elke dag dezelfde rondjes doet. De dagelijkse lijst in de app volgt deze routine; de meeste taken duren een paar minuten.",
+  "steps": [
+   "<b>Ochtend: luchten.</b> 5 minuten ramen en dakluik wijd open, condens van de ramen vegen, beddengoed even open.",
+   "<b>Sneeuw rond de camper.</b> Schoorsteen en luchtaanzuiging van de verwarming in de zijwand vrij, koelkastroosters vrij, gaskast vrij. Dan het dak als er veel ligt, en het pad naar de deur.",
+   "<b>Veiligheid.</b> CO- en rookmelder aan; elektrisch kacheltje uit als je weggaat of gaat slapen.",
+   "<b>Weggaan (skiën).</b> Verwarming aan op minstens 15 °C, kastdeurtjes op een kier, dakluik op een kier.",
+   "<b>Thuiskomen: drogen.</b> Skischoenen open en binnenschoenen eruit; handschoenen en kleding in de droogruimte van de camping of bij de verwarming, niet op de uitblazer.",
+   "<b>Avond: water en gas.</b> Vuilwater legen of de emmer onder de open kraan legen, schoon water bijvullen met de jerrycan, gasniveau checken.",
+   "<b>Stroom.</b> Kabel en stekker vrij van sneeuw, accuspanning in orde, niet alles tegelijk aan.",
+   "<b>Om de paar dagen.</b> Onder matrassen en in hoekkasten voelen of het vochtig is, testknop van de CO-melder, keggen en isolatiemat voor de voorruit nalopen."
+  ],
+  "tips": [
+   "Geef iedereen vaste taken: kinderen vegen de opstap, zetten hun eigen skischoenen te drogen en leggen hun spullen klaar voor morgen.",
+   "Een raamtrekker of kleine raamstofzuiger maakt condens vegen een klusje van een minuut.",
+   "Gas stoken in de bergen kost al snel een paar kilo per dag: vraag op tijd naar flessenruil.",
+   "Rij je de volgende dag weg? Zet kettingen en schep alvast bereikbaar."
+  ],
+  "warn": "Sneeuw tegen de schoorsteen van de verwarming of afgedekte ventilatieroosters kunnen koolmonoxide in de camper brengen. Houd ze altijd vrij en zet de CO-melder nooit uit.",
+  "sources": [
+   {
+    "kind": "extern",
+    "checked": true,
+    "ref": "https://carado.com/carado/0-website-relaunch/seiten/service/downloads/bedienungsanleitungen/en/carado_motorcaravan_bedienungsanleitung_en.pdf",
+    "note": "Wintergebruik: ventilatie, ≥ 15 °C, kabel niet laten invriezen"
+   },
+   {
+    "kind": "extern",
+    "checked": true,
+    "ref": "https://cdn.shopify.com/s/files/1/0590/9879/2085/files/truma-heating-combi-e-operating-en.pdf",
+    "note": "Schoorsteen sneeuwvrij, FrostControl"
+   },
+   {
+    "kind": "correctie",
+    "checked": true,
+    "ref": "https://www.thetford.com/app/uploads/2024/09/UM_N4000_EN_691829_0424-V07.pdf",
+    "note": "Koelkastafdekking onder 6 °C"
+   },
+   {
+    "kind": "extern",
+    "checked": true,
+    "ref": "https://wandering-bird.com/winter-motorhome-living/",
+    "note": "Dagelijks luchten, drogen, stroomverbruik, gasverbruik in de bergen"
+   },
+   {
+    "kind": "extern",
+    "checked": true,
+    "ref": "https://ownersmanual.kia.com/full_webhelp/BDm/2024/en_US/topics/t00431.html",
+    "note": "Handrem bij vorst: algemeen advies, niet Ducato-specifiek"
+   },
+   {
+    "kind": "eigen",
+    "checked": false,
+    "note": "Geen geverifieerde video gevonden"
+   }
+  ]
+ },
+ {
   "id": "ski",
   "cat": "winter",
   "icon": "ski",
