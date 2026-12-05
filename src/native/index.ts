@@ -178,13 +178,13 @@ export async function geofenceStatus(): Promise<GeofenceStatus | null> {
  * de app laat ze zien als snackbar (zelfde als op het web).
  */
 export async function onNativeForegroundPush(
-  cb: (d: { title?: string; body?: string; url?: string }) => void,
+  cb: (d: { title?: string; body?: string; url?: string; checkId?: string; checks?: string }) => void,
 ): Promise<() => void> {
   if (!isNative()) return () => {};
   const { FirebaseMessaging } = await import('@capacitor-firebase/messaging');
   const handle = await FirebaseMessaging.addListener('notificationReceived', ({ notification }) => {
     const data = (notification.data ?? {}) as Record<string, string | undefined>;
-    cb({ title: notification.title ?? data.title, body: notification.body ?? data.body, url: data.url ?? data.link });
+    cb({ title: notification.title ?? data.title, body: notification.body ?? data.body, url: data.url ?? data.link, checkId: data.checkId, checks: data.checks });
   });
   return () => void handle.remove();
 }

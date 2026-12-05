@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { notificationFromData, urlForAction } from './notification';
+import { checkIdForAction, notificationAfterDone, notificationFromData, parseChecks, urlForAction, type NotificationState } from './notification';
 import { isIosSafari } from './install';
 
 describe('notificationFromData', () => {
@@ -13,6 +13,54 @@ describe('notificationFromData', () => {
     const n = notificationFromData({ title: 'x', body: '', url: '/trips/t1/vertrek-bestemming@s2', checkId: 'vertrek-bestemming@s2:slotontdooier-terug', urgent: '1' });
     expect(n.options.actions?.map(a => a.title)).toEqual(['Openen', 'Klaar']);
     expect(n.options.requireInteraction).toBe(true);
+  });
+});
+
+describe('multi-task pushes', () => {
+  const checks = JSON.stringify([{ id: 'vertrek:rondje', t: 'Rondje om de camper' }, { id: 'vertrek:water', t: 'Water ± 20 l' }, { id: 'vertrek:gas', t: 'Gas dicht' }]);
+  const push = { title: 'Vertrek over 2 uur: 3 taken voor jou', body: 'Rondje · Water · Gas', url: '/trips/t1/vertrek', tag: 't1_vertrek', checks };
+
+  it('parseChecks ignores bad input', () => {
+    expect(parseChecks(undefined)).toEqual([]);
+    expect(parseChecks('{nope')).toEqual([]);
+    expect(parseChecks('{"id":"x"}')).toEqual([]);
+    expect(parseChecks('[{"id":"a","t":"A"},{"id":3},null,{"id":"","t":"x"}]')).toEqual([{ id: 'a', t: 'A' }]);
+  });
+  it('one tick button per task, as many as the browser allows', () => {
+    const n = notificationFromData(push, 2);
+    expect(n.options.actions).toEqual([
+      { action: 'done:vertrek:rondje', title: '✓ Rondje om de camper' },
+      { action: 'done:vertrek:water', title: '✓ Water ± 20 l' },
+    ]);
+    expect(notificationFromData(push, 4).options.actions).toHaveLength(3);
+    expect(notificationFromData(push, 0).options.actions).toHaveLength(1);
+    expect((n.options.data as NotificationState).checks).toHaveLength(3);
+    expect(n.options.body).toBe('Rondje · Water · Gas');
+  });
+  it('a single-task push keeps "Openen" + "Klaar" even if checks were sent', () => {
+    const n = notificationFromData({ ...push, checkId: 'vertrek:rondje' });
+    expect(n.options.actions?.map(a => a.action)).toEqual(['open', 'klaar']);
+  });
+  it('a tick opens the list with ?done= and re-shows the rest', () => {
+    const data = notificationFromData(push, 2).options.data as NotificationState;
+    expect(checkIdForAction(data, 'done:vertrek:water')).toBe('vertrek:water');
+    expect(checkIdForAction(data, '')).toBeNull();
+    expect(urlForAction(data, 'done:vertrek:water')).toBe('/trips/t1/vertrek?done=vertrek%3Awater');
+    const next = notificationAfterDone(data, 'vertrek:water', 2)!;
+    expect(next.title).toBe(push.title);
+    expect(next.options.tag).toBe('t1_vertrek');
+    expect(next.options.silent).toBe(true);
+    expect(next.options.body).toBe('Nog 2 open: Rondje om de camper · Gas dicht');
+    expect(next.options.actions?.map(a => a.action)).toEqual(['done:vertrek:rondje', 'done:vertrek:gas']);
+    const last = notificationAfterDone(next.options.data as NotificationState, 'vertrek:rondje', 2)!;
+    expect(last.options.actions?.map(a => a.action)).toEqual(['done:vertrek:gas']);
+    expect(notificationAfterDone(last.options.data as NotificationState, 'vertrek:gas', 2)).toBeNull();
+  });
+  it('tasks beyond the list keep the notification, without buttons for them', () => {
+    const data = notificationFromData({ ...push, checks: JSON.stringify([{ id: 'a', t: 'A' }]), checksMore: '2' }).options.data as NotificationState;
+    const next = notificationAfterDone(data, 'a')!;
+    expect(next.options.body).toBe('Nog 2 open. Tik om de lijst te openen.');
+    expect(next.options.actions?.map(a => a.action)).toEqual(['open']);
   });
 });
 
