@@ -819,8 +819,9 @@
   },
   "source": {
    "kind": "oude-app",
-   "checked": false,
-   "ref": "carado-i-23d-bicycle-carrier-load.txt"
+   "checked": true,
+   "ref": "carado-i-23d-bicycle-carrier-load.txt",
+   "note": "60 kg bevestigd door de eigenaar"
   },
   "topic": "fietsendrager"
  },

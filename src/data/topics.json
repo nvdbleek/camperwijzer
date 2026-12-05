@@ -1085,9 +1085,9 @@
   "sources": [
    {
     "kind": "oude-app",
-    "checked": false,
+    "checked": true,
     "ref": "carado-i-23d-bicycle-carrier-load.txt",
-    "note": "60 kg volgens EHG-portaal; niet in de openbare handleiding gevonden"
+    "note": "60 kg volgens EHG-portaal, bevestigd door de eigenaar"
    },
    {
     "kind": "extern",
