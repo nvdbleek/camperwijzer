@@ -3,7 +3,7 @@ import { createBrowserRouter, NavLink, Outlet, RouterProvider, useNavigate, type
 import { InstallPrompt, PushListener, UpdateToast } from '../pwa';
 import { NativeBridge } from './NativeBridge';
 import { PermissionNudge } from '../features/settings/NativePermissions';
-import { initNative, isNative } from '../native';
+import { initNative, isNative, onNativeForegroundPush } from '../native';
 import { SessionProvider, useSession } from './session';
 import { Icon, Page, Empty } from '../ui';
 import { tripRoutes } from '../features/trips/routes';
@@ -33,7 +33,7 @@ function Shell() {
     <div className="shell">
       <NativeBridge />
       <PermissionNudge />
-      {!isNative() && <PushListener uid={s.user.uid} onOpen={url => navigate(url)} />}
+      <PushListener uid={s.user.uid} onOpen={url => navigate(url)} source={isNative() ? onNativeForegroundPush : undefined} />
       {!isNative() && <InstallPrompt />}
       <Outlet />
       <nav className="navbar" aria-label="Hoofdmenu">

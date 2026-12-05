@@ -174,6 +174,22 @@ export async function geofenceStatus(): Promise<GeofenceStatus | null> {
 }
 
 /**
+ * Pushmeldingen die binnenkomen terwijl de app open is: Android toont die zelf niet,
+ * de app laat ze zien als snackbar (zelfde als op het web).
+ */
+export async function onNativeForegroundPush(
+  cb: (d: { title?: string; body?: string; url?: string }) => void,
+): Promise<() => void> {
+  if (!isNative()) return () => {};
+  const { FirebaseMessaging } = await import('@capacitor-firebase/messaging');
+  const handle = await FirebaseMessaging.addListener('notificationReceived', ({ notification }) => {
+    const data = (notification.data ?? {}) as Record<string, string | undefined>;
+    cb({ title: notification.title ?? data.title, body: notification.body ?? data.body, url: data.url ?? data.link });
+  });
+  return () => void handle.remove();
+}
+
+/**
  * Native pushmeldingen (FCM). Vraagt toestemming, geeft het token door en ook latere vernieuwingen.
  * `onToken` slaat het op als users/{uid}/tokens/{token} met platform 'android'.
  * Geeft een functie terug die de luisteraar weer opruimt.

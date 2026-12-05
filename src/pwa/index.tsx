@@ -53,16 +53,21 @@ interface Snack { title: string; body: string; url: string }
  * Keeps this device's push token fresh (lastSeen) and shows pushes that arrive while the app is open.
  * `onOpen` navigates in-app (pass react-router's navigate); default is a full page load.
  */
-export function PushListener({ uid, onOpen }: { uid: string; onOpen?: (url: string) => void }) {
+export function PushListener({ uid, onOpen, source }: {
+  uid: string;
+  onOpen?: (url: string) => void;
+  /** Android app: native foreground pushes instead of web push (the native token is kept fresh by NativeBridge). */
+  source?: (cb: (d: { title?: string; body?: string; url?: string }) => void) => Promise<() => void>;
+}) {
   const [snack, setSnack] = useState<Snack | null>(null);
-  useEffect(() => { refreshPushToken(uid).catch(() => {}); }, [uid]);
+  useEffect(() => { if (!source) refreshPushToken(uid).catch(() => {}); }, [uid, source]);
   useEffect(() => {
     let off = () => {};
     let alive = true;
-    void onForegroundPush(d => setSnack({ title: d.title ?? 'Camperwijzer', body: d.body ?? '', url: d.url ?? '/' }))
+    void (source ?? onForegroundPush)(d => setSnack({ title: d.title ?? 'Camperwijzer', body: d.body ?? '', url: d.url ?? '/' }))
       .then(u => { if (alive) off = u; else u(); });
     return () => { alive = false; off(); };
-  }, []);
+  }, [source]);
   useEffect(() => {
     if (!snack) return;
     const t = setTimeout(() => setSnack(null), 10000);
