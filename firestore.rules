@@ -460,11 +460,18 @@ service cloud.firestore {
 
       // ---------------- profiles / vehicles / places ----------------
       match /profiles/{id} {
+        // Whole group removed in this batch (cleanup of an empty personal
+        // group, DESIGN §3.1a). Only a beheerder may delete groups/{g}, so
+        // only a beheerder reaches this branch.
+        function groupDeletedInBatch() {
+          return !existsAfter(groupPath(g));
+        }
+
         allow read: if isMember(g);
         allow create, update: if notKid(g)
           && isStr(id, 1, 40)
           && isValidProfile(request.resource.data);
-        allow delete: if notKid(g) && id != 'iedereen';
+        allow delete: if notKid(g) && (id != 'iedereen' || groupDeletedInBatch());
       }
 
       match /vehicles/{id} {

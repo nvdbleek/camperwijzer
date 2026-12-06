@@ -2,13 +2,23 @@ import { useEffect, useState } from 'react';
 import { Icon, Note, Page, haptic } from '../../ui';
 import { useSession } from '../../app/session';
 import {
-  acceptInvite, createGroup, findMyInvites, listLegacyTrips, migrateLegacyTrips, type LegacyTripSummary, type PendingInvite,
+  acceptInvite, createGroup, createPersonalGroup, findMyInvites, listLegacyTrips, migrateLegacyTrips, type LegacyTripSummary, type PendingInvite,
 } from '../../lib/groupOps';
 import { ALLOWED_DOMAIN, ROLE_LABEL, normalizeEmail } from './helpers';
 import { errText } from './kit';
+import { useEnsureGroup } from './onboarding/useEnsureGroup';
 import './kit.css';
 
 export const DEFAULT_TIMEZONE = 'Europe/Amsterdam';
+
+/** The browser's time zone when it is a European one, else the default. */
+export function homeTimezone(): string {
+  try {
+    const z = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    if (z?.startsWith('Europe/')) return z;
+  } catch { /* old browser */ }
+  return DEFAULT_TIMEZONE;
+}
 
 export function timezoneOptions(current: string): string[] {
   let all: string[] = [];
@@ -17,7 +27,10 @@ export function timezoneOptions(current: string): string[] {
   return [...set].filter(Boolean).sort();
 }
 
-/** Shown when the signed-in user is not in a group yet: accept an invite or create a group. */
+/**
+ * Shown when the signed-in user is not in a group yet. Without a pending invite a personal group is created
+ * right away (useEnsureGroup, DESIGN §3.1a); with an invite the user chooses: join, or start alone first.
+ */
 export function Onboarding() {
   const s = useSession();
   const user = s.user!;
@@ -44,6 +57,12 @@ export function Onboarding() {
   }, [email]);
 
   const me = { uid: user.uid, email: user.email, displayName: user.displayName };
+  const ensure = useEnsureGroup(me, invites, okDomain && user.emailVerified && !inviteErr, homeTimezone(), errText);
+
+  async function startAlone() {
+    setBusy('alleen'); setErr(null); haptic(20);
+    try { await createPersonalGroup(me, homeTimezone()); } catch (e) { setErr(errText(e)); setBusy(null); }
+  }
 
   async function accept(inv: PendingInvite) {
     setBusy(inv.groupId); setErr(null); haptic(20);
@@ -73,7 +92,12 @@ export function Onboarding() {
       {inviteErr && <Note>Uitnodigingen konden niet geladen worden: {inviteErr}</Note>}
       {err && <Note kind="bad">{err}</Note>}
 
-      {mode === 'kies' && okDomain && (<>
+      {ensure.creating && <p className="muted" style={{ textAlign: 'center' }}>Je camper wordt klaargezet…</p>}
+      {ensure.error && (
+        <Note kind="bad">Starten lukte niet: {ensure.error} <button className="btn" onClick={ensure.retry}>Opnieuw</button></Note>
+      )}
+
+      {mode === 'kies' && okDomain && !ensure.creating && (<>
         {invites === null && <p className="muted" style={{ textAlign: 'center' }}>Uitnodigingen zoeken…</p>}
         {invites?.map(inv => (
           <div key={inv.groupId} className="card" style={{ cursor: 'default' }}>
@@ -93,8 +117,16 @@ export function Onboarding() {
             Geen uitnodiging gevonden. Vraag een beheerder van jullie gezin om je uit te nodigen op {email}, of maak zelf een gezin.
           </p>
         )}
+        {!!invites?.length && (
+          <div className="k-block" style={{ marginTop: 16 }}>
+            <button className="btn tonal" disabled={!!busy} onClick={() => void startAlone()}>
+              {busy === 'alleen' ? 'Bezig…' : 'Eerst zelf beginnen'}
+            </button>
+            <p className="muted" style={{ fontSize: 13, margin: '6px 0 0' }}>Je kunt de uitnodiging later nog accepteren via Gezin.</p>
+          </div>
+        )}
         <div className="k-block" style={{ marginTop: 16 }}>
-          <button className={`btn ${invites?.length ? '' : 'tonal'}`} onClick={() => { haptic(); setMode('nieuw'); }}>
+          <button className="btn" onClick={() => { haptic(); setMode('nieuw'); }}>
             <Icon name="plus" /> Nieuw gezin maken
           </button>
         </div>

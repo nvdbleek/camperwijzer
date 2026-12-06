@@ -4,7 +4,7 @@
  */
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import type { RulesTestEnvironment } from '@firebase/rules-unit-testing';
-import type { Firestore } from 'firebase/firestore';
+import { doc, getDoc, type Firestore } from 'firebase/firestore';
 import { makeEnv, db as dbFor } from './setup';
 
 const cur = vi.hoisted(() => ({ db: null as unknown }));
@@ -12,7 +12,10 @@ vi.mock('../../src/lib/firebase', () => ({
   get db() { return cur.db; }, app: {}, auth: {}, googleProvider: {},
 }));
 
-import { acceptInvite, createGroup, createInvite, findMyInvites, saveHome, saveProfile, saveVehicle, saveMyNotifications } from '../../src/lib/groupOps';
+import {
+  acceptInvite, createGroup, createInvite, createPersonalGroup, findMyInvites, joinFamily, saveHome, saveProfile, saveVehicle,
+  saveMyNotifications, setActiveGroup, spaceStatus,
+} from '../../src/lib/groupOps';
 import { addCustom, saveTrip, setAssignment, setCheck, setClaim, setGas, setPhase } from '../../src/features/trips/data';
 import { addShopping, clearShopping, deleteShopping, editShopping, setShoppingClaim, setShoppingDone } from '../../src/features/trips/shoppingData';
 import { caradoI338Template, cleanVehicle, emptyVehicle, markDone } from '../../src/features/vehicle/helpers';
@@ -98,5 +101,53 @@ describe('client writes pass the rules', () => {
     await editShopping(g, 't1', melk.id, { text: 'volle melk', qty: '' });
     await setShoppingDone(g, 't1', melk.id, true, partner);
     await clearShopping(g, 't1', [melk.id]);
+  });
+});
+
+// Optional families (DESIGN §3.1a): start alone, later join the family created above.
+describe('personal space, then joining a family', () => {
+  const read = async (path: string) => {
+    let data: unknown = null;
+    await env.withSecurityRulesDisabled(async ctx => { const d = await getDoc(doc(ctx.firestore(), path)); data = d.exists() ? d.data() : null; });
+    return data as Record<string, unknown> | null;
+  };
+
+  it('empty personal space: created once, removed on joining', async () => {
+    as('nieuw');
+    const solo = await createPersonalGroup(me('nieuw'), 'Europe/Amsterdam');
+    expect(await createPersonalGroup(me('nieuw'), 'Europe/Amsterdam')).toBe(solo); // never a second group
+    expect((await read(`groups/${solo}`))?.name).toBe('Camper van nieuw');
+    await saveHome(solo, { lat: 50.1, lng: 4.1, radiusM: 300 });
+    expect(await spaceStatus(solo)).toEqual({ solo: true, empty: true });
+    as('ouder');
+    await createInvite(g, { email: 'nieuw@bleeken.eu', role: 'kind', profiles: ['kinderen'] }, { uid: 'ouder', name: 'ouder' }, 'Testgezin');
+    as('nieuw');
+    const [inv] = await findMyInvites('nieuw@bleeken.eu');
+    expect(await joinFamily(me('nieuw'), inv!, solo, [solo])).toBe('deleted');
+    expect(await read(`groups/${solo}`)).toBeNull();
+    expect(await read(`groups/${solo}/members/nieuw`)).toBeNull();
+    expect(await read('users/nieuw')).toEqual({ groups: [g] });
+  });
+
+  it('personal space with a trip and a camper: stays, family first, can switch back', async () => {
+    as('vol');
+    const solo = await createPersonalGroup(me('vol'), 'Europe/Amsterdam');
+    await saveVehicle(solo, caradoI338Template(emptyVehicle('v1')));
+    await saveTrip(solo, {
+      id: 'eigen', name: 'Eigen trip', vehicleId: 'v1', season: 'zomer', ski: false, countries: ['NL'], people: { adults: 1, children: 0 },
+      depart: '2030-07-01T09:00', returnHome: '2030-07-08T18:00', timezone: 'Europe/Amsterdam', stops: [],
+      phase: { kind: 'voorbereiding' }, assignments: {}, created: 1, createdBy: 'vol',
+    });
+    expect(await spaceStatus(solo)).toEqual({ solo: true, empty: false });
+    as('ouder');
+    await createInvite(g, { email: 'vol@bleeken.eu', role: 'lid', profiles: ['ouders'] }, { uid: 'ouder', name: 'ouder' }, 'Testgezin');
+    as('vol');
+    const [inv] = await findMyInvites('vol@bleeken.eu');
+    expect(await joinFamily(me('vol'), inv!, solo, [solo])).toBe('kept');
+    expect(await read('users/vol')).toEqual({ groups: [g, solo] });
+    expect(await read(`groups/${solo}/trips/eigen`)).not.toBeNull();
+    expect(await read(`groups/${g}/members/vol`)).toMatchObject({ role: 'lid' });
+    await setActiveGroup('vol', [g, solo], solo);
+    expect(await read('users/vol')).toEqual({ groups: [solo, g] });
   });
 });

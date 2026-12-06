@@ -4,7 +4,7 @@
  * (getAfter()). The exact writes per operation are documented on each function.
  */
 import {
-  arrayRemove, arrayUnion, collection, collectionGroup, deleteDoc, doc, getDoc, getDocs, query, setDoc,
+  arrayRemove, arrayUnion, collection, collectionGroup, deleteDoc, doc, getDoc, getDocs, limit, query, setDoc,
   updateDoc, where, writeBatch, type WriteBatch,
 } from 'firebase/firestore';
 import { db } from './firebase';
@@ -15,6 +15,7 @@ import {
   DEFAULT_PROFILES, type GeoPoint, type Invite, type Member, type MemberRole, type NotificationPrefs, type Profile,
 } from '../model/types';
 import { DEFAULT_NOTIFICATIONS, normalizeEmail } from '../features/group/helpers';
+import { personalGroupName } from '../features/group/onboarding/personal';
 import {
   convertLegacyCheck, convertLegacyCustom, convertLegacyTrip, withoutId, type LegacyCheck, type LegacyTrip,
 } from '../features/group/legacy';
@@ -113,6 +114,85 @@ export async function acceptInvite(me: Me, inv: PendingInvite): Promise<void> {
   b.set(doc(db, P.user(me.uid)), { groups: arrayUnion(inv.groupId) }, { merge: true });
   b.delete(doc(db, P.invite(inv.groupId, inv.email)));
   await b.commit();
+}
+
+/* ---------------- Personal space & joining a family (optional families) ---------------- */
+
+/**
+ * Creates the personal group ("Camper van <voornaam>") for a signed-in user who has no group and no pending
+ * invite, so the app works right away. Same writes as createGroup (the user becomes beheerder); a family is
+ * simply a group with more than one member. Re-reads users/{uid} first and does nothing when the user already
+ * has a group (the session listener may not have loaded yet), so a second device or a double render never
+ * creates a second group. Returns the active group id.
+ */
+export async function createPersonalGroup(me: Me, timezone: string): Promise<string> {
+  const existing = (await getDoc(doc(db, P.user(me.uid)))).data() as { groups?: string[] } | undefined;
+  if (existing?.groups?.length) return existing.groups[0]!;
+  return createGroup(me, personalGroupName(me.displayName), timezone);
+}
+
+/** What happens to my current group when I join another family. */
+export interface SpaceStatus {
+  /** I am the only member (a personal space). */
+  solo: boolean;
+  /** No trips and no vehicles: nothing would be lost by removing it. */
+  empty: boolean;
+}
+
+/** Reads members, trips and vehicles of my current group (reads only; one doc each is enough). */
+export async function spaceStatus(g: string): Promise<SpaceStatus> {
+  const [members, trips, vehicles] = await Promise.all([
+    getDocs(query(collection(db, P.members(g)), limit(2))),
+    getDocs(query(collection(db, P.trips(g)), limit(1))),
+    getDocs(query(collection(db, P.vehicles(g)), limit(1))),
+  ]);
+  return { solo: members.size === 1, empty: trips.empty && vehicles.empty };
+}
+
+/** Makes g the active group: users/{uid} {groups: [g, ...rest]} (reordering is always allowed by the rules). */
+export async function setActiveGroup(uid: string, groupIds: string[], g: string): Promise<void> {
+  await setDoc(doc(db, P.user(uid)), { groups: [g, ...groupIds.filter(x => x !== g)] });
+}
+
+/**
+ * Removes an EMPTY personal group (no trips, no vehicles) of which I am the only member and beheerder.
+ * Two batches, because every delete inside the group needs my beheerder role at the end of its batch:
+ * 1. delete profiles/*, places/*, open invites/* and the group document itself (I am still beheerder);
+ * 2. delete my member document + users/{uid} {groups: arrayRemove(g)}.
+ * If batch 2 fails the group document is already gone and the session simply skips it (best effort).
+ * Server-written logs (notifications/*) cannot be deleted by clients and stay as orphans.
+ */
+export async function deleteEmptyGroup(g: string, uid: string): Promise<void> {
+  const [profiles, places, invites] = await Promise.all([
+    getDocs(collection(db, P.profiles(g))), getDocs(collection(db, `groups/${g}/places`)), getDocs(collection(db, P.invites(g))),
+  ]);
+  const a = writeBatch(db);
+  for (const d of [...profiles.docs, ...places.docs, ...invites.docs]) a.delete(d.ref);
+  a.delete(doc(db, P.group(g)));
+  await a.commit();
+  const b = writeBatch(db);
+  b.delete(doc(db, P.member(g, uid)));
+  b.set(doc(db, P.user(uid)), { groups: arrayRemove(g) }, { merge: true });
+  await b.commit();
+}
+
+/**
+ * Joins a family from inside my current (personal) group (DESIGN §3.1a):
+ * 1. acceptInvite (one batch: member + users index + delete invite);
+ * 2. setActiveGroup: the family becomes the active group;
+ * 3. if my previous group was a personal space without trips and vehicles: deleteEmptyGroup. Otherwise it is
+ *    kept as it is: trips and vehicles do NOT move along, the user can switch back to it on the Gezin tab.
+ * Returns what happened to the previous group.
+ */
+export async function joinFamily(me: Me, inv: PendingInvite, current: string | null, groupIds: string[]): Promise<'none' | 'deleted' | 'kept'> {
+  const before = current && current !== inv.groupId ? await spaceStatus(current) : null;
+  await acceptInvite(me, inv);
+  await setActiveGroup(me.uid, [...groupIds, inv.groupId], inv.groupId);
+  if (!before || !current) return 'none';
+  if (before.solo && before.empty) {
+    try { await deleteEmptyGroup(current, me.uid); return 'deleted'; } catch { return 'kept'; }
+  }
+  return 'kept';
 }
 
 /* ---------------- Group, members & invites (beheerder) ---------------- */

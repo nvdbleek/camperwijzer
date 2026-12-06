@@ -3,6 +3,8 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 type Op = [kind: 'set' | 'update' | 'delete', path: string, data?: unknown, opts?: unknown];
 const log: { batches: Op[][]; single: Op[] } = { batches: [], single: [] };
+/** Fake reads: collection path → doc ids; users/{uid} → data. */
+const fake: { docs: Record<string, string[]>; user: Record<string, unknown> } = { docs: {}, user: {} };
 
 vi.mock('./firebase', () => ({ db: {} }));
 vi.mock('../app/session', () => ({ useSession: () => ({}) }));
@@ -15,7 +17,12 @@ vi.mock('firebase/firestore', () => {
       return ref(segs.join('/'));
     },
     collection: (_db: unknown, ...segs: string[]) => ({ col: segs.join('/') }),
-    collectionGroup: vi.fn(), query: vi.fn(), where: vi.fn(), getDocs: vi.fn(), getDoc: vi.fn(),
+    collectionGroup: vi.fn(), query: (c: unknown) => c, where: vi.fn(), limit: vi.fn(),
+    getDocs: async (c: { col: string }) => {
+      const ids = fake.docs[c.col] ?? [];
+      return { size: ids.length, empty: !ids.length, docs: ids.map(id => ({ id, ref: ref(`${c.col}/${id}`) })) };
+    },
+    getDoc: async (r: { path: string }) => ({ data: () => fake.user[r.path] }),
     setDoc: async (r: { path: string }, d: unknown) => { log.single.push(['set', r.path, d]); },
     updateDoc: async (r: { path: string }, d: unknown) => { log.single.push(['update', r.path, d]); },
     deleteDoc: async (r: { path: string }) => { log.single.push(['delete', r.path]); },
@@ -38,7 +45,7 @@ vi.mock('firebase/firestore', () => {
 const ops = await import('./groupOps');
 const me = { uid: 'u1', email: 'Ik@bleeken.eu', displayName: 'Ik' };
 
-beforeEach(() => { log.batches = []; log.single = []; });
+beforeEach(() => { log.batches = []; log.single = []; fake.docs = {}; fake.user = {}; });
 
 describe('groupOps writes', () => {
   it('createGroup: group + me as beheerder + default profiles + users index in one batch', async () => {
@@ -86,5 +93,52 @@ describe('groupOps writes', () => {
     expect(log.batches[0]!.map(o => o[1])).toEqual(['groups/g1/members/u2']);
     await ops.removeMember('g1', 'u1', 'u1');
     expect(log.batches[1]!.map(o => o[1])).toEqual(['groups/g1/members/u1', 'users/u1']);
+  });
+});
+
+describe('optional families (DESIGN §3.1a)', () => {
+  const inv = { groupId: 'fam', email: 'ik@bleeken.eu', role: 'lid' as const, profiles: ['ouders'], invitedBy: 'u0', created: 1 };
+
+  it('createPersonalGroup: a normal group named after me, unless I already have one', async () => {
+    const g = await ops.createPersonalGroup(me, 'Europe/Amsterdam');
+    expect(log.batches).toHaveLength(1);
+    expect(log.batches[0]![0]).toEqual(['set', `groups/${g}`, expect.objectContaining({ name: 'Camper van Ik', createdBy: 'u1' })]);
+    log.batches = [];
+    fake.user['users/u1'] = { groups: ['bestaand'] };
+    expect(await ops.createPersonalGroup(me, 'Europe/Amsterdam')).toBe('bestaand');
+    expect(log.batches).toHaveLength(0);
+  });
+
+  it('deleteEmptyGroup: contents + group first, then my membership + index', async () => {
+    fake.docs = { 'groups/solo/profiles': ['iedereen', 'ouders'], 'groups/solo/places': ['home'], 'groups/solo/invites': ['x@bleeken.eu'] };
+    await ops.deleteEmptyGroup('solo', 'u1');
+    expect(log.batches.map(b => b.map(o => [o[0], o[1]]))).toEqual([
+      [['delete', 'groups/solo/profiles/iedereen'], ['delete', 'groups/solo/profiles/ouders'], ['delete', 'groups/solo/places/home'],
+        ['delete', 'groups/solo/invites/x@bleeken.eu'], ['delete', 'groups/solo']],
+      [['delete', 'groups/solo/members/u1'], ['set', 'users/u1']],
+    ]);
+    expect(log.batches[1]![1]![2]).toEqual({ groups: { arrayRemove: ['solo'] } });
+  });
+
+  it('joinFamily from an empty personal space: accept, family first, clean up', async () => {
+    fake.docs = { 'groups/solo/members': ['u1'], 'groups/solo/profiles': ['iedereen'] };
+    expect(await ops.joinFamily(me, inv, 'solo', ['solo'])).toBe('deleted');
+    expect(log.batches[0]!.map(o => o[1])).toEqual(['groups/fam/members/u1', 'users/u1', 'groups/fam/invites/ik@bleeken.eu']);
+    expect(log.single).toEqual([['set', 'users/u1', { groups: ['fam', 'solo'] }]]);
+    expect(log.batches[1]!.map(o => o[1])).toEqual(['groups/solo/profiles/iedereen', 'groups/solo']);
+    expect(log.batches[2]!.map(o => o[1])).toEqual(['groups/solo/members/u1', 'users/u1']);
+  });
+
+  it('joinFamily with trips or a vehicle: the personal space stays, nothing is deleted', async () => {
+    fake.docs = { 'groups/solo/members': ['u1'], 'groups/solo/trips': ['t1'] };
+    expect(await ops.joinFamily(me, inv, 'solo', ['solo'])).toBe('kept');
+    expect(log.batches).toHaveLength(1);
+    expect(log.single).toEqual([['set', 'users/u1', { groups: ['fam', 'solo'] }]]);
+  });
+
+  it('joinFamily from a group with other members keeps it', async () => {
+    fake.docs = { 'groups/solo/members': ['u1', 'u2'] };
+    expect(await ops.joinFamily(me, inv, 'solo', ['solo'])).toBe('kept');
+    expect(log.batches).toHaveLength(1);
   });
 });

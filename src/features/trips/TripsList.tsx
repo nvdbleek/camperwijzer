@@ -5,6 +5,7 @@ import type { Trip } from '../../model/types';
 import { isValidLocal } from '../../engine';
 import { useTrips, useVehicles } from './data';
 import { MaintenanceNote } from './maintenance';
+import { TripsFamilyNudge } from '../group/onboarding/FamilyNudge';
 import { RouteChips } from './components';
 import { bucketOf, fmtLocalDate, phaseLabel, type TripBucket } from './tripUtils';
 
@@ -29,6 +30,7 @@ export function TripsList() {
       <AppBar title="Trips" />
       <Page>
         <MaintenanceNote vehicles={vehicles.data} />
+        <TripsFamilyNudge />
         {trips.error && <Note kind="bad">Trips laden lukt niet ({trips.error}).</Note>}
         {trips.loading && !trips.data.length && <Empty>Laden…</Empty>}
         {!trips.loading && !trips.data.length && !trips.error && (

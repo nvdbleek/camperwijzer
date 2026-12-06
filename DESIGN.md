@@ -30,6 +30,19 @@ Status: voorstel, december 2026. Dit document beschrijft hoe Camperwijzer groeit
 ### 3.1 Groep
 Een **groep** is het gezin. Alle trips, voertuigen en taken horen bij een groep. Eén persoon maakt de groep en nodigt de anderen uit op hun `@bleeken.eu`-adres. Na het eerste inloggen zijn ze lid.
 
+### 3.1a Gezin is optioneel
+Een gezin maken is geen voorwaarde meer om de app te gebruiken.
+
+- **Eigen ruimte.** Wie inlogt zonder groep en zonder openstaande uitnodiging, krijgt meteen een eigen groep: "Camper van <voornaam>" (of "Mijn camper"), met zichzelf als beheerder en de standaardprofielen. Dat is een gewone groep: alle paden blijven `groups/{g}/...` en de regels zijn dezelfde. Er is geen `solo`-veld; "alleen" betekent: precies één lid en geen openstaande uitnodiging. Zo werken bestaande groepen ongewijzigd. Het aanmaken gebeurt op de plek waar vroeger het gezin gemaakt werd (het onboardingscherm, dus pas als iemand tot de app is toegelaten) en leest eerst `users/{uid}` opnieuw, zodat er nooit een tweede groep ontstaat.
+- **Uitnodiging eerst.** Staat er bij het inloggen een uitnodiging klaar, dan ziet de gebruiker die eerst (zoals vroeger) en kiest: lid worden, of *Eerst zelf beginnen*.
+- **Zachte duw.** Zolang iemand alleen is, staat op het tripsoverzicht en op de tab Gezin een kaart *Samen op pad?* (delen van checklists, taken en meldingen) met **Gezin maken** (naam kiezen, daarna de eerste persoon uitnodigen) en **Niet nu**. *Niet nu* wordt per toestel onthouden (localStorage); op de tab Gezin blijft een kleine regel *Gezin maken* staan.
+- **Later toch uitgenodigd.** Een uitnodiging voor een ander gezin verschijnt op de tab Gezin (en als kaart op het tripsoverzicht). Bij **Lid worden**:
+  1. de uitnodiging wordt verzilverd zoals altijd (lid + index + uitnodiging weg, één batch) en het gezin wordt de actieve groep (volgorde in `users/{uid}.groups`);
+  2. is de eigen ruimte **leeg** (geen trips en geen voertuigen, en jij bent het enige lid), dan wordt ze opgeruimd: profielen, plaatsen, openstaande uitnodigingen en de groep zelf, daarna je lidmaatschap en de index;
+  3. staan er **wel trips of een voertuig** in, dan blijft de eigen ruimte gewoon bestaan. Er wordt **niets verhuisd**: dat vraagt nieuwe trip-id's, verwijzingen naar voertuigen, afvinkhistorie van anderen en server-geschreven weerberichten, en een kind mag in het gezin geen trips maken. Vóór het accepteren zegt de app dat duidelijk ("Je trips en camper gaan niet mee, ze blijven bewaard"). Onder Gezin → *Wisselen* kun je terug naar de eigen ruimte (dat zet die groep vooraan in de index).
+- Opruimen is twee batches, omdat elke verwijdering in de groep de beheerdersrol aan het einde van de batch vraagt. Lukt de tweede niet, dan staat er een verwijzing naar een groep die niet meer bestaat; *Wisselen* slaat die over. Door de server geschreven logboeken (`notifications`) kunnen clients niet wissen; die blijven als wees achter (in een lege ruimte zijn er geen).
+- Regels: een groep starten, een uitnodiging verzilveren terwijl je al in een groep zit en de index herschikken waren al toegestaan. Eén aanvulling: het profiel *Iedereen* mag weg, maar alleen in dezelfde batch als de groep zelf (en dat mag alleen een beheerder). `tests/rules` test dit pad, ook met de echte clientfuncties.
+
 ### 3.2 Leden
 Per lid: weergavenaam, e-mail, profielen, meldingsvoorkeuren, stille uren. Kinderen hebben een eigen account en telefoon en zijn gewoon lid.
 

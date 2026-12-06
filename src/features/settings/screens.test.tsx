@@ -8,7 +8,7 @@ const member = { id: 'u1', uid: 'u1', name: 'Ouder Een', email: 'ouder@bleeken.e
 vi.mock('../../app/session', () => ({
   useSession: () => ({
     user: { uid: 'u1', email: 'ouder@bleeken.eu', displayName: 'Ouder Een', emailVerified: true },
-    groupId: 'g1', group: { id: 'g1', name: 'Testgezin', timezone: 'Europe/Amsterdam' }, me: member,
+    groupId: 'g1', groupIds: ['g1'], groupLoading: false, group: { id: 'g1', name: 'Testgezin', timezone: 'Europe/Amsterdam' }, me: member,
     logout: vi.fn(),
   }),
 }));
@@ -26,8 +26,15 @@ vi.mock('../../lib/groupOps', () => {
     newVehicleId: () => 'v-new',
     listLegacyTrips: async () => [],
     findMyInvites: async () => [],
+    createPersonalGroup: vi.fn(async () => 'g-new'),
+    setActiveGroup: vi.fn(), joinFamily: vi.fn(), spaceStatus: vi.fn(),
   };
 });
+// A family with several members: no nudge (optional families are tested in group/onboarding).
+vi.mock('../group/onboarding/useSoloSpace', () => ({
+  useSoloSpace: () => ({ solo: false, dismissed: false, dismiss: vi.fn() }),
+  useMyInvites: () => ({ invites: [], reload: vi.fn() }),
+}));
 
 const { groupRoutes, Onboarding } = await import('../group/routes');
 const { vehicleRoutes } = await import('../vehicle/routes');
@@ -66,8 +73,11 @@ describe('screens', () => {
     expect(await screen.findByText('Vertrekochtend')).toBeTruthy();
     expect(document.getElementById('push-settings-slot')).toBeTruthy();
   });
-  it('Onboarding offers a new group', async () => {
+  it('Onboarding without an invite starts a personal space right away', async () => {
+    const { createPersonalGroup } = await import('../../lib/groupOps');
     render(<MemoryRouter><Onboarding /></MemoryRouter>);
-    expect(await screen.findByText(/Nieuw gezin maken/)).toBeTruthy();
+    expect(await screen.findByText(/Je camper wordt klaargezet/)).toBeTruthy();
+    expect(createPersonalGroup).toHaveBeenCalledTimes(1);
+    expect(screen.queryByText(/Nieuw gezin maken/)).toBeNull();
   });
 });

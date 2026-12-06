@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { AppBar, Empty, Icon, Note, Page, SectionHeader, Sheet, haptic } from '../../ui';
 import { useSession } from '../../app/session';
 import {
@@ -7,6 +8,10 @@ import {
 import type { Member, MemberRole, Profile } from '../../model/types';
 import { ROLE_HELP, ROLE_LABEL, emailProblem, normalizeEmail, sortProfiles } from './helpers';
 import { Avatar, List, ProfileChips, Row, errText, useSnack } from './kit';
+import { FamilyNudgeCard } from './onboarding/FamilyNudge';
+import { PendingInviteCards } from './onboarding/JoinFamily';
+import { OtherSpaces } from './onboarding/OtherSpaces';
+import { useMyInvites, useSoloSpace } from './onboarding/useSoloSpace';
 
 const ROLES: MemberRole[] = ['beheerder', 'lid', 'kind'];
 
@@ -22,6 +27,16 @@ export function GezinPage() {
   const [editing, setEditing] = useState<Member | null>(null);
   const [inviting, setInviting] = useState(false);
   const [renaming, setRenaming] = useState(false);
+  // Optional families (DESIGN §3.1a): alone in a personal space → invites from others + the nudge.
+  const solo = useSoloSpace();
+  const myInvites = useMyInvites(solo.solo);
+  const [making, setMaking] = useState(false);
+  const [params, setParams] = useSearchParams();
+  useEffect(() => {
+    if (params.get('maak') !== '1') return;
+    if (admin) setMaking(true);
+    setParams({}, { replace: true });
+  }, [params, setParams, admin]);
 
   const list = [...members.data].sort((a, b) => (a.uid === s.user?.uid ? -1 : b.uid === s.user?.uid ? 1 : a.name.localeCompare(b.name, 'nl')));
   const admins = members.data.filter(m => m.role === 'beheerder').length;
@@ -31,6 +46,8 @@ export function GezinPage() {
     <Page>
       <p className="muted" style={{ margin: '0 4px 12px', fontSize: 14 }}>{s.group?.name}</p>
       {members.error && <Note kind="bad">Leden konden niet geladen worden.</Note>}
+      {solo.solo && <PendingInviteCards invites={myInvites.invites} onJoined={show} />}
+      {solo.solo && !solo.dismissed && <FamilyNudgeCard start={() => setMaking(true)} onDismiss={solo.dismiss} />}
 
       <SectionHeader aside={`${members.data.length}`}>Leden</SectionHeader>
       {members.loading ? <Empty>Laden…</Empty> : (
@@ -41,6 +58,9 @@ export function GezinPage() {
               sub={<>{ROLE_LABEL[m.role] ?? m.role} · {m.email}<ProfileChips ids={m.profiles ?? []} profiles={profiles} /></>}
               onClick={admin ? () => setEditing(m) : undefined} />
           ))}
+          {solo.solo && solo.dismissed && (
+            <Row icon="plus" title="Gezin maken" sub="Nodig iemand uit om alles samen te doen" onClick={() => setMaking(true)} />
+          )}
         </List>
       )}
 
@@ -64,6 +84,7 @@ export function GezinPage() {
         <Row icon="pin" title="Thuislocatie" sub={home ? `${home.lat.toFixed(5)}, ${home.lng.toFixed(5)} · straal ${home.radiusM ?? 300} m` : 'Nog niet ingesteld'} to="/gezin/thuis" />
         <Row icon="van" title="Camper" sub="Voertuigprofiel en onderhoud" to="/camper" />
       </List>
+      <OtherSpaces onDone={show} />
       {!admin && <p className="muted" style={{ fontSize: 14, margin: '0 4px' }}>Alleen een beheerder kan leden uitnodigen of wijzigen.</p>}
     </Page>
 
@@ -73,6 +94,8 @@ export function GezinPage() {
       onClose={() => setInviting(false)} onDone={msg => { setInviting(false); show(msg); }}
       by={{ uid: s.user!.uid, name: s.me?.name ?? '' }} groupName={s.group?.name ?? ''} />}
     {renaming && <RenameSheet g={g} name={s.group?.name ?? ''} onClose={() => setRenaming(false)} onDone={msg => { setRenaming(false); show(msg); }} />}
+    {making && <RenameSheet g={g} name={s.group?.name ?? ''} family onClose={() => setMaking(false)}
+      onDone={() => { setMaking(false); setInviting(true); }} />}
     {snack}
   </>);
 }
@@ -203,8 +226,9 @@ function InviteSheet({ g, profiles, existing, by, groupName, onClose, onDone }: 
   );
 }
 
-function RenameSheet({ g, name, onClose, onDone }: { g: string; name: string; onClose(): void; onDone(msg: string): void }) {
-  const [v, setV] = useState(name);
+/** Renames the group. `family`: first step of "Gezin maken" (name the family, then invite someone). */
+function RenameSheet({ g, name, family, onClose, onDone }: { g: string; name: string; family?: boolean; onClose(): void; onDone(msg: string): void }) {
+  const [v, setV] = useState(family && /^(Camper van |Mijn camper$)/.test(name) ? '' : name);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
   return (
@@ -213,14 +237,16 @@ function RenameSheet({ g, name, onClose, onDone }: { g: string; name: string; on
         e.preventDefault();
         if (!v.trim()) return;
         setBusy(true);
-        try { await renameGroup(g, v); onDone('Naam gewijzigd'); } catch (x) { setErr(errText(x)); setBusy(false); }
+        try { if (v.trim() !== name) await renameGroup(g, v); onDone('Naam gewijzigd'); } catch (x) { setErr(errText(x)); setBusy(false); }
       }}>
-        <h2 className="k-sheet-h">Naam van het gezin</h2>
+        <h2 className="k-sheet-h">{family ? 'Gezin maken' : 'Naam van het gezin'}</h2>
+        {family && <p className="muted" style={{ marginTop: -8, fontSize: 14 }}>Geef jullie gezin een naam. Daarna nodig je de eerste persoon uit; je trips en camper blijven gewoon staan.</p>}
         {err && <Note kind="bad">{err}</Note>}
-        <div className="field"><label htmlFor="g-rename">Naam</label><input id="g-rename" value={v} maxLength={60} onChange={e => setV(e.target.value)} /></div>
+        <div className="field"><label htmlFor="g-rename">Naam</label><input id="g-rename" value={v} maxLength={60} autoFocus={family}
+          placeholder={family ? 'Bijvoorbeeld: Familie Camper' : undefined} onChange={e => setV(e.target.value)} /></div>
         <div className="k-sheet-actions">
           <button type="button" className="btn" onClick={onClose}>Annuleren</button>
-          <button type="submit" className="btn filled" disabled={busy || !v.trim()}>Opslaan</button>
+          <button type="submit" className="btn filled" disabled={busy || !v.trim()}>{family ? 'Verder' : 'Opslaan'}</button>
         </div>
       </form>
     </Sheet>
