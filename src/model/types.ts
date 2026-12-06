@@ -133,6 +133,9 @@ export interface GeoPoint {
 }
 
 export interface SiteFacts {
+  /** Campsite (reception, pitch) or motorhome site/aire (pay at a machine, usually no camping outside). Unset = unknown. */
+  kind?: 'camping' | 'camperplaats';
+  /** Amps at the pitch; 0 = no electricity. */
   amps?: number;
   metered?: boolean;
   pricePerKwh?: number;
@@ -236,14 +239,23 @@ export interface MomentRef {
 
 export type Assignee = { type: 'profile'; id: string } | { type: 'member'; uid: string };
 
+/** Numeric comparison in a vehicle condition; fails when the value is unknown. */
+export interface NumCompare {
+  lt?: number;
+  gt?: number;
+}
+
 /** Condition on whether a content item applies (DESIGN §9.2). All given fields must match. */
 export interface ItemCondition {
   season?: Season[];
   ski?: boolean;
   countries?: string[]; // any of these in the route
   stopType?: StopType[];
-  /** Dotted path into VehicleEquipment → allowed values, e.g. {"heating":["combi-e"], "eisEx":[true]} */
-  vehicle?: Record<string, (string | number | boolean)[]>;
+  /**
+   * Dotted path into VehicleEquipment (or the Vehicle itself) → allowed values, e.g. {"heating":["combi-e"], "eisEx":[true]},
+   * or a numeric comparison that needs a known number, e.g. {"bikeRackMaxKg":{"gt":0}}, {"massKg":{"lt":3501}}.
+   */
+  vehicle?: Record<string, (string | number | boolean)[] | NumCompare>;
   /**
    * Conditions on the stop's SiteFacts, e.g. {"amps":{"lt":16}, "pitchGas":{"eq":true}}.
    * lt/gt/eq need a known value; `ne` also holds when the value is unknown (e.g. {"pitchGas":{"ne":true}}).
@@ -267,6 +279,7 @@ export interface Source {
 export interface ContentItem {
   key: string; // unique, slug
   moment: MomentKind;
+  /** May contain vehicle placeholders like "{bikeRackMaxKg}" (filled in by listFor; see fillVehicleText). */
   text: string;
   detail?: string;
   profile: string; // default profile id

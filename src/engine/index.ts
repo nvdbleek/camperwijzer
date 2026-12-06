@@ -9,7 +9,7 @@ import { currentMoment, schedule } from './schedule';
 
 export { momentKey, parseMomentKey, checkId, sameMoment } from './keys';
 export { momentsOf, nextDeparture, stopOf, isArrival, isDeparture, DEPARTURE_KINDS, ARRIVAL_KINDS, PRE_TRIP_KINDS } from './moments';
-export { listFor, matches, routeCountries, assigneeFor, countryTodoItems, customKey, customPairKey } from './list';
+export { listFor, matches, routeCountries, assigneeFor, countryTodoItems, customKey, customPairKey, fillVehicleText, placeholdersOf } from './list';
 export { schedule, scheduleMoment, scheduleByKey, currentMoment, tripTimezone, EVENING, HOME_MORNING } from './schedule';
 export { momentLabel, shortDate, MOMENT_LABELS } from './labels';
 export { localToUtc, utcToLocal, tzOffset, wallClock, addDays, datesBetween, dateOf, isValidLocal, DEFAULT_TZ } from './time';

@@ -8,12 +8,41 @@
   "when": {
    "countries": [
     "AT"
-   ]
+   ],
+   "vehicle": {
+    "massKg": {
+     "lt": 3501
+    }
+   }
   },
   "source": {
    "kind": "extern",
    "checked": true,
    "ref": "https://www.oesterreich.gv.at/themen/mobilitaet/kfz/10/Vignette-und-Maut/Vignette-fuer-Fahrzeuge-bis-3,5-t"
+  },
+  "topic": "papieren"
+ },
+ {
+  "key": "tol-zwaar-at",
+  "moment": "vooraf-14",
+  "text": "Camper boven 3,5 t: GO-Box regelen voor de kilometerheffing in Oostenrijk (een vignet geldt niet)",
+  "detail": "Telt de technisch toelaatbare maximummassa. De GO-Box moet in de camper zitten voordat je de snelweg op rijdt; je koopt hem bij een GO-verkooppunt met je kentekenbewijs.",
+  "profile": "ouders",
+  "when": {
+   "countries": [
+    "AT"
+   ],
+   "vehicle": {
+    "massKg": {
+     "gt": 3500
+    }
+   }
+  },
+  "source": {
+   "kind": "extern",
+   "checked": true,
+   "ref": "https://www.usp.gv.at/betrieb-und-umwelt/transport-und-verkehr/weitere-informationen-transport-und-verkehr/go-maut.html",
+   "note": "GO-Maut voor voertuigen boven 3,5 t, ook zware campers"
   },
   "topic": "papieren"
  },
@@ -32,14 +61,15 @@
  {
   "key": "pechhulp-nummer",
   "moment": "vooraf-14",
-  "text": "Pechhulp-nummer NKC in telefoon: +31 33 467 70 88",
+  "text": "Pechhulp-nummer van je verzekering of pechhulpdienst in je telefoon",
   "profile": "ouders",
   "source": {
    "kind": "eigen",
    "checked": false,
    "ref": "legacy/index.html"
   },
-  "topic": "storing"
+  "topic": "storing",
+  "detail": "Lid van de NKC? Pechhulp: +31 33 467 70 88."
  },
  {
   "key": "reisverzekering",
@@ -75,7 +105,14 @@
    "checked": true,
    "ref": "https://cdn.shopify.com/s/files/1/0590/9879/2085/files/truma-heating-combi-e-operating-en.pdf"
   },
-  "topic": "gas"
+  "topic": "gas",
+  "when": {
+   "vehicle": {
+    "gasBottles.count": {
+     "gt": 0
+    }
+   }
+  }
  },
  {
   "key": "camping-mailen",
@@ -160,7 +197,10 @@
    "vehicle": {
     "gasBottles.material": [
      "alu"
-    ]
+    ],
+    "gasBottles.count": {
+     "gt": 0
+    }
    }
   },
   "source": {
@@ -178,12 +218,39 @@
   "when": {
    "season": [
     "winter"
-   ]
+   ],
+   "vehicle": {
+    "snowChains": [
+     true
+    ]
+   }
   },
   "source": {
    "kind": "extern",
    "checked": true,
    "ref": "https://carado.com/carado/0-website-relaunch/seiten/service/downloads/bedienungsanleitungen/en/carado_motorcaravan_bedienungsanleitung_en.pdf"
+  },
+  "topic": "kettingen"
+ },
+ {
+  "key": "kettingen-regelen",
+  "moment": "vooraf-14",
+  "text": "Geen sneeuwkettingen? Koop of huur ze in de juiste maat (verplicht bij het bord in de bergen)",
+  "detail": "Kijk in het instructieboek of kettingen op je wielen mogen en welke maat past. Oefen het leggen thuis een keer.",
+  "profile": "chauffeur",
+  "when": {
+   "season": [
+    "winter"
+   ],
+   "vehicle": {
+    "snowChains": [
+     false
+    ]
+   }
+  },
+  "source": {
+   "kind": "eigen",
+   "checked": false
   },
   "topic": "kettingen"
  },
@@ -201,6 +268,28 @@
    "kind": "extern",
    "checked": true,
    "ref": "https://www.oeamtc.at/thema/vorschriften-strafen/winterausruestungspflicht-welche-bestimmungen-gelten-16186948"
+  },
+  "topic": "winteruitrusting"
+ },
+ {
+  "key": "winterbanden-regelen",
+  "moment": "vooraf-14",
+  "text": "Geen winterbanden? Laat tijdig winterbanden met sneeuwvlok (3PMSF) monteren",
+  "detail": "In o.a. Duitsland en Oostenrijk zijn winterbanden verplicht bij sneeuw en ijs (in Oostenrijk mogen het ook kettingen zijn). Zie de landenregels.",
+  "profile": "chauffeur",
+  "when": {
+   "season": [
+    "winter"
+   ],
+   "vehicle": {
+    "tyres3pmsf": [
+     false
+    ]
+   }
+  },
+  "source": {
+   "kind": "eigen",
+   "checked": false
   },
   "topic": "winteruitrusting"
  },
@@ -232,7 +321,7 @@
  {
   "key": "kosovo-grensverzekering",
   "moment": "vooraf-14",
-  "text": "Kosovo zit niet in het groenekaartsysteem: je NKC-verzekering (WA, casco en pechhulp) geldt daar niet. Koop aan de grens een grensverzekering.",
+  "text": "Kosovo zit niet in het groenekaartsysteem: je eigen autoverzekering (WA, casco) en pechhulp gelden daar niet. Koop aan de grens een grensverzekering.",
   "profile": "ouders",
   "when": {
    "countries": [
@@ -250,7 +339,7 @@
  {
   "key": "vragen-dealer",
   "moment": "vooraf-14",
-  "text": "Open vragen aan de dealer stellen (kettingen op velgen, software-update automaat)",
+  "text": "Open vragen over de camper tijdig aan de dealer of garage stellen (bv. mogen kettingen op deze velgen?)",
   "profile": "ouders",
   "when": {
    "season": [
@@ -343,12 +432,41 @@
   "when": {
    "countries": [
     "CH"
-   ]
+   ],
+   "vehicle": {
+    "massKg": {
+     "lt": 3501
+    }
+   }
   },
   "source": {
    "kind": "extern",
    "checked": true,
    "ref": "https://www.freeontour.com/de/magazin/auf-einen-blick-mit-wohnwagen-und-wohnmobil-in-der-schweiz"
+  },
+  "topic": "papieren"
+ },
+ {
+  "key": "tol-zwaar-ch",
+  "moment": "vooraf-14",
+  "text": "Camper boven 3,5 t: forfaitaire zwaarverkeersheffing (PSVA) betalen in plaats van het vignet (Zwitserland)",
+  "detail": "De PSVA geldt op alle wegen en per kalenderdag in Zwitserland, ook als de camper stilstaat.",
+  "profile": "ouders",
+  "when": {
+   "countries": [
+    "CH"
+   ],
+   "vehicle": {
+    "massKg": {
+     "gt": 3500
+    }
+   }
+  },
+  "source": {
+   "kind": "extern",
+   "checked": true,
+   "ref": "https://www.adac.de/fahrzeugwelt/maut-vignette/schweiz/schwerverkehrsabgabe/",
+   "note": "PSVA vervangt het vignet voor campers boven 3,5 t"
   },
   "topic": "papieren"
  },
@@ -361,7 +479,12 @@
    "countries": [
     "IT",
     "ES"
-   ]
+   ],
+   "vehicle": {
+    "bikeRackMaxKg": {
+     "gt": 0
+    }
+   }
   },
   "source": {
    "kind": "extern",
@@ -501,7 +624,12 @@
   "when": {
    "countries": [
     "CZ"
-   ]
+   ],
+   "vehicle": {
+    "massKg": {
+     "lt": 3501
+    }
+   }
   },
   "source": {
    "kind": "eigen",
@@ -518,7 +646,12 @@
   "when": {
    "countries": [
     "SK"
-   ]
+   ],
+   "vehicle": {
+    "massKg": {
+     "lt": 3501
+    }
+   }
   },
   "source": {
    "kind": "eigen",
@@ -535,7 +668,12 @@
   "when": {
    "countries": [
     "HU"
-   ]
+   ],
+   "vehicle": {
+    "massKg": {
+     "lt": 3501
+    }
+   }
   },
   "source": {
    "kind": "eigen",
@@ -552,12 +690,42 @@
   "when": {
    "countries": [
     "SI"
-   ]
+   ],
+   "vehicle": {
+    "massKg": {
+     "lt": 3501
+    }
+   }
   },
   "source": {
    "kind": "eigen",
    "checked": false,
    "ref": "legacy/index.html"
+  },
+  "topic": "papieren"
+ },
+ {
+  "key": "tol-zwaar-oost",
+  "moment": "vooraf-14",
+  "text": "Camper boven 3,5 t: het e-vignet geldt niet; regel de kilometerheffing voor Tsjechië, Slowakije, Hongarije of Slovenië",
+  "profile": "ouders",
+  "when": {
+   "countries": [
+    "CZ",
+    "SK",
+    "HU",
+    "SI"
+   ],
+   "vehicle": {
+    "massKg": {
+     "gt": 3500
+    }
+   }
+  },
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "note": "Niet online gecontroleerd; check de officiële tolsite van elk land."
   },
   "topic": "papieren"
  },
@@ -666,7 +834,7 @@
  {
   "key": "kosovo-geld",
   "moment": "vooraf-14",
-  "text": "Kosovo: geld klaar voor de verplichte grensverzekering (NKC geldt daar niet)",
+  "text": "Kosovo: geld klaar voor de verplichte grensverzekering (je eigen verzekering geldt daar niet)",
   "profile": "ouders",
   "when": {
    "countries": [
@@ -683,14 +851,21 @@
  {
   "key": "gasflessen-vol",
   "moment": "vooraf-7",
-  "text": "Twee volle gasflessen",
+  "text": "Gasflessen vol: {gasBottles.count}× {gasBottles.kg} kg",
   "profile": "ouders",
   "source": {
    "kind": "eigen",
    "checked": false,
    "ref": "legacy/index.html"
   },
-  "topic": "gas"
+  "topic": "gas",
+  "when": {
+   "vehicle": {
+    "gasBottles.count": {
+     "gt": 0
+    }
+   }
+  }
  },
  {
   "key": "gas-propaan",
@@ -700,7 +875,12 @@
   "when": {
    "season": [
     "winter"
-   ]
+   ],
+   "vehicle": {
+    "gasBottles.count": {
+     "gt": 0
+    }
+   }
   },
   "source": {
    "kind": "extern",
@@ -809,13 +989,18 @@
  {
   "key": "fietsen-gewicht",
   "moment": "vooraf-7",
-  "text": "Fietsen mee? Drager en fietsen samen max. 60 kg; geen e-bikes",
+  "text": "Fietsen mee? Drager en fietsen samen max. {bikeRackMaxKg} kg",
   "profile": "ouders",
   "when": {
    "season": [
     "zomer",
     "tussen"
-   ]
+   ],
+   "vehicle": {
+    "bikeRackMaxKg": {
+     "gt": 0
+    }
+   }
   },
   "source": {
    "kind": "oude-app",
@@ -823,7 +1008,8 @@
    "ref": "carado-i-23d-bicycle-carrier-load.txt",
    "note": "60 kg bevestigd door de eigenaar"
   },
-  "topic": "fietsendrager"
+  "topic": "fietsendrager",
+  "detail": "E-bikes wegen al snel 25 kg per stuk: haal de accu eraf en reken na of het past."
  },
  {
   "key": "koelkast-winterafdekking-klaar",
@@ -908,7 +1094,7 @@
  {
   "key": "boekingsbevestiging",
   "moment": "vooraf-2",
-  "text": "Boekingsbevestiging afdrukken en in de cabine leggen (rijverboden Tirol)",
+  "text": "Boekingsbevestiging afdrukken en in de cabine leggen",
   "profile": "ouders",
   "when": {
    "season": [
@@ -916,6 +1102,9 @@
    ],
    "countries": [
     "AT"
+   ],
+   "stopType": [
+    "bestemming"
    ]
   },
   "source": {
@@ -923,7 +1112,8 @@
    "checked": true,
    "ref": "https://www.tirol.gv.at/verkehr/verkehrs-und-seilbahnrecht/fahrverbote-an-reisetagen/"
   },
-  "topic": "camping-vragen"
+  "topic": "camping-vragen",
+  "detail": "In Tirol gelden op drukke winterdagen rijverboden op uitwijkroutes; met een boekingsbevestiging mag je naar je verblijf."
  },
  {
   "key": "adblue-diesel",
@@ -933,7 +1123,12 @@
   "when": {
    "season": [
     "winter"
-   ]
+   ],
+   "vehicle": {
+    "fuel": [
+     "diesel"
+    ]
+   }
   },
   "source": {
    "kind": "extern",
@@ -1105,7 +1300,14 @@
    "checked": false,
    "ref": "52-cwc-11-gas-in-europa-03-wichtige-adapter-unbedingt-dab.txt"
   },
-  "topic": "gas-buitenland"
+  "topic": "gas-buitenland",
+  "when": {
+   "vehicle": {
+    "gasBottles.count": {
+     "gt": 0
+    }
+   }
+  }
  },
  {
   "key": "pak-deurmat",
@@ -1131,7 +1333,7 @@
  {
   "key": "koelkast-voorkoelen",
   "moment": "inpakken",
-  "text": "Koelkast aanzetten (8–12 uur voorkoelen), daarna pas vullen",
+  "text": "Koelkast aanzetten en voorkoelen, daarna pas vullen",
   "profile": "keuken",
   "source": {
    "kind": "correctie",
@@ -1139,7 +1341,8 @@
    "ref": "https://www.thetford.com/app/uploads/2024/09/UM_N4000_EN_691829_0424-V07.pdf",
    "note": "Thetford: 8 uur; 12 uur geeft marge"
   },
-  "topic": "koelkast"
+  "topic": "koelkast",
+  "detail": "Een absorberkoelkast heeft 8–12 uur nodig, een compressorkoelkast een paar uur."
  },
  {
   "key": "pak-kinderen-onderweg",
@@ -1231,7 +1434,12 @@
   "when": {
    "season": [
     "zomer"
-   ]
+   ],
+   "vehicle": {
+    "awning": [
+     true
+    ]
+   }
   },
   "source": {
    "kind": "eigen",
@@ -1265,7 +1473,12 @@
   "when": {
    "season": [
     "winter"
-   ]
+   ],
+   "vehicle": {
+    "tyres3pmsf": [
+     true
+    ]
+   }
   },
   "source": {
    "kind": "eigen",
@@ -1282,7 +1495,12 @@
   "when": {
    "season": [
     "winter"
-   ]
+   ],
+   "vehicle": {
+    "snowChains": [
+     true
+    ]
+   }
   },
   "source": {
    "kind": "eigen",
@@ -1299,7 +1517,12 @@
   "when": {
    "season": [
     "winter"
-   ]
+   ],
+   "vehicle": {
+    "gasBottles.count": {
+     "gt": 0
+    }
+   }
   },
   "source": {
    "kind": "eigen",
@@ -1569,7 +1792,7 @@
  {
   "key": "pak-ski-garage",
   "moment": "inpakken",
-  "text": "Ski's / boards vastgezet in de garage",
+  "text": "Ski's en boards vastgezet (garage, skibox of skizak)",
   "profile": "chauffeur",
   "when": {
    "ski": true,
@@ -1605,7 +1828,7 @@
  {
   "key": "pak-weinig-water",
   "moment": "inpakken",
-  "text": "Weinig water aan boord (± 20 L): let op gewicht",
+  "text": "Ski-uitrusting is zwaar: rij met weinig water en houd het totaalgewicht in de gaten",
   "profile": "ouders",
   "when": {
    "ski": true,
@@ -1640,7 +1863,7 @@
  {
   "key": "rondje",
   "moment": "vertrek",
-  "text": "Rondje om de camper: luiken, opstap, kabels, dakluik, SAT-antenne",
+  "text": "Rondje om de camper: luiken, opstap, kabels, dakluik, antenne",
   "profile": "chauffeur",
   "source": {
    "kind": "eigen",
@@ -1746,14 +1969,15 @@
  {
   "key": "water-20l",
   "moment": "vertrek",
-  "text": "Vuilwater leeg, max. ± 20 L vers water aan boord",
+  "text": "Vuilwater leeg, weinig vers water aan boord",
   "profile": "ouders",
   "source": {
    "kind": "eigen",
    "checked": false,
    "ref": "legacy/index.html"
   },
-  "topic": "gewicht"
+  "topic": "gewicht",
+  "detail": "Elke liter is een kilo: vul pas op de bestemming bij. In het instructieboek staat hoeveel water in de massa rijklaar zit."
  },
  {
   "key": "banden-spiegels",
@@ -1766,6 +1990,28 @@
    "ref": "legacy/index.html"
   },
   "topic": "vertrek"
+ },
+ {
+  "key": "fietsen-vast",
+  "moment": "vertrek",
+  "text": "Fietsen mee: vast met alle spanbanden, losse tassen eraf; lege drager ingeklapt",
+  "profile": "chauffeur",
+  "when": {
+   "season": [
+    "zomer",
+    "tussen"
+   ],
+   "vehicle": {
+    "bikeRackMaxKg": {
+     "gt": 0
+    }
+   }
+  },
+  "source": {
+   "kind": "eigen",
+   "checked": false
+  },
+  "topic": "fietsendrager"
  },
  {
   "key": "achteruit-begeleiden",
@@ -1801,13 +2047,16 @@
  {
   "key": "gas-dicht-rijden",
   "moment": "vertrek",
-  "text": "Gasflessen dicht tijdens het rijden (geen crashsensor)",
+  "text": "Gasflessen dicht tijdens het rijden (tenzij je gasregelaar een crashsensor heeft)",
   "profile": "ouders",
   "when": {
    "vehicle": {
     "duoControl": [
      false
-    ]
+    ],
+    "gasBottles.count": {
+     "gt": 0
+    }
    }
   },
   "source": {
@@ -1866,7 +2115,14 @@
    "checked": false,
    "ref": "legacy/index.html"
   },
-  "topic": "koelkast"
+  "topic": "koelkast",
+  "when": {
+   "vehicle": {
+    "fridge": [
+     "absorber"
+    ]
+   }
+  }
  },
  {
   "key": "huis-afsluiten",
@@ -1899,6 +2155,31 @@
    "kind": "correctie",
    "checked": true,
    "ref": "https://aftersales.fiat.com/eLumData/EN/77/290_DUCATOMY19/77_290_DUCATOMY19_603.85.089_EN_01_12.19_L_LG/77_290_DUCATOMY19_603.85.089_EN_01_12.19_L_LG.pdf"
+  },
+  "topic": "rijden",
+  "when": {
+   "vehicle": {
+    "gearbox": [
+     "automaat"
+    ]
+   }
+  }
+ },
+ {
+  "key": "tus-parkeren-hand",
+  "moment": "aankomst-tussenstop",
+  "text": "Handrem erop, in de eerste versnelling of achteruit, motor uit",
+  "profile": "chauffeur",
+  "when": {
+   "vehicle": {
+    "gearbox": [
+     "handmatig"
+    ]
+   }
+  },
+  "source": {
+   "kind": "eigen",
+   "checked": false
   },
   "topic": "rijden"
  },
@@ -1940,7 +2221,14 @@
    "checked": false,
    "ref": "legacy/index.html"
   },
-  "topic": "stroom"
+  "topic": "stroom",
+  "when": {
+   "site": {
+    "amps": {
+     "ne": 0
+    }
+   }
+  }
  },
  {
   "key": "tus-stroom-terug",
@@ -1954,7 +2242,32 @@
    "ref": "legacy/index.html"
   },
   "topic": "stroom",
-  "urgent": true
+  "urgent": true,
+  "when": {
+   "site": {
+    "amps": {
+     "ne": 0
+    }
+   }
+  }
+ },
+ {
+  "key": "tus-geen-stroom",
+  "moment": "aankomst-tussenstop",
+  "text": "Geen stroom op deze plek: zuinig met licht en apparaten, accuspanning in de gaten houden",
+  "profile": "ouders",
+  "when": {
+   "site": {
+    "amps": {
+     "eq": 0
+    }
+   }
+  },
+  "source": {
+   "kind": "eigen",
+   "checked": false
+  },
+  "topic": "stroom"
  },
  {
   "key": "tus-ruitisolatie",
@@ -2003,7 +2316,14 @@
    "checked": true,
    "ref": "https://www.thetford.com/app/uploads/2024/09/UM_N4000_EN_691829_0424-V07.pdf"
   },
-  "topic": "koelkast"
+  "topic": "koelkast",
+  "when": {
+   "vehicle": {
+    "fridge": [
+     "absorber"
+    ]
+   }
+  }
  },
  {
   "key": "tus-verwarming",
@@ -2033,6 +2353,25 @@
    "ref": "50-tipps-30-sicherheit-im-urlaub.txt"
   },
   "topic": "diefstal"
+ },
+ {
+  "key": "tus-camperplaats",
+  "moment": "aankomst-tussenstop",
+  "text": "Camperplaats: betalen bij de automaat of in de app, bewijs zichtbaar achter de voorruit",
+  "detail": "Op veel camperplaatsen mag je niet kamperen buiten de camper: zet geen stoelen of tafel buiten en klap niets uit.",
+  "profile": "ouders",
+  "when": {
+   "site": {
+    "kind": {
+     "eq": "camperplaats"
+    }
+   }
+  },
+  "source": {
+   "kind": "eigen",
+   "checked": false
+  },
+  "topic": "aankomst"
  },
  {
   "key": "tus-rondje",
@@ -2093,14 +2432,15 @@
  {
   "key": "best-plek",
   "moment": "aankomst-bestemming",
-  "text": "Plek kiezen: vlak, niet onder dode takken, niet tegen een sneeuwwal",
+  "text": "Plek kiezen: vlak en niet onder dode takken",
   "profile": "chauffeur",
   "source": {
    "kind": "eigen",
    "checked": false,
    "ref": "legacy/index.html"
   },
-  "topic": "aankomst"
+  "topic": "aankomst",
+  "detail": "In de winter niet tegen een sneeuwwal en niet onder bomen vol sneeuw."
  },
  {
   "key": "best-parkeren",
@@ -2111,6 +2451,31 @@
    "kind": "correctie",
    "checked": true,
    "ref": "https://aftersales.fiat.com/eLumData/EN/77/290_DUCATOMY19/77_290_DUCATOMY19_603.85.089_EN_01_12.19_L_LG/77_290_DUCATOMY19_603.85.089_EN_01_12.19_L_LG.pdf"
+  },
+  "topic": "rijden",
+  "when": {
+   "vehicle": {
+    "gearbox": [
+     "automaat"
+    ]
+   }
+  }
+ },
+ {
+  "key": "best-parkeren-hand",
+  "moment": "aankomst-bestemming",
+  "text": "Handrem erop, in de eerste versnelling of achteruit, motor uit",
+  "profile": "chauffeur",
+  "when": {
+   "vehicle": {
+    "gearbox": [
+     "handmatig"
+    ]
+   }
+  },
+  "source": {
+   "kind": "eigen",
+   "checked": false
   },
   "topic": "rijden"
  },
@@ -2153,7 +2518,14 @@
    "checked": false,
    "ref": "legacy/index.html"
   },
-  "topic": "stroom"
+  "topic": "stroom",
+  "when": {
+   "site": {
+    "amps": {
+     "ne": 0
+    }
+   }
+  }
  },
  {
   "key": "best-cee-terug",
@@ -2167,7 +2539,32 @@
    "ref": "legacy/index.html"
   },
   "topic": "stroom",
-  "urgent": true
+  "urgent": true,
+  "when": {
+   "site": {
+    "amps": {
+     "ne": 0
+    }
+   }
+  }
+ },
+ {
+  "key": "best-geen-stroom",
+  "moment": "aankomst-bestemming",
+  "text": "Geen stroom op deze plek: zuinig met licht en apparaten, accuspanning in de gaten houden",
+  "profile": "ouders",
+  "when": {
+   "site": {
+    "amps": {
+     "eq": 0
+    }
+   }
+  },
+  "source": {
+   "kind": "eigen",
+   "checked": false
+  },
+  "topic": "stroom"
  },
  {
   "key": "best-stroom-10a",
@@ -2234,7 +2631,7 @@
    "checked": false,
    "ref": "campsite-research.md"
   },
-  "topic": "combi-e"
+  "topic": "stroom"
  },
  {
   "key": "best-gasslang",
@@ -2311,7 +2708,14 @@
    "checked": false,
    "ref": "legacy/index.html"
   },
-  "topic": "gas"
+  "topic": "gas",
+  "when": {
+   "vehicle": {
+    "gasBottles.count": {
+     "gt": 0
+    }
+   }
+  }
  },
  {
   "key": "best-koelkast",
@@ -2323,7 +2727,14 @@
    "checked": true,
    "ref": "https://www.thetford.com/app/uploads/2024/09/UM_N4000_EN_691829_0424-V07.pdf"
   },
-  "topic": "koelkast"
+  "topic": "koelkast",
+  "when": {
+   "vehicle": {
+    "fridge": [
+     "absorber"
+    ]
+   }
+  }
  },
  {
   "key": "best-koelkast-winter",
@@ -2355,12 +2766,41 @@
   "when": {
    "season": [
     "winter"
-   ]
+   ],
+   "vehicle": {
+    "heating": [
+     "combi-gas",
+     "combi-e",
+     "combi-diesel"
+    ]
+   }
   },
   "source": {
    "kind": "extern",
    "checked": true,
    "ref": "https://cdn.shopify.com/s/files/1/0590/9879/2085/files/truma-heating-combi-e-operating-en.pdf"
+  },
+  "topic": "water"
+ },
+ {
+  "key": "best-boiler-vullen",
+  "moment": "aankomst-bestemming",
+  "text": "Eerst verwarming aan, dan aftapkranen dicht en het watersysteem en de boiler vullen",
+  "detail": "Volg de handleiding van je eigen verwarming en boiler.",
+  "profile": "ouders",
+  "when": {
+   "season": [
+    "winter"
+   ],
+   "vehicle": {
+    "heating": [
+     "other"
+    ]
+   }
+  },
+  "source": {
+   "kind": "eigen",
+   "checked": false
   },
   "topic": "water"
  },
@@ -2512,7 +2952,7 @@
  {
   "key": "best-wielkeggen",
   "moment": "aankomst-bestemming",
-  "text": "Vorst: keggen of blokken voor de wielen en de handrem los, zodat hij niet vastvriest (alleen vlak en in P)",
+  "text": "Vorst: keggen of blokken voor de wielen en de handrem los, zodat hij niet vastvriest (alleen vlak, in P of in een versnelling)",
   "profile": "chauffeur",
   "pair": "best-wielkeggen-terug",
   "when": {
@@ -2563,6 +3003,11 @@
     "awning": [
      true
     ]
+   },
+   "site": {
+    "kind": {
+     "ne": "camperplaats"
+    }
    }
   },
   "source": {
@@ -2587,6 +3032,11 @@
     "awning": [
      true
     ]
+   },
+   "site": {
+    "kind": {
+     "ne": "camperplaats"
+    }
    }
   },
   "source": {
@@ -2607,7 +3057,12 @@
    "season": [
     "zomer",
     "tussen"
-   ]
+   ],
+   "site": {
+    "kind": {
+     "ne": "camperplaats"
+    }
+   }
   },
   "source": {
    "kind": "eigen",
@@ -2625,7 +3080,12 @@
    "season": [
     "zomer",
     "tussen"
-   ]
+   ],
+   "site": {
+    "kind": {
+     "ne": "camperplaats"
+    }
+   }
   },
   "source": {
    "kind": "eigen",
@@ -2840,14 +3300,40 @@
  {
   "key": "best-inchecken",
   "moment": "aankomst-bestemming",
-  "text": "Inchecken: gastenkaart, skibus-info, toeristenbelasting",
+  "text": "Inchecken: gastenkaart, toeristenbelasting en info over de omgeving",
   "profile": "ouders",
   "source": {
    "kind": "eigen",
    "checked": false,
    "ref": "campsite-research.md"
   },
-  "topic": "camping-vragen"
+  "topic": "camping-vragen",
+  "when": {
+   "site": {
+    "kind": {
+     "ne": "camperplaats"
+    }
+   }
+  }
+ },
+ {
+  "key": "best-camperplaats",
+  "moment": "aankomst-bestemming",
+  "text": "Camperplaats: betalen bij de automaat of in de app, bewijs zichtbaar achter de voorruit",
+  "detail": "Op veel camperplaatsen mag je niet kamperen buiten de camper: zet geen stoelen of tafel buiten en klap niets uit.",
+  "profile": "ouders",
+  "when": {
+   "site": {
+    "kind": {
+     "eq": "camperplaats"
+    }
+   }
+  },
+  "source": {
+   "kind": "eigen",
+   "checked": false
+  },
+  "topic": "aankomst"
  },
  {
   "key": "dag-sneeuw-dak",
@@ -2870,7 +3356,7 @@
   "key": "dag-schoorsteen",
   "moment": "dagelijks",
   "text": "Schoorsteen van de verwarming en ventilatieroosters sneeuw- en ijsvrij",
-  "detail": "De afvoer en luchtaanzuiging van de Truma zitten in de zijwand: houd daar een ruime plek vrij, ook van sneeuw die van het dak valt of die je zelf wegschept. Geen sneeuwwal tegen de camper.",
+  "detail": "De afvoer en luchtaanzuiging van de verwarming zitten vaak in de zijwand: houd daar een ruime plek vrij, ook van sneeuw die van het dak valt of die je zelf wegschept. Geen sneeuwwal tegen de camper.",
   "profile": "ouders",
   "when": {
    "season": [
@@ -2889,7 +3375,7 @@
   "key": "dag-gasniveau",
   "moment": "dagelijks",
   "text": "Gasniveau checken; lege fles meteen wisselen",
-  "detail": "Gas stoken kost in de bergen al snel een paar kilo per dag. Staat de DuoControl op reserve, regel dan meteen een volle fles (flessenruil of gasaansluiting).",
+  "detail": "Gas stoken kost in de bergen al snel een paar kilo per dag. Schakelt de omschakelautomaat naar de reservefles of is een fles leeg, regel dan meteen een volle (flessenruil of gasaansluiting).",
   "profile": "ouders",
   "when": {
    "season": [
@@ -2899,6 +3385,11 @@
    "site": {
     "pitchGas": {
      "ne": true
+    }
+   },
+   "vehicle": {
+    "gasBottles.count": {
+     "gt": 0
     }
    }
   },
@@ -2971,7 +3462,7 @@
  {
   "key": "dag-cassette",
   "moment": "dagelijks",
-  "text": "Toiletcassette legen als de indicator oranje is",
+  "text": "Toiletcassette legen als de indicator het aangeeft",
   "profile": "ouders",
   "source": {
    "kind": "eigen",
@@ -3052,7 +3543,7 @@
  {
   "key": "vb-sneeuw-dak",
   "moment": "vertrek-bestemming",
-  "text": "Alle sneeuw en ijs van dak en ruiten (verplicht in Oostenrijk)",
+  "text": "Alle sneeuw en ijs van dak en ruiten",
   "profile": "chauffeur",
   "when": {
    "season": [
@@ -3065,12 +3556,13 @@
    "ref": "https://www.oeamtc.at/thema/vorschriften-strafen/winterausruestungspflicht-welche-bestimmungen-gelten-16186948"
   },
   "topic": "winteruitrusting",
-  "urgent": true
+  "urgent": true,
+  "detail": "In o.a. Oostenrijk verplicht; ook elders riskeer je een boete en gevaar als er sneeuw of ijs van het dak vliegt."
  },
  {
   "key": "vb-vuilwater",
   "moment": "vertrek-bestemming",
-  "text": "Vuilwater en cassette legen; max. ± 20 L vers water",
+  "text": "Vuilwater en cassette legen; weinig vers water aan boord",
   "profile": "ouders",
   "source": {
    "kind": "eigen",
@@ -3151,14 +3643,21 @@
  {
   "key": "vb-afrekenen",
   "moment": "vertrek-bestemming",
-  "text": "Afrekenen bij de receptie (stroom, toeristenbelasting)",
+  "text": "Afrekenen (stroom, toeristenbelasting)",
   "profile": "ouders",
   "source": {
    "kind": "eigen",
    "checked": false,
    "ref": "campsite-research.md"
   },
-  "topic": "camping-vragen"
+  "topic": "camping-vragen",
+  "when": {
+   "site": {
+    "kind": {
+     "ne": "camperplaats"
+    }
+   }
+  }
  },
  {
   "key": "vb-meterstand",
@@ -3177,7 +3676,7 @@
    "checked": false,
    "ref": "campsite-research.md"
   },
-  "topic": "combi-e"
+  "topic": "stroom"
  },
  {
   "key": "vb-koelkast",
@@ -3189,18 +3688,28 @@
    "checked": false,
    "ref": "legacy/index.html"
   },
-  "topic": "koelkast"
+  "topic": "koelkast",
+  "when": {
+   "vehicle": {
+    "fridge": [
+     "absorber"
+    ]
+   }
+  }
  },
  {
   "key": "vb-gas-rijden",
   "moment": "vertrek-bestemming",
-  "text": "Gasflessen dicht tijdens het rijden (geen crashsensor)",
+  "text": "Gasflessen dicht tijdens het rijden (tenzij je gasregelaar een crashsensor heeft)",
   "profile": "ouders",
   "when": {
    "vehicle": {
     "duoControl": [
      false
-    ]
+    ],
+    "gasBottles.count": {
+     "gt": 0
+    }
    }
   },
   "source": {
@@ -3347,7 +3856,14 @@
    "checked": false,
    "ref": "legacy/index.html"
   },
-  "topic": "gas"
+  "topic": "gas",
+  "when": {
+   "vehicle": {
+    "gasBottles.count": {
+     "gt": 0
+    }
+   }
+  }
  },
  {
   "key": "th-tanken",
@@ -3359,7 +3875,14 @@
    "checked": true,
    "ref": "https://aftersales.fiat.com/eLumData/EN/77/290_DUCATOMY19/77_290_DUCATOMY19_603.85.089_EN_01_12.19_L_LG/77_290_DUCATOMY19_603.85.089_EN_01_12.19_L_LG.pdf"
   },
-  "topic": "diesel-adblue"
+  "topic": "diesel-adblue",
+  "when": {
+   "vehicle": {
+    "fuel": [
+     "diesel"
+    ]
+   }
+  }
  },
  {
   "key": "th-wassen",
@@ -3463,8 +3986,7 @@
    ],
    "stopType": [
     "bestemming"
-   ],
-   "children": true
+   ]
   },
   "source": {
    "kind": "extern",
@@ -3525,7 +4047,7 @@
   "key": "dag-w-ijspegels",
   "moment": "dagelijks",
   "text": "IJspegels en sneeuwrand boven de deur en langs de dakrand voorzichtig wegslaan",
-  "detail": "Doe dit voordat de kinderen eronder lopen. Niet hakken op de dakrand of het dak.",
+  "detail": "Doe dit voordat iemand eronder loopt. Niet hakken op de dakrand of het dak.",
   "profile": "chauffeur",
   "when": {
    "season": [
@@ -3553,8 +4075,7 @@
    ],
    "stopType": [
     "bestemming"
-   ],
-   "children": true
+   ]
   },
   "source": {
    "kind": "eigen",
@@ -3618,7 +4139,12 @@
    ],
    "stopType": [
     "bestemming"
-   ]
+   ],
+   "site": {
+    "amps": {
+     "ne": 0
+    }
+   }
   },
   "source": {
    "kind": "extern",
@@ -3640,7 +4166,12 @@
    ],
    "stopType": [
     "bestemming"
-   ]
+   ],
+   "site": {
+    "amps": {
+     "ne": 0
+    }
+   }
   },
   "source": {
    "kind": "extern",
@@ -3662,7 +4193,12 @@
    ],
    "stopType": [
     "bestemming"
-   ]
+   ],
+   "site": {
+    "amps": {
+     "ne": 0
+    }
+   }
   },
   "source": {
    "kind": "eigen",
@@ -3699,10 +4235,37 @@
   "topic": "accu"
  },
  {
+  "key": "dag-w-lithium",
+  "moment": "dagelijks",
+  "text": "Lithium-accu: niet laden in de vorst, accuruimte vorstvrij houden",
+  "detail": "Veel LiFePO₄-accu's mogen pas vanaf 0 of +5 °C laden (zie de fabrikant); laden in de vorst kan ze blijvend beschadigen. Een accu met ingebouwde verwarming kan ook in de kou laden.",
+  "profile": "ouders",
+  "when": {
+   "season": [
+    "winter"
+   ],
+   "stopType": [
+    "bestemming"
+   ],
+   "vehicle": {
+    "battery": [
+     "lithium"
+    ]
+   }
+  },
+  "source": {
+   "kind": "extern",
+   "checked": true,
+   "ref": "https://camperstyle.de/lithium-batterie-im-wohnmobil-darum-darfst-du-sie-bei-frost-nicht-laden-424074/",
+   "note": "Laden pas vanaf 0 of +5 °C, afhankelijk van de fabrikant"
+  },
+  "topic": "accu"
+ },
+ {
   "key": "dag-w-verwarming-weg",
   "moment": "dagelijks",
   "text": "Bij weggaan: verwarming aan op minstens 15 °C en kastdeurtjes op een kier",
-  "detail": "Zo bevriest er geen water in leidingen en boiler, en laat de FrostControl de boiler niet leeglopen.",
+  "detail": "Zo bevriest er geen water in leidingen en boiler, en laat de vorstbeveiliging de boiler niet leeglopen.",
   "profile": "ouders",
   "when": {
    "season": [
@@ -3719,6 +4282,33 @@
    "note": "≥ 15 °C"
   },
   "topic": "vorst"
+ },
+ {
+  "key": "dag-w-dieselkachel",
+  "moment": "dagelijks",
+  "text": "Dieselverwarming: rijtank niet tot de reserve laten zakken",
+  "detail": "De verwarming haalt diesel uit de rijtank. Zakt de brandstofmeter tot de reserve, dan kan de kachel lucht in de leiding krijgen en uitvallen. Tank op tijd bij.",
+  "profile": "chauffeur",
+  "when": {
+   "season": [
+    "winter"
+   ],
+   "stopType": [
+    "bestemming"
+   ],
+   "vehicle": {
+    "heating": [
+     "combi-diesel"
+    ]
+   }
+  },
+  "source": {
+   "kind": "extern",
+   "checked": true,
+   "ref": "https://cdn.shopify.com/s/files/1/0093/4877/6032/files/Combi-D-Operating-Instructions.pdf",
+   "note": "Combi D: brandstofmeter tijdens gebruik niet tot 'low fuel' laten zakken"
+  },
+  "topic": "verwarming"
  },
  {
   "key": "dag-w-skischoenen",
@@ -3813,7 +4403,7 @@
   "key": "dag-w-wielen",
   "moment": "dagelijks",
   "text": "Keggen nog goed voor de wielen en de camper staat stil",
-  "detail": "Bij strenge vorst de handrem liefst niet gebruiken: hij kan vastvriezen (alleen vlak, in P en met keggen). Zit hij vast, niet forceren of wegtrekken: eerst laten ontdooien. Bij twijfel het instructieboek van de Ducato volgen.",
+  "detail": "Bij strenge vorst de handrem liefst niet gebruiken: hij kan vastvriezen (alleen op een vlakke plek, in P of in een versnelling en met keggen). Zit hij vast, niet forceren of wegtrekken: eerst laten ontdooien. Volg bij twijfel het instructieboek van je camper.",
   "profile": "chauffeur",
   "when": {
    "season": [
@@ -3835,13 +4425,18 @@
   "key": "weer-kettingen-vertrek",
   "moment": "vertrek",
   "text": "Sneeuw of gladheid voorspeld: sneeuwkettingen, handschoenen, knielmat en hoofdlamp bovenop leggen",
-  "detail": "In Oostenrijk geldt van 1 november tot 15 april de situatieve winteruitrustingsplicht; bij het bord 'Schneeketten' zijn kettingen verplicht.",
+  "detail": "Bij het bord met sneeuwkettingen zijn kettingen verplicht (o.a. in Oostenrijk, Zwitserland, Italië en Frankrijk). Zie de landenregels.",
   "profile": "chauffeur",
   "when": {
    "weather": [
     "sneeuw",
     "gladheid"
-   ]
+   ],
+   "vehicle": {
+    "snowChains": [
+     true
+    ]
+   }
   },
   "source": {
    "kind": "eigen",
@@ -3889,13 +4484,18 @@
   "key": "weer-kettingen-tus",
   "moment": "vertrek-tussenstop",
   "text": "Sneeuw of gladheid voorspeld: sneeuwkettingen, handschoenen, knielmat en hoofdlamp bovenop leggen",
-  "detail": "In Oostenrijk geldt van 1 november tot 15 april de situatieve winteruitrustingsplicht; bij het bord 'Schneeketten' zijn kettingen verplicht.",
+  "detail": "Bij het bord met sneeuwkettingen zijn kettingen verplicht (o.a. in Oostenrijk, Zwitserland, Italië en Frankrijk). Zie de landenregels.",
   "profile": "chauffeur",
   "when": {
    "weather": [
     "sneeuw",
     "gladheid"
-   ]
+   ],
+   "vehicle": {
+    "snowChains": [
+     true
+    ]
+   }
   },
   "source": {
    "kind": "eigen",
@@ -3943,13 +4543,18 @@
   "key": "weer-kettingen-best",
   "moment": "vertrek-bestemming",
   "text": "Sneeuw of gladheid voorspeld: sneeuwkettingen, handschoenen, knielmat en hoofdlamp bovenop leggen",
-  "detail": "In Oostenrijk geldt van 1 november tot 15 april de situatieve winteruitrustingsplicht; bij het bord 'Schneeketten' zijn kettingen verplicht.",
+  "detail": "Bij het bord met sneeuwkettingen zijn kettingen verplicht (o.a. in Oostenrijk, Zwitserland, Italië en Frankrijk). Zie de landenregels.",
   "profile": "chauffeur",
   "when": {
    "weather": [
     "sneeuw",
     "gladheid"
-   ]
+   ],
+   "vehicle": {
+    "snowChains": [
+     true
+    ]
+   }
   },
   "source": {
    "kind": "eigen",

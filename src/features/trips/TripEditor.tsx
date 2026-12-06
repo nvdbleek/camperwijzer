@@ -273,8 +273,13 @@ function SiteFactsForm({ site, onChange }: { site: SiteFacts; onChange(s: SiteFa
   const [q, setQ] = useState('');
   return (
     <div style={{ paddingTop: 8 }}>
+      <Field label="Soort plek">
+        <select value={site.kind ?? ''} onChange={e => set({ kind: (e.target.value || undefined) as SiteFacts['kind'] })}>
+          <option value="">—</option><option value="camping">Camping</option><option value="camperplaats">Camperplaats</option>
+        </select>
+      </Field>
       <div className="grid2">
-        <Field label="Stroom (ampère)"><NumberInput value={site.amps} onChange={amps => set({ amps })} placeholder="bv. 10" /></Field>
+        <Field label="Stroom (ampère, 0 = geen)"><NumberInput value={site.amps} onChange={amps => set({ amps })} placeholder="bv. 10" /></Field>
         <Field label="Stekker">
           <select value={site.plug ?? ''} onChange={e => set({ plug: (e.target.value || undefined) as SiteFacts['plug'] })}>
             <option value="">—</option><option value="cee">CEE (blauw)</option><option value="schuko">Schuko</option><option value="onbekend">Onbekend</option>

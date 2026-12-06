@@ -3,10 +3,10 @@
 import { describe, expect, it } from 'vitest';
 import type { CustomItem, MomentRef } from '../model/types';
 import {
-  checkId, countryTodoItems, currentMoment, engine, listFor, localToUtc, matches, momentKey, momentLabel,
+  assigneeFor, checkId, countryTodoItems, currentMoment, engine, fillVehicleText, listFor, localToUtc, matches, momentKey, momentLabel,
   momentsOf, nextDeparture, schedule, utcToLocal, type EngineInput,
 } from './index';
-import { content, skiTrip, vehicle } from './fixtures';
+import { content, ownerLikeVehicle, skiTrip, vehicle } from './fixtures';
 
 const keys = (refs: MomentRef[]) => refs.map(momentKey);
 const H = 3_600_000;
@@ -326,5 +326,51 @@ describe('weather conditions', () => {
   it('matches() treats unknown weather as no match', () => {
     expect(matches({ weather: ['sneeuw'] }, { trip: skiTrip(), vehicle })).toBe(false);
     expect(matches({ weather: ['sneeuw'] }, { trip: skiTrip(), vehicle, weather: ['sneeuw'] })).toBe(true);
+  });
+});
+
+describe('numeric vehicle conditions', () => {
+  const ctx = (v = ownerLikeVehicle) => ({ trip: skiTrip(), vehicle: v });
+  it('compares numbers on equipment and on the vehicle itself', () => {
+    expect(matches({ vehicle: { bikeRackMaxKg: { gt: 0 } } }, ctx())).toBe(true);
+    expect(matches({ vehicle: { 'gasBottles.count': { gt: 0 } } }, ctx())).toBe(true);
+    expect(matches({ vehicle: { massKg: { lt: 3501 } } }, ctx())).toBe(true);
+    expect(matches({ vehicle: { massKg: { gt: 3500 } } }, ctx())).toBe(false);
+    expect(matches({ vehicle: { massKg: { gt: 3500 } } }, ctx({ ...ownerLikeVehicle, massKg: 4200 }))).toBe(true);
+  });
+
+  it('fails for an unknown number (no bike carrier) and without a vehicle', () => {
+    expect(matches({ vehicle: { bikeRackMaxKg: { gt: 0 } } }, ctx(vehicle))).toBe(false);
+    expect(matches({ vehicle: { bikeRackMaxKg: { gt: 0 } } }, { trip: skiTrip(), vehicle: null })).toBe(false);
+  });
+});
+
+describe('vehicle placeholders', () => {
+  it("fills the vehicle's own values with a Dutch decimal comma", () => {
+    expect(fillVehicleText('max. {bikeRackMaxKg} kg', ownerLikeVehicle)).toBe('max. 60 kg');
+    const v = { ...vehicle, equipment: { ...vehicle.equipment, gasBottles: { count: 2, kg: 5.5, material: 'staal' as const } } };
+    expect(fillVehicleText('{gasBottles.count}× {gasBottles.kg} kg, {gearbox}', v)).toBe('2× 5,5 kg, automaat');
+    expect(fillVehicleText('max. {bikeRackMaxKg} kg', vehicle)).toBe('max. ? kg');
+    expect(fillVehicleText('geen placeholders', null)).toBe('geen placeholders');
+  });
+
+  it('listFor fills content items but leaves own items alone', () => {
+    const c = [{ key: 'fiets', moment: 'vooraf-7' as const, text: 'Max. {bikeRackMaxKg} kg', detail: 'Drager {bikeRackMaxKg} kg', profile: 'ouders' }];
+    const custom: CustomItem[] = [{ id: 'x', moment: 'vooraf-7', text: 'Mijn {tekst}', profile: 'ouders', created: 0, createdBy: 'u1' }];
+    const list = listFor({ kind: 'vooraf-7' }, { trip: skiTrip(), vehicle: ownerLikeVehicle, content: c, custom, done: {} });
+    expect(list.map(l => l.item.text)).toEqual(['Max. 60 kg', 'Mijn {tekst}']);
+    expect(list[0].item.detail).toBe('Drager 60 kg');
+    expect(c[0].text).toBe('Max. {bikeRackMaxKg} kg');
+  });
+});
+
+describe("children's chores without children", () => {
+  it('go to everyone, unless assigned otherwise', () => {
+    const item = { key: 'opstap', moment: 'vertrek' as const, text: 'Opstap in', profile: 'kinderen' };
+    const ref: MomentRef = { kind: 'vertrek' };
+    expect(assigneeFor(skiTrip(), ref, item)).toEqual({ type: 'profile', id: 'kinderen' });
+    expect(assigneeFor(skiTrip({ people: { adults: 2, children: 0 } }), ref, item)).toEqual({ type: 'profile', id: 'iedereen' });
+    const assigned = skiTrip({ people: { adults: 2, children: 0 }, assignments: { opstap: { type: 'profile', id: 'kinderen' } } });
+    expect(assigneeFor(assigned, ref, item)).toEqual({ type: 'profile', id: 'kinderen' });
   });
 });
