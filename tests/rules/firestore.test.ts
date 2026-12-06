@@ -399,6 +399,29 @@ describe('trips, profiles, vehicles', () => {
     await assertFails(setDoc(doc(f, `groups/${G}/vehicles/x`), { ...v, fuel: 'kerosine' }));
   });
 
+  it('vehicle from the catalogue: template reference, seats, berths and tanks are validated', async () => {
+    const f = db(env, 'papa');
+    const v = {
+      name: 'Carado T338', make: 'Carado', model: 'T338 Edition27', year: 2027, massKg: 3500, fuel: 'diesel', gearbox: 'handmatig',
+      equipment: { heating: 'combi-gas' }, maintenance: [],
+      bodyType: 'halfintegraal', chassis: 'Ford Transit', engine: '2.0 diesel, 130 pk', gears: 6,
+      seats: 4, berths: 2, freshWaterL: 122, wasteWaterL: 92, templateId: 'carado-t338-ed27',
+    };
+    const at = doc(f, `groups/${G}/vehicles/t338`);
+    await assertSucceeds(setDoc(at, v));
+    await assertFails(setDoc(at, { ...v, templateId: 'Carado T338' }));
+    await assertFails(setDoc(at, { ...v, templateId: '' }));
+    await assertFails(setDoc(at, { ...v, templateId: 'x'.repeat(81) }));
+    await assertFails(setDoc(at, { ...v, seats: 2.5 }));
+    await assertFails(setDoc(at, { ...v, berths: 40 }));
+    await assertFails(setDoc(at, { ...v, freshWaterL: -1 }));
+    await assertFails(setDoc(at, { ...v, wasteWaterL: '92' }));
+    await assertFails(setDoc(at, { ...v, gears: 0 }));
+    await assertFails(setDoc(at, { ...v, bodyType: 'caravan' }));
+    await assertFails(setDoc(at, { ...v, chassis: 'x'.repeat(81) }));
+    await assertFails(setDoc(at, { ...v, source: 'https://example.org' }));
+  });
+
   it('vehicle maintenance: items with lastDone, at most 30', async () => {
     const f = db(env, 'papa');
     const item = (i: number) => ({ key: `k${i}`, label: `Punt ${i}`, due: '2027-01-04', intervalMonths: 12, lastDone: '2026-01-04' });

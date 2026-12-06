@@ -15,7 +15,8 @@ vi.mock('../../src/lib/firebase', () => ({
 import { acceptInvite, createGroup, createInvite, findMyInvites, saveHome, saveProfile, saveVehicle, saveMyNotifications } from '../../src/lib/groupOps';
 import { addCustom, saveTrip, setAssignment, setCheck, setClaim, setGas, setPhase } from '../../src/features/trips/data';
 import { addShopping, clearShopping, deleteShopping, editShopping, setShoppingClaim, setShoppingDone } from '../../src/features/trips/shoppingData';
-import { caradoI338Template, cleanVehicle, emptyVehicle, markDone } from '../../src/features/vehicle/helpers';
+import { applyTemplate, caradoI338Template, cleanVehicle, emptyVehicle, markDone } from '../../src/features/vehicle/helpers';
+import { VEHICLE_CATALOGUE } from '../../src/features/vehicle/catalogue';
 import type { Trip } from '../../src/model/types';
 import { gasAfterSwap } from '../../src/engine/gas';
 
@@ -48,6 +49,8 @@ describe('client writes pass the rules', () => {
     expect(Object.keys(cleanVehicle(v))).not.toContain('id');
     // "Gedaan" stores lastDone and the next due date.
     await saveVehicle(g, { ...v, maintenance: v.maintenance.map((m, i) => (i === 0 ? markDone(m, '2026-12-05') : m)) });
+    // Every catalogue template ("Kies je camper") can be saved as it is prefilled.
+    for (const t of VEHICLE_CATALOGUE) await saveVehicle(g, applyTemplate(emptyVehicle(`cat-${t.id}`), t));
     await saveHome(g, { lat: 52.1, lng: 5.1, radiusM: 300 });
     as('kind');
     await saveMyNotifications(g, 'kind', { enabled: true, mutedMoments: ['dagelijks'], quietHours: { start: '21:00', end: '07:30' } });

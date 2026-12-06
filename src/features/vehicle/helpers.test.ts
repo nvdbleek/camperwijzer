@@ -1,5 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { addMonths, caradoI338Template, cleanVehicle, daysUntil, dueInfo, emptyVehicle, markDone, worstDue } from './helpers';
+import {
+  addMonths, applyTemplate, caradoI338Template, cleanVehicle, daysUntil, dueInfo, emptyVehicle, markDone, searchTemplates, worstDue,
+  type VehicleTemplate,
+} from './helpers';
 
 describe('maintenance due computation', () => {
   it('counts calendar days', () => {
@@ -53,6 +56,38 @@ describe('vehicle template and cleaning', () => {
     expect(t.maintenance[0]!.due).toBe('2027-05-01');
     expect(JSON.stringify(t)).not.toMatch(/vin|serie|chassisnummer/i);
   });
+  it('applies a catalogue template: keeps id, typed name and maintenance, resets the rest', () => {
+    const v = { ...emptyVehicle('v1'), name: 'Onze bus', emptyKg: 2500, seats: 7, chassis: 'Oud' };
+    v.maintenance[0]!.due = '2027-05-01';
+    v.equipment.tvSat = true;
+    const t: VehicleTemplate = {
+      id: 'test-x', make: 'Merk', model: 'X 1', bodyType: 'buscamper', modelYear: 2027, sources: ['https://example.org/x.pdf'],
+      specs: { chassis: 'Fiat Ducato', gearbox: 'automaat', gears: 8, lengthM: 5.99, freshWaterL: 100 },
+      equipment: { fridge: 'compressor', gasBottles: { kg: 5 } },
+    };
+    const out = applyTemplate(v, t);
+    expect(out).toMatchObject({
+      id: 'v1', name: 'Onze bus', make: 'Merk', model: 'X 1', year: 2027, bodyType: 'buscamper', templateId: 'test-x',
+      chassis: 'Fiat Ducato', gearbox: 'automaat', gears: 8, lengthM: 5.99, freshWaterL: 100, massKg: 3500, fuel: 'diesel',
+    });
+    expect(out.emptyKg).toBeUndefined();
+    expect(out.seats).toBeUndefined();
+    expect(out.equipment).toMatchObject({ fridge: 'compressor', tvSat: false, gasBottles: { count: 2, kg: 5, material: 'staal' } });
+    expect(out.maintenance[0]!.due).toBe('2027-05-01');
+    expect(applyTemplate(emptyVehicle('v2'), t).name).toBe('Merk X 1');
+    expect(cleanVehicle(out)).not.toHaveProperty('seats');
+  });
+  it('searches templates on all words', () => {
+    const mk = (id: string, make: string, model: string): VehicleTemplate => ({
+      id, make, model, bodyType: 'halfintegraal', modelYear: 2027, sources: ['https://example.org'], specs: { chassis: 'Fiat Ducato' },
+    });
+    const list = [mk('b', 'Knaus', 'VAN TI 650 MEG'), mk('a', 'Carado', 'T338'), mk('c', 'Carado', 'I338')];
+    expect(searchTemplates(list, '').map(t => t.id)).toEqual(['c', 'a', 'b']);
+    expect(searchTemplates(list, 'carado 338').map(t => t.id)).toEqual(['c', 'a']);
+    expect(searchTemplates(list, 'T338').map(t => t.id)).toEqual(['a']);
+    expect(searchTemplates(list, 'halfint ducato knaus').map(t => t.id)).toEqual(['b']);
+    expect(searchTemplates(list, 'hymer')).toEqual([]);
+  });
   it('drops undefined and empty values for Firestore', () => {
     const v = { ...emptyVehicle('v1'), emptyKg: undefined, chassis: '', lengthM: Number.NaN };
     v.equipment.bikeRackMaxKg = undefined;
@@ -62,5 +97,8 @@ describe('vehicle template and cleaning', () => {
     expect('chassis' in c).toBe(false);
     expect('lengthM' in c).toBe(false);
     expect('bikeRackMaxKg' in (c.equipment as object)).toBe(false);
+    const counts = cleanVehicle({ ...emptyVehicle('v1'), gears: 8.4, seats: 13, berths: 2 }) as unknown as Record<string, unknown>;
+    expect(counts).toMatchObject({ gears: 8, berths: 2 });
+    expect('seats' in counts).toBe(false);
   });
 });

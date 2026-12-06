@@ -87,6 +87,12 @@ export interface Vehicle {
   chassis?: string; // base vehicle type, e.g. "Fiat Ducato" (never a chassis number)
   engine?: string; // e.g. "2.2 diesel, 140 pk"
   gears?: number;
+  seats?: number; // permitted seats while driving (incl. driver)
+  berths?: number; // standard berths
+  freshWaterL?: number; // fresh water tank, total litres
+  wasteWaterL?: number; // waste water tank, litres
+  /** Id of the catalogue template it was prefilled from (src/features/vehicle/catalogue.ts). */
+  templateId?: string;
   fuel: 'diesel' | 'benzine';
   gearbox: 'handmatig' | 'automaat';
   equipment: VehicleEquipment;

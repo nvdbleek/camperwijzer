@@ -154,6 +154,10 @@ service cloud.firestore {
       return !(k in m) || (m[k] is number && m[k] >= minV && m[k] <= maxV);
     }
 
+    function isOptInt(m, k, minV, maxV) {
+      return !(k in m) || (m[k] is int && m[k] >= minV && m[k] <= maxV);
+    }
+
     function isMillis(v) {
       return v is int && v >= 0;
     }
@@ -252,9 +256,19 @@ service cloud.firestore {
       return d.keys().hasOnly(['name', 'make', 'model', 'year', 'massKg', 'emptyKg',
                                'payloadKg', 'lengthM', 'widthM', 'heightM', 'fuel',
                                'gearbox', 'equipment', 'maintenance',
-                               'bodyType', 'chassis', 'engine', 'gears'])
+                               'bodyType', 'chassis', 'engine', 'gears',
+                               'seats', 'berths', 'freshWaterL', 'wasteWaterL', 'templateId'])
         && d.keys().hasAll(['name', 'make', 'model', 'year', 'massKg', 'fuel',
                             'gearbox', 'equipment', 'maintenance'])
+        && (!('bodyType' in d) || d.bodyType in ['integraal', 'halfintegraal', 'alkoof', 'buscamper'])
+        && isOptStr(d, 'chassis', 80)
+        && isOptStr(d, 'engine', 80)
+        && isOptInt(d, 'gears', 1, 12)
+        && isOptInt(d, 'seats', 0, 12)
+        && isOptInt(d, 'berths', 0, 12)
+        && isOptNum(d, 'freshWaterL', 0, 2000)
+        && isOptNum(d, 'wasteWaterL', 0, 2000)
+        && (!('templateId' in d) || (isStr(d.templateId, 1, 80) && d.templateId.matches('^[a-z0-9-]+$')))
         && isStr(d.name, 1, 80)
         && isStr(d.make, 0, 80)
         && isStr(d.model, 0, 80)
