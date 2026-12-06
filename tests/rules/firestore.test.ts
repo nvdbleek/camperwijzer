@@ -549,3 +549,82 @@ describe('trip shopping list', () => {
     await assertFails(deleteDoc(doc(db(env, 'stranger'), `${col}/s1`)));
   });
 });
+
+// Optional families (DESIGN §3.1a): personal group "solo" of user "alleen", who is then invited into G.
+describe('personal space and joining a family', () => {
+  const SOLO = 'solo';
+  beforeEach(async () => {
+    await env.withSecurityRulesDisabled(async (ctx) => {
+      const f = ctx.firestore();
+      await setDoc(doc(f, `groups/${SOLO}`), { name: 'Mijn camper', createdBy: 'alleen', created: 1, timezone: 'Europe/Amsterdam' });
+      await setDoc(doc(f, `groups/${SOLO}/members/alleen`), member('alleen', 'beheerder'));
+      await setDoc(doc(f, `groups/${SOLO}/profiles/iedereen`), { name: 'Iedereen', color: '#5f6368' });
+      await setDoc(doc(f, `users/alleen`), { groups: [SOLO] });
+      await setDoc(doc(f, `groups/${G}/invites/alleen@bleeken.eu`), invite('alleen@bleeken.eu'));
+    });
+  });
+
+  it('accepts an invite while already in a personal group, then puts the family first', async () => {
+    const f = db(env, 'alleen');
+    const b = writeBatch(f);
+    b.set(doc(f, `groups/${G}/members/alleen`), member('alleen', 'lid'));
+    b.set(doc(f, 'users/alleen'), { groups: [SOLO, G] });
+    b.delete(doc(f, `groups/${G}/invites/alleen@bleeken.eu`));
+    await assertSucceeds(b.commit());
+    await assertSucceeds(setDoc(doc(f, 'users/alleen'), { groups: [G, SOLO] }));
+  });
+
+  it('cannot put a group first that it did not join', async () => {
+    await assertFails(setDoc(doc(db(env, 'alleen'), 'users/alleen'), { groups: [G, SOLO] }));
+  });
+
+  it('cleans up its own empty group: contents + group first, membership last', async () => {
+    const f = db(env, 'alleen');
+    const a = writeBatch(f);
+    a.delete(doc(f, `groups/${SOLO}/profiles/iedereen`));
+    a.delete(doc(f, `groups/${SOLO}`));
+    await assertSucceeds(a.commit());
+    const b = writeBatch(f);
+    b.delete(doc(f, `groups/${SOLO}/members/alleen`));
+    b.set(doc(f, 'users/alleen'), { groups: [] });
+    await assertSucceeds(b.commit());
+  });
+
+  it("'iedereen' can only go together with the whole group, and only by a beheerder", async () => {
+    await assertFails(deleteDoc(doc(db(env, 'alleen'), `groups/${SOLO}/profiles/iedereen`)));
+    await assertFails(deleteDoc(doc(db(env, 'mama'), `groups/${G}/profiles/iedereen`)));
+    const papa = db(env, 'papa');
+    const b = writeBatch(papa);
+    b.delete(doc(papa, `groups/${G}/profiles/iedereen`));
+    b.delete(doc(papa, `groups/${G}`));
+    await assertFails(b.commit());
+    const kid = db(env, 'kid');
+    const k = writeBatch(kid);
+    k.delete(doc(kid, `groups/${G}/profiles/iedereen`));
+    k.delete(doc(kid, `groups/${G}`));
+    await assertFails(k.commit());
+  });
+
+  it('cannot delete the group in the same batch that removes its own membership', async () => {
+    const f = db(env, 'alleen');
+    const b = writeBatch(f);
+    b.delete(doc(f, `groups/${SOLO}`));
+    b.delete(doc(f, `groups/${SOLO}/members/alleen`));
+    await assertFails(b.commit());
+  });
+
+  it("others cannot delete someone's personal group or its contents", async () => {
+    await assertFails(deleteDoc(doc(db(env, 'mama'), `groups/${SOLO}`)));
+    await assertFails(deleteDoc(doc(db(env, 'mama'), `groups/${SOLO}/profiles/iedereen`)));
+    await assertFails(deleteDoc(doc(db(env, 'mama'), `groups/${SOLO}/members/alleen`)));
+    // ...and a family member who is not beheerder cannot delete the family group.
+    await assertFails(deleteDoc(doc(db(env, 'papa'), `groups/${G}`)));
+  });
+
+  it('nobody can take over a personal group', async () => {
+    const f = db(env, 'mama');
+    await assertFails(setDoc(doc(f, `groups/${SOLO}/members/mama`), member('mama', 'beheerder')));
+    await assertFails(updateDoc(doc(f, `groups/${SOLO}`), { name: 'Overgenomen' }));
+    await assertFails(setDoc(doc(f, `groups/${SOLO}`), { name: 'Overgenomen', createdBy: 'mama', created: 2, timezone: 'Europe/Amsterdam' }));
+  });
+});

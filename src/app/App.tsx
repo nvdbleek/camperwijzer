@@ -36,6 +36,8 @@ function Shell() {
     const { setCheck } = await import('../features/trips/data');
     await setCheck(g, tripId, checkId, true, { uid: user.uid, name: s.me?.name || user.displayName || 'Iemand' });
   };
+  // Wait for users/{uid}: "no group yet" must be certain before onboarding creates a personal group.
+  if (!s.groupId && s.groupLoading) return <Page><Empty>Laden…</Empty></Page>;
   if (!s.groupId) return <Onboarding />;
   return (
     <div className="shell">
