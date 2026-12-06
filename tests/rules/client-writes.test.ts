@@ -5,7 +5,7 @@
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import type { RulesTestEnvironment } from '@firebase/rules-unit-testing';
 import { doc, getDoc, type Firestore } from 'firebase/firestore';
-import { makeEnv, db as dbFor } from './setup';
+import { makeEnv, db as dbFor, setAccount } from './setup';
 
 const cur = vi.hoisted(() => ({ db: null as unknown }));
 vi.mock('../../src/lib/firebase', () => ({
@@ -24,24 +24,26 @@ import { gasAfterSwap } from '../../src/engine/gas';
 
 let env: RulesTestEnvironment;
 const as = (uid: string) => { cur.db = dbFor(env, uid) as Firestore; };
-const me = (uid: string) => ({ uid, email: `${uid}@bleeken.eu`, displayName: uid });
+const me = (uid: string) => ({ uid, email: `${uid}@example.com`, displayName: uid });
 let g = '';
 
 beforeAll(async () => { env = await makeEnv(); await env.clearFirestore(); });
 afterAll(async () => { await env?.cleanup(); });
 
 describe('client writes pass the rules', () => {
-  it('createGroup', async () => { as('ouder'); g = await createGroup(me('ouder'), 'Testgezin', 'Europe/Amsterdam'); expect(g).toBeTruthy(); });
+  // 'ouder' was approved by an admin; 'partner' and 'kind' are new (pending) and get in through the invite.
+  it('createGroup', async () => { await setAccount(env, 'ouder', 'approved'); as('ouder'); g = await createGroup(me('ouder'), 'Testgezin', 'Europe/Amsterdam'); expect(g).toBeTruthy(); });
   it('invite + accept (adult and kid)', async () => {
     as('ouder');
-    await createInvite(g, { email: 'Partner@bleeken.eu', role: 'lid', profiles: ['ouders', 'chauffeur'] }, { uid: 'ouder', name: 'ouder' }, 'Testgezin');
-    await createInvite(g, { email: 'kind@bleeken.eu', role: 'kind', profiles: ['kinderen'] }, { uid: 'ouder', name: 'ouder' }, 'Testgezin');
+    await createInvite(g, { email: 'Partner@example.com', role: 'lid', profiles: ['ouders', 'chauffeur'] }, { uid: 'ouder', name: 'ouder' }, 'Testgezin');
+    await createInvite(g, { email: 'kind@example.com', role: 'kind', profiles: ['kinderen'] }, { uid: 'ouder', name: 'ouder' }, 'Testgezin');
+    await setAccount(env, 'partner', 'pending');
     as('partner');
-    const inv = await findMyInvites('partner@bleeken.eu');
+    const inv = await findMyInvites('partner@example.com');
     expect(inv.length).toBe(1);
     await acceptInvite(me('partner'), inv[0]);
     as('kind');
-    await acceptInvite(me('kind'), (await findMyInvites('kind@bleeken.eu'))[0]);
+    await acceptInvite(me('kind'), (await findMyInvites('kind@example.com'))[0]);
   });
   it('profile, vehicle, home, notifications', async () => {
     as('ouder');
@@ -113,6 +115,7 @@ describe('personal space, then joining a family', () => {
   };
 
   it('empty personal space: created once, removed on joining', async () => {
+    await setAccount(env, 'nieuw', 'approved');
     as('nieuw');
     const solo = await createPersonalGroup(me('nieuw'), 'Europe/Amsterdam');
     expect(await createPersonalGroup(me('nieuw'), 'Europe/Amsterdam')).toBe(solo); // never a second group
@@ -120,9 +123,9 @@ describe('personal space, then joining a family', () => {
     await saveHome(solo, { lat: 50.1, lng: 4.1, radiusM: 300 });
     expect(await spaceStatus(solo)).toEqual({ solo: true, empty: true });
     as('ouder');
-    await createInvite(g, { email: 'nieuw@bleeken.eu', role: 'kind', profiles: ['kinderen'] }, { uid: 'ouder', name: 'ouder' }, 'Testgezin');
+    await createInvite(g, { email: 'nieuw@example.com', role: 'kind', profiles: ['kinderen'] }, { uid: 'ouder', name: 'ouder' }, 'Testgezin');
     as('nieuw');
-    const [inv] = await findMyInvites('nieuw@bleeken.eu');
+    const [inv] = await findMyInvites('nieuw@example.com');
     expect(await joinFamily(me('nieuw'), inv!, solo, [solo])).toBe('deleted');
     expect(await read(`groups/${solo}`)).toBeNull();
     expect(await read(`groups/${solo}/members/nieuw`)).toBeNull();
@@ -130,6 +133,7 @@ describe('personal space, then joining a family', () => {
   });
 
   it('personal space with a trip and a camper: stays, family first, can switch back', async () => {
+    await setAccount(env, 'vol', 'approved');
     as('vol');
     const solo = await createPersonalGroup(me('vol'), 'Europe/Amsterdam');
     await saveVehicle(solo, caradoI338Template(emptyVehicle('v1')));
@@ -140,9 +144,9 @@ describe('personal space, then joining a family', () => {
     });
     expect(await spaceStatus(solo)).toEqual({ solo: true, empty: false });
     as('ouder');
-    await createInvite(g, { email: 'vol@bleeken.eu', role: 'lid', profiles: ['ouders'] }, { uid: 'ouder', name: 'ouder' }, 'Testgezin');
+    await createInvite(g, { email: 'vol@example.com', role: 'lid', profiles: ['ouders'] }, { uid: 'ouder', name: 'ouder' }, 'Testgezin');
     as('vol');
-    const [inv] = await findMyInvites('vol@bleeken.eu');
+    const [inv] = await findMyInvites('vol@example.com');
     expect(await joinFamily(me('vol'), inv!, solo, [solo])).toBe('kept');
     expect(await read('users/vol')).toEqual({ groups: [g, solo] });
     expect(await read(`groups/${solo}/trips/eigen`)).not.toBeNull();

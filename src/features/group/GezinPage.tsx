@@ -74,7 +74,7 @@ export function GezinPage() {
                 haptic(); try { await revokeInvite(g, i.email); show('Uitnodiging ingetrokken'); } catch (e) { show(errText(e)); }
               }}>Intrekken</button>} />
           ))}
-          <Row icon="plus" title="Iemand uitnodigen" sub="Op een @bleeken.eu-adres" onClick={() => setInviting(true)} />
+          <Row icon="plus" title="Iemand uitnodigen" sub="Op het e-mailadres van hun Google-account" onClick={() => setInviting(true)} />
         </List>
       </>)}
 
@@ -211,12 +211,12 @@ function InviteSheet({ g, profiles, existing, by, groupName, onClose, onDone }: 
         <div className="field">
           <label htmlFor="inv-email">E-mailadres</label>
           <input id="inv-email" type="email" inputMode="email" autoComplete="off" autoCapitalize="none" value={email}
-            onChange={e => setEmail(e.target.value)} onBlur={() => setTouched(true)} placeholder="naam@bleeken.eu" />
+            onChange={e => setEmail(e.target.value)} onBlur={() => setTouched(true)} placeholder="naam@voorbeeld.nl" />
         </div>
         {touched && problem && <div className="k-err">{problem}</div>}
         <RoleRadios value={role} onChange={r => { setRole(r); if (r === 'kind' && !ps.length && profiles.some(p => p.id === 'kinderen')) setPs(['kinderen']); }} />
         <ProfilePicker value={ps} onChange={setPs} profiles={profiles} />
-        <p className="muted" style={{ fontSize: 13 }}>Er wordt geen mail verstuurd. Laat de persoon zelf inloggen op de app met dit adres; de uitnodiging staat dan klaar.</p>
+        <p className="muted" style={{ fontSize: 13 }}>Er wordt geen mail verstuurd. Laat de persoon zelf inloggen op de app met het Google-account van dit adres; de uitnodiging staat dan klaar en geeft meteen toegang.</p>
         <div className="k-sheet-actions">
           <button type="button" className="btn" disabled={busy} onClick={onClose}>Annuleren</button>
           <button type="submit" className="btn filled" disabled={busy}>{busy ? 'Bezig…' : 'Uitnodigen'}</button>

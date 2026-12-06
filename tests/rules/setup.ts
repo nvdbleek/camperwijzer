@@ -15,25 +15,42 @@ export async function makeEnv(): Promise<RulesTestEnvironment> {
   });
 }
 
-/** Authenticated Firestore for a user; default: verified @bleeken.eu address. */
+/** Authenticated Firestore for a user; default: verified address on any domain. `admin` = custom claim. */
 export function db(
   env: RulesTestEnvironment,
   uid: string,
-  opts: { email?: string; verified?: boolean } = {},
+  opts: { email?: string; verified?: boolean; admin?: boolean } = {},
 ): Firestore {
   return env
     .authenticatedContext(uid, {
-      email: opts.email ?? `${uid}@bleeken.eu`,
+      email: opts.email ?? `${uid}@example.com`,
       email_verified: opts.verified ?? true,
+      ...(opts.admin ? { admin: true } : {}),
     })
     .firestore();
+}
+
+/** accounts/{uid} as the Cloud Functions write it (rules disabled: clients can never write it). */
+export async function setAccount(
+  env: RulesTestEnvironment,
+  uid: string,
+  status: 'pending' | 'approved' | 'rejected',
+): Promise<void> {
+  await env.withSecurityRulesDisabled(async (ctx) => {
+    await setDoc(doc(ctx.firestore(), `accounts/${uid}`), {
+      email: `${uid}@example.com`,
+      name: uid,
+      status,
+      requested: 1,
+    });
+  });
 }
 
 export const prefs = () => ({ enabled: true, mutedMoments: [], quietHours: null });
 
 export const member = (uid: string, role: 'beheerder' | 'lid' | 'kind', extra = {}) => ({
   name: uid,
-  email: `${uid}@bleeken.eu`,
+  email: `${uid}@example.com`,
   role,
   profiles: role === 'kind' ? ['kinderen'] : ['ouders'],
   notifications: prefs(),
@@ -87,7 +104,10 @@ export async function seed(env: RulesTestEnvironment): Promise<void> {
       createdBy: 'papa',
     });
     await setDoc(doc(f, `groups/${G}/notifications/n1`), { moment: 'vertrek', to: ['mama'] });
+    // Members from before the approval layer: a users index, but no accounts/{uid} doc.
     await setDoc(doc(f, `users/mama`), { groups: [G] });
+    await setDoc(doc(f, `users/papa`), { groups: [G] });
+    await setDoc(doc(f, `users/kid`), { groups: [G] });
     await setDoc(doc(f, `users/mama/tokens/tk1`), {
       token: 'abc',
       platform: 'web',

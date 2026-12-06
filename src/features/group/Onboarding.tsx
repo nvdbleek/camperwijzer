@@ -4,7 +4,7 @@ import { useSession } from '../../app/session';
 import {
   acceptInvite, createGroup, createPersonalGroup, findMyInvites, listLegacyTrips, migrateLegacyTrips, type LegacyTripSummary, type PendingInvite,
 } from '../../lib/groupOps';
-import { ALLOWED_DOMAIN, ROLE_LABEL, normalizeEmail } from './helpers';
+import { ROLE_LABEL, normalizeEmail } from './helpers';
 import { errText } from './kit';
 import { useEnsureGroup } from './onboarding/useEnsureGroup';
 import './kit.css';
@@ -35,7 +35,7 @@ export function Onboarding() {
   const s = useSession();
   const user = s.user!;
   const email = normalizeEmail(user.email ?? '');
-  const okDomain = email.endsWith('@' + ALLOWED_DOMAIN);
+  const okDomain = !!email; // any address; approval is checked before this screen (DESIGN §11a)
   const [invites, setInvites] = useState<PendingInvite[] | null>(null);
   const [inviteErr, setInviteErr] = useState<string | null>(null);
   const [legacy, setLegacy] = useState<LegacyTripSummary[]>([]);
@@ -87,7 +87,7 @@ export function Onboarding() {
         <p className="muted" style={{ margin: 0 }}>Ingelogd als {user.email}</p>
       </div>
 
-      {!okDomain && <Note kind="bad">Alleen accounts op @{ALLOWED_DOMAIN} kunnen een gezin maken of lid worden. Log uit en kies een ander account.</Note>}
+      {!okDomain && <Note kind="bad">Dit account heeft geen e-mailadres. Log uit en kies een ander account.</Note>}
       {okDomain && !user.emailVerified && <Note>Je e-mailadres is nog niet bevestigd. Een uitnodiging accepteren lukt pas na bevestiging.</Note>}
       {inviteErr && <Note>Uitnodigingen konden niet geladen worden: {inviteErr}</Note>}
       {err && <Note kind="bad">{err}</Note>}

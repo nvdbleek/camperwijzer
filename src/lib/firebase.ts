@@ -6,7 +6,8 @@ import { firebaseConfig } from './firebaseConfig';
 export const app = initializeApp(firebaseConfig);
 export const auth = getAuth(app);
 export const googleProvider = new GoogleAuthProvider();
-googleProvider.setCustomParameters({ hd: 'bleeken.eu', prompt: 'select_account' });
+// Any Google account may sign in; using the app needs approval (DESIGN §11a).
+googleProvider.setCustomParameters({ prompt: 'select_account' });
 
 /** Offline-first: Firestore keeps a local cache and syncs when back online (DESIGN §8). */
 /** Local testing against the Firebase emulators: VITE_USE_EMULATORS=1 (see `npm run dev:emu`). */
