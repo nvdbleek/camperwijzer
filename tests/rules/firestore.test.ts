@@ -19,7 +19,7 @@ import {
   writeBatch,
 } from 'firebase/firestore';
 import { DEFAULT_PROFILES } from '../../src/model/types';
-import { G, db, makeEnv, member, prefs, seed, trip } from './setup';
+import { G, db, makeEnv, member, prefs, seed, setAccount, trip } from './setup';
 
 let env: RulesTestEnvironment;
 
@@ -49,20 +49,16 @@ async function seedInvite(email: string, role = 'lid', profiles = ['ouders']) {
 }
 
 describe('identity', () => {
-  it('verified @bleeken.eu member can read', async () => {
+  it('verified member can read', async () => {
     await assertSucceeds(getDoc(doc(db(env, 'mama'), `groups/${G}`)));
   });
-  it('wrong domain is denied, even with a member doc', async () => {
+  it('any e-mail domain is fine for a member', async () => {
     const f = db(env, 'mama', { email: 'mama@gmail.com' });
-    await assertFails(getDoc(doc(f, `groups/${G}`)));
-    await assertFails(getDoc(doc(f, 'trips/legacy1')));
+    await assertSucceeds(getDoc(doc(f, `groups/${G}`)));
+    await assertSucceeds(getDoc(doc(f, 'trips/legacy1')));
   });
-  it('look-alike domain is denied', async () => {
-    const f = db(env, 'mama', { email: 'mama@bleeken.eu.evil.com' });
-    await assertFails(getDoc(doc(f, `groups/${G}`)));
-  });
-  it('uppercase domain is accepted', async () => {
-    const f = db(env, 'mama', { email: 'Mama@BLEEKEN.EU' });
+  it('uppercase e-mail is accepted', async () => {
+    const f = db(env, 'mama', { email: 'Mama@EXAMPLE.COM' });
     await assertSucceeds(getDoc(doc(f, `groups/${G}`)));
   });
   it('unverified e-mail is denied', async () => {
@@ -83,6 +79,9 @@ describe('identity', () => {
 });
 
 describe('group bootstrap', () => {
+  // Creating a group needs an approved account (see describe('approval')).
+  beforeEach(async () => { await setAccount(env, 'oma', 'approved'); });
+
   const newGroup = (by: string) => ({
     name: 'Nieuw',
     createdBy: by,
@@ -144,29 +143,32 @@ describe('group bootstrap', () => {
 
 describe('invites', () => {
   it('beheerder invites, lid cannot', async () => {
-    const i = invite('oma@bleeken.eu');
-    await assertSucceeds(setDoc(doc(db(env, 'mama'), `groups/${G}/invites/oma@bleeken.eu`), i));
+    const i = invite('oma@example.com');
+    await assertSucceeds(setDoc(doc(db(env, 'mama'), `groups/${G}/invites/oma@example.com`), i));
     await assertFails(
-      setDoc(doc(db(env, 'papa'), `groups/${G}/invites/opa@bleeken.eu`), {
-        ...invite('opa@bleeken.eu'),
+      setDoc(doc(db(env, 'papa'), `groups/${G}/invites/opa@example.com`), {
+        ...invite('opa@example.com'),
         invitedBy: 'papa',
       }),
     );
   });
 
-  it('invite id must be lowercase @bleeken.eu and match the email field', async () => {
+  it('invite id must be a lowercase e-mail address (any domain) matching the email field', async () => {
     const f = db(env, 'mama');
-    await assertFails(setDoc(doc(f, `groups/${G}/invites/x@gmail.com`), invite('x@gmail.com')));
-    await assertFails(setDoc(doc(f, `groups/${G}/invites/Oma@bleeken.eu`), invite('Oma@bleeken.eu')));
-    await assertFails(setDoc(doc(f, `groups/${G}/invites/oma@bleeken.eu`), invite('opa@bleeken.eu')));
+    await assertSucceeds(setDoc(doc(f, `groups/${G}/invites/x@gmail.com`), invite('x@gmail.com')));
+    await assertFails(setDoc(doc(f, `groups/${G}/invites/Oma@example.com`), invite('Oma@example.com')));
+    await assertFails(setDoc(doc(f, `groups/${G}/invites/oma@example.com`), invite('opa@example.com')));
+    await assertFails(setDoc(doc(f, `groups/${G}/invites/geen-adres`), invite('geen-adres')));
+    await assertFails(setDoc(doc(f, `groups/${G}/invites/a@b@example.com`), invite('a@b@example.com')));
+    await assertFails(setDoc(doc(f, `groups/${G}/invites/oma@localhost`), invite('oma@localhost')));
   });
 
   it('invite → accept batch', async () => {
-    await seedInvite('oma@bleeken.eu', 'lid', ['ouders', 'keuken']);
+    await seedInvite('oma@example.com', 'lid', ['ouders', 'keuken']);
     const f = db(env, 'oma');
     // Onboarding query.
     await assertSucceeds(
-      getDocs(query(collectionGroup(f, 'invites'), where('email', '==', 'oma@bleeken.eu'))),
+      getDocs(query(collectionGroup(f, 'invites'), where('email', '==', 'oma@example.com'))),
     );
     // Not readable before joining: the group itself.
     await assertFails(getDoc(doc(f, `groups/${G}`)));
@@ -175,37 +177,37 @@ describe('invites', () => {
       doc(f, `groups/${G}/members/oma`),
       member('oma', 'lid', { profiles: ['ouders', 'keuken'] }),
     );
-    b.delete(doc(f, `groups/${G}/invites/oma@bleeken.eu`));
+    b.delete(doc(f, `groups/${G}/invites/oma@example.com`));
     b.set(doc(f, 'users/oma'), { groups: [G] });
     await assertSucceeds(b.commit());
     await assertSucceeds(getDoc(doc(f, `groups/${G}`)));
   });
 
   it('accepting with a higher role than invited is denied', async () => {
-    await seedInvite('oma@bleeken.eu', 'kind', ['kinderen']);
+    await seedInvite('oma@example.com', 'kind', ['kinderen']);
     const f = db(env, 'oma');
     const b = writeBatch(f);
     b.set(doc(f, `groups/${G}/members/oma`), member('oma', 'beheerder', { profiles: ['kinderen'] }));
-    b.delete(doc(f, `groups/${G}/invites/oma@bleeken.eu`));
+    b.delete(doc(f, `groups/${G}/invites/oma@example.com`));
     await assertFails(b.commit());
   });
 
   it('accepting without deleting the invite is denied', async () => {
-    await seedInvite('oma@bleeken.eu');
+    await seedInvite('oma@example.com');
     const f = db(env, 'oma');
     await assertFails(setDoc(doc(f, `groups/${G}/members/oma`), member('oma', 'lid')));
   });
 
   it('someone else cannot use the invite', async () => {
-    await seedInvite('oma@bleeken.eu');
+    await seedInvite('oma@example.com');
     const f = db(env, 'eve');
-    await assertFails(getDoc(doc(f, `groups/${G}/invites/oma@bleeken.eu`)));
+    await assertFails(getDoc(doc(f, `groups/${G}/invites/oma@example.com`)));
     const b = writeBatch(f);
-    b.set(doc(f, `groups/${G}/members/eve`), member('eve', 'lid', { email: 'oma@bleeken.eu' }));
-    b.delete(doc(f, `groups/${G}/invites/oma@bleeken.eu`));
+    b.set(doc(f, `groups/${G}/members/eve`), member('eve', 'lid', { email: 'oma@example.com' }));
+    b.delete(doc(f, `groups/${G}/invites/oma@example.com`));
     await assertFails(b.commit());
     await assertFails(
-      getDocs(query(collectionGroup(f, 'invites'), where('email', '==', 'oma@bleeken.eu'))),
+      getDocs(query(collectionGroup(f, 'invites'), where('email', '==', 'oma@example.com'))),
     );
   });
 
@@ -214,12 +216,12 @@ describe('invites', () => {
   });
 
   it('invited user may decline', async () => {
-    await seedInvite('oma@bleeken.eu');
-    await assertSucceeds(deleteDoc(doc(db(env, 'oma'), `groups/${G}/invites/oma@bleeken.eu`)));
+    await seedInvite('oma@example.com');
+    await assertSucceeds(deleteDoc(doc(db(env, 'oma'), `groups/${G}/invites/oma@example.com`)));
   });
 
   it('members can list invites', async () => {
-    await seedInvite('oma@bleeken.eu');
+    await seedInvite('oma@example.com');
     await assertSucceeds(getDocs(collection(db(env, 'kid'), `groups/${G}/invites`)));
   });
 });
@@ -248,14 +250,14 @@ describe('members', () => {
     const f = db(env, 'papa');
     const b = writeBatch(f);
     b.update(doc(f, `groups/${G}/members/papa`), { role: 'beheerder' });
-    b.set(doc(f, `groups/${G}/invites/eve@bleeken.eu`), { ...invite('eve@bleeken.eu'), invitedBy: 'papa' });
+    b.set(doc(f, `groups/${G}/invites/eve@example.com`), { ...invite('eve@example.com'), invitedBy: 'papa' });
     await assertFails(b.commit());
   });
 
   it('beheerder edits any member, email immutable', async () => {
     const f = db(env, 'mama');
     await assertSucceeds(updateDoc(doc(f, `groups/${G}/members/papa`), { role: 'beheerder' }));
-    await assertFails(updateDoc(doc(f, `groups/${G}/members/kid`), { email: 'x@bleeken.eu' }));
+    await assertFails(updateDoc(doc(f, `groups/${G}/members/kid`), { email: 'x@example.com' }));
   });
 
   it('leave and remove', async () => {
@@ -292,7 +294,7 @@ describe('kid restrictions', () => {
       setDoc(doc(f, `groups/${G}/places/home`), { lat: 50, lng: 4 }),
     );
     await assertFails(
-      setDoc(doc(f, `groups/${G}/invites/x@bleeken.eu`), { ...invite('x@bleeken.eu'), invitedBy: 'kid' }),
+      setDoc(doc(f, `groups/${G}/invites/x@example.com`), { ...invite('x@example.com'), invitedBy: 'kid' }),
     );
     await assertFails(updateDoc(doc(f, `groups/${G}/members/kid`), { role: 'lid' }));
   });
@@ -440,7 +442,7 @@ describe('trip weather', () => {
   });
   it('non-members cannot read', async () => {
     await assertFails(getDoc(doc(db(env, 'stranger'), path)));
-    await assertFails(getDoc(doc(db(env, 'mama', { email: 'mama@example.org' }), path)));
+    await assertFails(getDoc(doc(db(env, 'mama', { verified: false }), path)));
   });
 });
 
@@ -491,7 +493,7 @@ describe('trip shopping list', () => {
   it('members (also kids) read; non-members do not', async () => {
     await assertSucceeds(getDocs(collection(db(env, 'kid'), col)));
     await assertFails(getDocs(collection(db(env, 'stranger'), col)));
-    await assertFails(getDoc(doc(db(env, 'mama', { email: 'mama@example.org' }), `${col}/s1`)));
+    await assertFails(getDoc(doc(db(env, 'mama', { verified: false }), `${col}/s1`)));
   });
 
   it('writers (kids too) add items as themselves', async () => {
@@ -547,5 +549,112 @@ describe('trip shopping list', () => {
     await assertSucceeds(updateDoc(doc(db(env, 'papa'), `${col}/s1`), { text: 'Volle melk' }));
     await assertSucceeds(deleteDoc(doc(db(env, 'papa'), `${col}/s1`)));
     await assertFails(deleteDoc(doc(db(env, 'stranger'), `${col}/s1`)));
+  });
+});
+
+describe('approval (accounts/{uid}, DESIGN §11a)', () => {
+  const token = { token: 'x', platform: 'web', lastSeen: 1 };
+  const account = (uid: string, status: string) => ({ email: `${uid}@example.com`, name: uid, status, requested: 1 });
+
+  // The createGroup batch of the app: group + own beheerder member + default profiles + users index.
+  function bootstrap(f: ReturnType<typeof db>, uid: string, g = 'g9', opts: { email?: string; before?: string[] } = {}) {
+    const b = writeBatch(f);
+    b.set(doc(f, `groups/${g}`), { name: 'Nieuw', createdBy: uid, created: 5, timezone: 'Europe/Amsterdam' });
+    b.set(doc(f, `groups/${g}/members/${uid}`), member(uid, 'beheerder', opts.email ? { email: opts.email } : {}));
+    for (const p of DEFAULT_PROFILES) b.set(doc(f, `groups/${g}/profiles/${p.id}`), { name: p.name, color: p.color });
+    b.set(doc(f, `users/${uid}`), { groups: [...(opts.before ?? []), g] });
+    return b.commit();
+  }
+
+  it('a new user without an account doc cannot create or read family data', async () => {
+    const f = db(env, 'nieuw', { email: 'nieuw@gmail.com' });
+    await assertFails(bootstrap(f, 'nieuw', 'g9', { email: 'nieuw@gmail.com' }));
+    await assertFails(setDoc(doc(f, 'users/nieuw'), { groups: [] }));
+    await assertFails(setDoc(doc(f, 'users/nieuw/tokens/t'), token));
+    await assertFails(getDoc(doc(f, 'trips/legacy1')));
+    await assertFails(getDoc(doc(f, `groups/${G}`)));
+    await assertFails(setDoc(doc(f, `groups/${G}/trips/t9`), trip('nieuw')));
+    await assertFails(setDoc(doc(f, `groups/${G}/places/home`), { lat: 50, lng: 4 }));
+  });
+
+  for (const status of ['pending', 'rejected'] as const) {
+    it(`a ${status} account is denied the same`, async () => {
+      await setAccount(env, 'nieuw', status);
+      const f = db(env, 'nieuw');
+      await assertFails(bootstrap(f, 'nieuw'));
+      await assertFails(setDoc(doc(f, 'users/nieuw/tokens/t'), token));
+      await assertFails(getDoc(doc(f, 'trips/legacy1')));
+    });
+  }
+
+  it('a pending user cannot fake membership in the users index', async () => {
+    await setAccount(env, 'nieuw', 'pending');
+    await assertFails(setDoc(doc(db(env, 'nieuw'), 'users/nieuw'), { groups: [G] }));
+  });
+
+  it('reads own status but can never set it (no self-approval)', async () => {
+    await setAccount(env, 'nieuw', 'pending');
+    const f = db(env, 'nieuw');
+    await assertSucceeds(getDoc(doc(f, 'accounts/nieuw')));
+    await assertSucceeds(getDoc(doc(db(env, 'ander'), 'accounts/ander'))); // missing: still readable
+    await assertFails(updateDoc(doc(f, 'accounts/nieuw'), { status: 'approved' }));
+    await assertFails(setDoc(doc(f, 'accounts/nieuw'), account('nieuw', 'approved')));
+    await assertFails(deleteDoc(doc(f, 'accounts/nieuw')));
+    await assertFails(setDoc(doc(db(env, 'ander'), 'accounts/ander'), account('ander', 'approved')));
+    // Not someone else's, not the list; a group beheerder is not a Camperwijzer admin.
+    await assertFails(getDoc(doc(db(env, 'ander'), 'accounts/nieuw')));
+    await assertFails(getDoc(doc(db(env, 'mama'), 'accounts/nieuw')));
+    await assertFails(getDocs(query(collection(f, 'accounts'), where('status', '==', 'pending'))));
+    // Members cannot approve someone either.
+    await assertFails(updateDoc(doc(db(env, 'mama'), 'accounts/nieuw'), { status: 'approved' }));
+  });
+
+  it('an approved account can create a group and register for push', async () => {
+    await setAccount(env, 'nieuw', 'approved');
+    const f = db(env, 'nieuw', { email: 'nieuw@gmail.com' });
+    await assertSucceeds(bootstrap(f, 'nieuw', 'g9', { email: 'nieuw@gmail.com' }));
+    await assertSucceeds(setDoc(doc(f, 'users/nieuw/tokens/t'), token));
+    await assertSucceeds(getDoc(doc(f, 'groups/g9')));
+  });
+
+  it('admin (custom claim) lists pending requests and is approved, but writes no accounts', async () => {
+    await setAccount(env, 'nieuw', 'pending');
+    const a = db(env, 'adm', { admin: true });
+    await assertSucceeds(getDocs(query(collection(a, 'accounts'), where('status', '==', 'pending'))));
+    await assertSucceeds(getDoc(doc(a, 'accounts/nieuw')));
+    await assertFails(updateDoc(doc(a, 'accounts/nieuw'), { status: 'approved' }));
+    await assertSucceeds(bootstrap(a, 'adm', 'g8'));
+    // Unverified e-mail with the claim: still nothing.
+    await assertFails(getDocs(collection(db(env, 'adm2', { admin: true, verified: false }), 'accounts')));
+  });
+
+  it('existing members without an account doc keep working', async () => {
+    const papa = db(env, 'papa');
+    await assertSucceeds(setDoc(doc(papa, 'users/papa/tokens/t'), token));
+    await assertSucceeds(getDoc(doc(papa, 'trips/legacy1')));
+    await assertSucceeds(setDoc(doc(papa, `groups/${G}/trips/t2`), trip('papa')));
+    await assertSucceeds(setDoc(doc(db(env, 'kid'), `groups/${G}/trips/t1/checks/vertrek:gas`), { done: true, by: 'kid', at: 2 }));
+    await assertSucceeds(bootstrap(db(env, 'mama'), 'mama', 'g7', { before: [G] }));
+  });
+
+  it('accepting an invite (any domain) approves a pending user', async () => {
+    await setAccount(env, 'nieuw', 'pending');
+    await assertSucceeds(setDoc(doc(db(env, 'mama'), `groups/${G}/invites/nieuw@gmail.com`), invite('nieuw@gmail.com')));
+    const f = db(env, 'nieuw', { email: 'nieuw@gmail.com' });
+    await assertSucceeds(getDocs(query(collectionGroup(f, 'invites'), where('email', '==', 'nieuw@gmail.com'))));
+    const b = writeBatch(f);
+    b.set(doc(f, `groups/${G}/members/nieuw`), member('nieuw', 'lid', { email: 'nieuw@gmail.com' }));
+    b.set(doc(f, 'users/nieuw'), { groups: [G] });
+    b.delete(doc(f, `groups/${G}/invites/nieuw@gmail.com`));
+    await assertSucceeds(b.commit());
+    // Now in: the group, push, legacy trips; even before the Cloud Function updates accounts/{uid}.
+    await assertSucceeds(getDoc(doc(f, `groups/${G}`)));
+    await assertSucceeds(setDoc(doc(f, 'users/nieuw/tokens/t'), token));
+    await assertSucceeds(getDoc(doc(f, 'trips/legacy1')));
+  });
+
+  it('a pending user may decline an invite', async () => {
+    await seedInvite('nieuw@gmail.com');
+    await assertSucceeds(deleteDoc(doc(db(env, 'nieuw', { email: 'nieuw@gmail.com' }), `groups/${G}/invites/nieuw@gmail.com`)));
   });
 });

@@ -23,4 +23,7 @@ export const P = {
   /** users/{uid}: { groups: string[] } — index of the groups a user is in. */
   user: (uid: string) => `users/${uid}`,
   tokens: (uid: string) => `users/${uid}/tokens`,
+  /** accounts/{uid}: access request + approval status, written only by Cloud Functions (model/access.ts). */
+  accounts: () => 'accounts',
+  account: (uid: string) => `accounts/${uid}`,
 } as const;

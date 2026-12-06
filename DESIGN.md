@@ -12,7 +12,7 @@ Status: voorstel, december 2026. Dit document beschrijft hoe Camperwijzer groeit
 ## 2. Uitgangspunten
 
 - **Geen persoons- of reisgegevens in de repository.** De repo is openbaar. Namen, e-mailadressen, reisdata, campings en voertuignummers staan alleen in Firestore. Een openbare reisplanning verraadt wanneer het huis leeg staat.
-- **Toegang:** alleen geverifieerde Google-accounts op `@bleeken.eu` die lid zijn van de groep.
+- **Toegang:** inloggen met elk Google-account met een bevestigd e-mailadres; de app is nog **alleen op uitnodiging**: een nieuw account wacht op goedkeuring door een beheerder of komt binnen via een uitnodiging van een gezin (§11a). Gezinsgegevens alleen voor leden van de groep.
 - **Taal:** de app is Nederlands. Video's: Engels heeft de voorkeur, dan Nederlands, Duits alleen als er niets anders is (§9.3).
 - **Bronvermelding:** elk advies toont waar het vandaan komt en of het extern is gecontroleerd (§9.2).
 - **Klein houden:** statische site op GitHub Pages, Firebase (project `camperwijzer-cabc`) als enige backend. Geen eigen server.
@@ -28,7 +28,7 @@ Status: voorstel, december 2026. Dit document beschrijft hoe Camperwijzer groeit
 ## 3. Gezin, leden en profielen
 
 ### 3.1 Groep
-Een **groep** is het gezin. Alle trips, voertuigen en taken horen bij een groep. Eén persoon maakt de groep en nodigt de anderen uit op hun `@bleeken.eu`-adres. Na het eerste inloggen zijn ze lid.
+Een **groep** is het gezin. Alle trips, voertuigen en taken horen bij een groep. Eén (goedgekeurde) persoon maakt de groep en nodigt de anderen uit op het e-mailadres van hun Google-account (elk domein). Na het eerste inloggen accepteren ze de uitnodiging en zijn ze lid; dat geldt meteen als goedkeuring (§11a).
 
 ### 3.2 Leden
 Per lid: weergavenaam, e-mail, profielen, meldingsvoorkeuren, stille uren. Kinderen hebben een eigen account en telefoon en zijn gewoon lid.
@@ -246,8 +246,10 @@ groups/{groupId}                 naam, aangemaakt door
   places/home                    thuislocatie (coördinaten, straal)
   events/{id}                    trip, stop, binnen/buiten, tijd, bron (locatie/knop/planning)
   notifications/{id}             logboek: moment, trip, verstuurd, aan[]
-users/{uid}
+users/{uid}                      groups[]: index van de groepen van de gebruiker
   tokens/{tokenId}               FCM-token, toestel, laatst gezien
+accounts/{uid}                   toegangsaanvraag: e-mail, naam, status (pending/approved/rejected),
+                                 aangevraagd, beslist, door, via; alleen Cloud Functions schrijven (§11a)
 ```
 
 - Item-sleutels bevatten het moment en, waar nodig, de stop (`aankomst:stop2:slotontdooier`), zodat dezelfde taak per stop apart afgevinkt wordt.
@@ -257,10 +259,23 @@ users/{uid}
 ## 11. Beveiliging
 
 - Alleen leden van een groep lezen en schrijven in die groep. Lidmaatschap wordt gecontroleerd via `members/{uid}`; nieuwe leden komen binnen via een uitnodiging op hun e-mailadres.
-- Alleen het eigen e-mailadres kan een uitnodiging verzilveren, en alleen `@bleeken.eu` met geverifieerd e-mailadres.
+- Alleen het eigen, bevestigde e-mailadres kan een uitnodiging verzilveren (elk domein).
+- Een groep maken, pushtokens registreren en de oude trips lezen kan alleen een goedgekeurd account (§11a).
 - Kinderen kunnen afvinken en oppakken, maar geen leden, profielen of voertuigen wijzigen.
 - FCM-tokens zijn alleen voor de eigenaar leesbaar; de Cloud Function leest ze met beheerrechten.
 - De regels worden geschreven door de Firestore-regelspecialist en met de emulator getest voordat ze live gaan.
+
+## 11a. Toegang: alleen op uitnodiging
+
+Iedereen met een Google-account kan inloggen, maar de app is nog alleen op uitnodiging.
+
+- **Status** staat in `accounts/{uid}` (`pending`, `approved`, `rejected`). Alleen de Cloud Functions schrijven dat document (admin SDK); de regels verbieden elke schrijfactie vanuit de app, dus niemand keurt zichzelf goed. Gekozen boven een custom claim voor de status: een document is meteen zichtbaar (geen token-vernieuwing nodig), de app luistert er live naar, en de beheerder kan de lijst opvragen.
+- **Aanvraag.** Na het inloggen roept de app de callable `requestAccess` aan zolang er geen `accounts/{uid}` is. Die maakt een aanvraag `pending` en stuurt de beheerders van Camperwijzer een pushmelding ("Nieuwe aanvraag", tik → *Meer → Aanvragen*), behalve als er al een uitnodiging voor dat adres klaarstaat. Bestaande leden en beheerders worden meteen `approved`.
+- **Wachtscherm.** Wie niet is goedgekeurd, ziet "Camperwijzer is nog alleen op uitnodiging", de status van de aanvraag, eventuele uitnodigingen (accepteren) en Uitloggen. De **Gids** en **Landen** (statische inhoud) zijn wel open; trips, gezin, camper, thuislocatie en meldingen niet.
+- **Uitnodiging = goedkeuring.** Een beheerder van een gezin nodigt uit op elk e-mailadres (document-id = e-mailadres in kleine letters). Een wachtende gebruiker mag een uitnodiging op het eigen bevestigde adres accepteren; de trigger `onMemberCreated` zet `accounts/{uid}` dan op `approved` (`via: uitnodiging`).
+- **Beheerder van Camperwijzer** = custom claim `admin: true` op het Firebase-account, gezet met `scripts/set-admin.mjs` (zie `functions/README.md`). Nooit een e-mailadres in de code. Alleen zij zien *Meer → Aanvragen* (wachtende accounts met naam, e-mail en tijdstip, knoppen **Goedkeuren** / **Afwijzen**) en mogen `approveUser` / `rejectUser` aanroepen; de functies controleren de claim zelf. Niet te verwarren met de rol *beheerder* binnen een gezin.
+- **Regels.** `isApproved()` = claim `admin`, of `accounts/{uid}.status == 'approved'`, of lid van de eerste groep in `users/{uid}.groups`. Vereist voor: een groep maken (bootstrap), pushtokens, `users/{uid}` schrijven (behalve in de batch die een uitnodiging accepteert) en de oude `trips/`. Binnen `groups/{g}` blijft lidmaatschap de toets: lid word je alleen door goedgekeurd een groep te maken of een uitnodiging van een bestaand gezin te accepteren, dus lidmaatschap houdt goedkeuring in.
+- **Bestaande gebruikers** hebben geen `accounts/{uid}`, maar zijn lid van een groep en tellen dus als goedgekeurd, in de regels én in de app, al vóór de functies draaien. Bij hun eerste `requestAccess` krijgen ze alsnog een `approved`-document (`via: lid`). Een afgewezen account kan later nog via een uitnodiging binnenkomen.
 
 ## 12. Kosten
 

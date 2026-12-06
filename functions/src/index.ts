@@ -4,10 +4,15 @@
  *   onTripEvent   groups/{g}/events/{id}: phase from location, urgent "forgot something?" on exit
  *   sendTestPush  callable: test notification to all devices of the caller
  *   weather       07/11/15/18 h: Open-Meteo + Autobahn per upcoming trip → weather/current, weather pushes
+ *   requestAccess callable: create the caller's access request (accounts/{uid}), push the admins
+ *   approveUser   callable (admin claim): approve a pending account
+ *   rejectUser    callable (admin claim): reject a pending account
+ *   onMemberCreated groups/{g}/members/{uid}: accepting an invite approves the account
  */
 import { initializeApp } from 'firebase-admin/app';
 import { getFirestore } from 'firebase-admin/firestore';
 import { getMessaging } from 'firebase-admin/messaging';
+import { getAuth } from 'firebase-admin/auth';
 import { setGlobalOptions } from 'firebase-functions/v2';
 import { onSchedule } from 'firebase-functions/v2/scheduler';
 import { onDocumentCreated } from 'firebase-functions/v2/firestore';
@@ -19,6 +24,7 @@ import type { Fetch } from './weather/openmeteo';
 import { handleTripEvent } from './events';
 import { sendToUsers } from './send';
 import type { Env } from './notify';
+import { AccessError, approveMember, decide, firestoreStore, requestAccess as runRequestAccess, type AccessStore, type Caller } from './access';
 
 setGlobalOptions({ region: 'europe-west1', maxInstances: 2, memory: '256MiB' });
 
@@ -50,4 +56,46 @@ export const sendTestPush = onCall(async req => {
     data: { title: 'Testmelding', body: 'Meldingen werken op dit toestel.', url: '/meer', tag: 'test' },
   }]);
   return { sent: r.sent, failed: r.failed };
+});
+
+/* ---------------- Access requests and approval (DESIGN §11a) ---------------- */
+
+let accessStore: AccessStore | null = null;
+const getStore = (): AccessStore => (accessStore ??= firestoreStore(getEnv().db, getEnv().messaging, getAuth()));
+
+function callerOf(auth: { uid: string; token: Record<string, unknown> } | undefined): Caller {
+  if (!auth?.uid) throw new HttpsError('unauthenticated', 'Log eerst in.');
+  const t = auth.token;
+  return {
+    uid: auth.uid,
+    email: typeof t.email === 'string' ? t.email : undefined,
+    name: typeof t.name === 'string' ? t.name : undefined,
+    emailVerified: t.email_verified === true,
+    admin: t.admin === true,
+  };
+}
+
+async function asHttps<T>(f: () => Promise<T>): Promise<T> {
+  try {
+    return await f();
+  } catch (e) {
+    if (e instanceof AccessError) throw new HttpsError(e.code, e.message);
+    throw e;
+  }
+}
+
+export const requestAccess = onCall(req => asHttps(() => runRequestAccess(getStore(), callerOf(req.auth), Date.now())));
+
+export const approveUser = onCall(req =>
+  asHttps(() => decide(getStore(), callerOf(req.auth), (req.data as { uid?: unknown } | null)?.uid, 'approved', Date.now())));
+
+export const rejectUser = onCall(req =>
+  asHttps(() => decide(getStore(), callerOf(req.auth), (req.data as { uid?: unknown } | null)?.uid, 'rejected', Date.now())));
+
+export const onMemberCreated = onDocumentCreated('groups/{groupId}/members/{uid}', async event => {
+  const m = event.data?.data() as { email?: string; name?: string } | undefined;
+  if (!m) return;
+  const group = await getEnv().db.doc(`groups/${event.params.groupId}`).get();
+  const isCreator = group.get('createdBy') === event.params.uid;
+  await approveMember(getStore(), event.params.uid, m, isCreator, Date.now());
 });

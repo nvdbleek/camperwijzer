@@ -5,12 +5,14 @@ import { listLegacyTrips, migrateLegacyTrips, saveMyName, useIsAdmin, useVehicle
 import { ROLE_LABEL } from '../group/helpers';
 import { Avatar, List, Row, errText, useSnack } from '../group/kit';
 import { quietSummary, normalizePrefs } from './helpers';
+import { useAccess } from '../access/AccessProvider';
 
 const VERSION = (import.meta.env.VITE_APP_VERSION as string | undefined) ?? (import.meta.env.DEV ? 'ontwikkeling' : '2.0');
 
 export function MeerPage() {
   const s = useSession();
   const admin = useIsAdmin();
+  const { isAdmin: appAdmin } = useAccess();
   const vehicles = useVehicles().data;
   const [snack, show] = useSnack();
   const [legacy, setLegacy] = useState<LegacyTripSummary[]>([]);
@@ -69,6 +71,7 @@ export function MeerPage() {
 
       <SectionHeader>Account</SectionHeader>
       <List>
+        {appAdmin && <Row icon="shield" title="Aanvragen" sub="Nieuwe accounts goedkeuren of afwijzen" to="/meer/aanvragen" />}
         <Row icon="back" title="Uitloggen" onClick={() => setLogout(true)} />
         <Row icon="info" title="Versie" trail={<span className="muted">{VERSION}</span>} />
       </List>

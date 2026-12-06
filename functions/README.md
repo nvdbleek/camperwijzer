@@ -8,6 +8,9 @@ Backend voor de meldingen (DESIGN §7) en locatiegebeurtenissen (§8.2). 2e gene
 | `weather` | 07, 11, 15 en 18 uur (Europe/Amsterdam) | Trips binnen 14 dagen of onderweg: Open-Meteo (+ Autobahn-API rond Duitse reisdagen) → `trips/{t}/weather/current`; om 18 uur voor een reisdag het weerbericht (`weer-info`, met let-op) of de gevaar-waarschuwing (`weer-alarm`), onderweg een melding bij een nieuw gevaar (`weer-alarm`); beide per lid uit te zetten (DESIGN §7.5) |
 | `onTripEvent` | `groups/{g}/events/{id}` aangemaakt | Fase bijwerken (alleen bron `locatie`), dubbele gebeurtenissen samenvoegen, bij wegrijden met open terugpak-items een dringende melding, bij aankomst de aankomstlijst |
 | `sendTestPush` | callable (ingelogd) | Testmelding naar al je eigen toestellen (knop in Instellingen) |
+| `requestAccess` | callable (ingelogd, bevestigd e-mailadres) | Maakt `accounts/{uid}` aan: `pending` + push aan de beheerders van Camperwijzer (niet als er al een uitnodiging klaarstaat); bestaande leden en admins meteen `approved` (DESIGN §11a) |
+| `approveUser` / `rejectUser` | callable, `{ uid }`, alleen met custom claim `admin: true` | Zet `accounts/{uid}.status` op `approved` / `rejected` (`decided`, `decidedBy`) |
+| `onMemberCreated` | `groups/{g}/members/{uid}` aangemaakt | Uitnodiging geaccepteerd (of eigen groep gemaakt) → `accounts/{uid}` op `approved` (`via: uitnodiging`/`lid`) |
 
 De code importeert `../src/model`, `../src/engine` en `../src/data` rechtstreeks; esbuild bundelt alles naar `lib/index.js` (`npm run build`). De routering (wie krijgt wat) staat in pure functies in `src/routing.ts` en `src/plan.ts`, met tests.
 
@@ -38,7 +41,22 @@ npm run typecheck && npm test && npm run build
    ```
    De CLI vraagt hier bij de eerste deploy ook om; antwoord dan met 1 dag. Controleren: Google Cloud-console → Artifact Registry → `gcf-artifacts` → *Cleanup policies*.
 
+## Beheerder van Camperwijzer (custom claim)
+
+Aanvragen goedkeuren mag alleen wie de custom claim `admin: true` heeft. Er staat bewust geen e-mailadres in de repo; zet de claim met het script (eenmalig per beheerder, de gebruiker moet al eens ingelogd zijn):
+
+```bash
+cd functions && npm ci && cd ..                          # het script gebruikt firebase-admin uit functions/
+gcloud auth application-default login                    # account met rol Firebase Authentication Admin (of Owner)
+node scripts/set-admin.mjs <email> --project <project-id>
+node scripts/set-admin.mjs <email> --project <project-id> --remove   # rol weer afnemen
+```
+
+Daarna uit- en weer inloggen in de app (of tot een uur wachten) om een token met de claim te krijgen. Dan verschijnt *Meer → Aanvragen* en krijgt deze gebruiker een pushmelding bij elke nieuwe aanvraag (de functie zoekt de admins via de Auth-gebruikers met de claim).
+
 ## Deployen
+
+**Toegang (DESIGN §11a).** Volgorde: eerst de functies (`requestAccess`, `approveUser`, `rejectUser`, `onMemberCreated`), dan de regels, dan de web-app en de Android-app. Andersom kan ook: bestaande leden blijven met de nieuwe regels gewoon werken (lid van een groep = goedgekeurd), alleen nieuwe accounts blijven op "aanvraag wordt verstuurd" staan tot de functies er zijn. Geen migratie nodig: bestaande leden krijgen bij hun eerste `requestAccess` vanzelf een `approved`-document. Zet ook de admin-claim (hierboven).
 
 Volgorde bij de eerste keer:
 
@@ -53,6 +71,7 @@ Daarna de web-app (GitHub Action) met `VITE_FCM_VAPID_KEY`. Logs: `firebase func
 
 De functies werken met beheerrechten (regels gelden niet voor ze).
 
+- **Toegang:** lezen/schrijven `accounts/{uid}`; lezen `users/{uid}` en `groups/{g}/members/{uid}` (is iemand al lid?), collection group `invites` op `email`, Auth-gebruikers (claim `admin`) en hun `users/{uid}/tokens`.
 - **Lezen:** `groups` (alle), `groups/{g}` (`timezone`), `groups/{g}/members`, `groups/{g}/trips` (filter `returnHome >= datum`), `…/trips/{t}/checks`, `…/trips/{t}/custom`, `groups/{g}/vehicles/{v}`, `users/{uid}/tokens`.
 - **Schrijven:** `groups/{g}/notifications/{tripId}_{momentKey}_{first|remind|exit_<eventId>}` (logboek: `tripId`, `moment`, `phase`, `to[]`, `deferred[]`, `open`, `sent`, `sentAt`, `reached[]`), `groups/{g}/notifications/evt_{tripId}_{stopId}_{enter|exit}` (slot voor het samenvoegen van gebeurtenissen), `groups/{g}/trips/{t}.phase` (alleen bij `locatie`), en verwijderen van verlopen `users/{uid}/tokens/{id}`.
 

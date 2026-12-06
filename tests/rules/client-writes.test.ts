@@ -5,7 +5,7 @@
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import type { RulesTestEnvironment } from '@firebase/rules-unit-testing';
 import type { Firestore } from 'firebase/firestore';
-import { makeEnv, db as dbFor } from './setup';
+import { makeEnv, db as dbFor, setAccount } from './setup';
 
 const cur = vi.hoisted(() => ({ db: null as unknown }));
 vi.mock('../../src/lib/firebase', () => ({
@@ -21,24 +21,26 @@ import { gasAfterSwap } from '../../src/engine/gas';
 
 let env: RulesTestEnvironment;
 const as = (uid: string) => { cur.db = dbFor(env, uid) as Firestore; };
-const me = (uid: string) => ({ uid, email: `${uid}@bleeken.eu`, displayName: uid });
+const me = (uid: string) => ({ uid, email: `${uid}@example.com`, displayName: uid });
 let g = '';
 
 beforeAll(async () => { env = await makeEnv(); await env.clearFirestore(); });
 afterAll(async () => { await env?.cleanup(); });
 
 describe('client writes pass the rules', () => {
-  it('createGroup', async () => { as('ouder'); g = await createGroup(me('ouder'), 'Testgezin', 'Europe/Amsterdam'); expect(g).toBeTruthy(); });
+  // 'ouder' was approved by an admin; 'partner' and 'kind' are new (pending) and get in through the invite.
+  it('createGroup', async () => { await setAccount(env, 'ouder', 'approved'); as('ouder'); g = await createGroup(me('ouder'), 'Testgezin', 'Europe/Amsterdam'); expect(g).toBeTruthy(); });
   it('invite + accept (adult and kid)', async () => {
     as('ouder');
-    await createInvite(g, { email: 'Partner@bleeken.eu', role: 'lid', profiles: ['ouders', 'chauffeur'] }, { uid: 'ouder', name: 'ouder' }, 'Testgezin');
-    await createInvite(g, { email: 'kind@bleeken.eu', role: 'kind', profiles: ['kinderen'] }, { uid: 'ouder', name: 'ouder' }, 'Testgezin');
+    await createInvite(g, { email: 'Partner@example.com', role: 'lid', profiles: ['ouders', 'chauffeur'] }, { uid: 'ouder', name: 'ouder' }, 'Testgezin');
+    await createInvite(g, { email: 'kind@example.com', role: 'kind', profiles: ['kinderen'] }, { uid: 'ouder', name: 'ouder' }, 'Testgezin');
+    await setAccount(env, 'partner', 'pending');
     as('partner');
-    const inv = await findMyInvites('partner@bleeken.eu');
+    const inv = await findMyInvites('partner@example.com');
     expect(inv.length).toBe(1);
     await acceptInvite(me('partner'), inv[0]);
     as('kind');
-    await acceptInvite(me('kind'), (await findMyInvites('kind@bleeken.eu'))[0]);
+    await acceptInvite(me('kind'), (await findMyInvites('kind@example.com'))[0]);
   });
   it('profile, vehicle, home, notifications', async () => {
     as('ouder');

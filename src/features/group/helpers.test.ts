@@ -2,27 +2,28 @@ import { describe, expect, it } from 'vitest';
 import { emailProblem, isAllowedEmail, normalizeEmail, parseCoordinates, profileSlug, sortProfiles } from './helpers';
 
 describe('e-mail validation', () => {
-  it('accepts addresses on the allowed domain, case-insensitively', () => {
-    expect(isAllowedEmail('voorbeeld@bleeken.eu')).toBe(true);
-    expect(isAllowedEmail('  Voor.Beeld@BLEEKEN.eu ')).toBe(true);
-    expect(isAllowedEmail('a+camper@bleeken.eu')).toBe(true);
+  it('accepts any well-formed address, case-insensitively', () => {
+    expect(isAllowedEmail('voorbeeld@example.com')).toBe(true);
+    expect(isAllowedEmail('  Voor.Beeld@EXAMPLE.org ')).toBe(true);
+    expect(isAllowedEmail('a+camper@gmail.com')).toBe(true);
+    expect(isAllowedEmail('iemand@sub.example.co.uk')).toBe(true);
   });
-  it('rejects other domains and look-alikes', () => {
-    expect(isAllowedEmail('iemand@gmail.com')).toBe(false);
-    expect(isAllowedEmail('iemand@bleeken.eu.evil.com')).toBe(false);
-    expect(isAllowedEmail('iemand@sub.bleeken.eu')).toBe(false);
-    expect(isAllowedEmail('iemand@bleekeneu')).toBe(false);
-    expect(isAllowedEmail('@bleeken.eu')).toBe(false);
-    expect(isAllowedEmail('twee woorden@bleeken.eu')).toBe(false);
-    expect(isAllowedEmail('.punt@bleeken.eu')).toBe(false);
-    expect(isAllowedEmail('dubbel..punt@bleeken.eu')).toBe(false);
+  it('rejects malformed addresses', () => {
+    expect(isAllowedEmail('iemand@examplecom')).toBe(false);
+    expect(isAllowedEmail('@example.com')).toBe(false);
+    expect(isAllowedEmail('twee woorden@example.com')).toBe(false);
+    expect(isAllowedEmail('.punt@example.com')).toBe(false);
+    expect(isAllowedEmail('dubbel..punt@example.com')).toBe(false);
+    expect(isAllowedEmail('a@b@example.com')).toBe(false);
+    expect(isAllowedEmail('a/b@example.com')).toBe(false);
+    expect(isAllowedEmail('a@-example.com')).toBe(false);
   });
   it('explains the problem in Dutch', () => {
     expect(emailProblem('')).toMatch(/Vul/);
     expect(emailProblem('geenmail')).toMatch(/geen e-mailadres/);
-    expect(emailProblem('a@example.com')).toMatch(/bleeken\.eu/);
-    expect(emailProblem('a b@bleeken.eu')).toMatch(/klopt niet/);
-    expect(emailProblem('ok@bleeken.eu')).toBeNull();
+    expect(emailProblem('a b@example.com')).toMatch(/klopt niet/);
+    expect(emailProblem('ok@example.com')).toBeNull();
+    expect(emailProblem('ok@gmail.com')).toBeNull();
   });
   it('normalizes', () => { expect(normalizeEmail(' A@B.EU ')).toBe('a@b.eu'); });
 });

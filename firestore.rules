@@ -5,14 +5,28 @@ rules_version = '2';
 // ===============================================================
 //
 // Identity: every request needs a signed-in user with a verified e-mail
-// address ending in "@bleeken.eu" (case-insensitive). Everything that is not
-// explicitly allowed below is denied.
+// address (any Google account). Everything that is not explicitly allowed
+// below is denied.
+//
+// Approval (DESIGN §11a): signing in is open, using the app is invite-only.
+// A new account is "pending" until an admin approves it (accounts/{uid},
+// written only by Cloud Functions) or until it accepts an invite of an
+// existing family. Pending users can only read their own account/user docs
+// and find/accept/decline invites addressed to their own e-mail. Approval is
+// checked by isApproved(); inside groups/{g} membership itself is the proof
+// of approval (see the Approval section).
 //
 // ---------------------------------------------------------------
 // Assumed Data Model (src/model/types.ts). Document ids are NOT stored as
 // fields (no `id` / `uid` field in any document). Millis = integer.
 // ---------------------------------------------------------------
 //
+// accounts/{uid}                    access request + approval status;
+//                                   written ONLY by Cloud Functions (admin SDK)
+//   email: string, name: string, status: 'pending'|'approved'|'rejected',
+//   requested: int, decided?: int, decidedBy?: uid,
+//   via?: 'beheerder'|'uitnodiging'|'lid'|'admin'
+//   read: owner, platform admins (custom claim admin: true); write: nobody
 // users/{uid}                       owner only
 //   groups: list<string> (≤ 10)     index of the user's groups; a group id can
 //                                   only be added while the user is a member
@@ -75,18 +89,53 @@ service cloud.firestore {
       return request.auth.token.email.lower();
     }
 
-    function isFamilyEmail() {
+    function isVerifiedEmail() {
       return request.auth.token.email_verified == true
-        && request.auth.token.email is string
-        && authEmail().matches('^[^@]+@bleeken[.]eu$');
+        && request.auth.token.email is string;
     }
 
+    // Historical name (it used to mean "on the family e-mail domain"). Now:
+    // any signed-in user with a verified e-mail. This is NOT approval; use
+    // isApproved() for that.
     function isFamily() {
-      return isSignedIn() && isFamilyEmail();
+      return isSignedIn() && isVerifiedEmail();
     }
 
     function isSelf(uid) {
       return isFamily() && request.auth.uid == uid;
+    }
+
+    // ---------------- Approval ----------------
+    //
+    // Platform admin = custom claim `admin: true` (set with
+    // scripts/set-admin.mjs). Never an e-mail address in the rules. Not to be
+    // confused with isAdmin(g), the 'beheerder' role inside one group.
+    function isPlatformAdmin() {
+      return isFamily() && request.auth.token.get('admin', false) == true;
+    }
+
+    // accounts/{uid}.status == 'approved' (only Cloud Functions write it).
+    // exists() first: get() of a missing document is an error, not null.
+    function accountApproved() {
+      let p = /databases/$(database)/documents/accounts/$(request.auth.uid);
+      return exists(p) && get(p).data.get('status', '') == 'approved';
+    }
+
+    // Back-compat: users from before the approval layer have no accounts doc.
+    // They count as approved while they are a member of the first group in
+    // their own index. Sound because a member doc can only be created by
+    // bootstrapping a group (requires isApproved) or by accepting an invite
+    // written by a beheerder of an existing group, so membership implies
+    // approval. It also means nobody is locked out between deploying these
+    // rules and the Cloud Functions that write accounts/{uid}.
+    function isLegacyMember() {
+      let p = /databases/$(database)/documents/users/$(request.auth.uid);
+      return exists(p) && get(p).data.get('groups', []).size() > 0
+        && exists(memberPath(get(p).data.groups[0], request.auth.uid));
+    }
+
+    function isApproved() {
+      return isFamily() && (isPlatformAdmin() || accountApproved() || isLegacyMember());
     }
 
     // ---------------- Membership & roles ----------------
@@ -234,7 +283,7 @@ service cloud.firestore {
         && d.email == emailId
         && isStr(emailId, 3, 254)
         && emailId == emailId.lower()
-        && emailId.matches('^[^@/]+@bleeken[.]eu$')
+        && emailId.matches('^[^@/ ]+@[^@/ ]+[.][^@/ ]+$')
         && isRole(d.role)
         && isList(d.profiles, 20)
         && isId(d.invitedBy)
@@ -361,6 +410,17 @@ service cloud.firestore {
     }
 
     // ===============================================================
+    // accounts/{uid}: access requests (Cloud Functions only)
+    // ===============================================================
+    // The owner reads their own status; platform admins list pending
+    // requests (where status == 'pending'). No client can create, update or
+    // delete an account doc, so nobody can approve themselves.
+    match /accounts/{uid} {
+      allow get: if isSelf(uid) || isPlatformAdmin();
+      allow list: if isPlatformAdmin();
+    }
+
+    // ===============================================================
     // users/{uid}
     // ===============================================================
     match /users/{uid} {
@@ -376,26 +436,41 @@ service cloud.firestore {
               && existsAfter(memberPath(newG[newG.size() - 1], uid)));
       }
 
+      // A pending user may only write the index in the invite-acceptance
+      // batch: exactly one group appended, of which they are a member after it.
+      function joinsGroup() {
+        let newG = request.resource.data.groups;
+        let oldG = resource == null ? [] : resource.data.groups;
+        return newG.size() == oldG.size() + 1
+          && existsAfter(memberPath(newG[newG.size() - 1], uid));
+      }
+
       allow read, delete: if isSelf(uid);
       allow create, update: if isSelf(uid)
         && isValidUserIndex(request.resource.data)
-        && addsOnlyJoinedGroup();
+        && addsOnlyJoinedGroup()
+        && (isApproved() || joinsGroup());
 
       match /tokens/{tokenId} {
         allow read, delete: if isSelf(uid);
-        allow create, update: if isSelf(uid) && isValidToken(request.resource.data);
+        allow create, update: if isSelf(uid) && isApproved()
+          && isValidToken(request.resource.data);
       }
     }
 
     // ===============================================================
     // groups/{g}
     // ===============================================================
+    // Everything inside a group is gated by membership (isMember, isWriter,
+    // notKid, isAdmin): membership implies approval (see isLegacyMember), so
+    // isApproved() is only needed where a group or membership is created.
     match /groups/{g} {
       allow read: if isMember(g);
 
       // Bootstrap: creator also creates their own 'beheerder' member doc in
-      // the same batch.
+      // the same batch. Only approved users may create a group.
       allow create: if isFamily()
+        && isApproved()
         && isValidGroup(request.resource.data)
         && request.resource.data.createdBy == request.auth.uid
         && getAfter(memberPath(g, request.auth.uid)).data.role == 'beheerder';
@@ -412,14 +487,18 @@ service cloud.firestore {
           return /databases/$(database)/documents/groups/$(g)/invites/$(authEmail());
         }
 
-        // (a) creator bootstraps a NEW group (group did not exist before).
+        // (a) approved creator bootstraps a NEW group (did not exist before).
         function isBootstrap() {
-          return !exists(groupPath(g))
+          return isApproved()
+            && !exists(groupPath(g))
             && getAfter(groupPath(g)).data.createdBy == request.auth.uid
             && request.resource.data.role == 'beheerder';
         }
 
         // (b) accepting an invite that existed before the batch, consuming it.
+        // No isApproved() here on purpose: an invite from an existing family
+        // IS the approval (a pending user may accept it; the Cloud Function
+        // onMemberCreated then marks accounts/{uid} approved).
         function isInviteAcceptance() {
           let inv = get(invitePath());
           return inv != null
@@ -627,9 +706,9 @@ service cloud.firestore {
     // Legacy v1 trips: read-only (migrated once to groups/{g}/trips)
     // ===============================================================
     match /trips/{tripId} {
-      allow read: if isFamily();
+      allow read: if isApproved();
       match /checks/{checkId} {
-        allow read: if isFamily();
+        allow read: if isApproved();
       }
     }
   }

@@ -85,7 +85,7 @@ export async function nativeGoogleSignIn(): Promise<OAuthCredential> {
   if (!isNative()) throw new Error('nativeGoogleSignIn werkt alleen in de Android-app');
   const { FirebaseAuthentication } = await import('@capacitor-firebase/authentication');
   const res = await FirebaseAuthentication.signInWithGoogle({
-    customParameters: [{ key: 'hd', value: 'bleeken.eu' }, { key: 'prompt', value: 'select_account' }],
+    customParameters: [{ key: 'prompt', value: 'select_account' }],
   });
   const idToken = res.credential?.idToken;
   if (!idToken) throw new Error('Google-inlog gaf geen idToken terug');

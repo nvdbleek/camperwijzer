@@ -1,18 +1,20 @@
 /** Pure helpers for the group feature (no Firebase imports, unit-tested). */
 import type { GeoPoint, MemberRole, NotificationPrefs, Profile } from '../../model/types';
 
-export const ALLOWED_DOMAIN = 'bleeken.eu';
-
 /** Lowercased, trimmed e-mail address. */
 export function normalizeEmail(email: string): string {
   return email.trim().toLowerCase();
 }
 
-/** True for a syntactically valid address on the allowed domain (DESIGN §2, §11). */
+/** True for a syntactically valid address (any domain: invites go to any Google account, DESIGN §11a). */
 export function isAllowedEmail(email: string): boolean {
   const e = normalizeEmail(email);
-  const local = e.slice(0, e.lastIndexOf('@'));
-  return /^[a-z0-9._%+-]+@bleeken\.eu$/.test(e) && !local.startsWith('.') && !local.endsWith('.') && !local.includes('..');
+  const at = e.lastIndexOf('@');
+  const local = e.slice(0, at);
+  const domain = e.slice(at + 1);
+  return /^[a-z0-9._%+-]+@[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}$/.test(e) && e.length <= 254
+    && !local.startsWith('.') && !local.endsWith('.') && !local.includes('..')
+    && !domain.split('.').some(p => p.startsWith('-') || p.endsWith('-'));
 }
 
 /** Explains what is wrong with an invite address, or null when it is fine. */
@@ -20,7 +22,6 @@ export function emailProblem(email: string): string | null {
   const e = normalizeEmail(email);
   if (!e) return 'Vul een e-mailadres in.';
   if (!e.includes('@')) return 'Dit is geen e-mailadres.';
-  if (!e.endsWith('@' + ALLOWED_DOMAIN)) return `Alleen adressen op @${ALLOWED_DOMAIN} kunnen lid worden.`;
   if (!isAllowedEmail(e)) return 'Dit e-mailadres klopt niet.';
   return null;
 }
