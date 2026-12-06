@@ -67,25 +67,25 @@
   "id": "rijden",
   "cat": "basis",
   "icon": "wheel",
-  "title": "Rijden met de automaat",
-  "sum": "Bochten, hoogte, bergaf met de automaat en parkeren.",
-  "intro": "Een camper van 7 meter rijdt makkelijker dan je denkt, maar reageert anders dan een auto.",
+  "title": "Rijden met de camper",
+  "sum": "Bochten, hoogte, bergaf (automaat of handgeschakeld) en parkeren.",
+  "intro": "Een camper van 6 à 8 meter rijdt makkelijker dan je denkt, maar reageert anders dan een auto.",
   "steps": [
    "<b>Ruim insturen.</b> De achterkant zwaait in scherpe bochten uit naar buiten.",
    "<b>Rij 90–100 km/u.</b> Rustiger, zuiniger en stabieler bij zijwind.",
-   "<b>Bergaf: lage, vaste versnelling.</b> Zet de automaat in de handmatige stand (Autostick) en kies een lagere versnelling, zodat de motor meeremt en je remmen koel blijven. Rem met tussenpozen en laat de motor niet lang op heel hoge toeren draaien.",
+   "<b>Bergaf: lage, vaste versnelling.</b> Schakel terug (met een automaat: de handmatige stand, bij Fiat Autostick) en kies een lagere versnelling, zodat de motor meeremt en je remmen koel blijven. Rem met tussenpozen en laat de motor niet lang op heel hoge toeren draaien.",
    "<b>Hill Descent Control (HDC)</b> helpt op steile afdalingen onder ± 25 km/u.",
-   "<b>Lampje oververhitte versnellingsbak?</b> Veilig stoppen en stationair laten draaien tot het lampje uit gaat.",
-   "<b>Nooit in N laten rollen</b> en nooit P kiezen terwijl de camper nog rijdt.",
-   "<b>Let op de hoogte.</b> ± 2,90 m: geen parkeergarages, kijk uit voor tunnels, takken en luifels.",
-   "<b>Parkeren:</b> voet op de rem, eerst de (elektrische) handrem, dan de pook in P, motor uit. Achteruit alleen met iemand buiten.",
+   "<b>Automaat: lampje oververhitte versnellingsbak?</b> Veilig stoppen en stationair laten draaien tot het lampje uit gaat.",
+   "<b>Nooit in z’n vrij laten rollen</b>; met een automaat nooit P kiezen terwijl de camper nog rijdt.",
+   "<b>Ken je hoogte</b> (vaak ± 2,90–3,20 m): geen parkeergarages, kijk uit voor tunnels, takken en luifels.",
+   "<b>Parkeren:</b> voet op de rem, eerst de (elektrische) handrem, dan de automaat in P of een handgeschakelde camper in de eerste versnelling (bergaf: achteruit), motor uit. Achteruit alleen met iemand buiten.",
    "<b>Wissel af</b> om de 2 uur."
   ],
   "tips": [
    "Houd veel meer afstand: de remweg is langer.",
    "Bij harde zijwind: snelheid omlaag, beide handen aan het stuur.",
-   "De dealer gaf eerder het advies om bergaf níet op de motor te remmen. Het Fiat-handboek voor de 9-traps automaat zegt het omgekeerde: kies een lagere vaste versnelling. Vraag de dealer of de software-update voor de 9-traps automaat is uitgevoerd.",
-   "Bij vorst adviseert Carado de handrem los te laten zodat hij niet vastvriest. Met een elektrische handrem alleen op een vlakke plek, in P en met blokken of keggen voor de wielen."
+   "Ducato met 9-traps automaat: het Fiat-handboek zegt bergaf een lagere vaste versnelling te kiezen, ook al hoor je soms het omgekeerde advies. Vraag de dealer of de software-update voor deze automaat is uitgevoerd.",
+   "Bij vorst adviseren fabrikanten (o.a. Carado) de handrem los te laten zodat hij niet vastvriest: alleen op een vlakke plek, in P of in een versnelling en met blokken of keggen voor de wielen."
   ],
   "sources": [
    {
@@ -284,10 +284,10 @@
   "cat": "basis",
   "icon": "flame",
   "title": "Gas, DuoControl CS & EisEx",
-  "sum": "Twee flessen, automatisch omschakelen, gas tijdens het rijden en EisEx bij vorst.",
-  "intro": "Kookplaat, verwarming en boiler draaien op gas uit twee flessen. De Truma DuoControl CS schakelt automatisch om naar de reservefles en heeft een crashsensor, zodat de verwarming ook tijdens het rijden op gas aan mag blijven. EisEx is een verwarmingselement in de drukregelaar, zodat die bij vorst niet bevriest.",
+  "sum": "Flessen wisselen, gas tijdens het rijden, crashsensor (DuoControl CS) en EisEx bij vorst.",
+  "intro": "Kookplaat, verwarming en boiler draaien vaak op gas uit één of twee flessen. Een omschakelautomaat met crashsensor, zoals de Truma DuoControl CS, schakelt vanzelf om naar de reservefles en sluit het gas af bij een ongeluk, zodat de verwarming ook tijdens het rijden op gas aan mag blijven. EisEx is een verwarmingselement in die drukregelaar, zodat hij bij vorst niet bevriest.",
   "steps": [
-   "<b>Beide flessen open</b> en de omschakelhendel naar de fles die je eerst gebruikt (de bedrijfsfles).",
+   "<b>Twee flessen met omschakelautomaat:</b> beide open en de omschakelhendel naar de fles die je eerst gebruikt (de bedrijfsfles).",
    "<b>Indicator rood:</b> de bedrijfsfles is leeg en de DuoControl gebruikt nu de reservefles.",
    "<b>Hendel omzetten</b> naar de volle fles. Die wordt de nieuwe bedrijfsfles en de indicator gaat weer op groen.",
    "<b>Kraan van de lege fles dicht</b> en de slang losdraaien. Meestal een <i>linkse</i> draad: losdraaien gaat met de klok mee.",
@@ -295,17 +295,17 @@
    "<b>Kraan open</b> en lekzoeken met zeepsop of lekspray: belletjes = lek.",
    "<b>Gas tijdens het rijden</b> mag in heel Europa alleen met een crashsensor zoals de DuoControl CS. Zonder crashsensor: flessen dicht tijdens het rijden.",
    "<b>Tanken, veerboot, garage</b>: gastoestellen uit, ook met crashsensor. Volg op de boot de regels van de rederij.",
-   "<b>EisEx aan</b> zodra het onder ± 5 °C komt (Carado-advies). Op de afstandsbediening: stand winter, gele led.",
+   "<b>EisEx aan</b> (als je het hebt) zodra het onder ± 5 °C komt (advies van o.a. Carado). Op de afstandsbediening: stand winter, gele led.",
    "<b>Stroom</b>: EisEx gebruikt ± 160 mA, ongeveer 4 Ah per dag. Zonder walstroom merk je dat aan de accu.",
    "<b>Geen gas na een klap of noodstop?</b> De crashsensor heeft het gas afgesloten. Controleer of alles in orde is en reset volgens de handleiding.",
    "<b>Gaskast sneeuwvrij</b> houden, zodat de omschakeling en de ventilatie blijven werken."
   ],
   "tips": [
    "Vervang een lege fles meteen: dan heb je altijd een volle reserve.",
-   "In het buitenland kun je Nederlandse flessen meestal niet omwisselen, en aluminium flessen bijna nergens: vertrek met twee volle.",
+   "In het buitenland kun je Nederlandse flessen meestal niet omwisselen, en aluminium flessen bijna nergens: vertrek met volle flessen.",
    "Kook je op gas? Test af en toe de vlambeveiliging: kookplaat aan, gas dichtdraaien; na ± 20 seconden hoor je een klik.",
    "Truma noemt 0 °C als grens voor EisEx, Carado 5 °C. Met 5 °C zit je altijd goed.",
-   "Een gasaansluiting op de camping heeft na de DuoControl een afsluitkraan en een aansluitstuk nodig. Vraag vooraf welk."
+   "Een gasaansluiting op de camping heeft na de drukregelaar (bv. DuoControl) een afsluitkraan en een aansluitstuk nodig. Vraag vooraf welk."
   ],
   "warn": "Na 10 jaar moeten drukregelaar, crashsensor en slangen vervangen worden. Kijk naar de datum op de regelaar.",
   "videos": [
@@ -643,8 +643,8 @@
   "cat": "basis",
   "icon": "thermo",
   "title": "Verwarming & warm water",
-  "sum": "De Truma Combi en de FrostControl.",
-  "intro": "De Truma Combi 6 E doet verwarming én warm water, op gas, 230 V of een mix. Gas: 2, 4 of 6 kW.",
+  "sum": "Truma Combi, FrostControl en andere verwarmingen.",
+  "intro": "Veel campers hebben een Truma Combi (bv. Combi 6 E): verwarming én warm water, op gas, 230 V (E-versie) of een mix, of op diesel (Combi D). Heb je een andere verwarming, zoals een Alde-warmwaterverwarming of een losse dieselkachel, volg dan vooral de eigen handleiding; de tips over vorst, ventilatie en schoorsteen gelden voor elke verwarming.",
   "steps": [
    "<b>Kies de energie</b>: gas, elektrisch of mix.",
    "<b>Stel de temperatuur in</b> voor de ruimte.",
@@ -655,7 +655,8 @@
   ],
   "tips": [
    "Op hoogte: Truma noemt voor de gasversie geen hoogtegrens. De problemen op grote hoogte gelden voor dieselkachels (Combi D).",
-   "Foutcode op het paneel? De meeste meldingen los je op met een reset; zie de video."
+   "Foutcode op het paneel? De meeste meldingen los je op met een reset; zie de video.",
+   "Dieselverwarming (Combi D of een losse dieselkachel): de kachel haalt diesel uit de rijtank. Laat de tank tijdens gebruik niet tot de reserve zakken."
   ],
   "warn": "FrostControl: valt de verwarming of stroom uit en wordt het bij de klep kouder dan ± 3 °C, dan loopt de boiler automatisch leeg. Hij sluit pas weer boven ± 7 °C. Bescherming, geen defect.",
   "videos": [
@@ -719,6 +720,12 @@
     "checked": false,
     "ref": "video-languages.md",
     "note": "Video's: Engels of Nederlands waar mogelijk"
+   },
+   {
+    "kind": "extern",
+    "checked": true,
+    "ref": "https://cdn.shopify.com/s/files/1/0093/4877/6032/files/Combi-D-Operating-Instructions.pdf",
+    "note": "Combi D: brandstofmeter niet tot 'low fuel' laten zakken"
    }
   ]
  },
@@ -836,15 +843,15 @@
   "cat": "voertuig",
   "icon": "scale",
   "title": "Gewicht & laadvermogen",
-  "sum": "Binnen de 3.500 kg blijven, ook met vier personen.",
-  "intro": "Met rijbewijs B mag de camper maximaal 3.500 kg wegen, alles inbegrepen. Het laadvermogen is kleiner dan je denkt.",
+  "sum": "Binnen de toegestane massa blijven, ook met het hele gezin.",
+  "intro": "Met rijbewijs B mag de camper maximaal 3.500 kg wegen, alles inbegrepen; zwaardere campers hebben hun eigen maximum op het kentekenbewijs. Het laadvermogen is kleiner dan je denkt.",
   "steps": [
    "<b>Wat zit al in de massa rijklaar?</b> Bestuurder (75 kg), 90 % diesel, de rijvulling water, één volle gasfles en de boiler.",
-   "<b>Laadvermogen</b> van een Carado I338 (modeljaar 2025) met opties: ± 340–400 kg. Kijk op je eigen weegbon of kentekenbewijs.",
-   "<b>Vier personen:</b> drie passagiers wegen samen al snel 180–225 kg. Dan blijft er ± 150 kg over voor bagage, eten, tweede gasfles en ski's.",
-   "<b>Rij met weinig water</b> (± 20 L) en vul op de camping.",
+   "<b>Laadvermogen</b>: toegestane massa min de massa rijklaar en opties. Bij een integraal van 3,5 t blijft vaak maar 300–500 kg over (bv. Carado I338: ± 340–400 kg). Kijk op je eigen weegbon of kentekenbewijs.",
+   "<b>Passagiers tellen mee:</b> drie passagiers wegen samen al snel 180–225 kg. Dan blijft er soms maar ± 150 kg over voor bagage, eten, tweede gasfles, fietsen en ski's.",
+   "<b>Rij met weinig water</b> (de rijvulling uit het instructieboek, vaak ± 20 L) en vul op de camping.",
    "<b>Grijs water leeg</b> voor vertrek.",
-   "<b>Zwaar laag en tussen de assen.</b> De garage mag ± 150 kg dragen.",
+   "<b>Zwaar laag en tussen de assen.</b> Kijk hoeveel je garage mag dragen (vaak 100–150 kg).",
    "<b>Sneeuw op het dak</b> weegt ook mee: natte sneeuw is honderden kilo's.",
    "<b>Weeg de beladen camper</b> op een publieke weegbrug vóór een lange reis."
   ],
@@ -1060,10 +1067,10 @@
   "cat": "voertuig",
   "icon": "van",
   "title": "Fietsendrager",
-  "sum": "Max. 60 kg op de achterwand, bord in Italië en Spanje.",
-  "intro": "De achterwand van een Carado mag maximaal 60 kg dragen: drager én fietsen samen, ook als de drager zelf meer aankan.",
+  "sum": "Maximale belasting van de achterwand, bord in Italië en Spanje.",
+  "intro": "De achterwand van een camper mag maar een beperkt gewicht dragen (bij een Carado bijvoorbeeld 60 kg): drager én fietsen samen, ook als de drager zelf meer aankan. Je eigen maximum staat bij het voertuig en in het instructieboek.",
   "steps": [
-   "<b>Reken</b>: drager ± 10–15 kg, dan blijft er ± 15 kg per fiets over bij drie fietsen. E-bikes passen daar niet in.",
+   "<b>Reken</b>: drager ± 10–15 kg; bij 60 kg max. blijft er dan ± 15 kg per fiets over bij drie fietsen. E-bikes (± 25 kg) passen daar niet in.",
    "<b>Vastzetten</b> met alle banden; losse tassen en kinderzitjes eraf.",
    "<b>Lege drager</b>: inklappen. Rijden met een uitgeklapte lege drager mag niet.",
    "<b>Italië en Spanje</b>: rood-wit gestreept bord (50 × 50 cm) verplicht, in Italië ook als de drager ingeklapt is.",
@@ -1071,8 +1078,8 @@
    "<b>Storm</b>: hoezen eraf, banden nalopen."
   ],
   "tips": [
-   "Gewicht achterop maakt de voorwielen lichter: minder grip bij een voorwielaangedreven Ducato.",
-   "Fietsendrager en trekhaak mogen niet tegelijk gebruikt worden (Carado)."
+   "Gewicht achterop maakt de voorwielen lichter: minder grip bij voorwielaandrijving (zoals een Ducato).",
+   "Fietsendrager en trekhaak mogen vaak niet tegelijk gebruikt worden (o.a. Carado): zie je instructieboek."
   ],
   "videos": [
    {
@@ -1112,7 +1119,14 @@
     "ref": "video-languages.md",
     "note": "Video's: Engels of Nederlands waar mogelijk"
    }
-  ]
+  ],
+  "when": {
+   "vehicle": {
+    "bikeRackMaxKg": {
+     "gt": 0
+    }
+   }
+  }
  },
  {
   "id": "onderhoud",
@@ -1760,7 +1774,7 @@
    "Horren gecontroleerd, anti-muggenmiddel",
    "Waterslang met kraanadapterset",
    "CEE-verloopstekker en 25 m kabel",
-   "Twee volle gasflessen",
+   "Volle gasflessen",
    "Zonnebrand en ruim drinkwater",
    "Campingstoelen, tafel, grondzeil",
    "Haringen en spanbanden voor de luifel",

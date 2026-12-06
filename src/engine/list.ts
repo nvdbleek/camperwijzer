@@ -63,6 +63,13 @@ export function matches(when: ItemCondition | undefined, ctx: ConditionContext):
     if (!vehicle) return false;
     for (const [path, allowed] of Object.entries(when.vehicle)) {
       const v = vehicleValue(vehicle, path);
+      if (!Array.isArray(allowed)) {
+        // Numeric comparison: an unknown value (e.g. no bike carrier) never matches.
+        if (typeof v !== 'number' || !Number.isFinite(v)) return false;
+        if (allowed.lt !== undefined && !(v < allowed.lt)) return false;
+        if (allowed.gt !== undefined && !(v > allowed.gt)) return false;
+        continue;
+      }
       const ok = Array.isArray(v) ? v.some(x => allowed.includes(x)) : allowed.includes(v as string | number | boolean);
       if (!ok) return false;
     }
@@ -81,6 +88,39 @@ export function matches(when: ItemCondition | undefined, ctx: ConditionContext):
     }
   }
   return true;
+}
+
+/* ---------------- Vehicle placeholders ---------------- */
+
+const PLACEHOLDER = /\{([A-Za-z][\w.]*)\}/g;
+
+/** Vehicle paths used as "{path}" placeholders in a text. */
+export function placeholdersOf(text: string): string[] {
+  return [...text.matchAll(PLACEHOLDER)].map(m => m[1]!);
+}
+
+/**
+ * Fills "{path}" placeholders with the vehicle's own values (same paths as vehicle conditions), e.g.
+ * "max. {bikeRackMaxKg} kg" → "max. 60 kg". Numbers use a Dutch decimal comma. Unknown values become "?";
+ * items with placeholders must be conditioned on those paths (checked in content.test.ts).
+ */
+export function fillVehicleText(text: string, vehicle: Vehicle | null): string {
+  if (!text.includes('{')) return text;
+  return text.replace(PLACEHOLDER, (_, path: string) => {
+    const v = vehicle ? vehicleValue(vehicle, path) : undefined;
+    if (typeof v === 'number') return String(v).replace('.', ',');
+    if (typeof v === 'string' && v) return v;
+    return '?';
+  });
+}
+
+function withVehicleText(item: ContentItem, vehicle: Vehicle | null): ContentItem {
+  if (!item.text.includes('{') && !item.detail?.includes('{')) return item;
+  return {
+    ...item,
+    text: fillVehicleText(item.text, vehicle),
+    ...(item.detail ? { detail: fillVehicleText(item.detail, vehicle) } : {}),
+  };
 }
 
 /* ---------------- Custom items ---------------- */
@@ -127,9 +167,17 @@ export function countryTodoItems(countries: Country[]): ContentItem[] {
 
 /* ---------------- listFor ---------------- */
 
+/**
+ * Who does an item: a per-moment or per-item override, else the item's default profile. Children's chores
+ * fall back to "iedereen" on a trip without children, so nobody misses them.
+ */
 export function assigneeFor(trip: Trip, ref: MomentRef, item: ContentItem): Assignee {
   const a = trip.assignments ?? {};
-  return a[checkId(ref, item.key)] ?? a[item.key] ?? { type: 'profile', id: item.profile || 'iedereen' };
+  const override = a[checkId(ref, item.key)] ?? a[item.key];
+  if (override) return override;
+  const profile = item.profile || 'iedereen';
+  if (profile === 'kinderen' && (trip.people?.children ?? 0) === 0) return { type: 'profile', id: 'iedereen' };
+  return { type: 'profile', id: profile };
 }
 
 /** The checklist for one concrete moment. */
@@ -193,7 +241,7 @@ export function listFor(ref: MomentRef, input: EngineInput): ListItem[] {
   entries.sort((a, b) => (Number(b.mandatoryPair) - Number(a.mandatoryPair)) || (a.order - b.order));
   return entries.map(e => ({
     checkId: checkId(ref, e.item.key),
-    item: e.item,
+    item: e.own ? e.item : withVehicleText(e.item, vehicle),
     own: e.own,
     assignee: assigneeFor(trip, ref, e.item),
     mandatoryPair: e.mandatoryPair,

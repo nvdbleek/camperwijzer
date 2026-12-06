@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { CONTENT_ITEMS, COUNTRIES, TOPICS } from './index';
-import { DEFAULT_PROFILES, type MomentKind, type Source } from '../model/types';
-import { listFor } from '../engine';
-import { skiTrip, vehicle } from '../engine/fixtures';
+import { DEFAULT_PROFILES, type ContentItem, type ListItem, type MomentKind, type Source, type Trip, type Vehicle } from '../model/types';
+import { DEPARTURE_KINDS, listFor, momentKey, momentsOf, placeholdersOf } from '../engine';
+import { genericVehicle, ownerLikeVehicle, skiTrip, summerTrip, vehicle } from '../engine/fixtures';
 
 const MOMENTS: MomentKind[] = [
   'vooraf-14', 'vooraf-7', 'vooraf-2', 'inpakken', 'vertrek',
@@ -80,10 +80,21 @@ describe('content items', () => {
       for (const s of w.stopType ?? []) expect(STOP_TYPES, i.key).toContain(s);
       for (const c of w.countries ?? []) expect(countryCodes.has(c), `${i.key}: country ${c}`).toBe(true);
       for (const [path, values] of Object.entries(w.vehicle ?? {})) {
-        expect(Array.isArray(values) && values.length > 0, `${i.key}: vehicle.${path}`).toBe(true);
+        if (Array.isArray(values)) {
+          expect(values.length > 0, `${i.key}: vehicle.${path}`).toBe(true);
+        } else {
+          expect(Object.keys(values).length > 0 && Object.keys(values).every(k => k === 'lt' || k === 'gt'), `${i.key}: vehicle.${path}`).toBe(true);
+          for (const n of Object.values(values)) expect(typeof n, `${i.key}: vehicle.${path}`).toBe('number');
+        }
+        // The path must exist on a fully described vehicle (catches typos such as "bikeRackKg").
+        const p = path.replace(/^(vehicle\.)?(equipment\.)?/, '');
+        const known = p.split('.').reduce<unknown>((o, k) => (o as Record<string, unknown> | undefined)?.[k], ownerLikeVehicle.equipment)
+          ?? p.split('.').reduce<unknown>((o, k) => (o as Record<string, unknown> | undefined)?.[k], ownerLikeVehicle);
+        expect(known, `${i.key}: unknown vehicle path ${path}`).toBeDefined();
       }
       for (const [field, cond] of Object.entries(w.site ?? {})) {
         expect(Object.keys(cond).length > 0, `${i.key}: site.${field}`).toBe(true);
+        if (field === 'kind') for (const v of Object.values(cond)) expect(['camping', 'camperplaats'], i.key).toContain(v);
       }
       for (const f of w.weather ?? []) expect(['sneeuw', 'gladheid', 'storm'], `${i.key}: weather`).toContain(f);
       // Weather flags are only computed for travel (departure) moments.
@@ -191,5 +202,134 @@ describe('daily winter routine', () => {
     const noKids = daily(skiTrip({ people: { adults: 2, children: 0 } }));
     expect(noKids).not.toContain('dag-w-skischoenen');
     expect(noKids).toContain('dag-w-luchten');
+  });
+});
+
+/* ---------------- Generic content: every task follows from trip, stop, vehicle or weather data ---------------- */
+
+/** All list items of a whole trip (every moment), with snow and storm forecast on every travel moment. */
+function wholeTrip(trip: Trip, v: Vehicle): ListItem[] {
+  const weather: Record<string, string[]> = {};
+  for (const m of momentsOf(trip)) if (DEPARTURE_KINDS.includes(m.kind)) weather[momentKey(m)] = ['sneeuw', 'gladheid', 'storm'];
+  return momentsOf(trip).flatMap(ref => listFor(ref, { trip, vehicle: v, content: CONTENT_ITEMS, custom: [], done: {}, weather }));
+}
+const keysOf = (l: ListItem[]) => new Set(l.map(x => x.item.key));
+const textOf = (l: ListItem[], key: string) => l.find(x => x.item.key === key)?.item.text;
+
+describe('content for any family', () => {
+  const generic = wholeTrip(summerTrip(), genericVehicle);
+  const genericKeys = keysOf(generic);
+  const owner = wholeTrip(skiTrip(), ownerLikeVehicle);
+  const ownerKeys = keysOf(owner);
+
+  it('gives a summer family without ski, kids, bike carrier or Truma no such tasks', () => {
+    for (const l of generic) {
+      const w = l.item.when ?? {};
+      expect(w.season ?? ['zomer'], l.item.key).toContain('zomer');
+      expect(w.ski, l.item.key).not.toBe(true);
+      expect(w.children, l.item.key).not.toBe(true);
+      expect(l.item.text, l.item.key).not.toMatch(/Truma|Combi|DuoControl|EisEx|FrostControl|alumin|fiets|\bski|kinder|ketting|winterband|\bP\b|AGM/i);
+      // Children's chores go to everyone on a trip without children.
+      expect(l.assignee, l.item.key).not.toEqual({ type: 'profile', id: 'kinderen' });
+    }
+  });
+
+  it('gives that family the tasks that fit its own van and sites', () => {
+    for (const k of ['tus-parkeren-hand', 'best-parkeren-hand', 'tus-geen-stroom', 'tus-camperplaats', 'best-camperplaats', 'best-cee', 'gasflessen-vol', 'th-accu-lithium']) {
+      expect(genericKeys, k).toContain(k);
+    }
+    for (const k of ['tus-parkeren', 'best-parkeren', 'tus-stroom', 'best-inchecken', 'best-stoelen', 'best-luifel', 'koelkast-12v', 'gas-duocontrol-rijden', 'fietsen-gewicht', 'weer-kettingen-vertrek']) {
+      expect(genericKeys, k).not.toContain(k);
+    }
+    expect(textOf(generic, 'gasflessen-vol')).toBe('Gasflessen vol: 1× 5 kg');
+    expect(genericKeys).toContain('gas-dicht-rijden');
+  });
+
+  it('still gives the fully equipped family on a ski trip its equipment-specific tasks', () => {
+    for (const k of [
+      'eisex-aan', 'gas-duocontrol-rijden', 'best-frostcontrol', 'best-stroom-16a', 'tus-parkeren', 'best-parkeren',
+      'kettingen-oefenen', 'pak-kettingen', 'pak-winterbanden', 'camping-alu-ruil', 'dag-w-skischoenen', 'best-skirek',
+      'best-cee', 'tus-stroom', 'best-inchecken', 'vignet-at', 'weer-kettingen-vertrek', 'dag-w-accu', 'best-sat',
+    ]) expect(ownerKeys, k).toContain(k);
+    for (const k of ['tus-parkeren-hand', 'kettingen-regelen', 'winterbanden-regelen', 'tol-zwaar-at', 'dag-w-lithium', 'best-boiler-vullen', 'gas-dicht-rijden']) {
+      expect(ownerKeys, k).not.toContain(k);
+    }
+    expect(textOf(owner, 'gasflessen-vol')).toBe('Gasflessen vol: 2× 11 kg');
+    const summer = wholeTrip(summerTrip({ countries: ['NL', 'IT'], stops: [] }), ownerLikeVehicle);
+    expect(textOf(summer, 'fietsen-gewicht')).toBe('Fietsen mee? Drager en fietsen samen max. 60 kg');
+    expect(keysOf(summer)).toContain('land-it-es-fietsbord');
+  });
+
+  it('asks for winter tyres, chains and the right toll when the vehicle lacks them or is heavier', () => {
+    const heavy: Vehicle = { ...genericVehicle, massKg: 4200 };
+    const keys = keysOf(wholeTrip(skiTrip({ countries: ['NL', 'DE', 'AT', 'CH'] }), heavy));
+    for (const k of ['kettingen-regelen', 'winterbanden-regelen', 'tol-zwaar-at', 'tol-zwaar-ch', 'dag-w-lithium', 'best-boiler-vullen']) expect(keys, k).toContain(k);
+    for (const k of ['vignet-at', 'land-ch-vignet', 'kettingen-oefenen', 'pak-kettingen', 'best-frostcontrol']) expect(keys, k).not.toContain(k);
+  });
+
+  it('shows no gas bottle tasks for a vehicle without gas', () => {
+    const noGas: Vehicle = { ...genericVehicle, equipment: { ...genericVehicle.equipment, gasBottles: { count: 0, kg: 0, material: 'staal' } } };
+    for (const l of wholeTrip(skiTrip(), noGas)) expect(`${l.item.text} ${l.item.detail ?? ''}`, l.item.key).not.toMatch(/gasfles|propaan|butaan/i);
+  });
+
+  it('fills every placeholder from a condition on the same vehicle path', () => {
+    for (const i of CONTENT_ITEMS) {
+      for (const p of placeholdersOf(`${i.text} ${i.detail ?? ''}`)) {
+        // A condition on the path itself or on a sibling (e.g. gasBottles.count guards {gasBottles.kg}).
+        const guarded = Object.keys(i.when?.vehicle ?? {}).some(k => k === p || k.split('.')[0] === p.split('.')[0]);
+        expect(guarded, `${i.key}: {${p}} needs a vehicle condition`).toBe(true);
+      }
+    }
+    for (const l of [...generic, ...owner]) expect(`${l.item.text} ${l.item.detail ?? ''}`, l.item.key).not.toMatch(/[{}]|\?\s?(kg|×)/);
+  });
+});
+
+/**
+ * Lint: brand names, owner-specific numbers and equipment words only in items conditioned on that equipment.
+ * Pragmatic: a few patterns that caught real owner-specific texts.
+ */
+describe('content lint (no owner-specific wording)', () => {
+  type W = NonNullable<ContentItem['when']>;
+  const veh = (w: W, path: string) => w.vehicle?.[path];
+  const only = (w: W, path: string, ok: (string | number | boolean)[]) => {
+    const v = veh(w, path);
+    return Array.isArray(v) && v.every(x => ok.includes(x));
+  };
+  const has = (w: W, path: string) => veh(w, path) !== undefined;
+  const RULES: { re: RegExp; ok: (w: W, text: string) => boolean; why: string }[] = [
+    { re: /Truma|\bCombi\b|FrostControl/, ok: w => only(w, 'heating', ['combi-gas', 'combi-e', 'combi-diesel']), why: 'Truma Combi heating' },
+    { re: /DuoControl/, ok: w => only(w, 'duoControl', [true]), why: 'DuoControl' },
+    { re: /EisEx/, ok: w => only(w, 'eisEx', [true]), why: 'EisEx' },
+    { re: /alumin|Alugas|\balu\b/i, ok: w => only(w, 'gasBottles.material', ['alu']), why: 'aluminium bottles' },
+    { re: /\b(in|dan) P\b|9-traps|Autostick/, ok: (w, t) => only(w, 'gearbox', ['automaat']) || /versnelling/.test(t), why: 'automatic gearbox' },
+    { re: /fiets/i, ok: w => has(w, 'bikeRackMaxKg'), why: 'bike carrier' },
+    { re: /\bski|skipas|skischoen|skibus/i, ok: w => w.ski === true, why: 'ski trip' },
+    { re: /kinderen|kinderzitje/i, ok: w => w.children === true, why: 'children' },
+    { re: /hefbed/i, ok: w => only(w, 'dropDownBed', [true]), why: 'drop-down bed' },
+    { re: /luifel/i, ok: w => only(w, 'awning', [true]), why: 'awning' },
+    { re: /\bSAT\b|\bTV\b/, ok: w => only(w, 'tvSat', [true]), why: 'TV/SAT' },
+    { re: /AdBlue|diesel/i, ok: w => only(w, 'fuel', ['diesel']) || only(w, 'heating', ['combi-diesel']), why: 'diesel' },
+    { re: /gasfles|propaan|butaan|gasadapter/i, ok: w => has(w, 'gasBottles.count') || only(w, 'duoControl', [true]) || only(w, 'gasBottles.material', ['alu']), why: 'gas bottles' },
+    { re: /lithium/i, ok: w => only(w, 'battery', ['lithium']), why: 'lithium battery' },
+    { re: /\bAGM\b/, ok: w => only(w, 'battery', ['agm', 'gel']), why: 'AGM battery' },
+    { re: /sneeuwketting/i, ok: w => w.season?.every(s => s !== 'zomer') === true || has(w, 'snowChains'), why: 'snow chains' },
+    { re: /Carado|Ducato|Fiat|Schaudt|Thetford|Dometic|Alde|Webasto/i, ok: () => false, why: 'brand or model name' },
+    { re: /\b(60|11)\s?kg\b|\d\s?×|twee (volle )?gasflessen|± ?20 ?L\b/i, ok: () => false, why: 'owner-specific number (use a {placeholder})' },
+    { re: /NKC/, ok: () => false, why: 'one club (only as an example in the detail)' },
+  ];
+
+  it('flags owner-specific wording in task texts', () => {
+    const bad: string[] = [];
+    for (const i of CONTENT_ITEMS) {
+      const w = i.when ?? {};
+      const fields = [['text', i.text], ['detail', i.detail ?? '']] as const;
+      for (const [field, raw] of fields) {
+        const t = raw.replace(/\{[\w.]+\}/g, '');
+        for (const r of RULES) {
+          if (r.re.test(t) && !r.ok(w, t) && !(r.why.startsWith('one club') && field === 'detail')) bad.push(`${i.key} (${field}): ${r.why}`);
+        }
+      }
+    }
+    expect(bad).toEqual([]);
   });
 });

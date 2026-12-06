@@ -47,6 +47,54 @@ export const vehicle: Vehicle = {
   maintenance: [],
 };
 
+/**
+ * Fully equipped vehicle like the one the content was first written for (public model data only):
+ * automatic, Combi E with DuoControl/EisEx, two aluminium bottles, bike carrier, AGM, chains and winter tyres.
+ */
+export const ownerLikeVehicle: Vehicle = {
+  ...vehicle,
+  id: 'v2', name: 'Volledig uitgeruste camper',
+  equipment: {
+    ...vehicle.equipment,
+    gasBottles: { count: 2, kg: 11, material: 'alu' }, externalGasInlet: true, bikeRackMaxKg: 60, tvSat: true,
+    electricParkingBrake: true, insulatedWasteTank: true,
+  },
+};
+
+/** A different family's van: manual gearbox, other heating, one steel bottle, no carrier/chains/winter tyres, lithium. */
+export const genericVehicle: Vehicle = {
+  id: 'v3', name: 'Buscamper Voorbeeld', make: 'Voorbeeld', model: 'B2', year: 2022, massKg: 3300,
+  fuel: 'diesel', gearbox: 'handmatig',
+  equipment: {
+    heating: 'other',
+    gasBottles: { count: 1, kg: 5, material: 'staal' },
+    duoControl: false, eisEx: false, externalGasInlet: false, fridge: 'compressor', battery: 'lithium', solar: true,
+    awning: true, dropDownBed: false, tvSat: false, tyres3pmsf: false, snowChains: false,
+    electricParkingBrake: false, insulatedWasteTank: false,
+  },
+  maintenance: [],
+};
+
+/** Summer trip of two adults, no ski, motorhome sites (camperplaatsen) only, one of them without electricity. */
+export function summerTrip(over: Partial<Trip> = {}): Trip {
+  return skiTrip({
+    name: 'Zomerreis Voorbeeld', vehicleId: 'v3', season: 'zomer', ski: false,
+    countries: ['NL', 'BE', 'FR'], people: { adults: 2, children: 0 },
+    depart: '2030-07-04T09:00', returnHome: '2030-07-14T18:00',
+    stops: [
+      {
+        id: 's1', type: 'tussenstop', name: 'Camperplaats Voorbeeld', place: 'Voorbeelddorp', country: 'BE',
+        arrive: '2030-07-04T16:00', depart: '2030-07-05T09:00', site: { kind: 'camperplaats', amps: 0 },
+      },
+      {
+        id: 's2', type: 'bestemming', name: 'Camperplaats aan Zee', place: 'Voorbeeldstrand', country: 'FR',
+        arrive: '2030-07-05T15:00', depart: '2030-07-13T10:00', site: { kind: 'camperplaats', amps: 10 },
+      },
+    ],
+    ...over,
+  });
+}
+
 export const content: ContentItem[] = [
   { key: 'vignet-at', moment: 'vooraf-14', text: 'Vignet AT', profile: 'ouders', when: { countries: ['AT'] } },
   { key: 'vignet-ch', moment: 'vooraf-14', text: 'Vignet CH', profile: 'ouders', when: { countries: ['CH'] } },

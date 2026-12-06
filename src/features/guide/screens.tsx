@@ -23,6 +23,8 @@ const VEHICLE_LABEL: Record<string, (v: unknown) => string> = {
   tvSat: () => 'TV/SAT',
   fridge: v => (v === 'absorber' ? 'absorberkoelkast' : 'compressorkoelkast'),
   battery: v => `${String(v).toUpperCase()}-accu`,
+  bikeRackMaxKg: () => 'fietsendrager',
+  gearbox: v => (v === 'automaat' ? 'automaat' : 'handgeschakeld'),
 };
 
 /** Short human label for a topic condition, e.g. "Alleen met: Combi E". */
@@ -31,6 +33,7 @@ export function conditionLabel(w?: ItemCondition): string | null {
   const parts: string[] = [];
   for (const [path, values] of Object.entries(w.vehicle ?? {})) {
     const f = VEHICLE_LABEL[path];
+    if (!Array.isArray(values)) { parts.push(f ? f(values) : path); continue; }
     parts.push(...values.filter(v => v !== false).map(v => (f ? f(v) : `${path}: ${v}`)));
   }
   if (w.children) parts.push('kinderen');

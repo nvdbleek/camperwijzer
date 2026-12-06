@@ -218,6 +218,10 @@ Handleidingen, checklistitems en landenregels verhuizen van `index.html` naar `d
 }
 ```
 - `when` kan voorwaarden bevatten op seizoen, ski, land, stoptype, voertuiguitrusting (bv. `"vehicle.heating": "combi-e"`) en campinggegevens (bv. `"site.amps": {"lt": 16}`). `lt`/`gt`/`eq` vragen een bekende waarde; `ne` geldt ook als de waarde onbekend is (bv. `"site.pitchGas": {"ne": true}`: gasniveau checken behalve op het gasnet).
+- Voertuigvoorwaarden kunnen ook een getal vergelijken: `"vehicle": {"bikeRackMaxKg": {"gt": 0}}` (alleen met fietsendrager), `{"massKg": {"gt": 3500}}`, `{"gasBottles.count": {"gt": 0}}`. Een onbekend getal klopt nooit.
+- **Voor elke gebruiker.** Een item noemt geen merk, model of getal van één camper, tenzij het op die uitrusting is voorwaardelijk (bv. DuoControl alleen bij `"duoControl": [true]`). Eigen waarden komen uit het voertuig via een plaatshouder: `"Drager en fietsen samen max. {bikeRackMaxKg} kg"`, `"{gasBottles.count}× {gasBottles.kg} kg"`. Een plaatshouder vraagt een voorwaarde op hetzelfde pad. `content.test.ts` controleert dit met een eenvoudige lint en twee voorbeeldgezinnen (volledig uitgeruste camper op skitrip; buscamper zonder kinderen, ski of fietsendrager op camperplaatsen in de zomer).
+- Taken van het profiel **Kinderen** gaan naar **Iedereen** op een trip zonder kinderen (tenzij anders toegewezen).
+- Campinggegevens hebben een soort plek (`site.kind`: `camping` of `camperplaats`) en `amps: 0` betekent geen stroom; zo krijgt een camperplaats geen receptie- of luifeltaken en een plek zonder stroom geen kabeltaken.
 - `source.kind`: `oude-app`, `extern`, `correctie` of `eigen`, met link of bestandsnaam.
 
 ### 9.3 Video's
