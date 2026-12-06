@@ -1,14 +1,19 @@
-import { useEffect, useMemo, useState } from 'react';
+import { Suspense, lazy, useEffect, useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { AppBar, Empty, Icon, Note, Page, SectionHeader, Sheet, haptic } from '../../ui';
+import { lazyScreen } from '../../ui/lazy';
 import { useSession } from '../../app/session';
 import { deleteVehicle, newVehicleId, saveVehicle, useIsAdmin, useIsChild, useVehicle } from '../../lib/groupOps';
 import type { VehicleEquipment } from '../../model/types';
 import { List, NumberRow, SaveBar, SelectRow, SwitchRow, TextRow, errText, useSnack } from '../group/kit';
 import {
-  BODY_TYPE_LABEL, caradoI338Template, cleanVehicle, emptyVehicle, isoDate, markDone, type VehicleDoc, type VehicleExtra,
+  BODY_TYPE_LABEL, applyTemplate, cleanVehicle, emptyVehicle, isoDate, markDone, type VehicleDoc, type VehicleExtra, type VehicleTemplate,
 } from './helpers';
 import { MaintenanceSection, fmtDate } from './MaintenanceSection';
+
+// The catalogue is big: picker and note live in their own chunk, loaded only when needed.
+const TemplatePicker = lazyScreen(() => import('./TemplatePicker'), 'TemplatePicker');
+const TemplateNote = lazy(async () => ({ default: (await import('./TemplatePicker')).TemplateNote }));
 
 const HEATING: { value: VehicleEquipment['heating']; label: string }[] = [
   { value: 'combi-gas', label: 'Truma Combi (gas)' },
@@ -32,6 +37,8 @@ export function VehicleEditor() {
   const [draft, setDraft] = useState<VehicleDoc | null>(null);
   const [busy, setBusy] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
+  // A new vehicle starts with the model picker ("Kies je camper"); an existing one can open it from the form.
+  const [picking, setPicking] = useState(isNew);
   const today = isoDate(new Date());
 
   // Take the stored vehicle as starting point once (and again after each save); never overwrite edits in progress.
@@ -87,6 +94,22 @@ export function VehicleEditor() {
     try { await deleteVehicle(g, v.id); nav('/camper', { replace: true }); } catch (e) { show(errText(e)); setBusy(false); }
   }
 
+  function pick(t: VehicleTemplate) {
+    haptic(20);
+    setDraft(applyTemplate(v, t));
+    setPicking(false);
+    show(`Ingevuld met ${t.make} ${t.model} (modeljaar ${t.modelYear}). Controleer en sla op.`);
+  }
+
+  if (picking && canEdit) {
+    return (<>
+      <AppBar title="Kies je camper" back={isNew ? '/camper' : undefined}
+        actions={isNew ? undefined : <button className="icon-btn" aria-label="Sluiten" onClick={() => setPicking(false)}><Icon name="close" /></button>} />
+      <TemplatePicker onPick={pick} onEmpty={() => setPicking(false)} emptyLabel={isNew ? 'Leeg beginnen' : 'Terug zonder model te kiezen'} />
+      {snack}
+    </>);
+  }
+
   const payloadHint = v.emptyKg && v.massKg ? `Volgens massa − leeg gewicht: ${v.massKg - v.emptyKg} kg` : 'Wat je mag meenemen, inclusief mensen';
 
   return (<>
@@ -95,11 +118,11 @@ export function VehicleEditor() {
     <Page>
       {dis && <Note>{child ? 'Je kunt het voertuig bekijken, maar niet wijzigen.' : 'Alleen een beheerder kan een voertuig toevoegen.'}</Note>}
       {canEdit && (
-        <button className="btn tonal" style={{ width: '100%', minHeight: 48, marginBottom: 8 }}
-          onClick={() => { haptic(20); setDraft(caradoI338Template(v)); show('Ingevuld met de gegevens van een Carado I338 (2025). Controleer en sla op.'); }}>
-          <Icon name="van" size={18} /> Snel invullen: Carado I338 (2025)
+        <button className="btn tonal" style={{ width: '100%', minHeight: 48, marginBottom: 8 }} onClick={() => { haptic(); setPicking(true); }}>
+          <Icon name="van" size={18} /> Kies model uit de lijst
         </button>
       )}
+      {v.templateId && <Suspense fallback={null}><TemplateNote templateId={v.templateId} /></Suspense>}
 
       <SectionHeader>Basis</SectionHeader>
       <List>
@@ -121,6 +144,8 @@ export function VehicleEditor() {
         <NumberRow title="Lengte" unit="m" value={v.lengthM} min={2} max={15} step={0.01} disabled={dis} onChange={lengthM => set({ lengthM })} />
         <NumberRow title="Breedte" unit="m" value={v.widthM} min={1} max={3} step={0.01} disabled={dis} onChange={widthM => set({ widthM })} />
         <NumberRow title="Hoogte" sub="Let op bij tunnels en parkeergarages" unit="m" value={v.heightM} min={1} max={5} step={0.01} disabled={dis} onChange={heightM => set({ heightM })} />
+        <NumberRow title="Zitplaatsen" sub="Met gordel, inclusief bestuurder" value={v.seats} min={1} max={12} step={1} disabled={dis} onChange={seats => set({ seats })} />
+        <NumberRow title="Slaapplaatsen" value={v.berths} min={0} max={12} step={1} disabled={dis} onChange={berths => set({ berths })} />
         <SwitchRow icon="bed" title="Hefbed" checked={v.equipment.dropDownBed} disabled={dis} onChange={dropDownBed => eq({ dropDownBed })} />
       </List>
 
@@ -145,6 +170,8 @@ export function VehicleEditor() {
 
       <SectionHeader>Water & koelen</SectionHeader>
       <List>
+        <NumberRow icon="drain" title="Zoetwatertank" unit="l" value={v.freshWaterL} min={0} max={2000} step={1} disabled={dis} onChange={freshWaterL => set({ freshWaterL })} />
+        <NumberRow title="Afvalwatertank" unit="l" value={v.wasteWaterL} min={0} max={2000} step={1} disabled={dis} onChange={wasteWaterL => set({ wasteWaterL })} />
         <SelectRow icon="fridge" title="Koelkast" value={v.equipment.fridge} disabled={dis}
           options={[{ value: 'absorber', label: 'Absorptie (gas/12 V/230 V)' }, { value: 'compressor', label: 'Compressor (12 V)' }]} onChange={fridge => eq({ fridge })} />
         <SwitchRow icon="drain" title="Geïsoleerde afvalwatertank" sub="Vorstbestendig, verwarmd of binnen" checked={v.equipment.insulatedWasteTank} disabled={dis} onChange={insulatedWasteTank => eq({ insulatedWasteTank })} />

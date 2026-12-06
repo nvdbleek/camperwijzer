@@ -62,7 +62,7 @@ describe('screens', () => {
   });
   it('new vehicle: template fills the form and shows the save bar', async () => {
     at('/camper/nieuw');
-    fireEvent.click(await screen.findByText(/Snel invullen/));
+    fireEvent.click(await screen.findByRole('button', { name: /^I338/ }));
     expect((screen.getByLabelText('Merk') as HTMLInputElement).value).toBe('Carado');
     expect(screen.getByText('Opslaan')).toBeTruthy();
   });
