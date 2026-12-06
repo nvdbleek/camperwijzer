@@ -7,7 +7,8 @@ import { useTrips, useVehicles } from './data';
 import { MaintenanceNote } from './maintenance';
 import { TripsFamilyNudge } from '../group/onboarding/FamilyNudge';
 import { RouteChips } from './components';
-import { bucketOf, fmtLocalDate, phaseLabel, type TripBucket } from './tripUtils';
+import { bucketOf, fmtLocalDate, isUnderway, phaseLabel, type TripBucket } from './tripUtils';
+import { BreakdownCard } from './BreakdownCard';
 
 const SECTIONS: { id: TripBucket; title: string }[] = [
   { id: 'nu', title: 'Nu' }, { id: 'gepland', title: 'Gepland' }, { id: 'voorbij', title: 'Voorbij' },
@@ -24,11 +25,15 @@ export function TripsList() {
   groups.nu.sort((a, b) => a.depart.localeCompare(b.depart));
   groups.gepland.sort((a, b) => a.depart.localeCompare(b.depart));
   groups.voorbij.sort((a, b) => b.depart.localeCompare(a.depart));
+  // The trip under way (earliest departure first) gets the "Pech onderweg?" card on top.
+  const active = groups.nu.find(t => isUnderway(t, now));
+  const activeVehicle = active ? vehicles.data.find(v => v.id === active.vehicleId) ?? null : null;
 
   return (
     <>
       <AppBar title="Trips" />
       <Page>
+        {active && <BreakdownCard vehicle={activeVehicle} tripName={active.name} />}
         <MaintenanceNote vehicles={vehicles.data} />
         <TripsFamilyNudge />
         {trips.error && <Note kind="bad">Trips laden lukt niet ({trips.error}).</Note>}

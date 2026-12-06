@@ -72,13 +72,15 @@ export function NumberRow({ icon, title, sub, value, onChange, unit, min, max, s
   );
 }
 
-export function TextRow({ icon, title, value, onChange, placeholder, disabled }: RowProps & { value: string; onChange(v: string): void; placeholder?: string; disabled?: boolean }) {
+export function TextRow({ icon, title, sub, value, onChange, placeholder, disabled, type = 'text', maxLength }: RowProps & {
+  value: string; onChange(v: string): void; placeholder?: string; disabled?: boolean; type?: 'text' | 'tel'; maxLength?: number;
+}) {
   return (
     <div className="k-row k-static">
       {icon && <Icon name={icon} />}
-      <span className="k-main"><span className="k-t">{title}</span></span>
-      <input type="text" aria-label={typeof title === 'string' ? title : undefined} value={value} placeholder={placeholder}
-        disabled={disabled} onChange={e => onChange(e.target.value)} />
+      <span className="k-main"><span className="k-t">{title}</span>{sub && <span className="k-s" style={{ display: 'block' }}>{sub}</span>}</span>
+      <input type={type} inputMode={type === 'tel' ? 'tel' : undefined} aria-label={typeof title === 'string' ? title : undefined} value={value} placeholder={placeholder}
+        maxLength={maxLength} disabled={disabled} onChange={e => onChange(e.target.value)} />
     </div>
   );
 }

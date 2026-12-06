@@ -38,7 +38,9 @@ const ICONS: Record<string, string> = {
  "hand": "<path d=\"M8 13V5.5a1.5 1.5 0 0 1 3 0V12M11 11V4.5a1.5 1.5 0 0 1 3 0V12M14 11.5V6a1.5 1.5 0 0 1 3 0v8a7 7 0 0 1-7 7 6 6 0 0 1-5-3l-2.6-4.5a1.5 1.5 0 0 1 2.6-1.5L8 15\"/>",
  "swap": "<path d=\"M7 7h13M16 3l4 4-4 4M17 17H4M8 13l-4 4 4 4\"/>",
  "edit": "<path d=\"M4 20h4L19 9l-4-4L4 16z\"/>",
- "close": "<path d=\"M6 6l12 12M18 6L6 18\"/>"
+ "close": "<path d=\"M6 6l12 12M18 6L6 18\"/>",
+ "phone": "<path d=\"M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2\"/>",
+ "copy": "<rect x=\"9\" y=\"9\" width=\"12\" height=\"12\" rx=\"2\"/><path d=\"M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1\"/>"
 };
 
 export type IconName = keyof typeof ICONS | string;

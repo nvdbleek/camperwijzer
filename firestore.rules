@@ -301,12 +301,30 @@ service cloud.firestore {
         && isStr(d.color, 1, 32);
     }
 
+    function isPhone(v) {
+      return v is string && v.matches('^[+]?[0-9 ()-]{3,25}$');
+    }
+
+    // Breakdown assistance of a vehicle (src/model/breakdown.ts).
+    function isValidBreakdown(b) {
+      return b is map
+        && b.keys().hasOnly(['provider', 'name', 'phone', 'phoneHome', 'membership', 'note'])
+        && b.keys().hasAll(['provider', 'phone'])
+        && isStr(b.provider, 1, 40) && b.provider.matches('^[a-z0-9-]+$')
+        && isOptStr(b, 'name', 60)
+        && isPhone(b.phone)
+        && (!('phoneHome' in b) || isPhone(b.phoneHome))
+        && isOptStr(b, 'membership', 40)
+        && isOptStr(b, 'note', 200);
+    }
+
     function isValidVehicle(d) {
       return d.keys().hasOnly(['name', 'make', 'model', 'year', 'massKg', 'emptyKg',
                                'payloadKg', 'lengthM', 'widthM', 'heightM', 'fuel',
                                'gearbox', 'equipment', 'maintenance',
                                'bodyType', 'chassis', 'engine', 'gears',
-                               'seats', 'berths', 'freshWaterL', 'wasteWaterL', 'templateId'])
+                               'seats', 'berths', 'freshWaterL', 'wasteWaterL', 'templateId',
+                               'breakdown'])
         && d.keys().hasAll(['name', 'make', 'model', 'year', 'massKg', 'fuel',
                             'gearbox', 'equipment', 'maintenance'])
         && (!('bodyType' in d) || d.bodyType in ['integraal', 'halfintegraal', 'alkoof', 'buscamper'])
@@ -318,6 +336,7 @@ service cloud.firestore {
         && isOptNum(d, 'freshWaterL', 0, 2000)
         && isOptNum(d, 'wasteWaterL', 0, 2000)
         && (!('templateId' in d) || (isStr(d.templateId, 1, 80) && d.templateId.matches('^[a-z0-9-]+$')))
+        && (!('breakdown' in d) || isValidBreakdown(d.breakdown))
         && isStr(d.name, 1, 80)
         && isStr(d.make, 0, 80)
         && isStr(d.model, 0, 80)

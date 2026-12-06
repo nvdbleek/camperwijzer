@@ -7,7 +7,8 @@ import { currentMoment, momentKey, momentLabel, PRE_TRIP_KINDS, scheduleByKey, t
 import { setPhase } from './data';
 import { ProgressPill, RouteChips, StickyActions } from './components';
 import { countryName } from './countries';
-import { allPhases, fmtLocalDate, fmtWhen, nextPhaseStep, phaseLabel, samePhase } from './tripUtils';
+import { allPhases, fmtLocalDate, fmtWhen, isUnderway, nextPhaseStep, phaseLabel, samePhase } from './tripUtils';
+import { BreakdownCard } from './BreakdownCard';
 import { useTripModel } from './useTripModel';
 import { GasCard } from './GasCard';
 import { tempsFromWeather } from '../../engine/gas';
@@ -61,6 +62,7 @@ export function TripDetail() {
         <Link to={`/trips/${trip.id}/bewerken`} className="icon-btn" aria-label="Trip bewerken" style={{ color: 'inherit' }}><Icon name="edit" /></Link>
       } />
       <Page>
+        {isUnderway(trip, now) && <BreakdownCard vehicle={m.input?.vehicle ?? null} />}
         <div className="trip-hero">
           <span className="phase"><Icon name="trips" size={16} />{phaseLabel(trip)}</span>
           <div className="dates">

@@ -20,6 +20,7 @@ import { addCustom, saveTrip, setAssignment, setCheck, setClaim, setGas, setPhas
 import { addShopping, clearShopping, deleteShopping, editShopping, setShoppingClaim, setShoppingDone } from '../../src/features/trips/shoppingData';
 import { applyTemplate, caradoI338Template, cleanVehicle, emptyVehicle, markDone } from '../../src/features/vehicle/helpers';
 import { VEHICLE_CATALOGUE } from '../../src/features/vehicle/catalogue';
+import { BREAKDOWN_PRESETS, pickProvider } from '../../src/model/breakdown';
 import type { Trip } from '../../src/model/types';
 import { gasAfterSwap } from '../../src/engine/gas';
 
@@ -56,6 +57,14 @@ describe('client writes pass the rules', () => {
     await saveVehicle(g, { ...v, maintenance: v.maintenance.map((m, i) => (i === 0 ? markDone(m, '2026-12-05') : m)) });
     // Every catalogue template ("Kies je camper") can be saved as it is prefilled.
     for (const t of VEHICLE_CATALOGUE) await saveVehicle(g, applyTemplate(emptyVehicle(`cat-${t.id}`), t));
+    // Breakdown assistance: every preset as prefilled in the editor (a number typed where the preset has none).
+    for (const p of BREAKDOWN_PRESETS) {
+      const b = pickProvider({ provider: '', phone: '', membership: ' TEST-0000 ', note: '' }, p.id)!;
+      await saveVehicle(g, { ...v, id: `pech-${p.id}`, breakdown: { ...b, phone: b.phone || '+31 00 000 00 00', name: b.name || 'Eigen pechhulp' } });
+    }
+    expect(cleanVehicle({ ...v, breakdown: pickProvider(undefined, 'anwb') }).breakdown).toEqual({
+      provider: 'anwb', name: 'ANWB Alarmcentrale', phone: '+31 70 314 14 14', phoneHome: '088 269 28 88',
+    });
     await saveHome(g, { lat: 52.1, lng: 5.1, radiusM: 300 });
     as('kind');
     await saveMyNotifications(g, 'kind', { enabled: true, mutedMoments: ['dagelijks'], quietHours: { start: '21:00', end: '07:30' } });

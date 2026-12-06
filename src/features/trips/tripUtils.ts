@@ -90,7 +90,19 @@ export function allPhases(t: Trip): { label: string; phase: TripPhase }[] {
   return out;
 }
 
-export const samePhase = (a: TripPhase, b: TripPhase) => JSON.stringify(a) === JSON.stringify(b);
+/**
+ * Is the trip under way ("Pech onderweg?" card)? By phase first (onderweg / op-stop yes, thuis no);
+ * during preparation by the clock: between departure and return.
+ */
+export function isUnderway(t: Trip, now: number): boolean {
+  const k = t.phase?.kind ?? 'voorbereiding';
+  if (k === 'onderweg' || k === 'op-stop') return true;
+  if (k === 'thuis' || !isValidLocal(t.depart) || !isValidLocal(t.returnHome)) return false;
+  const tz = tripTimezone(t);
+  return now >= localToUtc(t.depart, tz) && now <= localToUtc(t.returnHome, tz);
+}
+
+export const samePhase =(a: TripPhase, b: TripPhase) => JSON.stringify(a) === JSON.stringify(b);
 
 export function defaultSeason(month: number): Season {
   if (month >= 11 || month <= 3) return 'winter';

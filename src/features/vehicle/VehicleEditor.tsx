@@ -10,6 +10,8 @@ import {
   BODY_TYPE_LABEL, applyTemplate, cleanVehicle, emptyVehicle, isoDate, markDone, type VehicleDoc, type VehicleExtra, type VehicleTemplate,
 } from './helpers';
 import { MaintenanceSection, fmtDate } from './MaintenanceSection';
+import { BreakdownSection } from './BreakdownSection';
+import { breakdownError } from '../../model/breakdown';
 
 // The catalogue is big: picker and note live in their own chunk, loaded only when needed.
 const TemplatePicker = lazyScreen(() => import('./TemplatePicker'), 'TemplatePicker');
@@ -63,6 +65,8 @@ export function VehicleEditor() {
 
   async function save() {
     if (!v.name.trim() && !v.make.trim()) { show('Geef het voertuig een naam.'); return; }
+    const pechErr = breakdownError(v.breakdown);
+    if (pechErr) { show(pechErr); return; }
     setBusy(true);
     try {
       const toSave = { ...v, name: v.name.trim() || `${v.make} ${v.model}`.trim() };
@@ -202,6 +206,8 @@ export function VehicleEditor() {
         <SwitchRow icon="snow" title="Banden met 3PMSF" sub="Sneeuwvlok-symbool: geldt als winterband" checked={v.equipment.tyres3pmsf} disabled={dis} onChange={tyres3pmsf => eq({ tyres3pmsf })} />
         <SwitchRow icon="chain" title="Sneeuwkettingen aan boord" checked={v.equipment.snowChains} disabled={dis} onChange={snowChains => eq({ snowChains })} />
       </List>
+
+      <BreakdownSection value={v.breakdown} disabled={dis} onChange={breakdown => set({ breakdown })} />
 
       <MaintenanceSection items={v.maintenance} today={today} disabled={dis}
         onChange={maintenance => set({ maintenance })} onDone={done} />
