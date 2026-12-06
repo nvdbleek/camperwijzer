@@ -97,6 +97,26 @@ export interface Vehicle {
   gearbox: 'handmatig' | 'automaat';
   equipment: VehicleEquipment;
   maintenance: MaintenanceItem[];
+  /** Breakdown assistance ("pechhulp"), shown during a trip (src/model/breakdown.ts). */
+  breakdown?: VehicleBreakdown;
+}
+
+/**
+ * Breakdown assistance of a vehicle. Numbers are prefilled from a preset (src/model/breakdown.ts) and
+ * editable; never put real membership numbers in the repository (they live only in Firestore).
+ */
+export interface VehicleBreakdown {
+  /** Preset id (BREAKDOWN_PRESETS), 'verzekering' or 'anders'. */
+  provider: string;
+  /** Display name; set from the preset, typed by the user for 'anders'. */
+  name?: string;
+  /** Number to call from abroad, international format, e.g. "+31 70 314 14 14". */
+  phone: string;
+  /** Number within the home country (optional). */
+  phoneHome?: string;
+  /** Membership or policy number (≤ 40). */
+  membership?: string;
+  note?: string; // ≤ 200
 }
 
 export interface VehicleEquipment {
@@ -251,6 +271,14 @@ export interface NumCompare {
   gt?: number;
 }
 
+/**
+ * Presence check in a vehicle condition: `{set: true}` needs a non-empty value; `{set: false}` holds when the
+ * value is missing or empty, also for a trip without a vehicle (e.g. {"breakdown.phone": {"set": false}}).
+ */
+export interface IsSet {
+  set: boolean;
+}
+
 /** Condition on whether a content item applies (DESIGN §9.2). All given fields must match. */
 export interface ItemCondition {
   season?: Season[];
@@ -259,9 +287,10 @@ export interface ItemCondition {
   stopType?: StopType[];
   /**
    * Dotted path into VehicleEquipment (or the Vehicle itself) → allowed values, e.g. {"heating":["combi-e"], "eisEx":[true]},
-   * or a numeric comparison that needs a known number, e.g. {"bikeRackMaxKg":{"gt":0}}, {"massKg":{"lt":3501}}.
+   * or a numeric comparison that needs a known number, e.g. {"bikeRackMaxKg":{"gt":0}}, {"massKg":{"lt":3501}},
+   * or a presence check, e.g. {"breakdown.phone":{"set":true}}.
    */
-  vehicle?: Record<string, (string | number | boolean)[] | NumCompare>;
+  vehicle?: Record<string, (string | number | boolean)[] | NumCompare | IsSet>;
   /**
    * Conditions on the stop's SiteFacts, e.g. {"amps":{"lt":16}, "pitchGas":{"eq":true}}.
    * lt/gt/eq need a known value; `ne` also holds when the value is unknown (e.g. {"pitchGas":{"ne":true}}).

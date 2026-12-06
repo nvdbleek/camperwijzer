@@ -364,6 +364,54 @@ describe('vehicle placeholders', () => {
   });
 });
 
+describe('breakdown assistance: presence conditions and placeholders', () => {
+  const withPech = { ...vehicle, breakdown: { provider: 'anwb', name: 'ANWB Alarmcentrale', phone: '+31 70 314 14 14', membership: 'TEST-0000' } };
+  const ctx = (v: typeof vehicle | null) => ({ trip: skiTrip(), vehicle: v });
+  const set = { vehicle: { 'breakdown.phone': { set: true } } };
+  const unset = { vehicle: { 'breakdown.phone': { set: false } } };
+
+  it('{set: true} needs a non-empty value', () => {
+    expect(matches(set, ctx(withPech))).toBe(true);
+    expect(matches(set, ctx(vehicle))).toBe(false);
+    expect(matches(set, ctx({ ...vehicle, breakdown: { provider: 'anders', phone: '  ' } }))).toBe(false);
+    expect(matches(set, ctx(null))).toBe(false);
+  });
+
+  it('{set: false} holds when missing or empty, also without a vehicle', () => {
+    expect(matches(unset, ctx(vehicle))).toBe(true);
+    expect(matches(unset, ctx({ ...vehicle, breakdown: { provider: 'verzekering', phone: '' } }))).toBe(true);
+    expect(matches(unset, ctx(null))).toBe(true);
+    expect(matches(unset, ctx(withPech))).toBe(false);
+    // Mixed with another vehicle condition: still needs a vehicle.
+    expect(matches({ vehicle: { 'breakdown.phone': { set: false }, eisEx: [true] } }, ctx(null))).toBe(false);
+  });
+
+  it('works on equipment and numbers too', () => {
+    expect(matches({ vehicle: { bikeRackMaxKg: { set: true } } }, ctx(ownerLikeVehicle))).toBe(true);
+    expect(matches({ vehicle: { bikeRackMaxKg: { set: false } } }, ctx(vehicle))).toBe(true);
+  });
+
+  it('fills provider name and number; the name falls back to the preset', () => {
+    expect(fillVehicleText('Pechhulpnummer bij de hand: {breakdown.name} {breakdown.phone}', withPech))
+      .toBe('Pechhulpnummer bij de hand: ANWB Alarmcentrale +31 70 314 14 14');
+    expect(fillVehicleText('{breakdown.name}', { ...vehicle, breakdown: { provider: 'vab', phone: '+32 3 253 65 65' } })).toBe('VAB');
+    expect(fillVehicleText('{breakdown.name}', { ...vehicle, breakdown: { provider: 'anders', phone: '+32 1' } })).toBe('Pechhulp');
+    expect(fillVehicleText('{breakdown.membership}', withPech)).toBe('TEST-0000');
+    expect(fillVehicleText('{breakdown.phone}', vehicle)).toBe('?');
+  });
+
+  it('listFor shows exactly one breakdown task, with the number when set', () => {
+    const c = [
+      { key: 'pechhulp-nummer', moment: 'vooraf-14' as const, text: 'Bij de hand: {breakdown.name} {breakdown.phone}', profile: 'ouders', when: set },
+      { key: 'pechhulp-invullen', moment: 'vooraf-14' as const, text: 'Vul je pechhulp in', profile: 'ouders', when: unset },
+    ];
+    const texts = (v: typeof vehicle | null) => listFor({ kind: 'vooraf-14' }, { trip: skiTrip(), vehicle: v, content: c, custom: [], done: {} }).map(l => l.item.text);
+    expect(texts(withPech)).toEqual(['Bij de hand: ANWB Alarmcentrale +31 70 314 14 14']);
+    expect(texts(vehicle)).toEqual(['Vul je pechhulp in']);
+    expect(texts(null)).toEqual(['Vul je pechhulp in']);
+  });
+});
+
 describe("children's chores without children", () => {
   it('go to everyone, unless assigned otherwise', () => {
     const item = { key: 'opstap', moment: 'vertrek' as const, text: 'Opstap in', profile: 'kinderen' };

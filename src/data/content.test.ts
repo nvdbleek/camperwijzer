@@ -72,6 +72,12 @@ describe('content items', () => {
     }
   });
 
+  // Owner-like vehicle plus the optional parts it lacks (breakdown assistance), all fields filled in.
+  const describedVehicle: Vehicle = {
+    ...ownerLikeVehicle,
+    breakdown: { provider: 'anders', name: 'Pechhulp', phone: '+31 0', phoneHome: '0', membership: 'TEST', note: 'Notitie' },
+  };
+
   it('has valid conditions', () => {
     for (const i of CONTENT_ITEMS) {
       const w = i.when;
@@ -82,6 +88,10 @@ describe('content items', () => {
       for (const [path, values] of Object.entries(w.vehicle ?? {})) {
         if (Array.isArray(values)) {
           expect(values.length > 0, `${i.key}: vehicle.${path}`).toBe(true);
+        } else if ('set' in values) {
+          // Presence check: exactly {set: boolean}.
+          expect(Object.keys(values), `${i.key}: vehicle.${path}`).toEqual(['set']);
+          expect(typeof values.set, `${i.key}: vehicle.${path}`).toBe('boolean');
         } else {
           expect(Object.keys(values).length > 0 && Object.keys(values).every(k => k === 'lt' || k === 'gt'), `${i.key}: vehicle.${path}`).toBe(true);
           for (const n of Object.values(values)) expect(typeof n, `${i.key}: vehicle.${path}`).toBe('number');
@@ -89,7 +99,7 @@ describe('content items', () => {
         // The path must exist on a fully described vehicle (catches typos such as "bikeRackKg").
         const p = path.replace(/^(vehicle\.)?(equipment\.)?/, '');
         const known = p.split('.').reduce<unknown>((o, k) => (o as Record<string, unknown> | undefined)?.[k], ownerLikeVehicle.equipment)
-          ?? p.split('.').reduce<unknown>((o, k) => (o as Record<string, unknown> | undefined)?.[k], ownerLikeVehicle);
+          ?? p.split('.').reduce<unknown>((o, k) => (o as Record<string, unknown> | undefined)?.[k], describedVehicle);
         expect(known, `${i.key}: unknown vehicle path ${path}`).toBeDefined();
       }
       for (const [field, cond] of Object.entries(w.site ?? {})) {
@@ -208,7 +218,7 @@ describe('daily winter routine', () => {
 /* ---------------- Generic content: every task follows from trip, stop, vehicle or weather data ---------------- */
 
 /** All list items of a whole trip (every moment), with snow and storm forecast on every travel moment. */
-function wholeTrip(trip: Trip, v: Vehicle): ListItem[] {
+function wholeTrip(trip: Trip, v: Vehicle | null): ListItem[] {
   const weather: Record<string, string[]> = {};
   for (const m of momentsOf(trip)) if (DEPARTURE_KINDS.includes(m.kind)) weather[momentKey(m)] = ['sneeuw', 'gladheid', 'storm'];
   return momentsOf(trip).flatMap(ref => listFor(ref, { trip, vehicle: v, content: CONTENT_ITEMS, custom: [], done: {}, weather }));
@@ -272,6 +282,18 @@ describe('content for any family', () => {
     for (const l of wholeTrip(skiTrip(), noGas)) expect(`${l.item.text} ${l.item.detail ?? ''}`, l.item.key).not.toMatch(/gasfles|propaan|butaan/i);
   });
 
+  it('breakdown task: the number when it is set, else a prompt to fill it in', () => {
+    const pech: Vehicle = { ...genericVehicle, breakdown: { provider: 'vab', name: 'VAB', phone: '+32 3 253 65 65' } };
+    const withData = wholeTrip(skiTrip(), pech);
+    expect(textOf(withData, 'pechhulp-nummer')).toBe('Pechhulpnummer bij de hand: VAB +32 3 253 65 65');
+    expect(keysOf(withData)).not.toContain('pechhulp-invullen');
+    for (const v of [genericVehicle, null]) {
+      const keys = keysOf(wholeTrip(skiTrip(), v));
+      expect(keys).toContain('pechhulp-invullen');
+      expect(keys).not.toContain('pechhulp-nummer');
+    }
+  });
+
   it('fills every placeholder from a condition on the same vehicle path', () => {
     for (const i of CONTENT_ITEMS) {
       for (const p of placeholdersOf(`${i.text} ${i.detail ?? ''}`)) {
@@ -315,7 +337,7 @@ describe('content lint (no owner-specific wording)', () => {
     { re: /sneeuwketting/i, ok: w => w.season?.every(s => s !== 'zomer') === true || has(w, 'snowChains'), why: 'snow chains' },
     { re: /Carado|Ducato|Fiat|Schaudt|Thetford|Dometic|Alde|Webasto/i, ok: () => false, why: 'brand or model name' },
     { re: /\b(60|11)\s?kg\b|\d\s?×|twee (volle )?gasflessen|± ?20 ?L\b/i, ok: () => false, why: 'owner-specific number (use a {placeholder})' },
-    { re: /NKC/, ok: () => false, why: 'one club (only as an example in the detail)' },
+    { re: /NKC/, ok: () => false, why: 'one club (belongs in the breakdown presets, src/model/breakdown.ts)' },
   ];
 
   it('flags owner-specific wording in task texts', () => {
@@ -326,7 +348,7 @@ describe('content lint (no owner-specific wording)', () => {
       for (const [field, raw] of fields) {
         const t = raw.replace(/\{[\w.]+\}/g, '');
         for (const r of RULES) {
-          if (r.re.test(t) && !r.ok(w, t) && !(r.why.startsWith('one club') && field === 'detail')) bad.push(`${i.key} (${field}): ${r.why}`);
+          if (r.re.test(t) && !r.ok(w, t)) bad.push(`${i.key} (${field}): ${r.why}`);
         }
       }
     }

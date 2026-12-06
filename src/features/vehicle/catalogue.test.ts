@@ -8,7 +8,7 @@ function rulesAcceptVehicle(d: Record<string, unknown>): string[] {
   const errors: string[] = [];
   const allowed = ['name', 'make', 'model', 'year', 'massKg', 'emptyKg', 'payloadKg', 'lengthM', 'widthM', 'heightM', 'fuel',
     'gearbox', 'equipment', 'maintenance', 'bodyType', 'chassis', 'engine', 'gears',
-    'seats', 'berths', 'freshWaterL', 'wasteWaterL', 'templateId'];
+    'seats', 'berths', 'freshWaterL', 'wasteWaterL', 'templateId', 'breakdown'];
   const required = ['name', 'make', 'model', 'year', 'massKg', 'fuel', 'gearbox', 'equipment', 'maintenance'];
   for (const k of Object.keys(d)) if (!allowed.includes(k)) errors.push(`unknown key ${k}`);
   for (const k of required) if (!(k in d)) errors.push(`missing ${k}`);

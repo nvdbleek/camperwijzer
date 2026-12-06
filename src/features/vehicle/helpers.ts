@@ -1,6 +1,7 @@
 /** Pure helpers for the vehicle feature (no Firebase imports, unit-tested). */
 import type { Vehicle, VehicleEquipment } from '../../model/types';
 import { MAINTENANCE_DEFAULTS } from '../../model/maintenance';
+import { cleanBreakdown } from '../../model/breakdown';
 
 export {
   MAINTENANCE_DEFAULTS, MAINTENANCE_HINTS, addMonths, daysUntil, dueInfo, isoDate, markDone, needsAttention, worstDue,
@@ -121,8 +122,8 @@ const TEMPLATE_SPEC_KEYS: (keyof TemplateSpecs)[] = [
 ];
 
 /**
- * Prefills `v` from a catalogue template. Keeps the id, a name the user already typed and the maintenance
- * dates; every other model field comes from the template, or is cleared / reset to the default when the
+ * Prefills `v` from a catalogue template. Keeps the id, a name the user already typed, the maintenance
+ * dates and the breakdown assistance; every other model field comes from the template, or is cleared / reset to the default when the
  * template does not know it.
  */
 export function applyTemplate(v: VehicleDoc, t: VehicleTemplate): VehicleDoc {
@@ -144,6 +145,8 @@ export function applyTemplate(v: VehicleDoc, t: VehicleTemplate): VehicleDoc {
       gasBottles: { ...base.equipment.gasBottles, ...t.equipment?.gasBottles },
     },
     maintenance: v.maintenance.length ? v.maintenance : base.maintenance,
+    // Breakdown assistance belongs to the owner, not the model.
+    ...(v.breakdown ? { breakdown: v.breakdown } : {}),
   };
   for (const k of TEMPLATE_SPEC_KEYS) (out as unknown as Record<string, unknown>)[k] = t.specs[k];
   return out;
@@ -201,6 +204,8 @@ export function cleanVehicle(v: VehicleDoc): Omit<VehicleDoc, 'id'> {
     eq[k] = val;
   }
   out.equipment = eq;
+  const breakdown = cleanBreakdown(v.breakdown);
+  if (breakdown) out.breakdown = breakdown; else delete out.breakdown;
   out.maintenance = v.maintenance.map(m => ({
     key: m.key, label: m.label, due: m.due, intervalMonths: m.intervalMonths, ...(m.lastDone ? { lastDone: m.lastDone } : {}),
   }));

@@ -150,3 +150,14 @@ details.sub[open] > summary::after { content: "▴"; }
 .item .qty { font-weight: 600; }
 .item .badge svg { margin-right: 3px; }
 .item > .icon-btn { flex: none; color: var(--c-on-surface-var); }
+
+/* "Pech onderweg?" card: calm, compact, always on top while under way. */
+.pech-card { padding: 12px 16px; }
+.pech-head { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; min-width: 0; }
+.pech-trip { margin-left: auto; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pech-call { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; margin-bottom: 6px; }
+.pech-call .btn { min-height: 48px; text-decoration: none; }
+.pech-num { font-weight: 500; font-variant-numeric: tabular-nums; }
+.pech-line { margin: 4px 0 0; font-size: 14px; }
+.pech-member { font-weight: 500; user-select: all; font-variant-numeric: tabular-nums; }
+.pech-copy { min-height: 32px; padding: 0 8px; margin-left: 4px; }

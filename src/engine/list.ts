@@ -1,9 +1,10 @@
 /** Checklist for one concrete moment (DESIGN §6.2, §6.3). */
 import type {
-  Assignee, ContentItem, Country, CustomItem, ItemCondition, ListItem, MomentRef, Stop, Trip, Vehicle,
+  Assignee, ContentItem, Country, CustomItem, IsSet, ItemCondition, ListItem, MomentRef, Stop, Trip, Vehicle,
 } from '../model/types';
 import type { EngineInput } from './index';
 import { checkId, momentKey } from './keys';
+import { breakdownName } from '../model/breakdown';
 import { isDeparture, momentsOf, nextDeparture, stopOf } from './moments';
 
 /* ---------------- Conditions ---------------- */
@@ -37,10 +38,24 @@ export function routeCountries(trip: Trip): string[] {
   return [...set];
 }
 
+function isSetCheck(c: unknown): c is IsSet {
+  return typeof c === 'object' && c !== null && !Array.isArray(c) && typeof (c as IsSet).set === 'boolean';
+}
+
+/** "Set": a non-empty string (after trimming), a finite number, a boolean, or a non-empty object/array. */
+function isSetValue(v: unknown): boolean {
+  if (v === undefined || v === null) return false;
+  if (typeof v === 'string') return v.trim() !== '';
+  if (typeof v === 'number') return Number.isFinite(v);
+  if (Array.isArray(v)) return v.length > 0;
+  if (typeof v === 'object') return Object.keys(v).length > 0;
+  return true;
+}
+
 /**
  * Does a condition hold? All given fields must match.
  * - stopType on a non-stop moment: holds if the trip has any stop of that type.
- * - vehicle conditions fail without a vehicle; site conditions lt/gt/eq fail without site facts (unknown ≠ match),
+ * - vehicle conditions fail without a vehicle, except `{set: false}` (nothing is set); site conditions lt/gt/eq fail without site facts (unknown ≠ match),
  *   `ne` holds when the value is unknown.
  */
 export function matches(when: ItemCondition | undefined, ctx: ConditionContext): boolean {
@@ -60,9 +75,14 @@ export function matches(when: ItemCondition | undefined, ctx: ConditionContext):
   if (when.weather?.length && !when.weather.some(f => (ctx.weather ?? []).includes(f))) return false;
   if (when.children !== undefined && ((trip.people?.children ?? 0) > 0) !== when.children) return false;
   if (when.vehicle && Object.keys(when.vehicle).length) {
-    if (!vehicle) return false;
+    // Without a vehicle only "not set" checks hold (nothing is set).
+    if (!vehicle && !Object.values(when.vehicle).every(c => isSetCheck(c) && !c.set)) return false;
     for (const [path, allowed] of Object.entries(when.vehicle)) {
-      const v = vehicleValue(vehicle, path);
+      const v = vehicle ? vehicleValue(vehicle, path) : undefined;
+      if (isSetCheck(allowed)) {
+        if (isSetValue(v) !== allowed.set) return false;
+        continue;
+      }
       if (!Array.isArray(allowed)) {
         // Numeric comparison: an unknown value (e.g. no bike carrier) never matches.
         if (typeof v !== 'number' || !Number.isFinite(v)) return false;
@@ -101,13 +121,15 @@ export function placeholdersOf(text: string): string[] {
 
 /**
  * Fills "{path}" placeholders with the vehicle's own values (same paths as vehicle conditions), e.g.
- * "max. {bikeRackMaxKg} kg" → "max. 60 kg". Numbers use a Dutch decimal comma. Unknown values become "?";
+ * "max. {bikeRackMaxKg} kg" → "max. 60 kg", "{breakdown.phone}" → "+31 70 314 14 14". Numbers use a Dutch decimal comma. Unknown values become "?";
  * items with placeholders must be conditioned on those paths (checked in content.test.ts).
  */
 export function fillVehicleText(text: string, vehicle: Vehicle | null): string {
   if (!text.includes('{')) return text;
   return text.replace(PLACEHOLDER, (_, path: string) => {
-    const v = vehicle ? vehicleValue(vehicle, path) : undefined;
+    // The breakdown service's name falls back to its preset's name ("{breakdown.name}").
+    const v = path === 'breakdown.name' && vehicle?.breakdown ? breakdownName(vehicle.breakdown)
+      : vehicle ? vehicleValue(vehicle, path) : undefined;
     if (typeof v === 'number') return String(v).replace('.', ',');
     if (typeof v === 'string' && v) return v;
     return '?';

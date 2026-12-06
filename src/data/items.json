@@ -61,15 +61,42 @@
  {
   "key": "pechhulp-nummer",
   "moment": "vooraf-14",
-  "text": "Pechhulp-nummer van je verzekering of pechhulpdienst in je telefoon",
+  "text": "Pechhulpnummer bij de hand: {breakdown.name} {breakdown.phone}",
   "profile": "ouders",
+  "when": {
+   "vehicle": {
+    "breakdown.phone": {
+     "set": true
+    }
+   }
+  },
   "source": {
    "kind": "eigen",
    "checked": false,
    "ref": "legacy/index.html"
   },
   "topic": "storing",
-  "detail": "Lid van de NKC? Pechhulp: +31 33 467 70 88."
+  "detail": "Zet het nummer ook in je telefoon en neem je lidmaatschaps- of polisnummer mee. Onderweg staat het bovenaan de trip (Pech onderweg?)."
+ },
+ {
+  "key": "pechhulp-invullen",
+  "moment": "vooraf-14",
+  "text": "Vul je pechhulpdienst in bij de camper (Camper › Pechhulp)",
+  "profile": "ouders",
+  "when": {
+   "vehicle": {
+    "breakdown.phone": {
+     "set": false
+    }
+   }
+  },
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "ref": "legacy/index.html"
+  },
+  "topic": "storing",
+  "detail": "Kies je pechhulp (bijv. via je autoverzekering of een automobielclub): het nummer staat dan onderweg bovenaan de trip, klaar om te bellen."
  },
  {
   "key": "reisverzekering",

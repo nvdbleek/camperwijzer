@@ -424,6 +424,32 @@ describe('trips, profiles, vehicles', () => {
     await assertFails(setDoc(at, { ...v, source: 'https://example.org' }));
   });
 
+  it('vehicle breakdown assistance: provider, phone numbers, membership and note are validated', async () => {
+    const f = db(env, 'papa');
+    const v = {
+      name: 'Camper', make: 'Merk', model: 'Model', year: 2025, massKg: 3500,
+      fuel: 'diesel', gearbox: 'automaat', equipment: { heating: 'combi-gas' }, maintenance: [],
+    };
+    const b = { provider: 'anwb', name: 'ANWB Alarmcentrale', phone: '+31 70 314 14 14', phoneHome: '088 269 28 88', membership: 'TEST-0000', note: 'Pas in het dashboardkastje' };
+    const at = doc(f, `groups/${G}/vehicles/pech`);
+    await assertSucceeds(setDoc(at, { ...v, breakdown: b }));
+    await assertSucceeds(setDoc(at, { ...v, breakdown: { provider: 'oeamtc', phone: '120' } }));
+    await assertSucceeds(setDoc(at, { ...v, breakdown: { provider: 'anders', name: 'Mijn pechhulp', phone: '(0)12-345 678' } }));
+    await assertFails(setDoc(at, { ...v, breakdown: { provider: 'anwb' } }));
+    await assertFails(setDoc(at, { ...v, breakdown: { phone: '+31 70 314 14 14' } }));
+    await assertFails(setDoc(at, { ...v, breakdown: { ...b, provider: 'ANWB Europa' } }));
+    await assertFails(setDoc(at, { ...v, breakdown: { ...b, phone: 'bel de ANWB' } }));
+    await assertFails(setDoc(at, { ...v, breakdown: { ...b, phone: '12' } }));
+    await assertFails(setDoc(at, { ...v, breakdown: { ...b, phone: `+${'1'.repeat(26)}` } }));
+    await assertFails(setDoc(at, { ...v, breakdown: { ...b, phoneHome: '088 ANWB' } }));
+    await assertFails(setDoc(at, { ...v, breakdown: { ...b, membership: 'x'.repeat(41) } }));
+    await assertFails(setDoc(at, { ...v, breakdown: { ...b, note: 'x'.repeat(201) } }));
+    await assertFails(setDoc(at, { ...v, breakdown: { ...b, name: 'x'.repeat(61) } }));
+    await assertFails(setDoc(at, { ...v, breakdown: { ...b, email: 'pech@example.com' } }));
+    await assertFails(setDoc(at, { ...v, breakdown: '+31 70 314 14 14' }));
+    await assertFails(setDoc(doc(db(env, 'kid'), `groups/${G}/vehicles/pech`), { ...v, breakdown: b }));
+  });
+
   it('vehicle maintenance: items with lastDone, at most 30', async () => {
     const f = db(env, 'papa');
     const item = (i: number) => ({ key: `k${i}`, label: `Punt ${i}`, due: '2027-01-04', intervalMonths: 12, lastDone: '2026-01-04' });
