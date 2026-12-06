@@ -1,6 +1,6 @@
 /** Smoke tests: the screens of this workstream render with a mocked session and data. */
 import { describe, expect, it, vi } from 'vitest';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { DEFAULT_PROFILES } from '../../model/types';
 
@@ -77,7 +77,8 @@ describe('screens', () => {
     const { createPersonalGroup } = await import('../../lib/groupOps');
     render(<MemoryRouter><Onboarding /></MemoryRouter>);
     expect(await screen.findByText(/Je camper wordt klaargezet/)).toBeTruthy();
-    expect(createPersonalGroup).toHaveBeenCalledTimes(1);
+    // The group is created in an effect after the invite lookup; wait for it (slow CI machines).
+    await waitFor(() => expect(createPersonalGroup).toHaveBeenCalledTimes(1));
     expect(screen.queryByText(/Nieuw gezin maken/)).toBeNull();
   });
 });
