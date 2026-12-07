@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import type { Trip } from '../../model/types';
+import { MemoryRouter } from 'react-router-dom';
 import { skiTrip, vehicle } from '../../engine/fixtures';
 
 const role = vi.hoisted(() => ({ value: 'lid' }));
@@ -34,6 +35,16 @@ describe('GasCard', () => {
     render(<GasCard g="g1" trip={bottles(onTrip())} vehicle={vehicle} tz={TZ} />);
     fireEvent.click(screen.getByRole('button', { name: /Fles gewisseld/ }));
     expect(setGas).toHaveBeenCalledWith('g1', 't1', expect.objectContaining({ bottlesFull: 0, inUseSince: expect.any(Number) }));
+  });
+
+  it('bottle (nearly) empty: shortcut "LPG in de buurt" to the supplies screen', () => {
+    const empty = bottles(onTrip({ gas: { bottlesFull: 0, inUseSince: Date.now(), startLevel: 0.005 } }));
+    render(<MemoryRouter><GasCard g="g1" trip={empty} vehicle={vehicle} tz={TZ} /></MemoryRouter>);
+    const link = screen.getByRole('link', { name: /LPG in de buurt/ });
+    expect(link.getAttribute('href')).toMatch(/^\/voorzieningen\?trip=t1&cat=lpg/);
+    cleanup();
+    render(<GasCard g="g1" trip={bottles(onTrip())} vehicle={vehicle} tz={TZ} />);
+    expect(screen.queryByRole('link', { name: /LPG in de buurt/ })).toBeNull();
   });
 
   it('kids see the estimate but no buttons; nothing after the trip or without a vehicle', () => {

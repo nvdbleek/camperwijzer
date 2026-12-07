@@ -4,13 +4,15 @@ import { useSession } from '../../app/session';
 import { Icon, Sheet, haptic } from '../../ui';
 import type { Trip, TripGas, Vehicle } from '../../model/types';
 import {
-  daysUntil, electricW, estimateGas, gasAfterRefill, gasAfterSwap, gasState, GAS, type DailyTemps, type GasEstimate,
+  daysUntil, electricW, estimateGas, gasAfterRefill, gasAfterSwap, gasReminderDue, gasState, GAS, type DailyTemps, type GasEstimate,
 } from '../../engine';
 import { setGas } from './data';
 import { Counter } from './components';
 import { fmtWhen } from './tripUtils';
 import { getLocale, t as tr, useT } from '../../i18n';
 import { rich } from '../../i18n/rich';
+import { Link } from 'react-router-dom';
+import { suppliesLink } from '../supplies/SuppliesCard';
 
 const kg = (x: number) => x.toLocaleString(getLocale(), { maximumFractionDigits: 1 });
 const days = (d: number) => {
@@ -50,6 +52,14 @@ export function GasCard({ g, trip, vehicle, tz, temps }: {
       )}
 
       <CurrentBottle est={est} now={now} tz={tz} />
+      {gasReminderDue(est, now) && (
+        <p style={{ margin: '0 0 8px' }}>
+          <Link className="btn tonal" style={{ textDecoration: 'none' }}
+            to={suppliesLink(trip.id, { cat: 'lpg', stopId: stop?.location ? stop.id : undefined })}>
+            <Icon name="flame" size={18} />{t('supplies.lpgNearby')}
+          </Link>
+        </p>
+      )}
       <p style={{ margin: '0 0 8px' }}>
         {rich(t('gas.total', { count: est.bottlesFull, kg: kg(est.totalLeftKg) }))}
         <br /><span className="muted">{est.totalEmptyAt !== null

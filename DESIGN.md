@@ -127,6 +127,14 @@ De schatting (`src/engine/gas.ts`, gedeeld met de Cloud Functions) rekent per uu
 
 Alle aannames staan als constanten (`GAS`, `SEASON_TEMPS`) bovenaan het bestand. De kaart toont kg en dagen over in de fles in gebruik en in totaal, de datum waarop de fles waarschijnlijk leeg is, en "Gasnet: flessen worden niet gebruikt" op een stop met gasnet. De tick stuurt één melding **"Gasfles bijna leeg — wissel of ruil om"** als de fles in gebruik binnen een dag leeg is (niet op het gasnet), aan wie *Gasniveau checken* heeft (standaard Ouders), met de flessenruil van de camping; stille uren gelden tot het minder dan 3 uur is.
 
+### 5.6 Voorzieningen in de buurt
+Scherm `/voorzieningen` (eigen chunk, `src/features/supplies`): lozingspunten, water, LPG, tankstations, AdBlue, supermarkten en campings/camperplaatsen uit OpenStreetMap via de Overpass API. Te openen via Meer, via de kaart *Voorzieningen in de buurt* op de trip (zolang die onderweg is, met een chip per stop) en via **LPG in de buurt** op de gaskaart als de fles in gebruik binnen een dag leeg is.
+
+- **Waar:** rond *Mijn locatie* (GPS, pas na een tik; op Android vraagt de WebView zelf de voorgrondlocatie) of rond een stop met locatie. Nooit rond thuis, nooit op de achtergrond.
+- **Privacy:** alleen de afgeronde plek (2 decimalen, ± 1 km), de straal (5/15/30 km) en de categorieën gaan de deur uit; geen eigen headers, geen cookies. Afstanden rekent de app zelf uit vanaf de echte plek.
+- **Netjes gebruik:** de hoofdinstantie (overpass-api.de) is volgens haar beleid voor de OSM-gemeenschap en raadt apps af; we gebruiken de instantie van private.coffee, die gebruik in elk project toestaat (`VITE_OVERPASS_URL` om te wisselen). Eén gecombineerde query per zoekopdracht met `[timeout:25]` en `[maxsize]`, cache van een uur per (afgeronde plek, straal, categorieën) in geheugen en sessionStorage, en na 429/504 een pauze (1 min, verdubbelend tot 10 min) met een vriendelijke melding.
+- **Lijst:** op afstand, met icoon, naam (of categorie), afstand, details uit de tags (LPG, diesel, AdBlue, cassette, gratis/betalend, alleen klanten, openingsuren), **Navigeren** (geo:-intent op Android, Google Maps-route met alleen de bestemming op het web) en **Bekijk op kaart** (openstreetmap.org). Bij LPG een verwijzing naar de gids *Gas in het buitenland* voor de vuladapter. Bronvermelding: © OpenStreetMap-bijdragers.
+
 ## 6. Checklists per moment
 
 ### 6.1 Momenten
