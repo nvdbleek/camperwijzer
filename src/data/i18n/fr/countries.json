@@ -1,0 +1,350 @@
+{
+  "NL": {
+    "name": "Pays-Bas",
+    "toll": "Pas de péage, sauf le Westerscheldetunnel et le Kiltunnel.",
+    "alcohol": "0,5 ‰ (jeunes conducteurs 0,2 ‰)",
+    "lights": "Pas d'obligation de feux de jour.",
+    "winter": "Pas d'obligation de pneus hiver.",
+    "overnight": "Camping sauvage interdit. Nombreuses aires de camping-car."
+  },
+  "BE": {
+    "name": "Belgique",
+    "toll": "Pas de péage jusqu'à 3 500 kg, sauf le Liefkenshoektunnel.",
+    "lights": "Pas d'obligation de feux de jour.",
+    "winter": "Pas d'obligation de pneus hiver.",
+    "overnight": "Camping sauvage interdit.",
+    "extra": [
+      "Zones de basses émissions (LEZ) à Anvers, Gand et Bruxelles : les véhicules étrangers doivent s'enregistrer au préalable (gratuitement)."
+    ],
+    "todo": [
+      "Enregistrement LEZ en Belgique si vous traversez Anvers, Gand ou Bruxelles"
+    ]
+  },
+  "LU": {
+    "name": "Luxembourg",
+    "toll": "Pas de péage.",
+    "lights": "Pas d'obligation de feux de jour.",
+    "winter": "Pneus hiver obligatoires par conditions hivernales.",
+    "overnight": "Camping sauvage interdit.",
+    "extra": [
+      "Le gazole y est généralement bon marché : faites le plein."
+    ]
+  },
+  "DE": {
+    "name": "Allemagne",
+    "toll": "Pas de péage jusqu'à 3 500 kg.",
+    "lights": "Pas d'obligation de feux de jour.",
+    "winter": "Pneus hiver (3PMSF) obligatoires par conditions hivernales. Neige et glace à retirer du toit.",
+    "overnight": "Une nuit sur un parking pour se reposer est généralement tolérée, sans comportement de camping (pas de chaises ni de store). Préférez un Stellplatz.",
+    "extra": [
+      "Umweltplakette verte nécessaire dans les zones environnementales (Umweltzonen).",
+      "Formez un couloir de secours (Rettungsgasse) en cas d'embouteillage."
+    ],
+    "todo": [
+      "Commander la vignette verte Umweltplakette (Allemagne)"
+    ]
+  },
+  "FR": {
+    "name": "France",
+    "toll": "Péage au km. Camping-car jusqu'à 3 500 kg et de plus de 2 m de haut : classe 2.",
+    "lights": "Pas d'obligation de feux de jour.",
+    "winter": "Du 1er nov. au 31 mars en zones de montagne, pneus hiver ou chaînes à bord (Loi Montagne).",
+    "overnight": "Nombreuses aires de camping-car. Camping sauvage souvent interdit selon la commune.",
+    "extra": [
+      "Vignette Crit'Air nécessaire dans plusieurs villes avec zone à faibles émissions (ZFE). Commandez-la uniquement via le site officiel certificat-air.gouv.fr.",
+      "Gilet à portée de main, triangle de signalisation obligatoire. Avertisseurs de radars interdits."
+    ],
+    "todo": [
+      "Commander la vignette Crit'Air (France, site officiel)"
+    ],
+    "winterTodo": [
+      "Chaînes ou pneus hiver pour les zones de montagne françaises"
+    ]
+  },
+  "CH": {
+    "name": "Suisse",
+    "toll": "Vignette CHF 40, aussi pour les camping-cars jusqu'à 3 500 kg. La vignette 2027 est valable du 1er décembre 2026 au 31 janvier 2028 inclus. La e-vignette (BAZG,\"Via\") est valable immédiatement ; la vignette autocollante est encore vendue à la frontière. À partir de 3,5 t : redevance poids lourds (PSVA) au lieu de la vignette. Péage supplémentaire uniquement pour le tunnel du Grand-Saint-Bernard et le Munt la Schera.",
+    "alcohol": "0,5 ‰ (0,0 ‰ pour les jeunes conducteurs < 3 ans)",
+    "lights": "Feux toujours allumés, même de jour.",
+    "winter": "Pas d'obligation générale de pneus hiver, mais avec des pneus été par conditions hivernales, vous êtes punissable et responsable. Chaînes au panneau ; règles plus strictes selon la région.",
+    "overnight": "Camping sauvage réglementé par canton, généralement interdit.",
+    "emergency": "112 · police 117 · pompiers 118 · ambulance 144",
+    "extra": [
+      "Triangle de signalisation à portée de main.",
+      "Hors UE : attention à la douane pour de grandes quantités de denrées alimentaires ou d'alcool.",
+      "Vélos à l'arrière : dépassement max. 20 cm de chaque côté, largeur totale max. 2 m."
+    ],
+    "todo": [
+      "Acheter la e-vignette suisse (valable immédiatement)"
+    ]
+  },
+  "AT": {
+    "name": "Autriche",
+    "toll": "Vignette jusqu'à 3 500 kg, uniquement numérique depuis le 1er décembre 2026 (plus de vignette autocollante). Prix des vignettes 2027 : 1 jour 9,80 € · 10 jours 13,10 € · 2 mois 32,64 € · année 108,90 €. Une vignette annuelle ou de 2 mois achetée en ligne n'est valable qu'après 18 jours ; une vignette 1 jour ou 10 jours et une vignette achetée en point de vente sont valables immédiatement. Achetez uniquement via asfinag.at ou des points de vente officiels. Péage de section supplémentaire : A9 Pyhrn, A10 Tauern, A11 Karawanken, A13 Brenner et S16 Arlberg. Au-dessus de 3 500 kg : GO-Box.",
+    "alcohol": "0,5 ‰ (jeunes conducteurs 0,1 ‰)",
+    "lights": "Pas d'obligation de feux de jour.",
+    "winter": "Du 1er nov. au 15 avr. : par neige, neige fondante ou verglas, pneus hiver (M+S ou flocon, profondeur min. 4 mm) sur toutes les roues, ou chaînes sur deux roues motrices sur une couche de neige continue. Panneau \"Schneeketten vorgeschrieben\" : chaînes obligatoires, max. 50 km/h. Neige et glace à retirer du toit avant de partir (obligatoire).",
+    "overnight": "Camping sauvage interdit notamment au Tyrol (fortes amendes) et à Vienne ; ailleurs souvent limité. Sur les parkings des domaines skiables, passer la nuit est généralement interdit.",
+    "emergency": "112 · police 133 · pompiers 122 · ambulance 144 · secours en montagne 140 · médecin de garde 141 · fuite de gaz 128 · dépannage ÖAMTC 120",
+    "extra": [
+      "Aucune tolérance de poids : dès 2 % de surcharge, vous pouvez être immobilisé jusqu'à ce que vous ayez déchargé. Il y a des stations de pesage sur les autoroutes.",
+      "Tyrol : en hiver, interdictions de circuler sur les itinéraires de délestage le week-end (sam./dim. 7 h–19 h). Les vacanciers en route vers leur hébergement sont exemptés ; gardez la confirmation de réservation à portée de main.",
+      "Les cols comme le Timmelsjoch et les routes de glacier sont fermés en hiver. Des routes peuvent être fermées en raison du risque d'avalanche : consultez lawinen.report et les infos routières de l'ÖAMTC.",
+      "Obligatoire à bord : triangle de signalisation, trousse de secours et au moins un gilet (à porter en cas de panne). Une cale de roue n'est obligatoire qu'au-dessus de 3 500 kg.",
+      "Siège enfant jusqu'à 14 ans et 1,35 m. Téléphoner uniquement en mains libres.",
+      "Couloir de secours (Rettungsgasse) en cas d'embouteillage.",
+      "De plus en plus de villes limitent l'accès par caméras : garez-vous en périphérie (P+R) ou sur une aire de camping-car.",
+      "Gazole hiver dès le 1er octobre. En montagne, gardez le réservoir bien au-dessus de la moitié.",
+      "Des contrôles sont aussi possibles aux frontières intérieures : emportez carte d'identité ou passeport."
+    ],
+    "todo": [
+      "Vignette autrichienne : vignette annuelle ou de 2 mois en ligne bien 18 jours à l'avance, ou vignette 1 jour ou 10 jours (valable immédiatement)"
+    ],
+    "winterTodo": [
+      "Pneus hiver (min. 4 mm) et chaînes à neige à bord pour l'Autriche",
+      "Imprimer la confirmation de réservation pour les interdictions de circuler au Tyrol"
+    ]
+  },
+  "IT": {
+    "name": "Italie",
+    "toll": "Péage au km sur la plupart des autoroutes. Camping-car d'une hauteur au-dessus de l'essieu avant > 1,30 m : classe B. Tronçons free-flow sans barrière de péage (notamment A36, A33, A59, A60) : s'enregistrer et payer en ligne au préalable. Péage urbain à Milan (véhicules > 7,5 m interdits ; anciens diesels), Bologne et Palerme.",
+    "alcohol": "0,5 ‰ (0,0 ‰ pour les jeunes conducteurs)",
+    "lights": "Sur autoroute et hors agglomération, feux allumés toute l'année.",
+    "winter": "Réglementé par région. Recommandé : du 15 oct. au 15 avr., pneus hiver ou chaînes à bord. Brenner–Affi et Bolzano : du 15 nov. au 15 avr., équipement hiver obligatoire. Au Tyrol du Sud, chaînes à bord toute l'année.",
+    "overnight": "Aree di sosta pour camping-cars. Hors campings, uniquement là où la commune l'autorise ; interdit dans les parcs nationaux et dans de nombreuses communes du Nord.",
+    "extra": [
+      "Zones ZTL dans les centres historiques : n'y entrez pas, les caméras verbalisent automatiquement.",
+      "Porte-vélos ou chargement qui dépasse : panneau en aluminium à rayures rouges et blanches (50 × 50 cm) obligatoire, même porte-vélos replié.",
+      "Sur les routes de montagne étroites, le véhicule qui monte a la priorité (sauf les bus).",
+      "Les bouteilles de gaz et points de remplissage italiens utilisent un autre raccord (Dish) : emportez un adaptateur."
+    ],
+    "todo": [
+      "Panneau de signalisation rouge et blanc pour le porte-vélos (Italie/Espagne)",
+      "Enregistrer le péage free-flow si vous empruntez l'A36, l'A33, l'A59 ou l'A60"
+    ],
+    "winterTodo": [
+      "Chaînes ou pneus hiver pour les routes de montagne italiennes"
+    ]
+  },
+  "ES": {
+    "name": "Espagne",
+    "toll": "Beaucoup d'autoroutes sont devenues gratuites ; sur les routes à péage, un camping-car jusqu'à 3 500 kg à roues arrière simples paie généralement le tarif des véhicules légers.",
+    "lights": "Pas d'obligation de feux de jour.",
+    "winter": "Chaînes ou pneus hiver là où c'est indiqué.",
+    "overnight": "Dormir dans le camping-car sur une place de stationnement ordinaire est souvent permis ; le comportement de camping (chaises, store, vérins) ne l'est pas.",
+    "extra": [
+      "Zones de basses émissions (ZBE) dans les grandes villes ; à Barcelone notamment, vous devez enregistrer une immatriculation étrangère.",
+      "Porte-vélos qui dépasse : panneau rouge et blanc V-20 obligatoire."
+    ],
+    "todo": [
+      "Panneau de signalisation rouge et blanc pour le porte-vélos (Italie/Espagne)",
+      "Enregistrement ZBE si vous entrez dans Barcelone ou Madrid"
+    ]
+  },
+  "PT": {
+    "name": "Portugal",
+    "toll": "Péage en partie électronique sans barrière. Prenez EASYToll à la frontière ou un boîtier de télépéage. Camping-cars d'une hauteur à l'essieu avant ≥ 1,10 m : classe 2.",
+    "lights": "Pas d'obligation de feux de jour.",
+    "winter": "Pas d'obligation de pneus hiver.",
+    "overnight": "Camping sauvage et nuitée en dehors des emplacements désignés interdits ; max. 48 heures aux emplacements autorisés.",
+    "todo": [
+      "Organiser le péage électronique au Portugal (EASYToll ou boîtier de télépéage)"
+    ]
+  },
+  "GB": {
+    "name": "Royaume-Uni",
+    "toll": "Peu de péages. Dartford Crossing : paiement en ligne. Londres : ULEZ et péage urbain (congestion charge).",
+    "alcohol": "0,8 ‰ (Écosse 0,5 ‰)",
+    "lights": "Pas d'obligation de feux de jour.",
+    "winter": "Pas d'obligation de pneus hiver.",
+    "overnight": "Camping sauvage interdit (sauf dans certaines parties de l'Écosse, pas pour les camping-cars).",
+    "extra": [
+      "Conduite à gauche.",
+      "Uniquement le passeport, pas la carte d'identité.",
+      "Chaque voyageur a besoin d'une UK ETA (autorisation de voyage électronique)."
+    ],
+    "todo": [
+      "Demander une UK ETA pour chaque voyageur",
+      "Passeports (la carte d'identité n'est pas valable au Royaume-Uni)"
+    ]
+  },
+  "DK": {
+    "name": "Danemark",
+    "toll": "Pas de péage, sauf le pont du Storebælt et le pont de l'Øresund (un véhicule de plus de 6 m paie davantage).",
+    "lights": "Feux toujours allumés.",
+    "winter": "Pas d'obligation de pneus hiver.",
+    "overnight": "Camping sauvage interdit."
+  },
+  "SE": {
+    "name": "Suède",
+    "toll": "Pont de l'Øresund, quelques ponts et péage urbain à Stockholm et Göteborg (facture via EPASS24).",
+    "lights": "Feux toujours allumés.",
+    "winter": "Du 1er déc. au 31 mars, pneus hiver par conditions hivernales.",
+    "overnight": "Le droit d'accès à la nature (allemansrätten) ne s'applique pas au camping en camping-car : passez la nuit là où le stationnement est autorisé.",
+    "todo": [
+      "S'inscrire auprès d'EPASS24 pour le péage en Suède/Norvège"
+    ]
+  },
+  "NO": {
+    "name": "Norvège",
+    "toll": "Péage électronique partout (AutoPASS) et nombreux ferries. Enregistrez votre immatriculation auprès d'EPASS24.",
+    "lights": "Feux toujours allumés.",
+    "winter": "Pneus hiver par conditions hivernales ; chaînes à emporter en montagne.",
+    "overnight": "Le droit d'accès à la nature (allemannsretten) ne s'applique pas aux camping-cars sur terrain non revêtu ; passez la nuit là où c'est permis.",
+    "extra": [
+      "Hors UE : limites douanières pour l'alcool et les denrées alimentaires."
+    ],
+    "todo": [
+      "S'inscrire auprès d'EPASS24 pour le péage en Suède/Norvège"
+    ]
+  },
+  "PL": {
+    "name": "Pologne",
+    "toll": "Péage sur certaines parties de l'A1, l'A2 et l'A4. Tronçons publics via l'appli e-TOLL, tronçons privés à la barrière de péage.",
+    "lights": "Feux toujours allumés.",
+    "winter": "Pas d'obligation de pneus hiver.",
+    "overnight": "Camping sauvage interdit, sauf aux emplacements désignés.",
+    "extra": [
+      "Extincteur à bord recommandé."
+    ]
+  },
+  "CZ": {
+    "name": "Tchéquie",
+    "toll": "E-vignette pour l'autoroute (jusqu'à 3 500 kg).",
+    "lights": "Feux toujours allumés.",
+    "winter": "Du 1er nov. au 31 mars, pneus hiver par conditions hivernales.",
+    "overnight": "Camping sauvage interdit.",
+    "todo": [
+      "Acheter la e-vignette tchèque"
+    ]
+  },
+  "SK": {
+    "name": "Slovaquie",
+    "toll": "E-vignette pour l'autoroute (jusqu'à 3 500 kg).",
+    "lights": "Feux toujours allumés.",
+    "winter": "Pneus hiver par conditions hivernales.",
+    "overnight": "Camping sauvage interdit.",
+    "todo": [
+      "Acheter la e-vignette slovaque"
+    ]
+  },
+  "HU": {
+    "name": "Hongrie",
+    "toll": "E-vignette (e-matrica), catégorie D1 pour un camping-car jusqu'à 3 500 kg.",
+    "lights": "Hors agglomération, feux toujours allumés.",
+    "winter": "Pas d'obligation de pneus hiver.",
+    "overnight": "Camping sauvage interdit.",
+    "todo": [
+      "Acheter la e-vignette hongroise (D1)"
+    ]
+  },
+  "SI": {
+    "name": "Slovénie",
+    "toll": "E-vignette. Camping-car jusqu'à 3 500 kg : classe 2A, quelle que soit la hauteur.",
+    "lights": "Feux toujours allumés.",
+    "winter": "Du 15 nov. au 15 mars, pneus hiver, ou pneus été avec chaînes à bord.",
+    "overnight": "Camping sauvage interdit, fortes amendes.",
+    "todo": [
+      "Acheter la e-vignette slovène classe 2A"
+    ]
+  },
+  "HR": {
+    "name": "Croatie",
+    "toll": "Péage au km à la barrière de péage. Camping-car de plus de 1,90 m de haut : catégorie II. Euro, espèces ou carte.",
+    "alcohol": "0,5 ‰ (0 ‰ pour les moins de 25 ans)",
+    "lights": "Du dernier dimanche d'oct. au dernier dimanche de mars, feux allumés.",
+    "winter": "Équipement hiver à l'intérieur du pays par conditions hivernales.",
+    "overnight": "Camping sauvage interdit.",
+    "extra": [
+      "Attention à la bora le long de la côte : les ponts sont fermés aux camping-cars."
+    ]
+  },
+  "BA": {
+    "name": "Bosnie-Herzégovine",
+    "toll": "Péage sur l'autoroute A1 à la barrière de péage.",
+    "lights": "Feux toujours allumés.",
+    "winter": "Du 15 nov. au 15 avr., équipement hiver obligatoire.",
+    "overnight": "Campings et emplacements désignés.",
+    "extra": [
+      "La route côtière à Neum est bosnienne sur ± 10 km : contrôle frontalier des deux côtés."
+    ],
+    "todo": [
+      "Carte verte / IMV sur papier : BA non barré"
+    ]
+  },
+  "ME": {
+    "name": "Monténégro",
+    "toll": "Autoroute Smokovac–Mateševo et tunnel de Sozina (camping-car ± 5 €).",
+    "lights": "Feux toujours allumés.",
+    "winter": "Du 15 nov. au 31 mars, pneus hiver ou chaînes par conditions hivernales.",
+    "overnight": "Camping sauvage interdit ; enregistrement dans les 24 heures (le camping s'en charge).",
+    "extra": [
+      "Bouches de Kotor : le bac Kamenari–Lepetane évite un long trajet étroit.",
+      "L'euro est la monnaie ; emportez des espèces.",
+      "En cas de dommage, un rapport de police, sinon vous ne pourrez pas quitter le pays."
+    ],
+    "todo": [
+      "Carte verte / IMV sur papier : ME non barré"
+    ]
+  },
+  "AL": {
+    "name": "Albanie",
+    "toll": "Peu de péages (notamment le tunnel de Kalimash en direction du Kosovo).",
+    "alcohol": "Limite très basse : ne buvez pas si vous conduisez.",
+    "lights": "Feux toujours allumés.",
+    "winter": "Chaînes en montagne.",
+    "overnight": "Le bivouac libre est souvent toléré ; demandez l'autorisation sur un terrain privé.",
+    "extra": [
+      "Routes de l'intérieur de qualité variable ; ne roulez pas de nuit."
+    ],
+    "todo": [
+      "Carte verte / IMV sur papier : AL non barré"
+    ]
+  },
+  "XK": {
+    "name": "Kosovo",
+    "toll": "Pas de péage autoroutier significatif.",
+    "lights": "Feux toujours allumés.",
+    "winter": "Équipement hiver en montagne.",
+    "overnight": "Campings limités.",
+    "extra": [
+      "Votre carte verte et votre assurance NKC ne sont pas valables ici. Achetez à la frontière une assurance frontière obligatoire.",
+      "La Serbie ne reconnaît pas la frontière : si vous êtes entré au Kosovo depuis l'Albanie, le Monténégro ou la Macédoine du Nord, ne continuez pas vers la Serbie."
+    ],
+    "todo": [
+      "Kosovo : argent prêt pour l'assurance frontière obligatoire (la NKC n'y est pas valable)",
+      "Carte verte / IMV sur papier : XK non barré"
+    ]
+  },
+  "RS": {
+    "name": "Serbie",
+    "toll": "Péage sur les autoroutes à la barrière de péage.",
+    "lights": "Feux toujours allumés.",
+    "winter": "Du 1er nov. au 1er avr., équipement hiver par conditions hivernales.",
+    "overnight": "Campings et emplacements désignés.",
+    "todo": [
+      "Carte verte / IMV sur papier : RS non barré"
+    ]
+  },
+  "MK": {
+    "name": "Macédoine du Nord",
+    "toll": "Péage sur les autoroutes à la barrière de péage (espèces pratiques).",
+    "lights": "Feux toujours allumés.",
+    "winter": "Du 15 nov. au 15 mars, équipement hiver.",
+    "overnight": "Campings et emplacements désignés.",
+    "todo": [
+      "Carte verte / IMV sur papier : MK non barré"
+    ]
+  },
+  "GR": {
+    "name": "Grèce",
+    "toll": "Péage aux barrières de péage ; un camping-car paie généralement la classe 2.",
+    "alcohol": "0,5 ‰ (jeunes conducteurs 0,2 ‰)",
+    "lights": "Pas d'obligation de feux de jour.",
+    "winter": "Chaînes en montagne au panneau.",
+    "overnight": "Camping sauvage officiellement interdit.",
+    "extra": [
+      "Ferries depuis l'Italie : réservez une place pour camping-car bien à l'avance."
+    ]
+  }
+}
