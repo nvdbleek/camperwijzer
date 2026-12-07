@@ -1,0 +1,17 @@
+/* Supplies ("Voorzieningen in de buurt"). Uses only the theme tokens from src/ui/theme.css. */
+.sup-label { font-size: 13px; font-weight: 500; color: var(--c-on-surface-var); margin: 12px 0 6px; }
+.sup-label:first-child { margin-top: 0; }
+.sup-small { font-size: 13px; margin: 8px 0 0; }
+.sup-trip { margin: 12px 0 0; }
+.sup-list { list-style: none; margin: 0; padding: 0; }
+.sup-item { display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--c-surface-3); }
+.sup-ic { flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--c-primary-container); color: var(--c-on-primary-container); }
+.sup-body { flex: 1; min-width: 0; }
+.sup-top { display: flex; gap: 8px; align-items: baseline; justify-content: space-between; }
+.sup-name { overflow-wrap: anywhere; }
+.sup-km { flex: none; font-weight: 600; font-size: 14px; }
+.sup-details { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 6px; }
+.sup-details .badge { height: auto; min-height: 20px; padding: 2px 8px; }
+.sup-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+.sup-actions .btn { text-decoration: none; }
+.sup-attrib { margin: 16px 0 8px; }

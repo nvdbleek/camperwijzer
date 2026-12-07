@@ -18,6 +18,7 @@ import { tempsFromWeather } from '../../engine/gas';
 import { WeatherCard } from './weather';
 import { ShoppingCard } from './ShoppingCard';
 import { TripMaintenanceNote } from './maintenance';
+import { SuppliesCard } from '../supplies/SuppliesCard';
 
 export function TripDetail() {
   const { id } = useParams();
@@ -88,6 +89,7 @@ export function TripDetail() {
         <GasCard g={g} trip={trip} vehicle={m.input?.vehicle ?? null} tz={tz} temps={gasTemps} />
         <WeatherCard trip={trip} weather={m.weather} loading={m.weatherLoading} tz={tz} />
         <ShoppingCard g={g} tripId={trip.id} />
+        {isUnderway(trip, now) && <SuppliesCard trip={trip} />}
 
         <ol className="timeline" aria-label={t('trips.timeline')}>
           {groups.map(grp => (
