@@ -1,0 +1,369 @@
+{
+  "NL": {
+    "name": "Niederlande",
+    "toll": "Keine Maut, außer Westerscheldetunnel und Kiltunnel.",
+    "alcohol": "0,5 ‰ (Fahranfänger 0,2 ‰)",
+    "lights": "Keine Tagfahrlichtpflicht.",
+    "winter": "Keine Winterreifenpflicht.",
+    "overnight": "Wildcampen verboten. Viele Wohnmobilstellplätze."
+  },
+  "BE": {
+    "name": "Belgien",
+    "toll": "Keine Maut bis 3.500 kg, außer Liefkenshoektunnel.",
+    "alcohol": "0,5 ‰",
+    "lights": "Keine Tagfahrlichtpflicht.",
+    "winter": "Keine Winterreifenpflicht.",
+    "overnight": "Wildcampen verboten.",
+    "extra": [
+      "Umweltzonen (LEZ) in Antwerpen, Gent und Brüssel: Ausländische Fahrzeuge müssen sich vorab (kostenlos) registrieren."
+    ],
+    "todo": [
+      "LEZ-Registrierung Belgien, wenn du durch Antwerpen, Gent oder Brüssel fährst"
+    ]
+  },
+  "LU": {
+    "name": "Luxemburg",
+    "toll": "Keine Maut.",
+    "alcohol": "0,5 ‰",
+    "lights": "Keine Tagfahrlichtpflicht.",
+    "winter": "Winterreifen bei winterlichen Straßenverhältnissen Pflicht.",
+    "overnight": "Wildcampen verboten.",
+    "extra": [
+      "Diesel ist dort meist günstig: volltanken."
+    ]
+  },
+  "DE": {
+    "name": "Deutschland",
+    "toll": "Keine Maut bis 3.500 kg.",
+    "alcohol": "0,5 ‰",
+    "lights": "Keine Tagfahrlichtpflicht.",
+    "winter": "Winterreifen (3PMSF) bei winterlichen Straßenverhältnissen Pflicht. Schnee und Eis vom Dach.",
+    "overnight": "Eine Nacht auf einem Parkplatz zur Wiederherstellung der Fahrtüchtigkeit wird meist geduldet, ohne Campingverhalten (keine Stühle, Markise). Besser ein Stellplatz.",
+    "extra": [
+      "Grüne Umweltplakette in Umweltzonen nötig.",
+      "Bei Stau eine Rettungsgasse bilden."
+    ],
+    "todo": [
+      "Grüne Umweltplakette bestellen (Deutschland)"
+    ]
+  },
+  "FR": {
+    "name": "Frankreich",
+    "toll": "Péage pro km. Wohnmobil bis 3.500 kg und höher als 2 m: Klasse 2.",
+    "alcohol": "0,5 ‰",
+    "lights": "Keine Tagfahrlichtpflicht.",
+    "winter": "1. Nov. – 31. März in Berggebieten Winterreifen oder Ketten an Bord (Loi Montagne).",
+    "overnight": "Viele Aires de camping-car. Wildcampen ist je nach Gemeinde oft verboten.",
+    "extra": [
+      "Crit'Air-Vignette in einigen Städten mit Umweltzone (ZFE) nötig. Bestell sie nur über die offizielle Website certificat-air.gouv.fr.",
+      "Warnweste in Reichweite, Warndreieck Pflicht. Blitzerwarner verboten."
+    ],
+    "todo": [
+      "Crit'Air-Vignette bestellen (Frankreich, offizielle Website)"
+    ],
+    "winterTodo": [
+      "Ketten oder Winterreifen für französische Berggebiete"
+    ]
+  },
+  "CH": {
+    "name": "Schweiz",
+    "toll": "Vignette CHF 40, auch für Wohnmobile bis 3.500 kg. Die Vignette 2027 gilt vom 1. Dezember 2026 bis einschließlich 31. Januar 2028. Die E-Vignette (BAZG, \"Via\") gilt sofort; die Klebevignette wird noch an der Grenze verkauft. Ab 3,5 t: Schwerverkehrsabgabe (PSVA) statt Vignette. Zusätzliche Maut nur für den Großen-St.-Bernhard-Tunnel und Munt la Schera.",
+    "alcohol": "0,5 ‰ (0,0 ‰ für Fahranfänger < 3 Jahre)",
+    "lights": "Immer Licht an, auch tagsüber.",
+    "winter": "Keine allgemeine Winterreifenpflicht, aber mit Sommerreifen bei winterlichen Verhältnissen machst du dich strafbar und haftbar. Ketten beim Schild; regional strengere Regeln.",
+    "overnight": "Wildcampen ist kantonal geregelt, meist verboten.",
+    "emergency": "112 · Polizei 117 · Feuerwehr 118 · Rettungsdienst 144",
+    "extra": [
+      "Warndreieck in Reichweite.",
+      "Keine EU: Achte auf den Zoll bei großen Mengen Lebensmitteln oder Alkohol.",
+      "Fahrräder hinten: pro Seite max. 20 cm Überstand, Gesamtbreite max. 2 m."
+    ],
+    "todo": [
+      "E-Vignette Schweiz kaufen (sofort gültig)"
+    ]
+  },
+  "AT": {
+    "name": "Österreich",
+    "toll": "Vignette bis 3.500 kg, seit 1. Dezember 2026 nur noch digital (keine Klebevignette mehr). Vignettenpreise 2027: 1 Tag € 9,80 · 10 Tage € 13,10 · 2 Monate € 32,64 · Jahr € 108,90. Eine online gekaufte Jahres- oder 2-Monats-Vignette gilt erst nach 18 Tagen; eine 1- oder 10-Tages-Vignette und eine Vignette von einer Vertriebsstelle gelten sofort. Kauf nur über asfinag.at oder offizielle Vertriebsstellen. Zusätzliche Streckenmaut: A9 Pyhrn, A10 Tauern, A11 Karawanken, A13 Brenner und S16 Arlberg. Über 3.500 kg: GO-Box.",
+    "alcohol": "0,5 ‰ (Fahranfänger 0,1 ‰)",
+    "lights": "Keine Tagfahrlichtpflicht.",
+    "winter": "1. Nov. – 15. Apr.: bei Schnee, Schneematsch oder Eis Winterreifen (M+S oder Schneeflocke, mind. 4 mm Profil) auf allen Rädern oder Ketten auf zwei Antriebsrädern bei geschlossener Schneedecke. Schild \"Schneeketten vorgeschrieben\": Ketten Pflicht, max. 50 km/h. Schnee und Eis vor der Abfahrt vom Dach entfernen (Pflicht).",
+    "overnight": "Wildcampen verboten u. a. in Tirol (hohe Strafen) und Wien; anderswo oft eingeschränkt. Auf Parkplätzen an Skigebieten ist Übernachten meist verboten.",
+    "emergency": "112 · Polizei 133 · Feuerwehr 122 · Rettung 144 · Bergrettung 140 · Ärztenotdienst 141 · Gasgebrechen 128 · Pannenhilfe ÖAMTC 120",
+    "extra": [
+      "Keine Toleranz beim Gewicht: Ab 2 % Überladung kann die Weiterfahrt untersagt werden, bis du abgeladen hast. An Autobahnen stehen Wiegestationen.",
+      "Tirol: im Winter Fahrverbote auf Ausweichrouten am Wochenende (Sa/So 7–19 Uhr). Urlaubsgäste auf dem Weg zu ihrer Unterkunft sind ausgenommen; halte die Buchungsbestätigung bereit.",
+      "Bergpässe wie das Timmelsjoch und Gletscherstraßen sind im Winter gesperrt. Straßen können wegen Lawinengefahr gesperrt werden: Check lawinen.report und die Verkehrsinfos des ÖAMTC.",
+      "Pflicht an Bord: Warndreieck, Verbandkasten und mindestens eine Warnweste (bei Panne tragen). Ein Unterlegkeil ist erst über 3.500 kg Pflicht.",
+      "Kindersitz bis 14 Jahre und 1,35 m. Telefonieren nur mit Freisprecheinrichtung.",
+      "Rettungsgasse bei Stau.",
+      "Immer mehr Städte beschränken die Zufahrt mit Kameras: Park am Stadtrand (P+R) oder auf einem Wohnmobilstellplatz.",
+      "Winterdiesel schon ab 1. Oktober. Tank in den Bergen deutlich über halb voll.",
+      "Auch an Binnengrenzen kann es Kontrollen geben: Ausweis oder Reisepass mitnehmen."
+    ],
+    "todo": [
+      "Vignette Österreich: online Jahres- oder 2-Monats-Vignette gut 18 Tage im Voraus, oder eine 1- oder 10-Tages-Vignette (sofort gültig)"
+    ],
+    "winterTodo": [
+      "Winterreifen (mind. 4 mm) und Schneeketten an Bord für Österreich",
+      "Buchungsbestätigung für die Fahrverbote in Tirol ausdrucken"
+    ]
+  },
+  "IT": {
+    "name": "Italien",
+    "toll": "Maut pro km auf den meisten Autobahnen. Wohnmobil mit Höhe über der Vorderachse > 1,30 m: Klasse B. Free-Flow-Strecken ohne Mautstation (u. a. A36, A33, A59, A60): vorab online registrieren und bezahlen. City-Maut in Mailand (Fahrzeuge > 7,5 m ausgeschlossen; ältere Diesel), Bologna und Palermo.",
+    "alcohol": "0,5 ‰ (0,0 ‰ für Fahranfänger)",
+    "lights": "Auf Autobahnen und außerorts das ganze Jahr Licht an.",
+    "winter": "Regional geregelt. Empfohlen: 15. Okt. – 15. Apr. Winterreifen oder Ketten an Bord. Brenner–Affi und Bozen: 15. Nov. – 15. Apr. Winterausrüstung Pflicht. In Südtirol Ketten das ganze Jahr an Bord.",
+    "overnight": "Aree di sosta für Wohnmobile. Außerhalb von Campingplätzen nur, wo die Gemeinde es erlaubt; verboten in Nationalparks und in vielen nördlichen Gemeinden.",
+    "extra": [
+      "ZTL-Zonen in historischen Zentren: nicht hineinfahren, Kameras ahnden automatisch.",
+      "Überstehender Fahrradträger oder Ladung: rot-weiß gestreifte Aluminiumtafel (50 × 50 cm) Pflicht, auch wenn der Träger hochgeklappt ist.",
+      "Auf schmalen Bergstraßen hat der bergauf fahrende Verkehr Vorrang (außer Busse).",
+      "Italienische Gasflaschen und Füllstationen nutzen einen anderen Anschluss (Dish): Adapter mitnehmen."
+    ],
+    "todo": [
+      "Rot-weiße Warntafel für den Fahrradträger (Italien/Spanien)",
+      "Free-Flow-Maut registrieren, wenn du über die A36, A33, A59 oder A60 fährst"
+    ],
+    "winterTodo": [
+      "Ketten oder Winterreifen für italienische Bergstraßen"
+    ]
+  },
+  "ES": {
+    "name": "Spanien",
+    "toll": "Viele Autobahnen sind mautfrei geworden; auf Mautstraßen zahlt ein Wohnmobil bis 3.500 kg mit einfachen Hinterrädern meist den Tarif für leichte Fahrzeuge.",
+    "alcohol": "0,5 ‰",
+    "lights": "Keine Tagfahrlichtpflicht.",
+    "winter": "Ketten oder Winterreifen, wo angezeigt.",
+    "overnight": "Im Wohnmobil auf einem normalen Parkplatz übernachten ist oft erlaubt; Campingverhalten (Stühle, Markise, Stützen) nicht.",
+    "extra": [
+      "Umweltzonen (ZBE) in großen Städten; u. a. in Barcelona musst du ein ausländisches Kennzeichen registrieren.",
+      "Überstehender Fahrradträger: rot-weiße Tafel V-20 Pflicht."
+    ],
+    "todo": [
+      "Rot-weiße Warntafel für den Fahrradträger (Italien/Spanien)",
+      "ZBE-Registrierung, wenn du nach Barcelona oder Madrid hineinfährst"
+    ]
+  },
+  "PT": {
+    "name": "Portugal",
+    "toll": "Teilweise elektronische Maut ohne Mautstation. Besorg EASYToll an der Grenze oder eine Mautbox. Wohnmobile mit Höhe an der Vorderachse ≥ 1,10 m: Klasse 2.",
+    "alcohol": "0,5 ‰",
+    "lights": "Keine Tagfahrlichtpflicht.",
+    "winter": "Keine Winterreifenpflicht.",
+    "overnight": "Wildcampen und Übernachten außerhalb ausgewiesener Plätze verboten; max. 48 Stunden auf erlaubten Plätzen.",
+    "todo": [
+      "Elektronische Maut Portugal regeln (EASYToll oder Mautbox)"
+    ]
+  },
+  "GB": {
+    "name": "Vereinigtes Königreich",
+    "toll": "Wenig Maut. Dartford Crossing: online bezahlen. London: ULEZ und Congestion Charge.",
+    "alcohol": "0,8 ‰ (Schottland 0,5 ‰)",
+    "lights": "Keine Tagfahrlichtpflicht.",
+    "winter": "Keine Winterreifenpflicht.",
+    "overnight": "Wildcampen verboten (außer in Teilen Schottlands, nicht für Wohnmobile).",
+    "extra": [
+      "Linksverkehr.",
+      "Nur Reisepass, kein Personalausweis.",
+      "Jeder Reisende braucht eine UK ETA (elektronische Reisegenehmigung)."
+    ],
+    "todo": [
+      "UK ETA für jeden Reisenden beantragen",
+      "Reisepässe (Personalausweis gilt im Vereinigten Königreich nicht)"
+    ]
+  },
+  "DK": {
+    "name": "Dänemark",
+    "toll": "Keine Maut, außer Storebæltbrücke und Øresundbrücke (Fahrzeuge über 6 m Länge zahlen mehr).",
+    "alcohol": "0,5 ‰",
+    "lights": "Immer Licht an.",
+    "winter": "Keine Winterreifenpflicht.",
+    "overnight": "Wildcampen verboten."
+  },
+  "SE": {
+    "name": "Schweden",
+    "toll": "Øresundbrücke, einige Brücken und City-Maut in Stockholm und Göteborg (Rechnung über EPASS24).",
+    "alcohol": "0,2 ‰",
+    "lights": "Immer Licht an.",
+    "winter": "1. Dez. – 31. März Winterreifen bei winterlichen Straßenverhältnissen.",
+    "overnight": "Das Jedermannsrecht gilt nicht für Campen mit dem Wohnmobil: Übernachten, wo Parken erlaubt ist.",
+    "todo": [
+      "Bei EPASS24 für die Maut in Schweden/Norwegen registrieren"
+    ]
+  },
+  "NO": {
+    "name": "Norwegen",
+    "toll": "Überall elektronische Maut (AutoPASS) und viele Fähren. Registrier dein Kennzeichen bei EPASS24.",
+    "alcohol": "0,2 ‰",
+    "lights": "Immer Licht an.",
+    "winter": "Winterreifen bei winterlichen Straßenverhältnissen; Ketten in den Bergen dabeihaben.",
+    "overnight": "Das Jedermannsrecht gilt nicht für Wohnmobile auf unbefestigtem Grund; übernachten, wo es erlaubt ist.",
+    "extra": [
+      "Keine EU: Zollgrenzen für Alkohol und Lebensmittel."
+    ],
+    "todo": [
+      "Bei EPASS24 für die Maut in Schweden/Norwegen registrieren"
+    ]
+  },
+  "PL": {
+    "name": "Polen",
+    "toll": "Maut auf Teilen der A1, A2 und A4. Staatliche Abschnitte über die e-TOLL-App, private Abschnitte an der Mautstation.",
+    "alcohol": "0,2 ‰",
+    "lights": "Immer Licht an.",
+    "winter": "Keine Winterreifenpflicht.",
+    "overnight": "Wildcampen verboten, außer auf ausgewiesenen Plätzen.",
+    "extra": [
+      "Feuerlöscher an Bord empfohlen."
+    ]
+  },
+  "CZ": {
+    "name": "Tschechien",
+    "toll": "E-Vignette für die Autobahn (bis 3.500 kg).",
+    "alcohol": "0,0 ‰",
+    "lights": "Immer Licht an.",
+    "winter": "1. Nov. – 31. März Winterreifen bei winterlichen Straßenverhältnissen.",
+    "overnight": "Wildcampen verboten.",
+    "todo": [
+      "E-Vignette Tschechien kaufen"
+    ]
+  },
+  "SK": {
+    "name": "Slowakei",
+    "toll": "E-Vignette für die Autobahn (bis 3.500 kg).",
+    "alcohol": "0,0 ‰",
+    "lights": "Immer Licht an.",
+    "winter": "Winterreifen bei winterlichen Straßenverhältnissen.",
+    "overnight": "Wildcampen verboten.",
+    "todo": [
+      "E-Vignette Slowakei kaufen"
+    ]
+  },
+  "HU": {
+    "name": "Ungarn",
+    "toll": "E-Vignette (e-matrica), Kategorie D1 für ein Wohnmobil bis 3.500 kg.",
+    "alcohol": "0,0 ‰",
+    "lights": "Außerorts immer Licht an.",
+    "winter": "Keine Winterreifenpflicht.",
+    "overnight": "Wildcampen verboten.",
+    "todo": [
+      "E-Vignette Ungarn (D1) kaufen"
+    ]
+  },
+  "SI": {
+    "name": "Slowenien",
+    "toll": "E-Vignette. Wohnmobil bis 3.500 kg: Klasse 2A, unabhängig von der Höhe.",
+    "alcohol": "0,5 ‰",
+    "lights": "Immer Licht an.",
+    "winter": "15. Nov. – 15. März Winterreifen oder Sommerreifen mit Ketten an Bord.",
+    "overnight": "Wildcampen verboten, hohe Strafen.",
+    "todo": [
+      "E-Vignette Slowenien Klasse 2A kaufen"
+    ]
+  },
+  "HR": {
+    "name": "Kroatien",
+    "toll": "Maut pro km an der Mautstation. Wohnmobil höher als 1,90 m: Kategorie II. Euro, bar oder mit Karte.",
+    "alcohol": "0,5 ‰ (0 ‰ unter 25 Jahren)",
+    "lights": "Letzter Sonntag im Okt. – letzter Sonntag im März Licht an.",
+    "winter": "Winterausrüstung im Landesinneren bei winterlichen Straßenverhältnissen.",
+    "overnight": "Wildcampen verboten.",
+    "extra": [
+      "Achte auf die Bora an der Küste: Brücken werden für Wohnmobile gesperrt."
+    ]
+  },
+  "BA": {
+    "name": "Bosnien und Herzegowina",
+    "toll": "Maut auf der Autobahn A1 an der Mautstation.",
+    "alcohol": "0,3 ‰",
+    "lights": "Immer Licht an.",
+    "winter": "15. Nov. – 15. Apr. Winterausrüstung Pflicht.",
+    "overnight": "Campingplätze und ausgewiesene Plätze.",
+    "extra": [
+      "Die Küstenstraße bei Neum ist ± 10 km bosnisch: Grenzkontrolle auf beiden Seiten."
+    ],
+    "todo": [
+      "Grüne Karte / IVK auf Papier: BA nicht durchgestrichen"
+    ]
+  },
+  "ME": {
+    "name": "Montenegro",
+    "toll": "Autobahn Smokovac–Mateševo und der Sozina-Tunnel (Wohnmobil ± € 5).",
+    "alcohol": "0,3 ‰",
+    "lights": "Immer Licht an.",
+    "winter": "15. Nov. – 31. März Winterreifen oder Ketten bei winterlichen Straßenverhältnissen.",
+    "overnight": "Wildcampen verboten; Anmeldung innerhalb von 24 Stunden (der Campingplatz erledigt das).",
+    "extra": [
+      "Bucht von Kotor: Die Fähre Kamenari–Lepetane erspart eine lange, schmale Fahrt.",
+      "Euro als Währung; nimm Bargeld mit.",
+      "Bei einem Schaden einen Polizeibericht, sonst kannst du das Land nicht verlassen."
+    ],
+    "todo": [
+      "Grüne Karte / IVK auf Papier: ME nicht durchgestrichen"
+    ]
+  },
+  "AL": {
+    "name": "Albanien",
+    "toll": "Wenig Maut (u. a. Kalimash-Tunnel Richtung Kosovo).",
+    "alcohol": "Sehr niedriger Grenzwert: Trink nicht, wenn du fährst.",
+    "lights": "Immer Licht an.",
+    "winter": "Ketten in den Bergen.",
+    "overnight": "Freies Übernachten wird oft geduldet; frag auf Privatgelände um Erlaubnis.",
+    "extra": [
+      "Straßen im Landesinneren von wechselnder Qualität; nicht im Dunkeln fahren."
+    ],
+    "todo": [
+      "Grüne Karte / IVK auf Papier: AL nicht durchgestrichen"
+    ]
+  },
+  "XK": {
+    "name": "Kosovo",
+    "toll": "Keine nennenswerte Autobahnmaut.",
+    "alcohol": "0,5 ‰",
+    "lights": "Immer Licht an.",
+    "winter": "Winterausrüstung in den Bergen.",
+    "overnight": "Wenige Campingplätze.",
+    "extra": [
+      "Deine Grüne Karte und NKC-Versicherung gelten hier nicht. Kauf an der Grenze eine vorgeschriebene Grenzversicherung.",
+      "Serbien erkennt die Grenze nicht an: Bist du aus Albanien, Montenegro oder Nordmazedonien in den Kosovo eingereist, fahr nicht weiter nach Serbien."
+    ],
+    "todo": [
+      "Kosovo: Geld für die vorgeschriebene Grenzversicherung bereithalten (NKC gilt dort nicht)",
+      "Grüne Karte / IVK auf Papier: XK nicht durchgestrichen"
+    ]
+  },
+  "RS": {
+    "name": "Serbien",
+    "toll": "Maut auf Autobahnen an der Mautstation.",
+    "alcohol": "0,2 ‰",
+    "lights": "Immer Licht an.",
+    "winter": "1. Nov. – 1. Apr. Winterausrüstung bei winterlichen Straßenverhältnissen.",
+    "overnight": "Campingplätze und ausgewiesene Plätze.",
+    "todo": [
+      "Grüne Karte / IVK auf Papier: RS nicht durchgestrichen"
+    ]
+  },
+  "MK": {
+    "name": "Nordmazedonien",
+    "toll": "Maut auf Autobahnen an der Mautstation (Bargeld praktisch).",
+    "alcohol": "0,5 ‰",
+    "lights": "Immer Licht an.",
+    "winter": "15. Nov. – 15. März Winterausrüstung.",
+    "overnight": "Campingplätze und ausgewiesene Plätze.",
+    "todo": [
+      "Grüne Karte / IVK auf Papier: MK nicht durchgestrichen"
+    ]
+  },
+  "GR": {
+    "name": "Griechenland",
+    "toll": "Maut an Mautstationen; ein Wohnmobil zahlt meist Klasse 2.",
+    "alcohol": "0,5 ‰ (Fahranfänger 0,2 ‰)",
+    "lights": "Keine Tagfahrlichtpflicht.",
+    "winter": "Ketten in den Bergen beim Schild.",
+    "overnight": "Wildcampen offiziell verboten.",
+    "extra": [
+      "Fähren aus Italien: Reservier rechtzeitig einen Platz für Wohnmobile."
+    ]
+  }
+}
