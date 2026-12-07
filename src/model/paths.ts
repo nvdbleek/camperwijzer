@@ -17,6 +17,8 @@ export const P = {
   groupCustom: (g: string) => `groups/${g}/customItems`,
   /** Shared shopping list of the trip (src/model/shopping.ts). */
   shopping: (g: string, t: string) => `groups/${g}/trips/${t}/shopping`,
+  /** Weight plan of the trip (src/engine/load.ts): one document. */
+  load: (g: string, t: string) => `groups/${g}/trips/${t}/load/plan`,
   /** Weather and road warnings, written only by the Cloud Functions (src/model/weather.ts). */
   weather: (g: string, t: string) => `groups/${g}/trips/${t}/weather/current`,
   home: (g: string) =>`groups/${g}/places/home`,

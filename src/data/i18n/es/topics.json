@@ -249,17 +249,18 @@
     "sum": "No superar la masa autorizada, también con toda la familia.",
     "intro": "Con el carné B, la autocaravana puede pesar como máximo 3.500 kg, todo incluido; las autocaravanas más pesadas tienen su propio máximo en el permiso de circulación. La carga útil es menor de lo que crees.",
     "steps": [
-      "<b>¿Qué incluye ya la masa en orden de marcha?</b> Conductor (75 kg), 90 % de diésel, el agua de marcha, una bombona de gas llena y el calentador.",
+      "<b>¿Qué incluye ya la masa en orden de marcha?</b> Conductor (75 kg), 90 % de diésel, el agua de marcha (± 20 L), una bombona de aluminio llena (16 kg) y el calentador. Las opciones y accesorios montados después, no.",
       "<b>Carga útil</b>: masa autorizada menos la masa en orden de marcha y los extras. En una integral de 3,5 t, a menudo solo quedan 300–500 kg (p. ej., Carado I338: ± 340–400 kg). Mira tu propio ticket de pesaje o el permiso de circulación.",
       "<b>Los pasajeros cuentan:</b> tres pasajeros pesan juntos fácilmente 180–225 kg. Entonces a veces solo quedan ± 150 kg para equipaje, comida, segunda bombona de gas, bicis y esquís.",
       "<b>Viaja con poca agua</b> (el agua de marcha del manual, a menudo ± 20 L) y llena en el camping.",
       "<b>Aguas grises vacías</b> antes de salir.",
       "<b>Lo pesado, abajo y entre los ejes.</b> Mira cuánto aguanta tu garaje (a menudo 100–150 kg).",
       "<b>La nieve en el techo</b> también cuenta: la nieve húmeda son cientos de kilos.",
-      "<b>Pesa la autocaravana cargada</b> en una báscula pública antes de un viaje largo."
+      "<b>Pesa la autocaravana cargada</b> en una báscula pública antes de un viaje largo.",
+      "<b>Haz la cuenta</b> en el viaje, en <i>Peso</i>: personas, agua, combustible, bombonas, bicis, equipaje y tus líneas, con lo que queda."
     ],
     "tips": [
-      "Una segunda bombona de gas: aluminio de 11 kg ≈ 16 kg llena, acero de 11 kg ≈ 24 kg llena.",
+      "Una segunda bombona: aluminio de 11 kg ≈ 16,5 kg llena (bombona 5,5 kg), acero de 11 kg ≈ 22–24 kg llena (bombona 10,5–13,5 kg).",
       "Litio en lugar de AGM ahorra ± 15 kg por batería."
     ],
     "warn": "Exceso de peso: multa, mayor distancia de frenado y posibles problemas con el seguro. Austria no tiene tolerancia: a partir de un 2 % de exceso pueden inmovilizarte hasta que descargues."

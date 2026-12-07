@@ -249,17 +249,18 @@
     "sum": "Staying within the permitted mass, even with the whole family.",
     "intro": "With a category B driving licence the motorhome may weigh a maximum of 3,500 kg, everything included; heavier motorhomes have their own maximum on the registration certificate. The payload is smaller than you think.",
     "steps": [
-      "<b>What is already included in the mass in running order?</b> Driver (75 kg), 90 % diesel, the travel fill of water, one full gas bottle and the boiler.",
+      "<b>What is already included in the mass in running order?</b> Driver (75 kg), 90 % diesel, the travel fill of water (± 20 L), one full aluminium gas bottle (16 kg) and the boiler. Options and accessories fitted later are not.",
       "<b>Payload</b>: permitted mass minus the mass in running order and options. With a 3.5 t A-class motorhome often only 300–500 kg remains (e.g. Carado I338: ± 340–400 kg). Check your own weighbridge ticket or registration certificate.",
       "<b>Passengers count:</b> three passengers easily weigh 180–225 kg together. Then sometimes only ± 150 kg remains for luggage, food, a second gas bottle, bikes and skis.",
       "<b>Drive with little water</b> (the travel fill from the owner's manual, often ± 20 L) and fill up at the campsite.",
       "<b>Grey water empty</b> before departure.",
       "<b>Heavy items low and between the axles.</b> Check how much your garage may carry (often 100–150 kg).",
       "<b>Snow on the roof</b> counts too: wet snow is hundreds of kilos.",
-      "<b>Weigh the loaded motorhome</b> on a public weighbridge before a long trip."
+      "<b>Weigh the loaded motorhome</b> on a public weighbridge before a long trip.",
+      "<b>Do the sums</b> on the trip under <i>Weight</i>: people, water, fuel, gas bottles, bikes, luggage and your own lines, with what is left."
     ],
     "tips": [
-      "A second gas bottle: aluminium 11 kg ≈ 16 kg full, steel 11 kg ≈ 24 kg full.",
+      "A second gas bottle: aluminium 11 kg ≈ 16.5 kg full (bottle 5.5 kg), steel 11 kg ≈ 22–24 kg full (bottle 10.5–13.5 kg).",
       "Lithium instead of AGM saves ± 15 kg per battery."
     ],
     "warn": "Overweight: a fine, longer braking distance and possible problems with your insurance. Austria has no tolerance: from 2 % overweight you can be stopped until you have unloaded."

@@ -16,7 +16,7 @@ import {
   acceptInvite, createGroup, createInvite, createPersonalGroup, findMyInvites, joinFamily, saveHome, saveProfile, saveVehicle,
   saveMyLang, saveMyNotifications, setActiveGroup, spaceStatus,
 } from '../../src/lib/groupOps';
-import { addCustom, saveTrip, setAssignment, setCheck, setClaim, setGas, setPhase } from '../../src/features/trips/data';
+import { addCustom, saveTrip, setAssignment, setCheck, setClaim, setGas, saveLoad, deleteLoad, setPhase } from '../../src/features/trips/data';
 import { addShopping, clearShopping, deleteShopping, editShopping, setShoppingClaim, setShoppingDone } from '../../src/features/trips/shoppingData';
 import { applyTemplate, caradoI338Template, cleanVehicle, emptyVehicle, markDone } from '../../src/features/vehicle/helpers';
 import { VEHICLE_CATALOGUE } from '../../src/features/vehicle/catalogue';
@@ -27,6 +27,7 @@ import { copyTrip } from '../../src/features/trips/copyData';
 import { addRecurring, deleteRecurring, makeRecurring, makeTripOnly, saveRecurring } from '../../src/features/trips/recurringData';
 import type { CustomItem } from '../../src/model/types';
 import type { ShoppingItem } from '../../src/model/shopping';
+import { computeLoad } from '../../src/engine/load';
 
 let env: RulesTestEnvironment;
 const as = (uid: string) => { cur.db = dbFor(env, uid) as Firestore; };
@@ -94,6 +95,11 @@ describe('client writes pass the rules', () => {
     await setAssignment(g, 't1', 'vignet-at', { type: 'member', uid: 'partner' });
     await setGas(g, 't1', gasAfterSwap(undefined, caradoI338Template(emptyVehicle('v1')), 5));
     await saveTrip(g, { ...trip, gas: { bottlesFull: 1, inUseSince: 6, startLevel: 0.75 }, stops: trip.stops.map(s => ({ ...s, heating: 'gas-elektrisch' as const })) });
+    // Weight plan: the calculator saves the resolved plan (every default filled in), also with 6 own lines.
+    const v1 = caradoI338Template(emptyVehicle('v1'));
+    await saveLoad(g, 't1', { ...computeLoad(trip, v1).load, bikes: 2, extras: Array.from({ length: 6 }, (_, i) => ({ label: `Regel ${i + 1}`, kg: 10 })) }, 'partner');
+    await deleteLoad(g, 't1');
+    await saveLoad(g, 't1', computeLoad(trip, v1).load, 'partner');
     await addCustom(g, 't1', { moment: 'aankomst-bestemming', text: 'Fietsslot aan het hek', profile: 'iedereen', pairText: 'Fietsslot terug', stopId: 's2', created: 2, createdBy: 'partner' });
   });
   it('kid: claim, tick, untick, custom item, phase + event', async () => {
@@ -102,6 +108,7 @@ describe('client writes pass the rules', () => {
     await setCheck(g, 't1', 'inpakken:eigen-tas', true, { uid: 'kind', name: 'kind' });
     await setCheck(g, 't1', 'inpakken:eigen-tas', false, { uid: 'kind', name: 'kind' });
     await addCustom(g, 't1', { moment: 'inpakken', text: 'Knuffel', profile: 'kinderen', created: 3, createdBy: 'kind' });
+    await expect(saveLoad(g, 't1', { waterL: 100 }, 'kind')).rejects.toThrow();
     await setPhase(g, trip, { kind: 'op-stop', stopId: 's1' }, { stopId: 's1', kind: 'enter' }, 'kind');
   });
   it('shopping list: add, claim, tick, edit, delete, clear', async () => {

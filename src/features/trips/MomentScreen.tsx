@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { useSession } from '../../app/session';
 import { AppBar, Empty, Icon, Note, Page, Sheet, haptic } from '../../ui';
-import type { Assignee, Check, ListItem } from '../../model/types';
+import type { Assignee, Check, ListItem, MomentKind } from '../../model/types';
 import { PRE_TRIP_KINDS, isArrival, isDeparture, momentKey, parseMomentKey, scheduleByKey, stopOf, tripTimezone } from '../../engine';
 import { useT, type Key } from '../../i18n';
 import { momentTitle } from '../../i18n/format';
@@ -13,9 +13,13 @@ import { fmtWhen, visibleFor, type Filter } from './tripUtils';
 import { useTripModel } from './useTripModel';
 import { WeatherBanner } from './weather';
 import { TripMaintenanceNote } from './maintenance';
+import { LoadNote } from './LoadCard';
 import { warningsForMoment } from '../../model/weather';
 import { background } from '../../lib/sync';
 import { addRecurring, makeRecurring, makeTripOnly } from './recurringData';
+
+/** Moments where a tight or overloaded weight plan is worth a note (packing, leaving). */
+const LOAD_NOTE_KINDS: MomentKind[] = ['vooraf-2', 'inpakken', 'vertrek'];
 
 const FILTERS: { id: Filter; label: Key }[] = [
   { id: 'mine', label: 'list.mine' }, { id: 'profiles', label: 'list.myProfiles' }, { id: 'all', label: 'list.all' },
@@ -126,6 +130,7 @@ export function MomentScreen() {
         <Progress done={doneCount} total={list.length} />
         {isDeparture(ref.kind) && <WeatherBanner warnings={warningsForMoment(m.weather, momentKey(ref))} trip={trip} />}
         {PRE_TRIP_KINDS.includes(ref.kind) && <TripMaintenanceNote trip={trip} vehicle={m.input?.vehicle ?? null} />}
+        {LOAD_NOTE_KINDS.includes(ref.kind) && <LoadNote g={g} trip={trip} vehicle={m.input?.vehicle ?? null} />}
         {openMandatory > 0 && <Note kind="bad">{rich(t('list.stillOutside', { count: openMandatory }))}</Note>}
         {stop && isArrival(ref.kind) && (stop.site?.notes || stop.site?.questions?.length) && (
           <Note>

@@ -6,7 +6,7 @@ import { useCollection, useDoc } from '../../lib/hooks';
 import { P } from '../../model/paths';
 import {
   DEFAULT_PROFILES, type Assignee, type Check, type CustomItem, type Member, type Profile, type Trip,
-  type TripEvent, type TripGas, type TripPhase, type Vehicle,
+  type TripEvent, type TripGas, type TripLoad, type TripLoadDoc, type TripPhase, type Vehicle,
 } from '../../model/types';
 import { clean, type PersonLite } from './tripUtils';
 import { t, useLang } from '../../i18n';
@@ -85,4 +85,18 @@ export async function deleteCustom(g: string, t: string, id: string) {
 /** Gas bottle state of the trip (only this field, so a concurrent trip edit is not overwritten). */
 export async function setGas(g: string, t: string, gas: TripGas) {
   await updateDoc(doc(db, P.trip(g, t)), { gas: clean(gas) });
+}
+
+/** Weight plan of the trip (trips/{id}/load/plan), shared by the family. */
+export const useLoadPlan = (g: string | null, t: string | undefined) => useDoc<TripLoadDoc>(g && t ? P.load(g, t) : null);
+
+/** Save the weight plan (replaces it), stamped with who saved it. */
+export async function saveLoad(g: string, t: string, load: TripLoad, uid: string) {
+  const data: TripLoadDoc = { ...clean(load), by: uid, at: Date.now() };
+  await setDoc(doc(db, P.load(g, t)), data);
+}
+
+/** Back to the defaults. */
+export async function deleteLoad(g: string, t: string) {
+  await deleteDoc(doc(db, P.load(g, t)));
 }

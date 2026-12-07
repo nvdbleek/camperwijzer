@@ -174,7 +174,7 @@
   },
   "fietsen-gewicht": {
     "text": "Taking bikes? Rack and bikes together max. {bikeRackMaxKg} kg",
-    "detail": "E-bikes easily weigh 25 kg each: remove the battery and check that it fits within the limit."
+    "detail": "E-bikes easily weigh 25 kg each and the rack itself ± 12 kg: remove the battery and check it on the trip under Weight."
   },
   "koelkast-winterafdekking-klaar": {
     "text": "Get the winter covers for the fridge vents ready"

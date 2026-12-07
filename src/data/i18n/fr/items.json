@@ -174,7 +174,7 @@
   },
   "fietsen-gewicht": {
     "text": "Des vélos ? Porte-vélos et vélos ensemble max. {bikeRackMaxKg} kg",
-    "detail": "Un vélo électrique pèse vite 25 kg : retirez la batterie et vérifiez que le poids passe."
+    "detail": "Un vélo électrique pèse vite 25 kg et le porte-vélos lui-même ± 12 kg : retirez la batterie et vérifiez sur le voyage, rubrique Poids."
   },
   "koelkast-winterafdekking-klaar": {
     "text": "Préparer les caches d'hiver pour les grilles du réfrigérateur"

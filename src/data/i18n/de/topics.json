@@ -249,17 +249,18 @@
     "sum": "Innerhalb der zulässigen Gesamtmasse bleiben, auch mit der ganzen Familie.",
     "intro": "Mit Führerschein B darf das Wohnmobil höchstens 3.500 kg wiegen, alles inklusive; schwerere Wohnmobile haben ihr eigenes Maximum im Fahrzeugschein. Die Zuladung ist kleiner, als du denkst.",
     "steps": [
-      "<b>Was ist schon in der Masse in fahrbereitem Zustand enthalten?</b> Fahrer (75 kg), 90 % Diesel, die Fahrfüllung Wasser, eine volle Gasflasche und der Boiler.",
+      "<b>Was ist schon in der Masse in fahrbereitem Zustand enthalten?</b> Fahrer (75 kg), 90 % Diesel, die Fahrfüllung Wasser (± 20 L), eine volle Alu-Gasflasche (16 kg) und der Boiler. Sonderausstattung und nachgerüstetes Zubehör nicht.",
       "<b>Zuladung</b>: zulässige Gesamtmasse minus Masse in fahrbereitem Zustand und Sonderausstattung. Bei einem Integrierten mit 3,5 t bleiben oft nur 300–500 kg übrig (z. B. Carado I338: ± 340–400 kg). Schau auf deinen eigenen Wiegeschein oder in den Fahrzeugschein.",
       "<b>Mitfahrer zählen mit:</b> Drei Mitfahrer wiegen zusammen schnell 180–225 kg. Dann bleiben manchmal nur ± 150 kg für Gepäck, Essen, zweite Gasflasche, Fahrräder und Skier.",
       "<b>Fahr mit wenig Wasser</b> (die Fahrfüllung aus der Betriebsanleitung, oft ± 20 L) und füll auf dem Campingplatz auf.",
       "<b>Grauwasser ablassen</b> vor der Abfahrt.",
       "<b>Schweres tief und zwischen die Achsen.</b> Schau, wie viel deine Heckgarage tragen darf (oft 100–150 kg).",
       "<b>Schnee auf dem Dach</b> zählt auch: Nassschnee sind Hunderte Kilo.",
-      "<b>Wieg das beladene Wohnmobil</b> vor einer langen Reise auf einer öffentlichen Waage."
+      "<b>Wieg das beladene Wohnmobil</b> vor einer langen Reise auf einer öffentlichen Waage.",
+      "<b>Rechne nach</b> bei der Reise unter <i>Gewicht</i>: Personen, Wasser, Kraftstoff, Gasflaschen, Fahrräder, Gepäck und eigene Zeilen, mit dem, was übrig bleibt."
     ],
     "tips": [
-      "Eine zweite Gasflasche: Aluminium 11 kg ≈ 16 kg voll, Stahl 11 kg ≈ 24 kg voll.",
+      "Eine zweite Gasflasche: Aluminium 11 kg ≈ 16,5 kg voll (Flasche 5,5 kg), Stahl 11 kg ≈ 22–24 kg voll (Flasche 10,5–13,5 kg).",
       "Lithium statt AGM spart ± 15 kg pro Batterie."
     ],
     "warn": "Zu schwer: Bußgeld, längerer Bremsweg und möglicherweise Probleme mit der Versicherung. Österreich kennt keine Toleranz: Ab 2 % Überladung kann die Weiterfahrt untersagt werden, bis du abgeladen hast."
