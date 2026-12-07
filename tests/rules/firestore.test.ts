@@ -479,6 +479,42 @@ describe('trips, profiles, vehicles', () => {
   });
 });
 
+describe('recurring own tasks (customItems)', () => {
+  const path = (id: string) => `groups/${G}/customItems/${id}`;
+  const ok = { moment: 'aankomst-bestemming', text: 'Wifi-code vragen', profile: 'ouders', pairText: 'Wifi terug', created: 1, createdBy: 'mama' };
+
+  it('members read; non-kids create, update and delete', async () => {
+    await assertSucceeds(setDoc(doc(db(env, 'mama'), path('r1')), ok));
+    await assertSucceeds(getDocs(collection(db(env, 'kid'), `groups/${G}/customItems`)));
+    await assertSucceeds(updateDoc(doc(db(env, 'papa'), path('r1')), { text: 'Wachtwoord wifi' }));
+    await assertSucceeds(deleteDoc(doc(db(env, 'papa'), path('r1'))));
+  });
+
+  it('kids cannot write, outsiders cannot read', async () => {
+    await assertFails(setDoc(doc(db(env, 'kid'), path('r2')), { ...ok, createdBy: 'kid' }));
+    await assertSucceeds(setDoc(doc(db(env, 'mama'), path('r2')), ok));
+    await assertFails(updateDoc(doc(db(env, 'kid'), path('r2')), { text: 'X' }));
+    await assertFails(deleteDoc(doc(db(env, 'kid'), path('r2'))));
+    await assertFails(getDocs(collection(db(env, 'stranger'), `groups/${G}/customItems`)));
+  });
+
+  it('strict shape: no stop binding, known moment, limits, own createdBy, immutable creator', async () => {
+    const m = db(env, 'mama');
+    await assertFails(setDoc(doc(m, path('a')), { ...ok, stopId: 's1' }));
+    await assertFails(setDoc(doc(m, path('b')), { ...ok, moment: 'ooit' }));
+    await assertFails(setDoc(doc(m, path('c')), { ...ok, text: '' }));
+    await assertFails(setDoc(doc(m, path('d')), { ...ok, text: 'x'.repeat(201) }));
+    await assertFails(setDoc(doc(m, path('e')), { ...ok, pairText: '' }));
+    await assertFails(setDoc(doc(m, path('f')), { ...ok, createdBy: 'papa' }));
+    await assertFails(setDoc(doc(m, path('g')), { ...ok, done: true }));
+    const { profile: _p, ...noProfile } = ok;
+    await assertFails(setDoc(doc(m, path('h')), noProfile));
+    await assertSucceeds(setDoc(doc(m, path('i')), ok));
+    await assertFails(updateDoc(doc(db(env, 'papa'), path('i')), { createdBy: 'papa' }));
+    await assertFails(updateDoc(doc(db(env, 'papa'), path('i')), { created: 5 }));
+  });
+});
+
 describe('notifications', () => {
   it('members read, nobody writes', async () => {
     await assertSucceeds(getDocs(collection(db(env, 'kid'), `groups/${G}/notifications`)));

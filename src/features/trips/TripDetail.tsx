@@ -23,7 +23,7 @@ import { background } from '../../lib/sync';
 
 export function TripDetail() {
   const { id } = useParams();
-  const { groupId: g, group, user } = useSession();
+  const { groupId: g, group, user, me } = useSession();
   const t = useT();
   const m = useTripModel(g, id, group?.timezone);
   const [phaseSheet, setPhaseSheet] = useState(false);
@@ -65,9 +65,10 @@ export function TripDetail() {
 
   return (
     <>
-      <AppBar title={trip.name || t('trips.trip')} back="/" actions={
+      <AppBar title={trip.name || t('trips.trip')} back="/" actions={<>
+        {me?.role !== 'kind' && <Link to={`/trips/${trip.id}/kopieren`} className="icon-btn" aria-label={t('reuse.copy')} style={{ color: 'inherit' }}><Icon name="copy" /></Link>}
         <Link to={`/trips/${trip.id}/bewerken`} className="icon-btn" aria-label={t('trips.edit')} style={{ color: 'inherit' }}><Icon name="edit" /></Link>
-      } />
+      </>} />
       <Page>
         {isUnderway(trip, now) && <BreakdownCard vehicle={m.input?.vehicle ?? null} />}
         <div className="trip-hero">

@@ -88,6 +88,7 @@ export function GezinPage() {
         <Row icon="people" title={t('list.profiles')} sub={profiles.map(profileName).join(', ') || t('gezin.noProfiles')} to="/gezin/profielen" />
         <Row icon="pin" title={t('meer.home')} sub={home ? t('gezin.homeSub', { lat: home.lat.toFixed(5), lng: home.lng.toFixed(5), r: home.radiusM ?? 300 }) : t('gezin.notSet')} to="/gezin/thuis" />
         <Row icon="van" title={t('meer.camper')} sub={t('meer.camperSub')} to="/camper" />
+        <Row icon="check" title={t('reuse.recurringTitle')} sub={t('reuse.recurringSub')} to="/gezin/vaste-taken" />
       </List>
       <OtherSpaces onDone={show} />
       {!admin && <p className="muted" style={{ fontSize: 14, margin: '0 4px' }}>{t('gezin.adminOnly')}</p>}

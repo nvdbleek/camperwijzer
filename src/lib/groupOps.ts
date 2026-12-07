@@ -160,17 +160,18 @@ export async function setActiveGroup(uid: string, groupIds: string[], g: string)
 /**
  * Removes an EMPTY personal group (no trips, no vehicles) of which I am the only member and beheerder.
  * Two batches, because every delete inside the group needs my beheerder role at the end of its batch:
- * 1. delete profiles/*, places/*, open invites/* and the group document itself (I am still beheerder);
+ * 1. delete profiles/*, places/*, open invites/*, recurring tasks (customItems/*) and the group document itself (I am still beheerder);
  * 2. delete my member document + users/{uid} {groups: arrayRemove(g)}.
  * If batch 2 fails the group document is already gone and the session simply skips it (best effort).
  * Server-written logs (notifications/*) cannot be deleted by clients and stay as orphans.
  */
 export async function deleteEmptyGroup(g: string, uid: string): Promise<void> {
-  const [profiles, places, invites] = await Promise.all([
+  const [profiles, places, invites, recurring] = await Promise.all([
     getDocs(collection(db, P.profiles(g))), getDocs(collection(db, `groups/${g}/places`)), getDocs(collection(db, P.invites(g))),
+    getDocs(collection(db, P.groupCustom(g))),
   ]);
   const a = writeBatch(db);
-  for (const d of [...profiles.docs, ...places.docs, ...invites.docs]) a.delete(d.ref);
+  for (const d of [...profiles.docs, ...places.docs, ...invites.docs, ...recurring.docs]) a.delete(d.ref);
   a.delete(doc(db, P.group(g)));
   await a.commit();
   const b = writeBatch(db);

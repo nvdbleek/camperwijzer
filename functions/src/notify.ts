@@ -29,12 +29,16 @@ export async function loadGroup(db: Firestore, groupId: string): Promise<Group |
   return s.exists ? ({ ...(s.data() as Group), id: s.id }) : null;
 }
 
-/** Everything the planner needs for one trip. Reads members, checks, custom items and the vehicle. */
+/**
+ * Everything the planner needs for one trip. Reads members, checks, the trip's custom items, the group's
+ * recurring tasks ("Bij elke trip", groups/{g}/customItems) and the vehicle.
+ */
 export async function loadTripCtx(db: Firestore, groupId: string, trip: Trip, timezone: string): Promise<TripCtx> {
-  const [members, checks, custom, vehicle, weather] = await Promise.all([
+  const [members, checks, custom, recurring, vehicle, weather] = await Promise.all([
     db.collection(P.members(groupId)).get(),
     db.collection(P.checks(groupId, trip.id)).get(),
     db.collection(P.custom(groupId, trip.id)).get(),
+    db.collection(P.groupCustom(groupId)).get(),
     trip.vehicleId ? db.doc(P.vehicle(groupId, trip.vehicleId)).get() : Promise.resolve(null),
     db.doc(P.weather(groupId, trip.id)).get(),
   ]);
@@ -45,6 +49,7 @@ export async function loadTripCtx(db: Firestore, groupId: string, trip: Trip, ti
     vehicle: vehicle?.exists ? ({ ...(vehicle.data() as Vehicle), id: vehicle.id }) : null,
     content: contentFor('nl'),
     custom: custom.docs.map(d => ({ ...(d.data() as CustomItem), id: d.id })),
+    recurring: recurring.docs.map(d => ({ ...(d.data() as CustomItem), id: d.id })),
     done,
     // Forecast flags per travel moment: weather items (ItemCondition.weather) join those lists.
     weather: weatherFlagsByMoment(weather.exists ? (weather.data() as TripWeather) : null),

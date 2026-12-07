@@ -10,6 +10,7 @@ vi.mock('../../app/session', () => ({
 vi.mock('./data', () => ({
   useTrip: () => ({ data: null, loading: false, error: null }),
   useVehicles: () => ({ data: [], loading: false, error: null }),
+  useTrips: () => ({ data: [], loading: false, error: null }),
   saveTrip: vi.fn(async () => {}),
   deleteTrip: vi.fn(async () => {}),
   newId: () => 't1',

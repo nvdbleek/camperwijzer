@@ -342,6 +342,8 @@ export interface ListItem {
   assignee: Assignee;
   /** True when the item is the take-back half of a pair whose put-out half was ticked. */
   mandatoryPair: boolean;
+  /** Own item that comes from the group's recurring tasks ("Bij elke trip", RecurringItem), not from this trip. */
+  recurring?: boolean;
 }
 
 export interface Check {
@@ -364,6 +366,13 @@ export interface CustomItem {
   created: Millis;
   createdBy: string;
 }
+
+/**
+ * Recurring own task of the group ("Bij elke trip", Firestore: groups/{g}/customItems/{id}): a CustomItem
+ * without stop binding that joins every trip's lists. A stop moment (e.g. 'aankomst-bestemming') applies at
+ * every stop of that type. Same key as a trip item (`eigen-{id}`), so turning one into the other keeps its ticks.
+ */
+export type RecurringItem = Omit<CustomItem, 'stopId'>;
 
 /* ---------------- Guide content ---------------- */
 

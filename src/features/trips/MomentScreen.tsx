@@ -15,6 +15,7 @@ import { WeatherBanner } from './weather';
 import { TripMaintenanceNote } from './maintenance';
 import { warningsForMoment } from '../../model/weather';
 import { background } from '../../lib/sync';
+import { addRecurring, makeRecurring, makeTripOnly } from './recurringData';
 
 const FILTERS: { id: Filter; label: Key }[] = [
   { id: 'mine', label: 'list.mine' }, { id: 'profiles', label: 'list.myProfiles' }, { id: 'all', label: 'list.all' },
@@ -100,6 +101,14 @@ export function MomentScreen() {
     haptic();
     optimistic(l.checkId, { claimedBy: on ? uid : null, claimedName: on ? myName : null }, setClaim(g, trip.id, l.checkId, on ? { uid, name: myName } : null));
   };
+  const adult = me?.role !== 'kind';
+  /** "Maak vaste taak" / "Alleen deze trip": same id, so the item keeps its ticks (recurringData.ts). */
+  const convert = (to: 'recurring' | 'trip', itemId: string) => {
+    const src = (to === 'recurring' ? m.input?.custom : m.input?.recurring)?.find(c => c.id === itemId);
+    if (!src) return;
+    haptic();
+    background((to === 'recurring' ? makeRecurring : makeTripOnly)(g, trip.id, src, uid), e => alert(t('common.saveFailed', { msg: e.message })));
+  };
   const assign = (l: ListItem, a: Assignee | null) => {
     haptic();
     setAssignFor(null);
@@ -137,7 +146,9 @@ export function MomentScreen() {
             const c = checkOf(l);
             const done = !!c.done;
             const claimedByMe = !!c.claimedBy && c.claimedBy === uid;
-            const customId = l.own && l.item.key.startsWith('eigen-') && !l.item.key.endsWith('-terug') ? l.item.key.slice('eigen-'.length) : null;
+            const ownId = l.own && l.item.key.startsWith('eigen-') && !l.item.key.endsWith('-terug') ? l.item.key.slice('eigen-'.length) : null;
+            const customId = ownId && !l.recurring ? ownId : null;
+            const recurringId = ownId && l.recurring ? ownId : null;
             return (
               <div role="listitem" key={l.checkId} className={`item ${done ? 'done' : ''} ${l.mandatoryPair ? 'mandatory' : ''} ${l.item.when?.weather ? 'weather' : ''}`}>
                 <button className="tick" role="checkbox" aria-checked={done} aria-label={l.item.text} onClick={() => toggle(l)}>
@@ -158,6 +169,9 @@ export function MomentScreen() {
                           <Icon name="hand" size={16} />{claimedByMe ? t('list.youDo') : t('list.iDo')}
                         </button>)}
                     {l.item.topic && <Link className="s-chip" to={`/gids/${l.item.topic}`}><Icon name="info" size={16} />{t('list.explain')}</Link>}
+                    {l.recurring && <span className="badge">{t('reuse.recurringBadge')}</span>}
+                    {adult && customId && <button className="s-chip" onClick={() => convert('recurring', customId)}><Icon name="swap" size={16} />{t('reuse.makeRecurring')}</button>}
+                    {adult && recurringId && <button className="s-chip" onClick={() => convert('trip', recurringId)}><Icon name="swap" size={16} />{t('reuse.onlyThisTrip')}</button>}
                     {customId && <button className="s-chip" aria-label={t('list.deleteOwn')} onClick={() => setConfirmDel({ id: customId, text: l.item.text })}><Icon name="close" size={16} /></button>}
                   </div>
                 </div>
@@ -188,11 +202,17 @@ export function MomentScreen() {
       </Sheet>
 
       <Sheet open={adding} onClose={() => setAdding(false)}>
-        {adding && <AddItemSheet profiles={profiles} canPair={!isDeparture(ref.kind) && ref.kind !== 'thuis'}
+        {adding && <AddItemSheet profiles={profiles} canPair={!isDeparture(ref.kind) && ref.kind !== 'thuis'} canRecur={adult}
           onCancel={() => setAdding(false)}
-          onAdd={(text, profile, pairText) => {
+          onAdd={(text, profile, pairText, recurring) => {
             haptic();
             setAdding(false);
+            if (recurring) {
+              // "Bij elke trip": a group task without stop binding (every stop of this type).
+              background(addRecurring(g, { moment: ref.kind, text, profile, ...(pairText ? { pairText } : {}), created: Date.now(), createdBy: uid }).written,
+                e => alert(t('common.saveFailed', { msg: e.message })));
+              return;
+            }
             background(addCustom(g, trip.id, {
               moment: ref.kind, text, profile, ...(pairText ? { pairText } : {}), ...(ref.stopId ? { stopId: ref.stopId } : {}),
               created: Date.now(), createdBy: uid,
@@ -235,18 +255,19 @@ function AssignSheet({ l, trip, profiles, members, onPick }: {
   );
 }
 
-function AddItemSheet({ profiles, canPair, onAdd, onCancel }: {
-  profiles: { id: string; name: string }[]; canPair: boolean; onCancel(): void;
-  onAdd(text: string, profile: string, pairText?: string): void;
+function AddItemSheet({ profiles, canPair, canRecur, onAdd, onCancel }: {
+  profiles: { id: string; name: string }[]; canPair: boolean; canRecur: boolean; onCancel(): void;
+  onAdd(text: string, profile: string, pairText: string | undefined, recurring: boolean): void;
 }) {
   const t = useT();
   const [text, setText] = useState('');
   const [profile, setProfile] = useState('iedereen');
   const [pair, setPair] = useState(false);
   const [pairText, setPairText] = useState('');
+  const [recurring, setRecurring] = useState(false);
   const ok = !!text.trim();
   return (
-    <form onSubmit={e => { e.preventDefault(); if (ok) onAdd(text.trim(), profile, pair ? (pairText.trim() || t('list.takeBackText', { text: text.trim() })) : undefined); }}>
+    <form onSubmit={e => { e.preventDefault(); if (ok) onAdd(text.trim(), profile, pair ? (pairText.trim() || t('list.takeBackText', { text: text.trim() })) : undefined, recurring); }}>
       <h3>{t('list.ownItem')}</h3>
       <Field label={t('list.whatToDo')}><input value={text} onChange={e => setText(e.target.value)} autoFocus placeholder={t('list.whatToDoPh')} /></Field>
       <Field label={t('list.forWhom')}>
@@ -258,6 +279,7 @@ function AddItemSheet({ profiles, canPair, onAdd, onCancel }: {
       {canPair && pair && (
         <Field label={t('list.pairText')}><input value={pairText} onChange={e => setPairText(e.target.value)} placeholder={text ? t('list.takeBackText', { text }) : t('list.pairTextPh')} /></Field>
       )}
+      {canRecur && <Switch label={t('reuse.everyTrip')} hint={t('reuse.everyTripHint')} checked={recurring} onChange={setRecurring} />}
       <div className="sheet-actions">
         <button type="button" className="btn" onClick={onCancel}>{t('common.cancel')}</button>
         <button type="submit" className="btn filled" disabled={!ok}>{t('common.add')}</button>
