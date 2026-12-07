@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
-  CACHE_TTL_MS, OVERPASS_URL, OverpassError, buildQuery, cacheKey, categoriesOf, distanceKm, fetchSupplies, mapElements,
+  CACHE_TTL_MS, OVERPASS_URL, OVERPASS_URLS, OverpassError, buildQuery, cacheKey, categoriesOf, distanceKm, fetchSupplies, mapElements,
   navigateHref, normCats, osmHref, resetSuppliesCache, round2, withDistance, type OsmElement,
 } from './overpass';
 
@@ -154,7 +154,7 @@ describe('fetchSupplies', () => {
     expect(e1.retryAt).toBe(now + 60_000);
     const e2 = await fetchSupplies(ORIGIN, 5, ['dump'], { fetchFn: f, now: clock }).catch((e: unknown) => e) as OverpassError;
     expect(e2.kind).toBe('busy');
-    expect(fetchFn).toHaveBeenCalledTimes(1);
+    expect(fetchFn).toHaveBeenCalledTimes(OVERPASS_URLS.length); // every instance tried once, then none
     now += 61_000;
     fetchFn.mockImplementationOnce(async () => new Response('timeout', { status: 504 }));
     const e3 = await fetchSupplies(ORIGIN, 5, ['fuel'], { fetchFn: f, now: clock }).catch((e: unknown) => e) as OverpassError;
@@ -162,6 +162,15 @@ describe('fetchSupplies', () => {
     now += 121_000;
     fetchFn.mockImplementationOnce(async () => ok([]));
     await expect(fetchSupplies(ORIGIN, 5, ['fuel'], { fetchFn: f, now: clock })).resolves.toEqual([]);
+  });
+
+  it('falls back to the next instance when one answers HTML instead of JSON (database down)', async () => {
+    const html = new Response('<html>Error: runtime error: open64</html>', { status: 200, headers: { 'Content-Type': 'text/html' } });
+    const fetchFn = vi.fn(async (_url: RequestInfo | URL) => ok([el(1, { amenity: 'water_point' })]));
+    fetchFn.mockImplementationOnce(async () => html);
+    const r = await fetchSupplies(ORIGIN, 5, ['water'], { fetchFn: fetchFn as unknown as typeof fetch, now: clock });
+    expect(r).toHaveLength(1);
+    expect(fetchFn.mock.calls.map(c => c[0])).toEqual(OVERPASS_URLS.slice(0, 2));
   });
 
   it('network and HTTP errors', async () => {

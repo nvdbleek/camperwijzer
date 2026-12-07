@@ -7,7 +7,9 @@
  *
  * Fair use (https://wiki.openstreetmap.org/wiki/Overpass_API, checked 2026-12-07): the main instance
  * (overpass-api.de, FOSSGIS) is "for the OSM community only" and discourages use by apps, so we use the
- * private.coffee instance, which allows use "in any project". Per search one combined query with a
+ * private.coffee instance, which allows use "in any project", with the kumi.systems public instance as
+ * fallback (a server whose database is down answers 200 with an HTML error page, so every endpoint is tried
+ * in turn until one returns valid JSON). Per search one combined query with a
  * `[timeout]`/`[maxsize]`, a client-side cache of one hour (memory + sessionStorage), and a back-off
  * after 429 (rate limit) or 504 (server busy).
  */
@@ -21,9 +23,13 @@ export const DEFAULT_CATS: SupplyCat[] = ['dump', 'water', 'lpg', 'fuel', 'super
 export const RADII_KM = [5, 15, 30] as const;
 export type RadiusKm = (typeof RADII_KM)[number];
 
-/** Public instance that welcomes app use; can be overridden at build time. */
-export const OVERPASS_URL: string =
-  (import.meta.env?.VITE_OVERPASS_URL as string | undefined) || 'https://overpass.private.coffee/api/interpreter';
+/** Public instances that welcome app use, tried in order; a build-time VITE_OVERPASS_URL goes first. */
+export const OVERPASS_URLS: string[] = [
+  ...((import.meta.env?.VITE_OVERPASS_URL as string | undefined) ? [import.meta.env.VITE_OVERPASS_URL as string] : []),
+  'https://overpass.private.coffee/api/interpreter',
+  'https://overpass.kumi.systems/api/interpreter',
+];
+export const OVERPASS_URL: string = OVERPASS_URLS[0]!;
 
 export const CACHE_TTL_MS = 60 * 60_000;
 export const QUERY_TIMEOUT_S = 25;
@@ -306,44 +312,66 @@ export async function fetchSupplies(center: LatLng, radiusKm: number, cats: read
 
   const run = (async () => {
     const fetchFn = opts.fetchFn ?? fetch;
-    const timeout = new AbortController();
-    const timer = setTimeout(() => timeout.abort(), (QUERY_TIMEOUT_S + 10) * 1000);
-    opts.signal?.addEventListener('abort', () => timeout.abort());
-    let res: Response;
-    try {
-      // A "simple" CORS request: form body, no custom headers, no cookies, origin-only referrer.
-      res = await fetchFn(OVERPASS_URL, {
-        method: 'POST',
-        body: new URLSearchParams({ data: buildQuery(center, radiusKm, set) }),
-        credentials: 'omit',
-        referrerPolicy: 'strict-origin',
-        signal: timeout.signal,
-      });
-    } catch (e) {
-      throw new OverpassError('network', e instanceof Error ? e.message : String(e));
-    } finally {
-      clearTimeout(timer);
+    let last: OverpassError | null = null;
+    let busyUntil = 0;
+    for (const url of OVERPASS_URLS) {
+      if (opts.signal?.aborted) throw new OverpassError('network', 'aborted');
+      try {
+        const elements = await queryOnce(fetchFn, url, buildQuery(center, radiusKm, set), now, opts.signal);
+        setBackoff(null);
+        const places = mapElements(elements, set);
+        writeCache(key, places, now());
+        return places;
+      } catch (e) {
+        last = e instanceof OverpassError ? e : new OverpassError('network', String(e));
+        if (last.kind === 'busy') busyUntil = Math.max(busyUntil, last.retryAt ?? 0);
+      }
     }
-    if (res.status === 429 || res.status === 504) {
+    // Every instance failed. Only back off when they were all busy/rate-limited (not for a network error).
+    if (last?.kind === 'busy' || busyUntil) {
       const prev = backoff?.ms ?? 0;
-      const retryAfter = Number(res.headers?.get?.('Retry-After')) * 1000;
-      const ms = Math.min(BACKOFF_MAX_MS, Math.max(prev ? prev * 2 : BACKOFF_START_MS, Number.isFinite(retryAfter) ? retryAfter : 0));
+      const ms = Math.min(BACKOFF_MAX_MS, Math.max(prev ? prev * 2 : BACKOFF_START_MS, busyUntil - now()));
       const until = now() + ms;
       setBackoff({ until, ms });
-      throw new OverpassError('busy', `HTTP ${res.status}`, until);
+      throw new OverpassError('busy', last?.message ?? 'busy', until);
     }
-    if (!res.ok) throw new OverpassError('bad', `HTTP ${res.status}`);
-    let json: { elements?: OsmElement[]; remark?: string };
-    try { json = await res.json() as typeof json; } catch { throw new OverpassError('bad', 'invalid JSON'); }
-    // Overpass reports a query timeout / memory limit as 200 with a "remark".
-    if (!json.elements || (json.remark && /runtime error|timed out|out of memory/i.test(json.remark) && !json.elements.length)) {
-      throw new OverpassError('busy', json.remark ?? 'no elements', now() + BACKOFF_START_MS);
-    }
-    setBackoff(null);
-    const places = mapElements(json.elements, set);
-    writeCache(key, places, now());
-    return places;
+    throw last ?? new OverpassError('network', 'no endpoint');
   })();
   inflight.set(key, run);
   try { return await run; } finally { inflight.delete(key); }
+}
+
+/** One POST to one instance. Busy, rate-limited, broken (HTML instead of JSON) → OverpassError('busy'). */
+async function queryOnce(fetchFn: typeof fetch, url: string, query: string, now: () => number, signal?: AbortSignal): Promise<OsmElement[]> {
+  const timeout = new AbortController();
+  const timer = setTimeout(() => timeout.abort(), (QUERY_TIMEOUT_S + 10) * 1000);
+  signal?.addEventListener('abort', () => timeout.abort());
+  let res: Response;
+  try {
+    // A "simple" CORS request: form body, no custom headers, no cookies, origin-only referrer.
+    res = await fetchFn(url, {
+      method: 'POST',
+      body: new URLSearchParams({ data: query }),
+      credentials: 'omit',
+      referrerPolicy: 'strict-origin',
+      signal: timeout.signal,
+    });
+  } catch (e) {
+    throw new OverpassError('network', e instanceof Error ? e.message : String(e));
+  } finally {
+    clearTimeout(timer);
+  }
+  if (res.status === 429 || res.status === 504 || res.status >= 500) {
+    const retryAfter = Number(res.headers?.get?.('Retry-After')) * 1000;
+    throw new OverpassError('busy', `HTTP ${res.status}`, now() + (Number.isFinite(retryAfter) && retryAfter > 0 ? retryAfter : BACKOFF_START_MS));
+  }
+  if (!res.ok) throw new OverpassError('bad', `HTTP ${res.status}`);
+  let json: { elements?: OsmElement[]; remark?: string };
+  // A broken instance answers 200 with an HTML error page: treat it as busy so the next one is tried.
+  try { json = await res.json() as typeof json; } catch { throw new OverpassError('busy', 'invalid JSON'); }
+  // Overpass reports a query timeout / memory limit as 200 with a "remark".
+  if (!json.elements || (json.remark && /runtime error|timed out|out of memory/i.test(json.remark) && !json.elements.length)) {
+    throw new OverpassError('busy', json.remark ?? 'no elements');
+  }
+  return json.elements;
 }
