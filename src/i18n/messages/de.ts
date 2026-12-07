@@ -876,6 +876,16 @@ const messages: Catalog = {
   "tpl.standard": "Serienmäßig: {list}.",
   "tpl.unlisted": "Was der Hersteller nicht angibt, bleibt leer oder steht auf dem Standardwert.",
   "tpl.source": "Quelle:",
+  // feat_offline
+  "offline.banner": "Offline — Änderungen werden später synchronisiert",
+  "offline.syncing": "Änderungen werden synchronisiert…",
+  "offline.savedLocal": "Auf diesem Gerät gespeichert — wird synchronisiert, sobald du online bist",
+  "offline.needsNetwork": "Dafür ist eine Internetverbindung nötig. Versuche es erneut, sobald du online bist.",
+  "offline.signIn": "Anmelden geht nur mit Internetverbindung. Versuche es erneut, sobald du online bist.",
+  "offline.testPush": "Eine Testbenachrichtigung lässt sich nur online senden.",
+  "offline.chunkFailed": "Dieser Bildschirm konnte nicht geladen werden.",
+  "offline.chunkFailedOffline": "Dieser Bildschirm ist noch nicht auf diesem Gerät und du bist offline. Versuche es erneut, sobald du Verbindung hast.",
+  "offline.weather": "Offline — das ist die zuletzt abgerufene Vorhersage.",
 };
 
 export default messages;

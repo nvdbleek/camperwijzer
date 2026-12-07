@@ -11,6 +11,7 @@ import { Counter } from './components';
 import { fmtWhen } from './tripUtils';
 import { getLocale, t as tr, useT } from '../../i18n';
 import { rich } from '../../i18n/rich';
+import { background } from '../../lib/sync';
 
 const kg = (x: number) => x.toLocaleString(getLocale(), { maximumFractionDigits: 1 });
 const days = (d: number) => {
@@ -33,7 +34,7 @@ export function GasCard({ g, trip, vehicle, tz, temps }: {
 
   if (!est || !vehicle || trip.phase?.kind === 'thuis') return null;
   const canEdit = me?.role !== 'kind';
-  const save = (gas: TripGas) => { haptic(20); setGas(g, trip.id, gas).catch(e => alert(t('common.saveFailed', { msg: e.message }))); };
+  const save = (gas: TripGas) => { haptic(20); background(setGas(g, trip.id, gas), e => alert(t('common.saveFailed', { msg: e.message }))); };
   const m = vehicle.equipment.gasBottles.material;
   const material = m === 'alu' ? t('gas.aluLower') : m === 'staal' ? t('gas.steelLower') : m === 'composiet' ? t('gas.compositeLower') : m;
   const stop = trip.stops.find(s => s.id === est.stopId);

@@ -876,6 +876,16 @@ const messages: Catalog = {
   "tpl.standard": "De série : {list}.",
   "tpl.unlisted": "Ce que le constructeur n’indique pas est laissé vide ou mis à la valeur par défaut.",
   "tpl.source": "Source :",
+  // feat_offline
+  "offline.banner": "Hors ligne — les modifications seront synchronisées plus tard",
+  "offline.syncing": "Synchronisation des modifications…",
+  "offline.savedLocal": "Enregistré sur cet appareil — sera synchronisé dès que vous serez en ligne",
+  "offline.needsNetwork": "Une connexion Internet est nécessaire. Réessayez une fois en ligne.",
+  "offline.signIn": "La connexion nécessite Internet. Réessayez une fois en ligne.",
+  "offline.testPush": "L’envoi d’une notification de test ne fonctionne qu’en ligne.",
+  "offline.chunkFailed": "Cet écran n’a pas pu être chargé.",
+  "offline.chunkFailedOffline": "Cet écran n’est pas encore sur cet appareil et vous êtes hors ligne. Réessayez une fois connecté.",
+  "offline.weather": "Hors ligne — voici la dernière prévision récupérée.",
 };
 
 export default messages;

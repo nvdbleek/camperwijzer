@@ -4,6 +4,7 @@ import { Icon, Sheet } from '../../ui';
 import { sendTestPush } from '../../lib/messaging';
 import { PERMISSIONS_CHANGED, geofenceStatus, isNative, openAppSettings, requestLocationPermissions } from '../../native';
 import { useT, type Key } from '../../i18n';
+import { isNetworkError, isOnline } from '../../lib/sync';
 
 const DISMISS_KEY = 'cw.permissionNudgeDismissed';
 
@@ -69,11 +70,12 @@ export function NativePermissionsCard() {
   if (!p.native) return null;
   const s = p.status;
   async function test() {
+    if (!isOnline()) { setMsg(t('offline.testPush')); return; }
     setMsg(t('push.sending'));
     try {
       const r = await sendTestPush();
       setMsg(r.sent ? t('push.testSent') : t('push.testNone'));
-    } catch (e) { setMsg(t('push.failed', { msg: (e as Error).message })); }
+    } catch (e) { setMsg(isNetworkError(e) ? t('offline.testPush') : t('push.failed', { msg: (e as Error).message })); }
   }
   return (
     <div className="card" style={{ cursor: 'default' }}>

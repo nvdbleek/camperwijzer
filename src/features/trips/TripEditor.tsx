@@ -11,6 +11,7 @@ import { countryName, countryOptions } from './countries';
 import { mapsLink, parseLocation } from './geo';
 import { defaultSeason, newStopId, SEASON_IDS, seasonLabel, validateTrip, type TripDraft } from './tripUtils';
 import { useT, type Key } from '../../i18n';
+import { background } from '../../lib/sync';
 
 const TIMEZONES = ['Europe/Amsterdam', 'Europe/Brussels', 'Europe/Berlin', 'Europe/Vienna', 'Europe/Zurich', 'Europe/Rome', 'Europe/Paris', 'Europe/London', 'Europe/Lisbon', 'Europe/Oslo', 'Europe/Athens'];
 
@@ -90,7 +91,7 @@ export function TripEditor() {
     };
     haptic();
     // Offline-first: the write is queued locally; don't wait for the server.
-    saveTrip(g, trip).catch(e => alert(t('common.saveFailed', { msg: e.message })));
+    background(saveTrip(g, trip), e => alert(t('common.saveFailed', { msg: e.message })));
     nav(`/trips/${trip.id}`, { replace: true });
   };
 
@@ -193,7 +194,7 @@ export function TripEditor() {
         <div className="sheet-actions">
           <button className="btn" onClick={() => setConfirmDelete(false)}>{t('common.cancel')}</button>
           <button className="btn filled" style={{ background: 'var(--c-bad)' }} onClick={() => {
-            deleteTrip(g, id!).catch(e => alert(e.message));
+            background(deleteTrip(g, id!), e => alert(e.message));
             nav('/', { replace: true });
           }}>{t('common.delete')}</button>
         </div>

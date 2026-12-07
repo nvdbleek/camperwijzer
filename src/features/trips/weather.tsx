@@ -10,6 +10,7 @@ import { Icon } from '../../ui';
 import { fmtWhen } from './tripUtils';
 import { getLang, t as tr, useI18n, type Key, type Lang } from '../../i18n';
 import { fmtShortDate } from '../../i18n/format';
+import { useOnline } from '../../lib/sync';
 
 export const useWeather = (g: string | null, t: string | undefined) => useDoc<TripWeather>(g && t ? P.weather(g, t) : null);
 
@@ -118,6 +119,8 @@ export function LiveLinks({ trip }: { trip: Pick<Trip, 'countries' | 'stops'> })
 /** Card on the trip screen: warnings, travel days and per-stop days, live links. */
 export function WeatherCard({ trip, weather, loading, tz }: { trip: Trip; weather: TripWeather | null; loading: boolean; tz: string }) {
   const { t, lang } = useI18n();
+  // The forecast is fetched by the server (Cloud Function) and read from Firestore: offline it is the cached copy.
+  const online = useOnline();
   if (loading) return null;
   const stopName = (id: string | null | undefined) => trip.stops.find(s => s.id === id)?.name ?? '';
   // Unfolded: the stop you are at, else the (first) destination.
@@ -127,6 +130,7 @@ export function WeatherCard({ trip, weather, loading, tz }: { trip: Trip; weathe
       <h2 className="section-h"><span>{t('wx.title')}</span>{weather?.fetchedAt ? <small className="muted">{t('wx.updated', { when: fmtWhen(weather.fetchedAt, tz) })}</small> : null}</h2>
       {!weather && <p className="muted wx-empty">{t('wx.none')}</p>}
       {weather?.error && <p className="hint">{weather.error}</p>}
+      {weather && !online && <p className="hint">{t('offline.weather')}</p>}
       {weather && weather.warnings.length > 0 && <WarningList warnings={weather.warnings} />}
       {weather && weather.legs.length > 0 && (
         <ul className="wx-rows" aria-label={t('wx.travelDays')}>

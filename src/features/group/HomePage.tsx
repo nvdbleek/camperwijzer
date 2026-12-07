@@ -3,8 +3,9 @@ import { AppBar, Empty, Icon, Note, Page, SectionHeader, haptic } from '../../ui
 import { useSession } from '../../app/session';
 import { saveHome, useHome, useIsAdmin } from '../../lib/groupOps';
 import { DEFAULT_HOME_RADIUS_M, mapsUrl, parseCoordinates } from './helpers';
-import { List, NumberRow, Row, SaveBar, errText, useSnack } from './kit';
+import { List, NumberRow, Row, SaveBar, errText, savedMsg, useSnack } from './kit';
 import { useT } from '../../i18n';
+import { settle } from '../../lib/sync';
 
 interface Draft { lat?: number; lng?: number; radiusM?: number }
 
@@ -49,7 +50,7 @@ export function HomePage() {
   async function save() {
     if (!valid) { show(t('home.invalid')); return; }
     setBusy(true);
-    try { await saveHome(g, { lat: draft.lat!, lng: draft.lng!, radiusM: draft.radiusM }); show(t('home.saved')); }
+    try { show(savedMsg(await settle(saveHome(g, { lat: draft.lat!, lng: draft.lng!, radiusM: draft.radiusM }), e => show(errText(e))), t('home.saved'))); }
     catch (e) { show(errText(e)); }
     setBusy(false);
   }

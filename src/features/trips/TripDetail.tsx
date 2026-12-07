@@ -18,6 +18,7 @@ import { tempsFromWeather } from '../../engine/gas';
 import { WeatherCard } from './weather';
 import { ShoppingCard } from './ShoppingCard';
 import { TripMaintenanceNote } from './maintenance';
+import { background } from '../../lib/sync';
 
 export function TripDetail() {
   const { id } = useParams();
@@ -41,7 +42,8 @@ export function TripDetail() {
 
   const go = (phase: Trip['phase'], event: { stopId: string; kind: 'enter' | 'exit' } | null) => {
     haptic(20);
-    setPhase(g, trip, phase, event, user?.uid ?? null).catch(e => alert(t('common.saveFailed', { msg: e.message })));
+    // Not awaited: offline Firestore queues the write and the phase shows at once (DESIGN §8).
+    background(setPhase(g, trip, phase, event, user?.uid ?? null), e => alert(t('common.saveFailed', { msg: e.message })));
   };
 
   // Group the timeline: preparation, each stop, home.

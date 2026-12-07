@@ -876,6 +876,16 @@ const messages: Catalog = {
   "tpl.standard": "Standard: {list}.",
   "tpl.unlisted": "What the manufacturer does not state is left empty or set to the default.",
   "tpl.source": "Source:",
+  // feat_offline
+  "offline.banner": "Offline — changes will sync later",
+  "offline.syncing": "Syncing changes…",
+  "offline.savedLocal": "Saved on this device — will sync as soon as you are online",
+  "offline.needsNetwork": "This needs an internet connection. Try again once you are online.",
+  "offline.signIn": "Signing in needs an internet connection. Try again once you are online.",
+  "offline.testPush": "Sending a test notification only works online.",
+  "offline.chunkFailed": "This screen could not be loaded.",
+  "offline.chunkFailedOffline": "This screen is not on this device yet and you are offline. Try again once you have a connection.",
+  "offline.weather": "Offline — this is the last forecast fetched.",
 };
 
 export default messages;

@@ -9,6 +9,7 @@ import { P } from '../../../model/paths';
 import { SectionHeader } from '../../../ui';
 import { List, Row, errText } from '../kit';
 import { t as tr, useT } from '../../../i18n';
+import { settle } from '../../../lib/sync';
 
 export function OtherSpaces({ onDone }: { onDone(msg: string): void }) {
   const { user, groupIds } = useSession();
@@ -16,7 +17,7 @@ export function OtherSpaces({ onDone }: { onDone(msg: string): void }) {
   const t = useT();
   if (!user || !others.length) return null;
   const open = async (g: string, name: string) => {
-    try { await setActiveGroup(user.uid, groupIds, g); onDone(tr('spaces.now', { name })); } catch (e) { onDone(errText(e)); }
+    try { await settle(setActiveGroup(user.uid, groupIds, g), e => onDone(errText(e))); onDone(tr('spaces.now', { name })); } catch (e) { onDone(errText(e)); }
   };
   return (<>
     <SectionHeader>{t('spaces.switch')}</SectionHeader>

@@ -7,7 +7,7 @@ import {
 } from '../../lib/groupOps';
 import type { Member, MemberRole, Profile } from '../../model/types';
 import { ROLE_HELP, ROLE_LABEL, emailProblem, normalizeEmail, sortProfiles } from './helpers';
-import { Avatar, List, ProfileChips, Row, errText, useSnack } from './kit';
+import { Avatar, List, ProfileChips, Row, errText, savedMsg, useSnack } from './kit';
 import { FamilyNudgeCard } from './onboarding/FamilyNudge';
 import { PendingInviteCards } from './onboarding/JoinFamily';
 import { OtherSpaces } from './onboarding/OtherSpaces';
@@ -15,6 +15,7 @@ import { useMyInvites, useSoloSpace } from './onboarding/useSoloSpace';
 import { isPersonalGroupName } from './onboarding/personal';
 import { useT } from '../../i18n';
 import { profileName } from '../../i18n/domain';
+import { settle } from '../../lib/sync';
 
 const ROLES: MemberRole[] = ['beheerder', 'lid', 'kind'];
 
@@ -75,7 +76,7 @@ export function GezinPage() {
             <Row key={i.id} icon="bell" title={i.email}
               sub={<>{t(ROLE_LABEL[i.role])} · {t('gezin.waiting')}<ProfileChips ids={i.profiles ?? []} profiles={profiles} /></>}
               trail={<button className="btn danger" onClick={async () => {
-                haptic(); try { await revokeInvite(g, i.email); show(t('gezin.revoked')); } catch (e) { show(errText(e)); }
+                haptic(); try { show(savedMsg(await settle(revokeInvite(g, i.email), e => show(errText(e))), t('gezin.revoked'))); } catch (e) { show(errText(e)); }
               }}>{t('gezin.revoke')}</button>} />
           ))}
           <Row icon="plus" title={t('gezin.invite')} sub={t('gezin.inviteSub')} onClick={() => setInviting(true)} />
@@ -153,11 +154,15 @@ function MemberSheet({ g, member, profiles, myUid, lastAdmin, onClose, onDone }:
 
   async function save() {
     setBusy(true); setErr(null);
-    try { await updateMember(g, member.uid, { role, profiles: ps }); onDone(t('common.saved')); } catch (e) { setErr(errText(e)); setBusy(false); }
+    try { onDone(savedMsg(await settle(updateMember(g, member.uid, { role, profiles: ps }), e => onDone(errText(e))), t('common.saved'))); }
+    catch (e) { setErr(errText(e)); setBusy(false); }
   }
   async function remove() {
     setBusy(true); setErr(null); haptic(30);
-    try { await removeMember(g, member.uid, myUid); onDone(self ? t('gezin.left') : t('gezin.removed', { name: member.name })); } catch (e) { setErr(errText(e)); setBusy(false); }
+    try {
+      await settle(removeMember(g, member.uid, myUid), e => onDone(errText(e)));
+      onDone(self ? t('gezin.left') : t('gezin.removed', { name: member.name }));
+    } catch (e) { setErr(errText(e)); setBusy(false); }
   }
 
   return (
@@ -205,8 +210,7 @@ function InviteSheet({ g, profiles, existing, by, groupName, onClose, onDone }: 
     if (problem) return;
     setBusy(true); setErr(null);
     try {
-      await createInvite(g, { email: norm, role, profiles: ps }, by, groupName);
-      onDone(t('gezin.invited', { email: norm }));
+      onDone(savedMsg(await settle(createInvite(g, { email: norm, role, profiles: ps }, by, groupName), e => onDone(errText(e))), t('gezin.invited', { email: norm })));
     } catch (e) { setErr(errText(e)); setBusy(false); }
   }
 
@@ -245,7 +249,10 @@ function RenameSheet({ g, name, family, onClose, onDone }: { g: string; name: st
         e.preventDefault();
         if (!v.trim()) return;
         setBusy(true);
-        try { if (v.trim() !== name) await renameGroup(g, v); onDone(t('gezin.renamed')); } catch (x) { setErr(errText(x)); setBusy(false); }
+        try {
+          const r = v.trim() !== name ? await settle(renameGroup(g, v), x => onDone(errText(x))) : 'synced';
+          onDone(savedMsg(r, t('gezin.renamed')));
+        } catch (x) { setErr(errText(x)); setBusy(false); }
       }}>
         <h2 className="k-sheet-h">{family ? t('gezin.make') : t('gezin.nameTitle')}</h2>
         {family && <p className="muted" style={{ marginTop: -8, fontSize: 14 }}>{t('gezin.makeText')}</p>}

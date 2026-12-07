@@ -14,6 +14,7 @@ import { useTripModel } from './useTripModel';
 import { WeatherBanner } from './weather';
 import { TripMaintenanceNote } from './maintenance';
 import { warningsForMoment } from '../../model/weather';
+import { background } from '../../lib/sync';
 
 const FILTERS: { id: Filter; label: Key }[] = [
   { id: 'mine', label: 'list.mine' }, { id: 'profiles', label: 'list.myProfiles' }, { id: 'all', label: 'list.all' },
@@ -42,7 +43,10 @@ export function MomentScreen() {
     if (!doneParam || !g || !m.trip || !user) return;
     const hit = list.find(l => l.checkId === doneParam);
     if (hit && !m.checkMap[hit.checkId]?.done) {
-      setCheck(g, m.trip.id, hit.checkId, true, { uid: user.uid, name: me?.name || user.displayName || t('common.someone') }).then(() => haptic());
+      // Not awaited: offline the server confirmation only comes after reconnecting.
+      haptic();
+      background(setCheck(g, m.trip.id, hit.checkId, true, { uid: user.uid, name: me?.name || user.displayName || t('common.someone') }),
+        e => alert(t('common.saveFailed', { msg: e.message })));
     }
     if (hit || !m.loading) setParams(p => { p.delete('done'); return p; }, { replace: true });
   }, [doneParam, g, m.trip, m.loading, list, m.checkMap, user, me, setParams]);
@@ -79,8 +83,9 @@ export function MomentScreen() {
   const openMandatory = list.filter(l => l.mandatoryPair && !checkOf(l).done).length;
 
   const optimistic = (cid: string, patch: Partial<Check>, write: Promise<unknown>) => {
+    // The tick shows at once; the write is never awaited (offline it only resolves after reconnecting).
     setPending(p => ({ ...p, [cid]: { ...p[cid], ...patch } }));
-    write.catch(e => {
+    background(write, e => {
       setPending(p => { const n = { ...p }; delete n[cid]; return n; });
       alert(t('common.saveFailed', { msg: e.message }));
     });
@@ -98,7 +103,7 @@ export function MomentScreen() {
   const assign = (l: ListItem, a: Assignee | null) => {
     haptic();
     setAssignFor(null);
-    setAssignment(g, trip.id, l.item.key, a).catch(e => alert(t('common.saveFailed', { msg: e.message })));
+    background(setAssignment(g, trip.id, l.item.key, a), e => alert(t('common.saveFailed', { msg: e.message })));
   };
 
   return (
@@ -176,7 +181,7 @@ export function MomentScreen() {
         <div className="sheet-actions">
           <button className="btn" onClick={() => setConfirmDel(null)}>{t('common.cancel')}</button>
           <button className="btn filled" style={{ background: 'var(--c-bad)' }} onClick={() => {
-            if (confirmDel) deleteCustom(g, trip.id, confirmDel.id).catch(e => alert(e.message));
+            if (confirmDel) background(deleteCustom(g, trip.id, confirmDel.id), e => alert(e.message));
             setConfirmDel(null);
           }}>{t('common.delete')}</button>
         </div>
@@ -188,10 +193,10 @@ export function MomentScreen() {
           onAdd={(text, profile, pairText) => {
             haptic();
             setAdding(false);
-            addCustom(g, trip.id, {
+            background(addCustom(g, trip.id, {
               moment: ref.kind, text, profile, ...(pairText ? { pairText } : {}), ...(ref.stopId ? { stopId: ref.stopId } : {}),
               created: Date.now(), createdBy: uid,
-            }).catch(e => alert(t('common.saveFailed', { msg: e.message })));
+            }), e => alert(t('common.saveFailed', { msg: e.message })));
           }} />}
       </Sheet>
     </>

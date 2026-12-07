@@ -6,6 +6,7 @@ import type { Profile } from '../../model/types';
 import { t as tr, useT } from '../../i18n';
 import { profileName } from '../../i18n/domain';
 import './kit.css';
+import { isOnline } from '../../lib/sync';
 
 export function List({ children }: { children: ReactNode }) { return <div className="k-list">{children}</div>; }
 
@@ -142,10 +143,18 @@ export function useSnack(): [ReactNode, (msg: string) => void] {
   return [msg ? <div className="k-snack" role="status">{msg}</div> : null, show];
 }
 
+/**
+ * Message after a settle()d save (lib/sync): offline the change is kept on this device and synced later,
+ * so say that instead of a plain "Opgeslagen".
+ */
+export function savedMsg(r: 'synced' | 'queued', ok: string): string {
+  return r === 'queued' && !isOnline() ? tr('offline.savedLocal') : ok;
+}
+
 /** Firestore error code → message in the app language. */
 export function errText(e: unknown): string {
   const code = (e as { code?: string })?.code ?? '';
   if (code === 'permission-denied') return tr('err.permission');
-  if (code === 'unavailable') return tr('err.offline');
+  if (code === 'unavailable' || code === 'offline') return tr('err.offline');
   return tr('err.generic');
 }
