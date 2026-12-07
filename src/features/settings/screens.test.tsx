@@ -1,6 +1,6 @@
 /** Smoke tests: the screens of this workstream render with a mocked session and data. */
 import { describe, expect, it, vi } from 'vitest';
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { DEFAULT_PROFILES } from '../../model/types';
 
@@ -28,6 +28,7 @@ vi.mock('../../lib/groupOps', () => {
     findMyInvites: async () => [],
     createPersonalGroup: vi.fn(async () => 'g-new'),
     setActiveGroup: vi.fn(), joinFamily: vi.fn(), spaceStatus: vi.fn(),
+    saveMyNotifications: vi.fn(async () => {}),
   };
 });
 // A family with several members: no nudge (optional families are tested in group/onboarding).
@@ -72,6 +73,18 @@ describe('screens', () => {
     at('/meer/meldingen');
     expect(await screen.findByText('Vertrekochtend')).toBeTruthy();
     expect(document.getElementById('push-settings-slot')).toBeTruthy();
+  });
+  it('Meldingen: the stop alarm switch (weer-plek) is saved in mutedMoments', async () => {
+    const { saveMyNotifications } = await import('../../lib/groupOps');
+    cleanup();
+    at('/meer/meldingen');
+    const box = await screen.findByRole('switch', { name: 'Wind en vorst op de camping' }) as HTMLInputElement;
+    expect(screen.getByText(/waar jullie vannacht staan/)).toBeTruthy();
+    expect(box.checked).toBe(true);
+    fireEvent.click(box);
+    fireEvent.click(screen.getByText('Opslaan'));
+    await waitFor(() => expect(saveMyNotifications).toHaveBeenCalledTimes(1));
+    expect(vi.mocked(saveMyNotifications).mock.calls[0]![2].mutedMoments).toEqual(['weer-plek']);
   });
   it('Onboarding without an invite starts a personal space right away', async () => {
     const { createPersonalGroup } = await import('../../lib/groupOps');

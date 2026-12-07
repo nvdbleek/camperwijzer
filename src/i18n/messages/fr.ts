@@ -967,6 +967,9 @@ const messages: Catalog = {
   "offline.chunkFailed": "Cet écran n’a pas pu être chargé.",
   "offline.chunkFailedOffline": "Cet écran n’est pas encore sur cet appareil et vous êtes hors ligne. Réessayez une fois connecté.",
   "offline.weather": "Hors ligne — voici la dernière prévision récupérée.",
+  // feat_stopalarms
+  "notif.w.plek": "Vent et gel au camping",
+  "notif.w.plek.hint": "Tempête, fort gel ou neige abondante là où vous passez la nuit : auvent, chauffage, eau et toit",
 };
 
 export default messages;

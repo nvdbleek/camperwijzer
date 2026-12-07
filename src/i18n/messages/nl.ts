@@ -965,4 +965,7 @@ export const nl = {
   "offline.chunkFailed": "Dit scherm kon niet geladen worden.",
   "offline.chunkFailedOffline": "Dit scherm staat nog niet op dit toestel en je bent offline. Probeer het opnieuw zodra je verbinding hebt.",
   "offline.weather": "Offline — dit is de laatst opgehaalde voorspelling.",
+  // feat_stopalarms
+  "notif.w.plek": "Wind en vorst op de camping",
+  "notif.w.plek.hint": "Storm, strenge vorst of veel sneeuw waar jullie vannacht staan: luifel, verwarming, water en dak",
 };

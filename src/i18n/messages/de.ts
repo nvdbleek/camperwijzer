@@ -967,6 +967,9 @@ const messages: Catalog = {
   "offline.chunkFailed": "Dieser Bildschirm konnte nicht geladen werden.",
   "offline.chunkFailedOffline": "Dieser Bildschirm ist noch nicht auf diesem Gerät und du bist offline. Versuche es erneut, sobald du Verbindung hast.",
   "offline.weather": "Offline — das ist die zuletzt abgerufene Vorhersage.",
+  // feat_stopalarms
+  "notif.w.plek": "Wind und Frost auf dem Campingplatz",
+  "notif.w.plek.hint": "Sturm, strenger Frost oder viel Schnee, wo ihr heute Nacht steht: Markise, Heizung, Wasser und Dach",
 };
 
 export default messages;

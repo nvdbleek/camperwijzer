@@ -967,6 +967,9 @@ const messages: Catalog = {
   "offline.chunkFailed": "No se pudo cargar esta pantalla.",
   "offline.chunkFailedOffline": "Esta pantalla aún no está en este dispositivo y no tienes conexión. Inténtalo de nuevo cuando tengas conexión.",
   "offline.weather": "Sin conexión — esta es la última previsión obtenida.",
+  // feat_stopalarms
+  "notif.w.plek": "Viento y helada en el camping",
+  "notif.w.plek.hint": "Temporal, helada fuerte o mucha nieve donde pasáis la noche: toldo, calefacción, agua y techo",
 };
 
 export default messages;

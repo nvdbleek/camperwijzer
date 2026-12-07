@@ -1,6 +1,6 @@
 /** Which trips get weather, and which weather pushes go out (DESIGN §7.5). Pure. */
-import type { Member, Trip, WeatherNotice } from '../../../src/model/types';
-import { LEVEL_ORDER, type TripWeather, type WeatherLeg, type WeatherWarning } from '../../../src/model/weather';
+import type { Member, Stop, Trip, WeatherNotice } from '../../../src/model/types';
+import { isStopWarning, LEVEL_ORDER, type TripWeather, type WeatherLeg, type WeatherWarning } from '../../../src/model/weather';
 import { addDays, dateOf, isValidLocal } from '../../../src/engine/time';
 import type { PushData } from '../messages';
 import { listText } from '../messages';
@@ -37,11 +37,14 @@ export function travelWarnings(w: Pick<TripWeather, 'warnings'>, date: string): 
     .sort((a, b) => LEVEL_ORDER[b.level] - LEVEL_ORDER[a.level]);
 }
 
-/** gevaar warnings (today or later) that were not in the previous doc. Without a previous doc: none (no burst on first fetch). */
+/**
+ * gevaar warnings (today or later) that were not in the previous doc. Without a previous doc: none (no burst on first fetch).
+ * Stop warnings are left out: they go as 'weer-plek' for the night the family is there (stopNightWarnings).
+ */
 export function newDangers(prev: Pick<TripWeather, 'warnings'> | null, next: Pick<TripWeather, 'warnings'>, today: string): WeatherWarning[] {
   if (!prev) return [];
   const old = new Set((prev.warnings ?? []).filter(x => x.level === 'gevaar').map(x => x.id));
-  return (next.warnings ?? []).filter(x => x.level === 'gevaar' && (x.day ?? today) >= today && !old.has(x.id));
+  return (next.warnings ?? []).filter(x => x.level === 'gevaar' && !isStopWarning(x) && (x.day ?? today) >= today && !old.has(x.id));
 }
 
 /** Under way: phase says so, or today lies between departure and return. */
@@ -53,27 +56,75 @@ export function underway(trip: Pick<Trip, 'phase' | 'depart' | 'returnHome'>, to
   return dateOf(trip.depart) <= today && today <= end;
 }
 
-export interface WeatherAudience { uid: string; info: boolean; alarm: boolean; lang: Lang }
+export interface WeatherAudience { uid: string; info: boolean; alarm: boolean; plek: boolean; lang: Lang }
 
 /**
  * Grown-ups with notifications on, outside their quiet hours, and which weather pushes they want:
- * info = the evening forecast before a travel day (incl. "let op"), alarm = danger warnings.
- * Children get no weather pushes.
+ * info = the evening forecast before a travel day (incl. "let op"), alarm = danger warnings on the route,
+ * plek = wind/frost/snow at tonight's stop. Children get no weather pushes.
+ * @param ignoreQuiet also members in their quiet hours (gevaar at the stop: storm or severe frost tonight).
  */
-export function weatherAudience(members: Member[], now: number, tz: string): WeatherAudience[] {
+export function weatherAudience(members: Member[], now: number, tz: string, ignoreQuiet = false): WeatherAudience[] {
   return members
     .filter(m => m.role !== 'kind')
     .map(m => ({ m, p: prefsOf(m) }))
-    .filter(({ p }) => p.enabled && !inQuietHours(now, tz, p.quietHours))
-    .map(({ m, p }) => ({ uid: m.uid, info: !p.mutedMoments.includes('weer-info'), alarm: !p.mutedMoments.includes('weer-alarm'), lang: langOf(m) }))
-    .filter(a => a.info || a.alarm);
+    .filter(({ p }) => p.enabled && (ignoreQuiet || !inQuietHours(now, tz, p.quietHours)))
+    .map(({ m, p }) => ({
+      uid: m.uid, lang: langOf(m),
+      info: !p.mutedMoments.includes('weer-info'), alarm: !p.mutedMoments.includes('weer-alarm'), plek: !p.mutedMoments.includes('weer-plek'),
+    }))
+    .filter(a => a.info || a.alarm || a.plek);
 }
+
+const WANTS: Record<WeatherNotice, (a: WeatherAudience) => boolean> = { 'weer-info': a => a.info, 'weer-alarm': a => a.alarm, 'weer-plek': a => a.plek };
 
 /** Uids that want this kind of weather push (all weather pushes without a kind). */
 export function weatherRecipients(members: Member[], now: number, tz: string, kind?: WeatherNotice): string[] {
   return weatherAudience(members, now, tz)
-    .filter(a => !kind || (kind === 'weer-info' ? a.info : a.alarm))
+    .filter(a => !kind || WANTS[kind](a))
     .map(a => a.uid);
+}
+
+/**
+ * The stop (with a location) where the family spends the night of `today`, while under way:
+ * the stop of phase op-stop unless they leave it today, else the stop whose stay covers tonight
+ * (arrival today or earlier, departure tomorrow or later). Null otherwise.
+ */
+export function tonightStop(trip: Pick<Trip, 'phase' | 'depart' | 'returnHome' | 'stops'>, today: string): Stop | null {
+  if (!underway(trip, today)) return null;
+  const located = (s: Stop) => !!s.location && Number.isFinite(s.location.lat) && Number.isFinite(s.location.lng) && isValidLocal(s.depart);
+  const stays = (s: Stop) => located(s) && today < dateOf(s.depart);
+  const stops = trip.stops ?? [];
+  if (trip.phase?.kind === 'op-stop') {
+    const id = trip.phase.stopId;
+    const s = stops.find(x => x.id === id);
+    if (s && stays(s)) return s;
+  }
+  return stops.find(s => stays(s) && isValidLocal(s.arrive) && dateOf(s.arrive) <= today) ?? null;
+}
+
+/** Stop warnings of one stop for the night of `date`, worst first. */
+export function stopNightWarnings(w: Pick<TripWeather, 'warnings'>, stopId: string, date: string): WeatherWarning[] {
+  return (w.warnings ?? [])
+    .filter(x => isStopWarning(x) && x.stopId === stopId && x.day === date)
+    .sort((a, b) => LEVEL_ORDER[b.level] - LEVEL_ORDER[a.level]);
+}
+
+/** 'wind' | 'vorst' | 'sneeuw' from a stop warning id ("stop-wind_s2_2030-12-22"). */
+export const stopEvent = (w: Pick<WeatherWarning, 'id'>) => w.id.slice('stop-'.length, w.id.indexOf('_'));
+
+/** Wind/frost/snow at tonight's stop. gevaar: "Waarschuwing: …" and urgent. One tag per event, so they do not replace each other. */
+export function stopMessage(tripId: string, w: WeatherWarning, lang: Lang = 'nl'): PushData {
+  const T = t(lang);
+  const text = warningText(w, lang);
+  const danger = w.level === 'gevaar';
+  return {
+    title: danger ? T.warning(text.title) : text.title,
+    body: `${T.tonight} · ${text.detail}`,
+    url: `/trips/${tripId}`,
+    tag: `${tripId}_weer_plek_${stopEvent(w)}`,
+    ...(danger ? { urgent: '1' as const } : {}),
+  };
 }
 
 /** A warning's title and detail in `lang` (from `tr`; Dutch when missing). */
