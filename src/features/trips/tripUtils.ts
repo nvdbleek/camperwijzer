@@ -1,28 +1,31 @@
 /** Pure helpers for the trips screens (validation, grouping, phase transitions, formatting). */
 import type { Assignee, Profile, Season, Stop, Trip, TripPhase } from '../../model/types';
 import { isValidLocal, localToUtc, tripTimezone } from '../../engine';
+import { getLocale, t as tr } from '../../i18n';
 
 export type TripDraft = Omit<Trip, 'id' | 'created' | 'createdBy' | 'phase' | 'assignments'>;
 
-/** Validation errors in Dutch; empty = valid. Stops must be chronological within the trip. */
+/** Validation errors in the active language; empty = valid. Stops must be chronological within the trip. */
 export function validateTrip(t: TripDraft): string[] {
   const e: string[] = [];
-  if (!t.name.trim()) e.push('Geef de trip een naam.');
-  if (!isValidLocal(t.depart)) e.push('Vul de vertrekdatum en -tijd in.');
-  if (!isValidLocal(t.returnHome)) e.push('Vul de terugkomstdatum en -tijd in.');
-  if (isValidLocal(t.depart) && isValidLocal(t.returnHome) && t.returnHome <= t.depart) e.push('Terugkomst moet na vertrek liggen.');
-  if (t.people.adults < 1) e.push('Minstens één volwassene.');
+  if (!t.name.trim()) e.push(tr('trips.err.name'));
+  if (!isValidLocal(t.depart)) e.push(tr('trips.err.depart'));
+  if (!isValidLocal(t.returnHome)) e.push(tr('trips.err.return'));
+  if (isValidLocal(t.depart) && isValidLocal(t.returnHome) && t.returnHome <= t.depart) e.push(tr('trips.err.returnAfter'));
+  if (t.people.adults < 1) e.push(tr('trips.err.adults'));
   let prev = isValidLocal(t.depart) ? t.depart : '';
-  let prevName = 'het vertrek';
+  let prevStop: string | null = null;
   t.stops.forEach((s, i) => {
-    const n = s.name.trim() || `stop ${i + 1}`;
-    if (!s.name.trim()) e.push(`Stop ${i + 1}: geef een naam.`);
-    if (!isValidLocal(s.arrive)) e.push(`${n}: vul de aankomst in.`);
-    if (!isValidLocal(s.depart)) e.push(`${n}: vul het vertrek in.`);
-    if (isValidLocal(s.arrive) && isValidLocal(s.depart) && s.depart <= s.arrive) e.push(`${n}: vertrek moet na aankomst liggen.`);
-    if (isValidLocal(s.arrive) && prev && s.arrive < prev) e.push(`${n}: aankomst ligt vóór ${prevName}.`);
-    if (isValidLocal(s.depart) && isValidLocal(t.returnHome) && s.depart > t.returnHome) e.push(`${n}: vertrek ligt na de terugkomst.`);
-    if (isValidLocal(s.depart)) { prev = s.depart; prevName = `het vertrek bij ${n}`; }
+    const n = s.name.trim() || tr('trips.stopNLower', { n: i + 1 });
+    if (!s.name.trim()) e.push(tr('trips.err.stopName', { n: i + 1 }));
+    if (!isValidLocal(s.arrive)) e.push(tr('trips.err.stopArrive', { stop: n }));
+    if (!isValidLocal(s.depart)) e.push(tr('trips.err.stopDepart', { stop: n }));
+    if (isValidLocal(s.arrive) && isValidLocal(s.depart) && s.depart <= s.arrive) e.push(tr('trips.err.stopOrder', { stop: n }));
+    if (isValidLocal(s.arrive) && prev && s.arrive < prev) {
+      e.push(prevStop === null ? tr('trips.err.beforeDepart', { stop: n }) : tr('trips.err.beforeStop', { stop: n, prev: prevStop }));
+    }
+    if (isValidLocal(s.depart) && isValidLocal(t.returnHome) && s.depart > t.returnHome) e.push(tr('trips.err.afterReturn', { stop: n }));
+    if (isValidLocal(s.depart)) { prev = s.depart; prevStop = n; }
   });
   return e;
 }
@@ -50,15 +53,15 @@ export function nextPhaseStep(t: Trip): PhaseStep | null {
   const phase = t.phase ?? { kind: 'voorbereiding' };
   switch (phase.kind) {
     case 'voorbereiding':
-      return { label: 'We vertrekken', phase: { kind: 'onderweg', nextStopId: stops[0]?.id ?? null }, event: { stopId: 'home', kind: 'exit' } };
+      return { label: tr('phase.go'), phase: { kind: 'onderweg', nextStopId: stops[0]?.id ?? null }, event: { stopId: 'home', kind: 'exit' } };
     case 'onderweg': {
       const s = stops.find(x => x.id === phase.nextStopId);
-      if (s) return { label: `Aangekomen bij ${s.name || 'de stop'}`, phase: { kind: 'op-stop', stopId: s.id }, event: { stopId: s.id, kind: 'enter' } };
-      return { label: 'Thuis', phase: { kind: 'thuis' }, event: { stopId: 'home', kind: 'enter' } };
+      if (s) return { label: s.name ? tr('phase.arrivedAt', { name: s.name }) : tr('phase.arrivedAtStop'), phase: { kind: 'op-stop', stopId: s.id }, event: { stopId: s.id, kind: 'enter' } };
+      return { label: tr('phase.home'), phase: { kind: 'thuis' }, event: { stopId: 'home', kind: 'enter' } };
     }
     case 'op-stop': {
       const i = stops.findIndex(x => x.id === phase.stopId);
-      return { label: 'We vertrekken weer', phase: { kind: 'onderweg', nextStopId: stops[i + 1]?.id ?? null }, event: { stopId: phase.stopId, kind: 'exit' } };
+      return { label: tr('phase.goAgain'), phase: { kind: 'onderweg', nextStopId: stops[i + 1]?.id ?? null }, event: { stopId: phase.stopId, kind: 'exit' } };
     }
     case 'thuis':
       return null;
@@ -68,25 +71,28 @@ export function nextPhaseStep(t: Trip): PhaseStep | null {
 export function phaseLabel(t: Trip): string {
   const p = t.phase ?? { kind: 'voorbereiding' };
   switch (p.kind) {
-    case 'voorbereiding': return 'Voorbereiding';
+    case 'voorbereiding': return tr('phase.prep');
     case 'onderweg': {
       const s = t.stops?.find(x => x.id === p.nextStopId);
-      return s ? `Onderweg naar ${s.name}` : 'Onderweg naar huis';
+      return s ? tr('phase.onTheWayTo', { name: s.name }) : tr('phase.onTheWayHome');
     }
-    case 'op-stop': return `Op ${t.stops?.find(x => x.id === p.stopId)?.name ?? 'stop'}`;
-    case 'thuis': return 'Terug thuis';
+    case 'op-stop': {
+      const name = t.stops?.find(x => x.id === p.stopId)?.name;
+      return name ? tr('phase.at', { name }) : tr('phase.atStop');
+    }
+    case 'thuis': return tr('phase.backHome');
   }
 }
 
 /** All phases a user can pick manually (correction sheet). */
 export function allPhases(t: Trip): { label: string; phase: TripPhase }[] {
-  const out: { label: string; phase: TripPhase }[] = [{ label: 'Voorbereiding', phase: { kind: 'voorbereiding' } }];
+  const out: { label: string; phase: TripPhase }[] = [{ label: tr('phase.prep'), phase: { kind: 'voorbereiding' } }];
   (t.stops ?? []).forEach(s => {
-    out.push({ label: `Onderweg naar ${s.name}`, phase: { kind: 'onderweg', nextStopId: s.id } });
-    out.push({ label: `Op ${s.name}`, phase: { kind: 'op-stop', stopId: s.id } });
+    out.push({ label: tr('phase.onTheWayTo', { name: s.name }), phase: { kind: 'onderweg', nextStopId: s.id } });
+    out.push({ label: tr('phase.at', { name: s.name }), phase: { kind: 'op-stop', stopId: s.id } });
   });
-  out.push({ label: 'Onderweg naar huis', phase: { kind: 'onderweg', nextStopId: null } });
-  out.push({ label: 'Terug thuis', phase: { kind: 'thuis' } });
+  out.push({ label: tr('phase.onTheWayHome'), phase: { kind: 'onderweg', nextStopId: null } });
+  out.push({ label: tr('phase.backHome'), phase: { kind: 'thuis' } });
   return out;
 }
 
@@ -110,9 +116,8 @@ export function defaultSeason(month: number): Season {
   return 'tussen';
 }
 
-export const SEASONS: { id: Season; label: string }[] = [
-  { id: 'winter', label: 'Winter' }, { id: 'tussen', label: 'Voor-/najaar' }, { id: 'zomer', label: 'Zomer' },
-];
+export const SEASON_IDS: Season[] = ['winter', 'tussen', 'zomer'];
+export const seasonLabel = (s: Season) => tr(s === 'winter' ? 'season.winter' : s === 'zomer' ? 'season.summer' : 'season.between');
 
 export function newStopId(existing: Stop[]): string {
   let i = existing.length + 1;
@@ -134,7 +139,7 @@ export function clean<T>(v: T): T {
 export interface PersonLite { uid: string; name: string; profiles: string[] }
 
 export function assigneeName(a: Assignee, profiles: Profile[], members: PersonLite[]): string {
-  if (a.type === 'member') return members.find(m => m.uid === a.uid)?.name ?? 'Iemand';
+  if (a.type === 'member') return members.find(m => m.uid === a.uid)?.name ?? tr('common.someone');
   return profiles.find(p => p.id === a.id)?.name ?? a.id;
 }
 
@@ -152,7 +157,7 @@ export function visibleFor(filter: Filter, a: Assignee, claimedBy: string | null
 
 /** "do 4 jan 07:00" in the trip's timezone. */
 export function fmtWhen(utc: number, tz: string, withTime = true): string {
-  return new Intl.DateTimeFormat('nl-NL', {
+  return new Intl.DateTimeFormat(getLocale(), {
     timeZone: tz, weekday: 'short', day: 'numeric', month: 'short',
     ...(withTime ? { hour: '2-digit', minute: '2-digit' } : {}),
   }).format(utc);
@@ -162,5 +167,5 @@ export function fmtWhen(utc: number, tz: string, withTime = true): string {
 export function fmtLocalDate(ldt: string): string {
   if (!isValidLocal(ldt)) return '?';
   const [y, m, d] = ldt.slice(0, 10).split('-').map(Number);
-  return new Intl.DateTimeFormat('nl-NL', { timeZone: 'UTC', day: 'numeric', month: 'short' }).format(Date.UTC(y, m - 1, d));
+  return new Intl.DateTimeFormat(getLocale(), { timeZone: 'UTC', day: 'numeric', month: 'short' }).format(Date.UTC(y, m - 1, d));
 }

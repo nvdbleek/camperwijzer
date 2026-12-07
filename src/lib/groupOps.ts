@@ -12,7 +12,7 @@ import { useCollection, useDoc } from './hooks';
 import { useSession } from '../app/session';
 import { P } from '../model/paths';
 import {
-  DEFAULT_PROFILES, type GeoPoint, type Invite, type Member, type MemberRole, type NotificationPrefs, type Profile,
+  DEFAULT_PROFILES, type AppLang, type GeoPoint, type Invite, type Member, type MemberRole, type NotificationPrefs, type Profile,
 } from '../model/types';
 import { DEFAULT_NOTIFICATIONS, normalizeEmail } from '../features/group/helpers';
 import { personalGroupName } from '../features/group/onboarding/personal';
@@ -20,6 +20,7 @@ import {
   convertLegacyCheck, convertLegacyCustom, convertLegacyTrip, withoutId, type LegacyCheck, type LegacyTrip,
 } from '../features/group/legacy';
 import { cleanVehicle, type VehicleDoc } from '../features/vehicle/helpers';
+import { getLang, t } from '../i18n';
 
 /** Invite document as written by this app: the shared Invite type + denormalised group info so an
  * invitee (not yet a member, cannot read the group) can see what they are invited to. */
@@ -69,12 +70,14 @@ export function useIsChild(): boolean {
 
 function newMember(me: Me, role: MemberRole, profiles: string[]): Omit<Member, 'uid'> {
   return {
-    name: me.displayName || (me.email ?? '').split('@')[0] || 'Lid',
+    name: me.displayName || (me.email ?? '').split('@')[0] || t('role.lid'),
     email: normalizeEmail(me.email ?? ''),
     role,
     profiles,
     notifications: { ...DEFAULT_NOTIFICATIONS, quietHours: DEFAULT_NOTIFICATIONS.quietHours && { ...DEFAULT_NOTIFICATIONS.quietHours } },
     joined: Date.now(),
+    // App language of this device: the Cloud Functions write my notifications in it (rules: optional enum).
+    lang: getLang(),
   };
 }
 
@@ -240,6 +243,11 @@ export async function saveMyNotifications(g: string, uid: string, notifications:
   await updateDoc(doc(db, P.member(g, uid)), { notifications });
 }
 
+/** My app language (for the Cloud Functions' notifications): update groups/{g}/members/{myUid} {lang} */
+export async function saveMyLang(g: string, uid: string, lang: AppLang): Promise<void> {
+  await updateDoc(doc(db, P.member(g, uid)), { lang });
+}
+
 /** My own display name: update groups/{g}/members/{myUid} {name} */
 export async function saveMyName(g: string, uid: string, name: string): Promise<void> {
   await updateDoc(doc(db, P.member(g, uid)), { name: name.trim() });
@@ -259,7 +267,7 @@ export async function saveProfile(g: string, p: Profile): Promise<void> {
  *        update groups/{g}/invites/{email} {profiles: arrayRemove(id)} for each open invite that had it
  */
 export async function deleteProfile(g: string, id: string, members: Member[], invites: Invite[]): Promise<void> {
-  if (id === 'iedereen') throw new Error('Het profiel Iedereen kan niet weg.');
+  if (id === 'iedereen') throw new Error(t('prof.everyoneStays'));
   const b = writeBatch(db);
   b.delete(doc(db, P.profiles(g), id));
   for (const m of members) if (m.profiles?.includes(id)) b.update(doc(db, P.member(g, m.uid)), { profiles: arrayRemove(id) });

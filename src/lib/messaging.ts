@@ -9,6 +9,7 @@ import { app, db } from './firebase';
 import { P } from '../model/paths';
 import type { FcmToken } from '../model/types';
 import { ensureServiceWorker } from '../pwa/register';
+import { t } from '../i18n';
 
 // firebase/messaging and firebase/functions are loaded on first use, so they stay out of the start bundle.
 const messagingSdk = () => import('firebase/messaging');
@@ -57,7 +58,7 @@ export function deviceLabel(ua = navigator.userAgent): string {
 
 async function currentToken(): Promise<string> {
   const reg = await ensureServiceWorker();
-  if (!reg) throw new Error('Geen service worker: meldingen werken alleen in de geïnstalleerde of gepubliceerde app.');
+  if (!reg) throw new Error(t('push.err.noSw'));
   await navigator.serviceWorker.ready;
   const { getMessaging, getToken } = await messagingSdk();
   return getToken(getMessaging(app), { vapidKey: VAPID_KEY, serviceWorkerRegistration: reg });
@@ -75,11 +76,11 @@ async function saveToken(uid: string, token: string): Promise<string> {
 
 /** Ask permission (must be called from a click) and register this device. */
 export async function enablePush(uid: string): Promise<void> {
-  if (!(await pushSupported())) throw new Error('Deze browser ondersteunt geen pushmeldingen.');
+  if (!(await pushSupported())) throw new Error(t('push.err.unsupported'));
   const perm = await Notification.requestPermission();
   if (perm !== 'granted') throw new Error(perm === 'denied'
-    ? 'Meldingen zijn geblokkeerd. Zet ze aan via de site-instellingen van de browser.'
-    : 'Geen toestemming voor meldingen.');
+    ? t('push.err.blocked')
+    : t('push.err.denied'));
   await saveToken(uid, await currentToken());
 }
 
@@ -128,6 +129,6 @@ export async function sendTestPush(): Promise<{ sent: number; failed: number }> 
 /** Local test without the backend: shows a notification through the service worker. */
 export async function showLocalTestNotification(): Promise<void> {
   const reg = await ensureServiceWorker();
-  if (!reg) throw new Error('Geen service worker.');
-  await reg.showNotification('Camperwijzer', { body: 'Testmelding van dit toestel', icon: '/pwa-192.png', badge: '/badge-96.png', tag: 'test', data: { url: '/' } });
+  if (!reg) throw new Error(t('push.err.noSwShort'));
+  await reg.showNotification('Camperwijzer', { body: t('push.localBody'), icon: '/pwa-192.png', badge: '/badge-96.png', tag: 'test', data: { url: '/' } });
 }

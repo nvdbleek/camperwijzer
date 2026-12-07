@@ -18,6 +18,7 @@ import {
 import { applyUpdate, dismissSw, ensureServiceWorker, subscribeSw, swState } from './register';
 import { installState, promptInstall, subscribeInstall } from './install';
 import { parseChecks, type PushCheck, type PushData } from './notification';
+import { t as tr, useT, type Key } from '../i18n';
 import './pwa.css';
 
 export { ensureServiceWorker } from './register';
@@ -27,6 +28,7 @@ export { ensureServiceWorker } from './register';
 /** "Nieuwe versie beschikbaar → Vernieuwen". Also registers the service worker on first mount. */
 export function UpdateToast() {
   const s = useSyncExternalStore(subscribeSw, swState);
+  const tt = useT();
   useEffect(() => { void ensureServiceWorker(); }, []);
   useEffect(() => {
     if (!s.offlineReady) return;
@@ -36,13 +38,13 @@ export function UpdateToast() {
   if (s.needRefresh) {
     return (
       <div className="pwa-snackbar" role="status">
-        <span>Nieuwe versie beschikbaar</span>
-        <button className="pwa-snack-btn" onClick={() => void applyUpdate()}>Vernieuwen</button>
-        <button className="icon-btn pwa-snack-close" aria-label="Later" onClick={dismissSw}><Icon name="close" size={20} /></button>
+        <span>{tt('pwa.newVersion')}</span>
+        <button className="pwa-snack-btn" onClick={() => void applyUpdate()}>{tt('pwa.refresh')}</button>
+        <button className="icon-btn pwa-snack-close" aria-label={tt('common.later')} onClick={dismissSw}><Icon name="close" size={20} /></button>
       </div>
     );
   }
-  if (s.offlineReady) return <div className="pwa-snackbar" role="status"><span>Klaar voor gebruik zonder bereik</span></div>;
+  if (s.offlineReady) return <div className="pwa-snackbar" role="status"><span>{tt('pwa.offlineReady')}</span></div>;
   return null;
 }
 
@@ -55,7 +57,7 @@ export type ForegroundPush = Partial<Pick<PushData, 'title' | 'body' | 'url' | '
 
 /** Tasks to tick from the snackbar: the single task ("Klaar") or the listed ones of a multi-task push. */
 export function snackTasks(d: ForegroundPush): PushCheck[] {
-  if (d.checkId) return [{ id: d.checkId, t: 'Klaar' }];
+  if (d.checkId) return [{ id: d.checkId, t: tr('push.done') }];
   return parseChecks(d.checks).slice(0, 3).map(c => ({ id: c.id, t: `✓ ${c.t}` }));
 }
 
@@ -75,6 +77,7 @@ export function PushListener({ uid, onOpen, onTick, source }: {
   source?: (cb: (d: ForegroundPush) => void) => Promise<() => void>;
 }) {
   const [snack, setSnack] = useState<Snack | null>(null);
+  const tt = useT();
   useEffect(() => { if (!source) refreshPushToken(uid).catch(() => {}); }, [uid, source]);
   useEffect(() => {
     let off = () => {};
@@ -111,8 +114,8 @@ export function PushListener({ uid, onOpen, onTick, source }: {
           {tasks.map(t => <button key={t.id} className="pwa-snack-btn pwa-snack-task" onClick={() => tick(t.id)}>{t.t}</button>)}
         </span>}
       </span>
-      <button className="pwa-snack-btn" onClick={open}>Openen</button>
-      <button className="icon-btn pwa-snack-close" aria-label="Sluiten" onClick={() => setSnack(null)}><Icon name="close" size={20} /></button>
+      <button className="pwa-snack-btn" onClick={open}>{tt('push.open')}</button>
+      <button className="icon-btn pwa-snack-close" aria-label={tt('common.close')} onClick={() => setSnack(null)}><Icon name="close" size={20} /></button>
     </div>
   );
 }
@@ -124,47 +127,49 @@ const DISMISS_KEY = 'cw.install.dismissed';
 /** Banner with "Installeren" (Android/desktop Chrome) or the iPhone hint. Hidden once installed or dismissed. */
 export function InstallPrompt({ variant = 'banner' }: { variant?: 'banner' | 'button' }) {
   const s = useSyncExternalStore(subscribeInstall, installState);
+  const t = useT();
   const [dismissed, setDismissed] = useState(() => { try { return localStorage.getItem(DISMISS_KEY) === '1'; } catch { return false; } });
   if (s.standalone) return null;
   if (variant === 'button') {
-    return s.canPrompt ? <button className="btn tonal" onClick={() => void promptInstall()}><Icon name="plus" size={18} />App installeren</button> : null;
+    return s.canPrompt ? <button className="btn tonal" onClick={() => void promptInstall()}><Icon name="plus" size={18} />{t('pwa.install')}</button> : null;
   }
   if (dismissed || (!s.canPrompt && !s.ios)) return null;
   const close = () => { try { localStorage.setItem(DISMISS_KEY, '1'); } catch { /* private mode */ } setDismissed(true); };
   return (
-    <div className="pwa-banner" role="region" aria-label="App installeren">
+    <div className="pwa-banner" role="region" aria-label={t('pwa.install')}>
       <img src="/pwa-192.png" alt="" width={40} height={40} />
       <div className="pwa-banner-text">
-        <b>Camperwijzer als app</b>
-        <small>{s.canPrompt ? 'Eigen icoon, werkt zonder bereik en met meldingen.' : 'Tik op Deel en kies "Zet op beginscherm". Daarna werken ook meldingen.'}</small>
+        <b>{t('pwa.asApp')}</b>
+        <small>{s.canPrompt ? t('pwa.asAppText') : t('pwa.iosHint')}</small>
       </div>
-      {s.canPrompt && <button className="btn filled" onClick={() => void promptInstall()}>Installeren</button>}
-      <button className="icon-btn" aria-label="Niet nu" onClick={close}><Icon name="close" size={20} /></button>
+      {s.canPrompt && <button className="btn filled" onClick={() => void promptInstall()}>{t('pwa.installBtn')}</button>}
+      <button className="icon-btn" aria-label={t('common.notNow')} onClick={close}><Icon name="close" size={20} /></button>
     </div>
   );
 }
 
 /* ---------------- PushSettings ---------------- */
 
-const PERMISSION_TEXT: Record<PushPermission, string> = {
-  unsupported: 'Deze browser ondersteunt geen pushmeldingen. Installeer de app (iPhone: Zet op beginscherm).',
-  default: 'Meldingen staan nog niet aan op dit toestel.',
-  granted: 'Toestemming gegeven.',
-  denied: 'Meldingen zijn geblokkeerd. Zet ze aan via de site-instellingen van de browser (slotje in de adresbalk).',
+const PERMISSION_TEXT: Record<PushPermission, Key> = {
+  unsupported: 'push.perm.unsupported',
+  default: 'push.perm.default',
+  granted: 'push.perm.granted',
+  denied: 'push.perm.denied',
 };
 
 function ago(ms: number): string {
   const min = Math.round((Date.now() - ms) / 60000);
-  if (min < 2) return 'net nog';
-  if (min < 60) return `${min} min geleden`;
+  if (min < 2) return tr('ago.now');
+  if (min < 60) return tr('ago.min', { n: min });
   const h = Math.round(min / 60);
-  if (h < 48) return `${h} uur geleden`;
-  return `${Math.round(h / 24)} dagen geleden`;
+  if (h < 48) return tr('ago.hours', { count: h });
+  return tr('ago.days', { count: Math.round(h / 24) });
 }
 
 /** Push on/off for this device, permission state, my devices and a test button. */
 export function PushSettings({ uid }: { uid: string }) {
   const devices = useCollection<FcmToken>(P.tokens(uid));
+  const t = useT();
   const [supported, setSupported] = useState<boolean | null>(null);
   const [perm, setPerm] = useState<PushPermission>(pushPermission);
   const [mine, setMine] = useState(thisDeviceTokenId);
@@ -182,10 +187,10 @@ export function PushSettings({ uid }: { uid: string }) {
   const test = () => run(async () => {
     try {
       const r = await sendTestPush();
-      return r.sent ? `Testmelding verstuurd naar ${r.sent} ${r.sent === 1 ? 'toestel' : 'toestellen'}.` : 'Geen toestel bereikt.';
+      return r.sent ? t('push.testSentTo', { count: r.sent }) : t('push.noDevice');
     } catch {
       await showLocalTestNotification();
-      return 'Server niet bereikbaar; lokale testmelding getoond.';
+      return t('push.localTest');
     }
   });
 
@@ -195,30 +200,30 @@ export function PushSettings({ uid }: { uid: string }) {
       <div className="card" style={{ cursor: 'default' }}>
         <div className="row" style={{ justifyContent: 'space-between', flexWrap: 'nowrap' }}>
           <div>
-            <div className="t">Meldingen op dit toestel</div>
-            <div className="s">{enabledHere ? 'Aan' : PERMISSION_TEXT[state]}</div>
+            <div className="t">{t('push.thisDevice')}</div>
+            <div className="s">{enabledHere ? t('common.on') : t(PERMISSION_TEXT[state])}</div>
           </div>
           {state !== 'unsupported' && state !== 'denied' && (enabledHere
-            ? <button className="btn" disabled={busy} onClick={() => run(() => disablePush(uid))}>Uitzetten</button>
-            : <button className="btn filled" disabled={busy || supported === null} onClick={() => run(() => enablePush(uid))}>Aanzetten</button>)}
+            ? <button className="btn" disabled={busy} onClick={() => run(() => disablePush(uid))}>{t('push.turnOff')}</button>
+            : <button className="btn filled" disabled={busy || supported === null} onClick={() => run(() => enablePush(uid))}>{t('perm.turnOn')}</button>)}
         </div>
         {enabledHere && <div className="row" style={{ marginTop: 12 }}>
-          <button className="btn tonal" disabled={busy} onClick={() => void test()}><Icon name="bell" size={18} />Testmelding</button>
+          <button className="btn tonal" disabled={busy} onClick={() => void test()}><Icon name="bell" size={18} />{t('push.test')}</button>
         </div>}
         {msg && <p className="s" role="status" style={{ margin: '12px 0 0' }}>{msg}</p>}
       </div>
 
-      <h2 className="section-h"><span>Mijn toestellen</span></h2>
-      {devices.loading ? <p className="muted">Laden…</p> : devices.data.length === 0
-        ? <p className="muted">Nog geen toestellen met meldingen.</p>
+      <h2 className="section-h"><span>{t('push.myDevices')}</span></h2>
+      {devices.loading ? <p className="muted">{t('common.loading')}</p> : devices.data.length === 0
+        ? <p className="muted">{t('push.noDevices')}</p>
         : [...devices.data].sort((a, b) => b.lastSeen - a.lastSeen).map(d => (
           <div key={d.id} className="card row" style={{ cursor: 'default', flexWrap: 'nowrap' }}>
             <Icon name={d.platform === 'android' ? 'van' : 'globe'} />
             <div style={{ flex: 1 }}>
-              <div className="t">{d.device ?? 'Toestel'}{d.id === mine && <span className="badge" style={{ marginLeft: 8 }}>dit toestel</span>}</div>
-              <div className="s">Laatst gezien {ago(d.lastSeen)}</div>
+              <div className="t">{d.device ?? t('push.device')}{d.id === mine && <span className="badge" style={{ marginLeft: 8 }}>{t('push.thisDeviceBadge')}</span>}</div>
+              <div className="s">{t('push.lastSeen', { ago: ago(d.lastSeen) })}</div>
             </div>
-            <button className="icon-btn" aria-label="Toestel verwijderen" disabled={busy} onClick={() => run(() => removeDevice(uid, d.id))}><Icon name="close" size={20} /></button>
+            <button className="icon-btn" aria-label={t('push.removeDevice')} disabled={busy} onClick={() => run(() => removeDevice(uid, d.id))}><Icon name="close" size={20} /></button>
           </div>
         ))}
     </div>

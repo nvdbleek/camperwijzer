@@ -3,10 +3,17 @@
  * dismissible "make it a family" nudge. No Firebase imports (unit-tested).
  */
 
-/** Name of the automatic personal group: "Camper van <first name>", or "Mijn camper" without a name. */
+import { t } from '../../../i18n';
+
+/** Name of the automatic personal group: "Camper van <first name>", or "Mijn camper" without a name (app language). */
 export function personalGroupName(displayName: string | null | undefined): string {
   const first = (displayName ?? '').trim().split(/\s+/)[0] ?? '';
-  return first ? `Camper van ${first}`.slice(0, 60) : 'Mijn camper';
+  return first ? t('group.personal', { name: first }).slice(0, 60) : t('group.personalNoName');
+}
+
+/** True for an automatic personal group name in any of the app languages (offered to rename when making a family). */
+export function isPersonalGroupName(name: string): boolean {
+  return /^(Camper van |Mijn camper$|Motorhome of |My motorhome$|Camping-car de |Mon camping-car$|Wohnmobil von |Mein Wohnmobil$|Autocaravana de |Mi autocaravana$)/.test(name);
 }
 
 /**

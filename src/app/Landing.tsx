@@ -3,13 +3,15 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Icon } from '../ui';
 import { useSession } from './session';
+import { useT, type Key } from '../i18n';
+import { LanguageSelect } from '../i18n/LanguagePicker';
 import './landing.css';
 
-const FEATURES: { icon: string; title: string; text: string }[] = [
-  { icon: 'check', title: 'Checklists op het juiste moment', text: 'Inpakken, vertrekken, aankomen en elke avond op de camping: steeds alleen wat nu nodig is.' },
-  { icon: 'people', title: 'Samen met het gezin', text: 'Verdeel de taken. Iedereen ziet wat er nog openstaat en vinkt af vanuit de melding.' },
-  { icon: 'snow', title: 'Weer en wegen', text: 'Waarschuwingen voor sneeuw, ijzel en storm op je route, de avond voor je vertrekt.' },
-  { icon: 'globe', title: 'Regels per land', text: 'Vignetten, tol en winteruitrusting voor de landen waar je doorheen rijdt.' },
+const FEATURES: { icon: string; title: Key; text: Key }[] = [
+  { icon: 'check', title: 'landing.f1.title', text: 'landing.f1.text' },
+  { icon: 'people', title: 'landing.f2.title', text: 'landing.f2.text' },
+  { icon: 'snow', title: 'landing.f3.title', text: 'landing.f3.text' },
+  { icon: 'globe', title: 'landing.f4.title', text: 'landing.f4.text' },
 ];
 
 /** Same scene as the Android splash screen: snowy mountains, a road and the camper. */
@@ -46,46 +48,48 @@ function GoogleG() {
 
 export function Landing() {
   const s = useSession();
+  const t = useT();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   async function login() {
     setBusy(true);
     setError('');
-    try { await s.login(); } catch (e) { setError((e as Error).message || 'Inloggen mislukt.'); }
+    try { await s.login(); } catch (e) { setError((e as Error).message || t('landing.signInFailed')); }
     setBusy(false);
   }
   return (
     <main className="landing">
       <header className="landing-hero">
+        <LanguageSelect className="landing-lang" />
         <div className="landing-brand">
           <h1>Camperwijzer</h1>
-          <p>Rustig op pad met de camper. Elke stap van je reis, op het juiste moment.</p>
+          <p>{t('landing.tagline')}</p>
         </div>
         <Scene />
       </header>
 
       <section className="landing-body">
         <button type="button" className="landing-google" onClick={() => void login()} disabled={busy}>
-          <GoogleG />{busy ? 'Bezig met inloggen…' : 'Inloggen met Google'}
+          <GoogleG />{busy ? t('landing.signingIn') : t('landing.signIn')}
         </button>
         {error && <p className="landing-error" role="alert">{error}</p>}
         <p className="landing-invite">
           <Icon name="info" size={18} />
-          <span>Camperwijzer is nog alleen op uitnodiging. Na het inloggen vraag je toegang aan; de gids en de landeninformatie zijn vrij te lezen.</span>
+          <span>{t('landing.invite')}</span>
         </p>
 
         <ul className="landing-features">
           {FEATURES.map(f => (
             <li key={f.title}>
               <span className="landing-ic"><Icon name={f.icon} size={22} /></span>
-              <span><b>{f.title}</b><span>{f.text}</span></span>
+              <span><b>{t(f.title)}</b><span>{t(f.text)}</span></span>
             </li>
           ))}
         </ul>
 
         <div className="landing-links">
-          <Link to="/gids" className="btn tonal"><Icon name="book" size={18} />Bekijk de gids</Link>
-          <Link to="/landen" className="btn"><Icon name="globe" size={18} />Landen</Link>
+          <Link to="/gids" className="btn tonal"><Icon name="book" size={18} />{t('landing.guide')}</Link>
+          <Link to="/landen" className="btn"><Icon name="globe" size={18} />{t('nav.countries')}</Link>
         </div>
       </section>
     </main>

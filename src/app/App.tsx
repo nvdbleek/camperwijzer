@@ -14,26 +14,29 @@ import { groupRoutes, Onboarding } from '../features/group/routes';
 import { vehicleRoutes } from '../features/vehicle/routes';
 import { settingsRoutes } from '../features/settings/routes';
 import { AccessProvider, PendingShell, accessRoutes, useAccess } from '../features/access/routes';
+import { useT, type Key } from '../i18n';
+import { LangSync } from './LangSync';
 
-const NAV = [
-  { to: '/', icon: 'trips', label: 'Trips', end: true },
-  { to: '/gids', icon: 'book', label: 'Gids' },
-  { to: '/landen', icon: 'globe', label: 'Landen' },
-  { to: '/gezin', icon: 'people', label: 'Gezin' },
-  { to: '/meer', icon: 'more', label: 'Meer' },
+const NAV: { to: string; icon: string; label: Key; end?: boolean }[] = [
+  { to: '/', icon: 'trips', label: 'nav.trips', end: true },
+  { to: '/gids', icon: 'book', label: 'nav.guide' },
+  { to: '/landen', icon: 'globe', label: 'nav.countries' },
+  { to: '/gezin', icon: 'people', label: 'nav.family' },
+  { to: '/meer', icon: 'more', label: 'nav.more' },
 ];
 
 function Shell() {
   const s = useSession();
   const access = useAccess();
   const navigate = useNavigate();
+  const t = useT();
   // Native start-up (splash, back button, deep links) must also run on the login screen.
   useEffect(() => { void initNative(path => navigate(path)); }, [navigate]);
-  if (s.authLoading) return <Page><Empty>Laden…</Empty></Page>;
+  if (s.authLoading) return <Page><Empty>{t('common.loading')}</Empty></Page>;
   // Signed out: welcome screen, with the guide and country pages open to everyone.
   if (!s.user) return <PendingShell home={<Landing />} />;
   // Approval layer (DESIGN §11a): not approved yet → only the public guide + "nog alleen op uitnodiging".
-  if (access.status === 'loading') return <Page><Empty>Laden…</Empty></Page>;
+  if (access.status === 'loading') return <Page><Empty>{t('common.loading')}</Empty></Page>;
   if (access.status !== 'approved') return <PendingShell />;
   const user = s.user;
   const g = s.groupId;
@@ -41,22 +44,23 @@ function Shell() {
   const tick = async (tripId: string, checkId: string) => {
     if (!g) return;
     const { setCheck } = await import('../features/trips/data');
-    await setCheck(g, tripId, checkId, true, { uid: user.uid, name: s.me?.name || user.displayName || 'Iemand' });
+    await setCheck(g, tripId, checkId, true, { uid: user.uid, name: s.me?.name || user.displayName || t('common.someone') });
   };
   // Wait for users/{uid}: "no group yet" must be certain before onboarding creates a personal group.
-  if (!s.groupId && s.groupLoading) return <Page><Empty>Laden…</Empty></Page>;
+  if (!s.groupId && s.groupLoading) return <Page><Empty>{t('common.loading')}</Empty></Page>;
   if (!s.groupId) return <Onboarding />;
   return (
     <div className="shell">
       <NativeBridge />
+      <LangSync />
       <PermissionNudge />
       <PushListener uid={s.user.uid} onOpen={url => navigate(url)} source={isNative() ? onNativeForegroundPush : undefined} onTick={tick} />
       {!isNative() && <InstallPrompt />}
       <Outlet />
-      <nav className="navbar" aria-label="Hoofdmenu">
+      <nav className="navbar" aria-label={t('nav.main')}>
         {NAV.map(n => (
           <NavLink key={n.to} to={n.to} end={n.end}>
-            <span className="pill"><Icon name={n.icon} /></span>{n.label}
+            <span className="pill"><Icon name={n.icon} /></span>{t(n.label)}
           </NavLink>
         ))}
       </nav>

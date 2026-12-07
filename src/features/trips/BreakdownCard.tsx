@@ -3,15 +3,19 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Icon, haptic } from '../../ui';
 import type { Vehicle } from '../../model/types';
-import { breakdownName, presetOf, telHref } from '../../model/breakdown';
+import { presetOf, telHref } from '../../model/breakdown';
+import { useT, type Key } from '../../i18n';
+import { rich } from '../../i18n/rich';
+import { breakdownLabel } from '../../i18n/domain';
 
-const HOME_COUNTRY: Record<string, string> = { NL: 'In Nederland', BE: 'In België', DE: 'In Duitsland', AT: 'In Oostenrijk' };
+const HOME_COUNTRY: Record<string, Key> = { NL: 'pech.inNL', BE: 'pech.inBE', DE: 'pech.inDE', AT: 'pech.inAT' };
 
 export function BreakdownCard({ vehicle, tripName }: {
   vehicle: Vehicle | null;
   /** Shown on the trips list, where the card belongs to one of several trips. */
   tripName?: string;
 }) {
+  const t = useT();
   const [copied, setCopied] = useState(false);
   const b = vehicle?.breakdown;
   const phone = b?.phone?.trim();
@@ -22,40 +26,40 @@ export function BreakdownCard({ vehicle, tripName }: {
   }
 
   return (
-    <section className="form-card pech-card" aria-label="Pech onderweg">
+    <section className="form-card pech-card" aria-label={t('pech.cardAria')}>
       <div className="pech-head">
-        <Icon name="tool" size={20} /><b>Pech onderweg?</b>
+        <Icon name="tool" size={20} /><b>{t('pech.cardTitle')}</b>
         {tripName && <span className="muted pech-trip">{tripName}</span>}
       </div>
 
       {b && phone ? (<>
         <div className="pech-call">
-          <a className="btn filled" href={telHref(phone)} onClick={() => haptic(20)} aria-label={`Bel ${breakdownName(b)}: ${phone}`}>
-            <Icon name="phone" size={18} />Bel {breakdownName(b)}
+          <a className="btn filled" href={telHref(phone)} onClick={() => haptic(20)} aria-label={t('pech.callAria', { name: breakdownLabel(b), phone })}>
+            <Icon name="phone" size={18} />{t('pech.call', { name: breakdownLabel(b) })}
           </a>
           <span className="pech-num">{phone}</span>
         </div>
         {b.phoneHome && (
           <p className="pech-line">
-            {HOME_COUNTRY[presetOf(b.provider)?.homeCountry ?? ''] ?? 'In eigen land'}: <a href={telHref(b.phoneHome)}>{b.phoneHome}</a>
+            {t(HOME_COUNTRY[presetOf(b.provider)?.homeCountry ?? ''] ?? 'pech.inHome')}: <a href={telHref(b.phoneHome)}>{b.phoneHome}</a>
           </p>
         )}
         {b.membership && (
           <p className="pech-line">
-            Lid-/polisnummer: <span className="pech-member">{b.membership}</span>
-            <button type="button" className="btn text pech-copy" onClick={() => copy(b.membership!)} aria-label="Lidnummer kopiëren">
-              <Icon name="copy" size={16} />{copied ? 'Gekopieerd' : 'Kopieer'}
+            {t('pech.membership')}: <span className="pech-member">{b.membership}</span>
+            <button type="button" className="btn text pech-copy" onClick={() => copy(b.membership!)} aria-label={t('pech.copyAria')}>
+              <Icon name="copy" size={16} />{copied ? t('pech.copied') : t('pech.copy')}
             </button>
           </p>
         )}
         {b.note && <p className="pech-line muted">{b.note}</p>}
       </>) : (
         <p className="pech-line">
-          Nog geen pechhulp ingesteld. <Link to={vehicle ? `/camper/${vehicle.id}` : '/camper'}>Vul je pechhulpdienst in</Link> bij de camper.
+          {rich(t('pech.none'), { link: c => <Link to={vehicle ? `/camper/${vehicle.id}` : '/camper'}>{c}</Link> })}
         </p>
       )}
 
-      <p className="pech-line muted">Gevaar of gewonden? Bel <a href="tel:112">112</a>, overal in Europa.</p>
+      <p className="pech-line muted">{rich(t('pech.emergency'), { tel: c => <a href="tel:112">{c}</a> })}</p>
     </section>
   );
 }

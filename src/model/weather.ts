@@ -6,6 +6,9 @@ import type { Millis } from './types';
 
 export type WarningLevel = 'info' | 'let-op' | 'gevaar';
 
+/** Languages the Cloud Functions translate server-written texts into (Dutch is the base field). */
+export type WeatherLang = 'en' | 'fr' | 'de' | 'es';
+
 /** Day conditions the checklist engine can react to (ItemCondition.weather). */
 export type WeatherFlag = 'sneeuw' | 'gladheid' | 'storm';
 
@@ -44,6 +47,8 @@ export interface WeatherLeg {
   label: string;
   /** Point ids along the leg in driving order (stops at either end included). */
   pointIds: string[];
+  /** Translations of `label` (the app shows tr[lang] when present, else the Dutch label). */
+  tr?: Partial<Record<WeatherLang, { label: string }>>;
   flags: WeatherFlag[];
   /** Worst values over the leg points that day. */
   min: number | null;
@@ -65,6 +70,8 @@ export interface WeatherWarning {
   moment?: string | null;
   source: 'open-meteo' | 'autobahn' | 'regel';
   url?: string | null;
+  /** Translations of title/detail (the app shows tr[lang] when present, else the Dutch fields). */
+  tr?: Partial<Record<WeatherLang, { title: string; detail: string }>>;
 }
 
 export interface TripWeather {

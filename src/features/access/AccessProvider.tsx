@@ -12,6 +12,7 @@ import { useDoc } from '../../lib/hooks';
 import { P } from '../../model/paths';
 import type { Account } from '../../model/access';
 import { requestAccess } from './ops';
+import { t } from '../../i18n';
 
 export type AccessState = 'signed-out' | 'loading' | 'approved' | 'pending' | 'rejected';
 
@@ -25,12 +26,12 @@ export interface Access {
   retry(): void;
 }
 
-/** Callable error → Dutch text (kept here: the group kit would pull its CSS into the start bundle). */
+/** Callable error → text in the app language (kept here: the group kit would pull its CSS into the start bundle). */
 function requestErrorText(e: unknown): string {
   const code = String((e as { code?: string })?.code ?? '').replace(/^functions\//, '');
-  if (code === 'unavailable' || code === 'deadline-exceeded') return 'Geen verbinding. Probeer het straks opnieuw.';
-  if (code === 'failed-precondition') return 'Je e-mailadres is nog niet bevestigd.';
-  return 'Je aanvraag kon niet verstuurd worden. Probeer het opnieuw.';
+  if (code === 'unavailable' || code === 'deadline-exceeded') return t('err.offline');
+  if (code === 'failed-precondition') return t('common.emailUnverified');
+  return t('access.requestFailed');
 }
 
 const NONE: Access = { status: 'signed-out', isAdmin: false, account: null, requestError: null, retry() {} };

@@ -3,6 +3,7 @@ import type { GeofenceStatus } from '@camperwijzer/geofence';
 import { Icon, Sheet } from '../../ui';
 import { sendTestPush } from '../../lib/messaging';
 import { PERMISSIONS_CHANGED, geofenceStatus, isNative, openAppSettings, requestLocationPermissions } from '../../native';
+import { useT, type Key } from '../../i18n';
 
 const DISMISS_KEY = 'cw.permissionNudgeDismissed';
 
@@ -35,13 +36,14 @@ export function useNativePermissions() {
   return { native, status, allGranted, asked, request, refresh };
 }
 
-const ROWS: { key: 'notifications' | 'location' | 'background'; label: string; hint: string }[] = [
-  { key: 'notifications', label: 'Meldingen', hint: 'taken op het juiste moment' },
-  { key: 'location', label: 'Locatie', hint: 'aankomst bij een stop herkennen' },
-  { key: 'background', label: 'Locatie: altijd toestaan', hint: 'ook als de app dicht is' },
+const ROWS: { key: 'notifications' | 'location' | 'background'; label: Key; hint: Key }[] = [
+  { key: 'notifications', label: 'notif.title', hint: 'perm.notif.hint' },
+  { key: 'location', label: 'perm.location', hint: 'perm.location.hint' },
+  { key: 'background', label: 'perm.background', hint: 'perm.background.hint' },
 ];
 
 function PermissionList({ status }: { status: GeofenceStatus }) {
+  const t = useT();
   return (
     <ul style={{ listStyle: 'none', padding: 0, margin: '8px 0 12px' }}>
       {ROWS.map(r => {
@@ -51,7 +53,7 @@ function PermissionList({ status }: { status: GeofenceStatus }) {
             <span style={{ color: ok ? 'var(--c-ok)' : 'var(--c-bad)', display: 'inline-flex' }}>
               <Icon name={ok ? 'check' : 'close'} size={20} />
             </span>
-            <span><span style={{ fontWeight: 500 }}>{r.label}</span> <span className="muted" style={{ fontSize: 14 }}>· {ok ? 'aan' : r.hint}</span></span>
+            <span><span style={{ fontWeight: 500 }}>{t(r.label)}</span> <span className="muted" style={{ fontSize: 14 }}>· {ok ? t('perm.on') : t(r.hint)}</span></span>
           </li>
         );
       })}
@@ -62,33 +64,34 @@ function PermissionList({ status }: { status: GeofenceStatus }) {
 /** "Meldingen" screen: readable permission status, a button to fix what's missing, and a test notification. */
 export function NativePermissionsCard() {
   const p = useNativePermissions();
+  const t = useT();
   const [msg, setMsg] = useState('');
   if (!p.native) return null;
   const s = p.status;
   async function test() {
-    setMsg('Versturen…');
+    setMsg(t('push.sending'));
     try {
       const r = await sendTestPush();
-      setMsg(r.sent ? 'Testmelding verstuurd.' : 'Geen toestel bereikt: sta meldingen toe en probeer opnieuw.');
-    } catch (e) { setMsg(`Mislukt: ${(e as Error).message}`); }
+      setMsg(r.sent ? t('push.testSent') : t('push.testNone'));
+    } catch (e) { setMsg(t('push.failed', { msg: (e as Error).message })); }
   }
   return (
     <div className="card" style={{ cursor: 'default' }}>
-      <div className="t">Locatie en meldingen</div>
-      <p className="s">Voor meldingen bij aankomst en vertrek heeft de app locatie nodig, ook op de achtergrond. Alleen aankomst en vertrek worden bewaard, geen locatiespoor.</p>
+      <div className="t">{t('perm.title')}</div>
+      <p className="s">{t('perm.text')}</p>
       {s && <PermissionList status={s} />}
       {s && (
         <p className="s" style={{ marginTop: 0 }}>
-          {s.regions > 0 ? `${s.regions} ${s.regions === 1 ? 'plek' : 'plekken'} bewaakt voor de huidige trip.` : 'Nog geen plekken bewaakt (thuislocatie of stop met locatie nodig).'}
+          {s.regions > 0 ? t('perm.regions', { count: s.regions }) : t('perm.noRegions')}
         </p>
       )}
       <div className="row">
         {!p.allGranted && (
           <button className="btn filled" onClick={() => void p.request()}>
-            {p.asked ? 'Open instellingen' : 'Locatie en meldingen toestaan'}
+            {p.asked ? t('perm.openSettings') : t('perm.allow')}
           </button>
         )}
-        <button className="btn tonal" onClick={() => void test()}>Testmelding</button>
+        <button className="btn tonal" onClick={() => void test()}>{t('push.test')}</button>
       </div>
       {msg && <p className="s">{msg}</p>}
     </div>
@@ -102,21 +105,22 @@ export function NativePermissionsCard() {
 let laterThisRun = false;
 export function PermissionNudge() {
   const p = useNativePermissions();
+  const t = useT();
   const [hidden, setHidden] = useState(() => laterThisRun || localStorage.getItem(DISMISS_KEY) === '1');
   if (!p.native || hidden || !p.status || p.allGranted) return null;
   const later = () => { laterThisRun = true; setHidden(true); };
   const never = () => { localStorage.setItem(DISMISS_KEY, '1'); setHidden(true); };
   return (
     <Sheet open onClose={later}>
-      <h2 style={{ margin: '0 0 4px', fontSize: 20, fontWeight: 500 }}>Zet locatie en meldingen aan</h2>
+      <h2 style={{ margin: '0 0 4px', fontSize: 20, fontWeight: 500 }}>{t('perm.nudgeTitle')}</h2>
       <p className="muted" style={{ margin: 0, fontSize: 14 }}>
-        Dan krijg je de juiste checklist bij vertrek en aankomst, ook als de app dicht is. Kies bij locatie "Altijd toestaan".
+        {t('perm.nudgeText')}
       </p>
       <PermissionList status={p.status} />
       <div className="row" style={{ justifyContent: 'flex-end' }}>
-        <button className="btn" onClick={never}>Niet meer vragen</button>
-        <button className="btn" onClick={later}>Later</button>
-        <button className="btn filled" onClick={() => void p.request()}>{p.asked ? 'Open instellingen' : 'Aanzetten'}</button>
+        <button className="btn" onClick={never}>{t('perm.never')}</button>
+        <button className="btn" onClick={later}>{t('common.later')}</button>
+        <button className="btn filled" onClick={() => void p.request()}>{p.asked ? t('perm.openSettings') : t('perm.turnOn')}</button>
       </div>
     </Sheet>
   );

@@ -9,7 +9,8 @@ import { deleteTrip, newId, saveTrip, useTrip, useVehicles } from './data';
 import { Counter, Field, NumberInput, StickyActions, Switch, TriState } from './components';
 import { countryName, countryOptions } from './countries';
 import { mapsLink, parseLocation } from './geo';
-import { defaultSeason, newStopId, SEASONS, validateTrip, type TripDraft } from './tripUtils';
+import { defaultSeason, newStopId, SEASON_IDS, seasonLabel, validateTrip, type TripDraft } from './tripUtils';
+import { useT, type Key } from '../../i18n';
 
 const TIMEZONES = ['Europe/Amsterdam', 'Europe/Brussels', 'Europe/Berlin', 'Europe/Vienna', 'Europe/Zurich', 'Europe/Rome', 'Europe/Paris', 'Europe/London', 'Europe/Lisbon', 'Europe/Oslo', 'Europe/Athens'];
 
@@ -32,6 +33,7 @@ export function TripEditor() {
   const { id } = useParams();
   const nav = useNavigate();
   const { groupId: g, group, user } = useSession();
+  const t = useT();
   const existing = useTrip(g, id);
   const vehicles = useVehicles(g);
   const [draft, setDraft] = useState<TripDraft | null>(id ? null : emptyDraft(group?.timezone || DEFAULT_TZ));
@@ -50,8 +52,8 @@ export function TripEditor() {
   }, [id, draft, vehicles.data]);
 
   if (!g) return null;
-  if (id && existing.loading) return <><AppBar title="Trip bewerken" back /><Page><Empty>Laden…</Empty></Page></>;
-  if (id && !existing.data) return <><AppBar title="Trip bewerken" back="/" /><Page><Empty>Deze trip bestaat niet (meer).</Empty></Page></>;
+  if (id && existing.loading) return <><AppBar title={t('trips.edit')} back /><Page><Empty>{t('common.loading')}</Empty></Page></>;
+  if (id && !existing.data) return <><AppBar title={t('trips.edit')} back="/" /><Page><Empty>{t('trips.notFound')}</Empty></Page></>;
   if (!draft) return null;
 
   const set = (patch: Partial<TripDraft>) => setDraft({ ...draft, ...patch });
@@ -88,7 +90,7 @@ export function TripEditor() {
     };
     haptic();
     // Offline-first: the write is queued locally; don't wait for the server.
-    saveTrip(g, trip).catch(e => alert(`Opslaan mislukt: ${e.message}`));
+    saveTrip(g, trip).catch(e => alert(t('common.saveFailed', { msg: e.message })));
     nav(`/trips/${trip.id}`, { replace: true });
   };
 
@@ -98,69 +100,69 @@ export function TripEditor() {
 
   return (
     <>
-      <AppBar title={id ? 'Trip bewerken' : 'Nieuwe trip'} back />
+      <AppBar title={id ? t('trips.edit') : t('trips.new')} back />
       <Page>
         {errors.length > 0 && <Note kind="bad"><ul className="errors">{errors.map(e => <li key={e}>{e}</li>)}</ul></Note>}
 
         <div className="form-card">
-          <Field label="Naam"><input value={draft.name} onChange={e => set({ name: e.target.value })} placeholder="Bv. Skivakantie" autoFocus={!id} /></Field>
-          <Field label="Voertuig" hint={!vehicles.loading && !vehicles.data.length ? 'Nog geen voertuig. Voeg er een toe onder Meer › Voertuig; tot dan vallen voertuigspecifieke taken weg.' : undefined}>
+          <Field label={t('common.name')}><input value={draft.name} onChange={e => set({ name: e.target.value })} placeholder={t('edit.namePh')} autoFocus={!id} /></Field>
+          <Field label={t('edit.vehicle')} hint={!vehicles.loading && !vehicles.data.length ? t('edit.noVehicleHint') : undefined}>
             <select value={draft.vehicleId ?? ''} onChange={e => set({ vehicleId: e.target.value || null })}>
-              <option value="">Geen voertuig</option>
+              <option value="">{t('edit.noVehicle')}</option>
               {vehicles.data.map(v => <option key={v.id} value={v.id}>{v.name || `${v.make} ${v.model}`}</option>)}
             </select>
           </Field>
           <div className="field">
-            <span className="l">Seizoen</span>
+            <span className="l">{t('edit.season')}</span>
             <div className="chips">
-              {SEASONS.map(s => <button type="button" key={s.id} className="chip" aria-pressed={draft.season === s.id} onClick={() => set({ season: s.id })}>{s.label}</button>)}
+              {SEASON_IDS.map(s => <button type="button" key={s} className="chip" aria-pressed={draft.season === s} onClick={() => set({ season: s })}>{seasonLabel(s)}</button>)}
             </div>
           </div>
-          <Switch label="Skitrip" checked={draft.ski} onChange={ski => set({ ski })} />
+          <Switch label={t('edit.ski')} checked={draft.ski} onChange={ski => set({ ski })} />
         </div>
 
-        <SectionHeader>Wanneer</SectionHeader>
+        <SectionHeader>{t('edit.when')}</SectionHeader>
         <div className="form-card">
           <div className="grid2">
-            <Field label="Vertrek"><input type="datetime-local" value={draft.depart} onChange={e => set({ depart: e.target.value })} /></Field>
-            <Field label="Terug thuis"><input type="datetime-local" value={draft.returnHome} min={draft.depart || undefined} onChange={e => set({ returnHome: e.target.value })} /></Field>
+            <Field label={t('edit.depart')}><input type="datetime-local" value={draft.depart} onChange={e => set({ depart: e.target.value })} /></Field>
+            <Field label={t('edit.return')}><input type="datetime-local" value={draft.returnHome} min={draft.depart || undefined} onChange={e => set({ returnHome: e.target.value })} /></Field>
           </div>
-          <Field label="Tijdzone" hint="Alle tijden van deze trip gelden in deze tijdzone.">
+          <Field label={t('edit.timezone')} hint={t('edit.timezoneHint')}>
             <input list="tz-list" value={draft.timezone} onChange={e => set({ timezone: e.target.value })} />
-            <datalist id="tz-list">{TIMEZONES.map(t => <option key={t} value={t} />)}</datalist>
+            <datalist id="tz-list">{TIMEZONES.map(z => <option key={z} value={z} />)}</datalist>
           </Field>
         </div>
 
-        <SectionHeader>Wie</SectionHeader>
+        <SectionHeader>{t('edit.who')}</SectionHeader>
         <div className="form-card">
-          <Counter label="Volwassenen" value={draft.people.adults} min={1} onChange={adults => set({ people: { ...draft.people, adults } })} />
-          <Counter label="Kinderen" value={draft.people.children} onChange={children => set({ people: { ...draft.people, children } })} />
+          <Counter label={t('edit.adults')} value={draft.people.adults} min={1} onChange={adults => set({ people: { ...draft.people, adults } })} />
+          <Counter label={t('edit.children')} value={draft.people.children} onChange={children => set({ people: { ...draft.people, children } })} />
         </div>
 
-        <SectionHeader aside="in rijvolgorde">Landen</SectionHeader>
+        <SectionHeader aside={t('edit.inOrder')}>{t('nav.countries')}</SectionHeader>
         <div className="form-card">
           {draft.countries.length > 0 && (
             <ol className="order-list">
               {draft.countries.map((c, i) => (
                 <li key={c}>
                   <span className="grow"><b>{i + 1}.</b> {countryName(c)} <span className="muted">({c})</span></span>
-                  <button type="button" className="icon-btn" aria-label="Omhoog" disabled={i === 0} onClick={() => { const a = [...draft.countries]; [a[i - 1], a[i]] = [a[i], a[i - 1]]; set({ countries: a }); }}>↑</button>
-                  <button type="button" className="icon-btn" aria-label="Omlaag" disabled={i === draft.countries.length - 1} onClick={() => { const a = [...draft.countries]; [a[i + 1], a[i]] = [a[i], a[i + 1]]; set({ countries: a }); }}>↓</button>
-                  <button type="button" className="icon-btn" aria-label={`${countryName(c)} verwijderen`} onClick={() => set({ countries: draft.countries.filter(x => x !== c) })}><Icon name="close" /></button>
+                  <button type="button" className="icon-btn" aria-label={t('edit.up')} disabled={i === 0} onClick={() => { const a = [...draft.countries]; [a[i - 1], a[i]] = [a[i], a[i - 1]]; set({ countries: a }); }}>↑</button>
+                  <button type="button" className="icon-btn" aria-label={t('edit.down')} disabled={i === draft.countries.length - 1} onClick={() => { const a = [...draft.countries]; [a[i + 1], a[i]] = [a[i], a[i + 1]]; set({ countries: a }); }}>↓</button>
+                  <button type="button" className="icon-btn" aria-label={t('edit.removeX', { name: countryName(c) })} onClick={() => set({ countries: draft.countries.filter(x => x !== c) })}><Icon name="close" /></button>
                 </li>
               ))}
             </ol>
           )}
-          <Field label="Land toevoegen">
+          <Field label={t('edit.addCountry')}>
             <select value="" onChange={e => e.target.value && set({ countries: [...draft.countries, e.target.value] })}>
-              <option value="">Kies een land…</option>
+              <option value="">{t('edit.pickCountry')}</option>
               {available.map(c => <option key={c.code} value={c.code}>{c.name}</option>)}
             </select>
           </Field>
         </div>
 
-        <SectionHeader aside={`${draft.stops.length}`}>Stops</SectionHeader>
-        {draft.stops.length === 0 && <p className="muted" style={{ margin: '0 4px 12px' }}>Voeg de tussenstops en de bestemming toe, in volgorde.</p>}
+        <SectionHeader aside={`${draft.stops.length}`}>{t('edit.stops')}</SectionHeader>
+        {draft.stops.length === 0 && <p className="muted" style={{ margin: '0 4px 12px' }}>{t('edit.stopsHint')}</p>}
         {draft.stops.map((s, i) => (
           <StopCard key={s.id} stop={s} index={i} count={draft.stops.length} open={openStop === s.id} countries={options} vehicle={vehicle}
             onToggle={() => setOpenStop(openStop === s.id ? null : s.id)}
@@ -169,31 +171,31 @@ export function TripEditor() {
             onDelete={() => set({ stops: draft.stops.filter(x => x.id !== s.id) })} />
         ))}
         <div className="row" style={{ marginBottom: 16 }}>
-          <button type="button" className="btn tonal big" onClick={() => addStop('tussenstop')}><Icon name="plus" />Tussenstop</button>
-          <button type="button" className="btn tonal big" onClick={() => addStop('bestemming')}><Icon name="plus" />Bestemming</button>
+          <button type="button" className="btn tonal big" onClick={() => addStop('tussenstop')}><Icon name="plus" />{t('stop.overnight')}</button>
+          <button type="button" className="btn tonal big" onClick={() => addStop('bestemming')}><Icon name="plus" />{t('stop.destination')}</button>
         </div>
 
         {id && (
           <div style={{ textAlign: 'center', margin: '24px 0' }}>
-            <button type="button" className="btn danger" onClick={() => setConfirmDelete(true)}>Trip verwijderen</button>
+            <button type="button" className="btn danger" onClick={() => setConfirmDelete(true)}>{t('edit.deleteTrip')}</button>
           </div>
         )}
 
         <StickyActions>
-          <button type="button" className="btn" onClick={() => nav(-1)}>Annuleren</button>
-          <button type="button" className="btn filled" onClick={save}>Opslaan</button>
+          <button type="button" className="btn" onClick={() => nav(-1)}>{t('common.cancel')}</button>
+          <button type="button" className="btn filled" onClick={save}>{t('common.save')}</button>
         </StickyActions>
       </Page>
 
       <Sheet open={confirmDelete} onClose={() => setConfirmDelete(false)}>
-        <h3>Trip verwijderen?</h3>
-        <p className="muted">De trip en de planning verdwijnen voor het hele gezin.</p>
+        <h3>{t('edit.deleteTripQ')}</h3>
+        <p className="muted">{t('edit.deleteTripText')}</p>
         <div className="sheet-actions">
-          <button className="btn" onClick={() => setConfirmDelete(false)}>Annuleren</button>
+          <button className="btn" onClick={() => setConfirmDelete(false)}>{t('common.cancel')}</button>
           <button className="btn filled" style={{ background: 'var(--c-bad)' }} onClick={() => {
             deleteTrip(g, id!).catch(e => alert(e.message));
             nav('/', { replace: true });
-          }}>Verwijderen</button>
+          }}>{t('common.delete')}</button>
         </div>
       </Sheet>
     </>
@@ -204,6 +206,7 @@ function StopCard({ stop, index, count, open, countries, vehicle, onToggle, onCh
   stop: Stop; index: number; count: number; open: boolean; countries: { code: string; name: string }[]; vehicle: Vehicle | null;
   onToggle(): void; onChange(p: Partial<Stop>): void; onMove(d: -1 | 1): void; onDelete(): void;
 }) {
+  const t = useT();
   const [locText, setLocText] = useState('');
   const parsed = locText ? parseLocation(locText) : null;
   return (
@@ -211,55 +214,55 @@ function StopCard({ stop, index, count, open, countries, vehicle, onToggle, onCh
       <header onClick={onToggle} role="button" aria-expanded={open}>
         <Icon name={stop.type === 'bestemming' ? 'pin' : 'map'} />
         <div className="grow">
-          <div style={{ fontWeight: 500 }}>{stop.name || `Stop ${index + 1}`}</div>
-          <div className="hint">{stop.type === 'bestemming' ? 'Bestemming' : 'Tussenstop'}{stop.arrive ? ` · ${stop.arrive.replace('T', ' ')}` : ''}</div>
+          <div style={{ fontWeight: 500 }}>{stop.name || t('trips.stopN', { n: index + 1 })}</div>
+          <div className="hint">{stop.type === 'bestemming' ? t('stop.destination') : t('stop.overnight')}{stop.arrive ? ` · ${stop.arrive.replace('T', ' ')}` : ''}</div>
         </div>
-        <button type="button" className="icon-btn" aria-label="Omhoog" disabled={index === 0} onClick={e => { e.stopPropagation(); onMove(-1); }}>↑</button>
-        <button type="button" className="icon-btn" aria-label="Omlaag" disabled={index === count - 1} onClick={e => { e.stopPropagation(); onMove(1); }}>↓</button>
+        <button type="button" className="icon-btn" aria-label={t('edit.up')} disabled={index === 0} onClick={e => { e.stopPropagation(); onMove(-1); }}>↑</button>
+        <button type="button" className="icon-btn" aria-label={t('edit.down')} disabled={index === count - 1} onClick={e => { e.stopPropagation(); onMove(1); }}>↓</button>
       </header>
       {open && (
         <div className="body">
           <div className="field">
-            <span className="l">Type</span>
+            <span className="l">{t('stop.type')}</span>
             <div className="chips">
-              {(['tussenstop', 'bestemming'] as StopType[]).map(t => (
-                <button type="button" key={t} className="chip" aria-pressed={stop.type === t} onClick={() => onChange({ type: t })}>{t === 'tussenstop' ? 'Tussenstop (1 nacht)' : 'Bestemming'}</button>
+              {(['tussenstop', 'bestemming'] as StopType[]).map(k => (
+                <button type="button" key={k} className="chip" aria-pressed={stop.type === k} onClick={() => onChange({ type: k })}>{k === 'tussenstop' ? t('stop.overnightOne') : t('stop.destination')}</button>
               ))}
             </div>
           </div>
-          <Field label="Naam"><input value={stop.name} onChange={e => onChange({ name: e.target.value })} placeholder="Naam van de camping of camperplaats" /></Field>
+          <Field label={t('common.name')}><input value={stop.name} onChange={e => onChange({ name: e.target.value })} placeholder={t('stop.namePh')} /></Field>
           <div className="grid2">
-            <Field label="Plaats"><input value={stop.place ?? ''} onChange={e => onChange({ place: e.target.value || undefined })} /></Field>
-            <Field label="Land">
+            <Field label={t('stop.place')}><input value={stop.place ?? ''} onChange={e => onChange({ place: e.target.value || undefined })} /></Field>
+            <Field label={t('stop.country')}>
               <select value={stop.country ?? ''} onChange={e => onChange({ country: e.target.value || undefined })}>
                 <option value="">—</option>
                 {countries.map(c => <option key={c.code} value={c.code}>{c.name}</option>)}
               </select>
             </Field>
-            <Field label="Aankomst"><input type="datetime-local" value={stop.arrive} onChange={e => onChange({ arrive: e.target.value })} /></Field>
-            <Field label="Vertrek"><input type="datetime-local" value={stop.depart} min={stop.arrive || undefined} onChange={e => onChange({ depart: e.target.value })} /></Field>
+            <Field label={t('stop.arrive')}><input type="datetime-local" value={stop.arrive} onChange={e => onChange({ arrive: e.target.value })} /></Field>
+            <Field label={t('edit.depart')}><input type="datetime-local" value={stop.depart} min={stop.arrive || undefined} onChange={e => onChange({ depart: e.target.value })} /></Field>
           </div>
-          <Field label="Locatie" hint={stop.location
-            ? <span className="loc-ok">Ingesteld: {stop.location.lat}, {stop.location.lng} · <a href={mapsLink(stop.location)} target="_blank" rel="noreferrer">bekijk op kaart</a></span>
-            : 'Nodig voor automatische aankomst- en vertrekmeldingen (fase 2).'}>
-            <input value={locText} placeholder="Plak Google Maps-link of coördinaten" inputMode="url"
+          <Field label={t('stop.location')} hint={stop.location
+            ? <span className="loc-ok">{t('stop.locationSet', { lat: stop.location.lat, lng: stop.location.lng })} · <a href={mapsLink(stop.location)} target="_blank" rel="noreferrer">{t('stop.onMap')}</a></span>
+            : t('stop.locationHint')}>
+            <input value={locText} placeholder={t('stop.locationPh')} inputMode="url"
               onChange={e => {
                 setLocText(e.target.value);
                 const p = parseLocation(e.target.value);
                 if (p) { onChange({ location: { ...p, radiusM: stop.location?.radiusM ?? 300 } }); haptic(); }
               }} />
           </Field>
-          {locText && !parsed && <p className="hint" style={{ marginTop: -10 }}>Niet herkend. Korte links (maps.app.goo.gl) eerst openen en de volledige link of de coördinaten kopiëren.</p>}
-          {stop.location && <button type="button" className="btn text" onClick={() => { onChange({ location: undefined }); setLocText(''); }}>Locatie wissen</button>}
+          {locText && !parsed && <p className="hint" style={{ marginTop: -10 }}>{t('stop.locationBad')}</p>}
+          {stop.location && <button type="button" className="btn text" onClick={() => { onChange({ location: undefined }); setLocText(''); }}>{t('stop.locationClear')}</button>}
 
           <details className="sub">
-            <summary>Campinggegevens</summary>
+            <summary>{t('stop.site')}</summary>
             <SiteFactsForm site={stop.site ?? {}} onChange={site => onChange({ site })} />
             <HeatingChoice stop={stop} vehicle={vehicle} onChange={heating => onChange({ heating })} />
           </details>
 
           <div className="sheet-actions">
-            <button type="button" className="btn danger" onClick={onDelete}>Stop verwijderen</button>
+            <button type="button" className="btn danger" onClick={onDelete}>{t('stop.delete')}</button>
           </div>
         </div>
       )}
@@ -270,96 +273,98 @@ function StopCard({ stop, index, count, open, countries, vehicle, onToggle, onCh
 function SiteFactsForm({ site, onChange }: { site: SiteFacts; onChange(s: SiteFacts): void }) {
   const set = (p: Partial<SiteFacts>) => onChange({ ...site, ...p });
   const bx = site.bottleExchange;
+  const t = useT();
   const [q, setQ] = useState('');
   return (
     <div style={{ paddingTop: 8 }}>
-      <Field label="Soort plek">
+      <Field label={t('site.kind')}>
         <select value={site.kind ?? ''} onChange={e => set({ kind: (e.target.value || undefined) as SiteFacts['kind'] })}>
-          <option value="">—</option><option value="camping">Camping</option><option value="camperplaats">Camperplaats</option>
+          <option value="">—</option><option value="camping">{t('site.camping')}</option><option value="camperplaats">{t('site.aire')}</option>
         </select>
       </Field>
       <div className="grid2">
-        <Field label="Stroom (ampère, 0 = geen)"><NumberInput value={site.amps} onChange={amps => set({ amps })} placeholder="bv. 10" /></Field>
-        <Field label="Stekker">
+        <Field label={t('site.amps')}><NumberInput value={site.amps} onChange={amps => set({ amps })} placeholder={t('site.ampsPh')} /></Field>
+        <Field label={t('site.plug')}>
           <select value={site.plug ?? ''} onChange={e => set({ plug: (e.target.value || undefined) as SiteFacts['plug'] })}>
-            <option value="">—</option><option value="cee">CEE (blauw)</option><option value="schuko">Schuko</option><option value="onbekend">Onbekend</option>
+            <option value="">—</option><option value="cee">{t('site.cee')}</option><option value="schuko">Schuko</option><option value="onbekend">{t('common.unknown')}</option>
           </select>
         </Field>
       </div>
-      <TriState label="Stroom bemeterd" value={site.metered} onChange={metered => set({ metered })} />
-      {site.metered && <Field label="Prijs per kWh (€)"><NumberInput value={site.pricePerKwh} onChange={pricePerKwh => set({ pricePerKwh })} /></Field>}
-      <TriState label="Water op de plek" value={site.waterAtPitch} onChange={waterAtPitch => set({ waterAtPitch })} />
-      <TriState label="Water op de plek in de winter" value={site.waterAtPitchWinter} onChange={waterAtPitchWinter => set({ waterAtPitchWinter })} />
-      <TriState label="Afvalwater op de plek" value={site.drainAtPitch} onChange={drainAtPitch => set({ drainAtPitch })} />
-      <Field label="Afvalwater: toelichting"><input value={site.drainNote ?? ''} onChange={e => set({ drainNote: e.target.value || undefined })} placeholder="bv. alleen in bepaalde zones" /></Field>
-      <TriState label="Aangesloten op gasnet (gas op de plek)" value={site.pitchGas} onChange={pitchGas => set({ pitchGas })} />
+      <TriState label={t('site.metered')} value={site.metered} onChange={metered => set({ metered })} />
+      {site.metered && <Field label={t('site.kwh')}><NumberInput value={site.pricePerKwh} onChange={pricePerKwh => set({ pricePerKwh })} /></Field>}
+      <TriState label={t('site.water')} value={site.waterAtPitch} onChange={waterAtPitch => set({ waterAtPitch })} />
+      <TriState label={t('site.waterWinter')} value={site.waterAtPitchWinter} onChange={waterAtPitchWinter => set({ waterAtPitchWinter })} />
+      <TriState label={t('site.drain')} value={site.drainAtPitch} onChange={drainAtPitch => set({ drainAtPitch })} />
+      <Field label={t('site.drainNote')}><input value={site.drainNote ?? ''} onChange={e => set({ drainNote: e.target.value || undefined })} placeholder={t('site.drainNotePh')} /></Field>
+      <TriState label={t('site.pitchGas')} value={site.pitchGas} onChange={pitchGas => set({ pitchGas })} />
       <div className="field">
-        <span className="l">Gasflessen ruilen</span>
+        <span className="l">{t('site.exchange')}</span>
         <div className="chips">
-          <button type="button" className="chip" aria-pressed={!!bx?.steel} onClick={() => set({ bottleExchange: { steel: !bx?.steel, alu: !!bx?.alu, sizesKg: bx?.sizesKg } })}>Staal</button>
-          <button type="button" className="chip" aria-pressed={!!bx?.alu} onClick={() => set({ bottleExchange: { steel: !!bx?.steel, alu: !bx?.alu, sizesKg: bx?.sizesKg } })}>Aluminium</button>
+          <button type="button" className="chip" aria-pressed={!!bx?.steel} onClick={() => set({ bottleExchange: { steel: !bx?.steel, alu: !!bx?.alu, sizesKg: bx?.sizesKg } })}>{t('gas.steel')}</button>
+          <button type="button" className="chip" aria-pressed={!!bx?.alu} onClick={() => set({ bottleExchange: { steel: !!bx?.steel, alu: !bx?.alu, sizesKg: bx?.sizesKg } })}>{t('gas.alu')}</button>
         </div>
       </div>
       {(bx?.steel || bx?.alu) && (
-        <Field label="Maten (kg, komma-gescheiden)">
+        <Field label={t('site.sizes')}>
           <input inputMode="decimal" defaultValue={bx.sizesKg?.join(', ') ?? ''} onBlur={e => {
             const sizes = e.target.value.split(/[,; ]+/).map(Number).filter(n => n > 0);
             set({ bottleExchange: { ...bx, sizesKg: sizes.length ? sizes : undefined } });
           }} />
         </Field>
       )}
-      <Field label="Skibus"><input value={site.skiBus ?? ''} onChange={e => set({ skiBus: e.target.value || undefined })} placeholder="bv. halte bij de ingang, gratis met gastenkaart" /></Field>
+      <Field label={t('site.skiBus')}><input value={site.skiBus ?? ''} onChange={e => set({ skiBus: e.target.value || undefined })} placeholder={t('site.skiBusPh')} /></Field>
       <div className="grid2">
-        <Field label="Toeristenbelasting (€/volw./nacht)"><NumberInput value={site.touristTaxPerAdultNight} onChange={touristTaxPerAdultNight => set({ touristTaxPerAdultNight })} /></Field>
+        <Field label={t('site.touristTax')}><NumberInput value={site.touristTaxPerAdultNight} onChange={touristTaxPerAdultNight => set({ touristTaxPerAdultNight })} /></Field>
         <div />
-        <Field label="Inchecken vanaf"><input type="time" value={site.checkIn ?? ''} onChange={e => set({ checkIn: e.target.value || undefined })} /></Field>
-        <Field label="Uitchecken vóór"><input type="time" value={site.checkOut ?? ''} onChange={e => set({ checkOut: e.target.value || undefined })} /></Field>
+        <Field label={t('site.checkIn')}><input type="time" value={site.checkIn ?? ''} onChange={e => set({ checkIn: e.target.value || undefined })} /></Field>
+        <Field label={t('site.checkOut')}><input type="time" value={site.checkOut ?? ''} onChange={e => set({ checkOut: e.target.value || undefined })} /></Field>
       </div>
-      <Field label="Notities"><textarea rows={3} value={site.notes ?? ''} onChange={e => set({ notes: e.target.value || undefined })} /></Field>
+      <Field label={t('site.notes')}><textarea rows={3} value={site.notes ?? ''} onChange={e => set({ notes: e.target.value || undefined })} /></Field>
       <div className="field">
-        <span className="l">Vragen aan de camping</span>
+        <span className="l">{t('site.questions')}</span>
         {(site.questions ?? []).length > 0 && (
           <ul className="order-list">
             {(site.questions ?? []).map((x, i) => (
               <li key={`${i}-${x}`}>
                 <span className="grow">{x}</span>
-                <button type="button" className="icon-btn" aria-label="Vraag verwijderen" onClick={() => set({ questions: site.questions!.filter((_, j) => j !== i) })}><Icon name="close" /></button>
+                <button type="button" className="icon-btn" aria-label={t('site.questionDelete')} onClick={() => set({ questions: site.questions!.filter((_, j) => j !== i) })}><Icon name="close" /></button>
               </li>
             ))}
           </ul>
         )}
         <div className="row" style={{ flexWrap: 'nowrap' }}>
-          <input style={{ flex: 1 }} value={q} onChange={e => setQ(e.target.value)} placeholder="Nieuwe vraag"
+          <input style={{ flex: 1 }} value={q} onChange={e => setQ(e.target.value)} placeholder={t('site.questionNew')}
             onKeyDown={e => { if (e.key === 'Enter' && q.trim()) { e.preventDefault(); set({ questions: [...(site.questions ?? []), q.trim()] }); setQ(''); } }} />
-          <button type="button" className="icon-btn" aria-label="Vraag toevoegen" disabled={!q.trim()} onClick={() => { set({ questions: [...(site.questions ?? []), q.trim()] }); setQ(''); }}><Icon name="plus" /></button>
+          <button type="button" className="icon-btn" aria-label={t('site.questionAdd')} disabled={!q.trim()} onClick={() => { set({ questions: [...(site.questions ?? []), q.trim()] }); setQ(''); }}><Icon name="plus" /></button>
         </div>
       </div>
     </div>
   );
 }
 
-const HEATING: { id: HeatingMode; label: string }[] = [
-  { id: 'gas', label: 'Gas' }, { id: 'gas-elektrisch', label: 'Gas + elektrisch' }, { id: 'elektrisch', label: 'Elektrisch' },
+const HEATING: { id: HeatingMode; label: Key }[] = [
+  { id: 'gas', label: 'heat.gas' }, { id: 'gas-elektrisch', label: 'heat.gasElectric' }, { id: 'elektrisch', label: 'heat.electric' },
 ];
 
 /** Heating mode at the stop (only for a Combi E): drives the gas estimate. Unset = derived from the amps. */
 function HeatingChoice({ stop, vehicle, onChange }: { stop: Stop; vehicle: Vehicle | null; onChange(h: HeatingMode | undefined): void }) {
+  const t = useT();
   if (!electricStepsW(vehicle).length) return null;
   const derived = heatingModeOf({ ...stop, heating: undefined }, vehicle);
   const w = electricW(stop, vehicle);
   return (
     <div className="field">
-      <span className="l">Stoken op deze stop</span>
+      <span className="l">{t('heat.title')}</span>
       <div className="chips">
         {HEATING.map(h => (
           <button type="button" key={h.id} className="chip" aria-pressed={(stop.heating ?? derived) === h.id}
-            onClick={() => onChange(stop.heating === h.id ? undefined : h.id)}>{h.label}</button>
+            onClick={() => onChange(stop.heating === h.id ? undefined : h.id)}>{t(h.label)}</button>
         ))}
       </div>
       <span className="hint">
-        {stop.heating ? 'Zelf gekozen; tik nogmaals om het automatisch te laten bepalen.' : 'Automatisch op basis van de ampère.'}
-        {w > 0 ? ` Elektrisch tot ${w} W.` : ' Te weinig stroom om elektrisch te stoken.'}
-        {stop.site?.pitchGas ? ' Op het gasnet gaan de flessen hier niet open.' : ''}
+        {stop.heating ? t('heat.manual') : t('heat.auto')}
+        {` ${w > 0 ? t('heat.upTo', { w }) : t('heat.tooLittle')}`}
+        {stop.site?.pitchGas ? ` ${t('heat.grid')}` : ''}
       </span>
     </div>
   );

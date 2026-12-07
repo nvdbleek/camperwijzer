@@ -1,9 +1,11 @@
 import { lazy, Suspense, type ComponentType } from 'react';
 import { Empty, Page } from './index';
+import { useT } from '../i18n';
 
 /** Placeholder while a lazily loaded screen (its JS chunk) is fetched. */
 export function Loading() {
-  return <Page><Empty>Laden…</Empty></Page>;
+  const t = useT();
+  return <Page><Empty>{t('common.loading')}</Empty></Page>;
 }
 
 const RELOAD_KEY = 'cw.chunk.reload';

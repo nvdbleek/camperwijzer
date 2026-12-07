@@ -246,6 +246,20 @@ describe('members', () => {
     await assertFails(updateDoc(doc(f, `groups/${G}/members/papa`), { extra: 1 }));
   });
 
+  it('member sets own language (enum only); nobody else may change it', async () => {
+    const f = db(env, 'papa');
+    await assertSucceeds(updateDoc(doc(f, `groups/${G}/members/papa`), { lang: 'fr' }));
+    await assertSucceeds(updateDoc(doc(f, `groups/${G}/members/papa`), { lang: 'nl', name: 'Papa' }));
+    await assertFails(updateDoc(doc(f, `groups/${G}/members/papa`), { lang: 'it' }));
+    await assertFails(updateDoc(doc(f, `groups/${G}/members/papa`), { lang: 3 }));
+    await assertFails(updateDoc(doc(f, `groups/${G}/members/kid`), { lang: 'en' }));
+    // A beheerder can edit members, but not someone else's language; their own is fine.
+    const m = db(env, 'mama');
+    await assertFails(updateDoc(doc(m, `groups/${G}/members/papa`), { lang: 'de' }));
+    await assertSucceeds(updateDoc(doc(m, `groups/${G}/members/papa`), { role: 'lid' }));
+    await assertSucceeds(updateDoc(doc(m, `groups/${G}/members/mama`), { lang: 'es' }));
+  });
+
   it('lid cannot self-promote and use the role in the same batch', async () => {
     const f = db(env, 'papa');
     const b = writeBatch(f);

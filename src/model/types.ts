@@ -22,6 +22,9 @@ export interface Group {
 
 export type MemberRole = 'beheerder' | 'lid' | 'kind';
 
+/** App languages; Dutch is the default (src/i18n). */
+export type AppLang = 'nl' | 'en' | 'fr' | 'de' | 'es';
+
 export interface Member {
   uid: string;
   name: string;
@@ -31,6 +34,8 @@ export interface Member {
   profiles: string[];
   notifications: NotificationPrefs;
   joined: Millis;
+  /** Language of the member's app (written by the member); pushes are sent in it. Missing = Dutch. */
+  lang?: AppLang;
 }
 
 /** Weather pushes the member can switch off: the evening forecast before a travel day, and danger alerts. */

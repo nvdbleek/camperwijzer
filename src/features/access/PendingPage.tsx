@@ -3,7 +3,8 @@ import { Link } from 'react-router-dom';
 import { Icon, Note, Page, haptic } from '../../ui';
 import { useSession } from '../../app/session';
 import { acceptInvite, findMyInvites, type PendingInvite } from '../../lib/groupOps';
-import { ROLE_LABEL, normalizeEmail } from '../group/helpers';
+import { ROLE_AS, normalizeEmail } from '../group/helpers';
+import { useT } from '../../i18n';
 import { errText } from '../group/kit';
 import { useAccess } from './AccessProvider';
 import '../group/kit.css';
@@ -14,6 +15,7 @@ import '../group/kit.css';
  */
 export function PendingPage() {
   const s = useSession();
+  const t = useT();
   const access = useAccess();
   const user = s.user!;
   const email = normalizeEmail(user.email ?? '');
@@ -39,54 +41,54 @@ export function PendingPage() {
     <Page>
       <div className="k-hero">
         <Icon name="van" size={56} />
-        <h1>Welkom bij Camperwijzer</h1>
-        <p className="muted" style={{ margin: 0 }}>Ingelogd als {user.email}</p>
+        <h1>{t('common.welcome')}</h1>
+        <p className="muted" style={{ margin: 0 }}>{t('common.signedInAs', { email: user.email ?? '' })}</p>
       </div>
 
-      {!user.emailVerified && <Note>Je e-mailadres is nog niet bevestigd. Bevestig het eerst en log dan opnieuw in.</Note>}
+      {!user.emailVerified && <Note>{t('access.unverifiedRelogin')}</Note>}
       {err && <Note kind="bad">{err}</Note>}
 
       {invites.map(inv => (
         <div key={inv.groupId} className="card" style={{ cursor: 'default' }}>
-          <div className="t">Je bent uitgenodigd voor {inv.groupName || 'een gezin'}</div>
+          <div className="t">{t('invite.title', { name: inv.groupName || t('invite.aFamily') })}</div>
           <div className="s">
-            Als {ROLE_LABEL[inv.role].toLowerCase()}{inv.invitedByName ? ` · uitgenodigd door ${inv.invitedByName}` : ''}
+            {t(ROLE_AS[inv.role])}{inv.invitedByName ? t('invite.by', { name: inv.invitedByName }) : ''}
           </div>
           <div className="row" style={{ marginTop: 12 }}>
             <button className="btn filled" disabled={!!busy} onClick={() => accept(inv)}>
-              {busy === inv.groupId ? 'Bezig…' : 'Accepteren'}
+              {busy === inv.groupId ? t('common.busy') : t('common.accept')}
             </button>
           </div>
         </div>
       ))}
 
       <div className="card" style={{ cursor: 'default' }}>
-        <div className="t">Camperwijzer is nog alleen op uitnodiging</div>
+        <div className="t">{t('access.inviteOnly')}</div>
         <div className="s" style={{ marginTop: 6 }}>
           {rejected
-            ? 'Je aanvraag is niet goedgekeurd. Nodigt een gezin je uit op dit e-mailadres, dan kun je alsnog meedoen.'
+            ? t('access.rejected')
             : access.account
-              ? 'Je aanvraag is ontvangen en wacht op goedkeuring. Zodra die er is, opent de app hier vanzelf.'
+              ? t('access.waiting')
               : access.requestError
                 ? access.requestError
-                : 'Je aanvraag wordt verstuurd…'}
+                : t('access.sending')}
         </div>
         {!rejected && !access.account && access.requestError && (
           <div className="row" style={{ marginTop: 12 }}>
-            <button className="btn tonal" onClick={() => { haptic(); access.retry(); }}>Opnieuw proberen</button>
+            <button className="btn tonal" onClick={() => { haptic(); access.retry(); }}>{t('common.retry')}</button>
           </div>
         )}
-        <div className="s" style={{ marginTop: 6 }}>Heeft iemand je uitgenodigd? Dan staat de uitnodiging hierboven zodra je met hetzelfde e-mailadres bent ingelogd.</div>
+        <div className="s" style={{ marginTop: 6 }}>{t('access.invitedHint')}</div>
       </div>
 
-      <p style={{ margin: '20px 4px 8px' }}>In de tussentijd zijn de gids en de landeninformatie voor iedereen open:</p>
+      <p style={{ margin: '20px 4px 8px' }}>{t('access.meanwhile')}</p>
       <div className="row" style={{ gap: 8, flexWrap: 'wrap' }}>
-        <Link className="btn tonal" to="/gids"><Icon name="book" /> Gids</Link>
-        <Link className="btn tonal" to="/landen"><Icon name="globe" /> Landen</Link>
+        <Link className="btn tonal" to="/gids"><Icon name="book" /> {t('nav.guide')}</Link>
+        <Link className="btn tonal" to="/landen"><Icon name="globe" /> {t('nav.countries')}</Link>
       </div>
 
       <div style={{ textAlign: 'center', marginTop: 32 }}>
-        <button className="btn" onClick={() => void s.logout()}>Uitloggen</button>
+        <button className="btn" onClick={() => void s.logout()}>{t('common.logout')}</button>
       </div>
     </Page>
   );

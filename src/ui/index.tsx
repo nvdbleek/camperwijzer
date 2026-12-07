@@ -4,13 +4,15 @@ import './theme.css';
 import './ui.css';
 export { Icon } from './Icon';
 import { Icon } from './Icon';
+import { useT } from '../i18n';
 
 /** Top app bar. `back` shows a back arrow (history back, or to the given path). */
 export function AppBar({ title, back, actions }: { title: string; back?: boolean | string; actions?: ReactNode }) {
   const nav = useNavigate();
+  const t = useT();
   return (
     <header className="appbar">
-      {back && <button className="icon-btn" aria-label="Terug" onClick={() => (typeof back === 'string' ? nav(back) : nav(-1))}><Icon name="back" /></button>}
+      {back && <button className="icon-btn" aria-label={t('common.back')} onClick={() => (typeof back === 'string' ? nav(back) : nav(-1))}><Icon name="back" /></button>}
       <h1>{title}</h1>
       {actions}
     </header>

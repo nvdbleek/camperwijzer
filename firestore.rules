@@ -43,7 +43,8 @@ rules_version = '2';
 //   role: 'beheerder'|'lid'|'kind', profiles: list ≤ 20,
 //   notifications: { enabled: bool, mutedMoments: list ≤ 20,
 //                    quietHours: null | { start: 'HH:MM', end: 'HH:MM' } },
-//   joined: int (immutable)
+//   joined: int (immutable),
+//   lang?: 'nl'|'en'|'fr'|'de'|'es' (app language for notifications; only the member themself sets it)
 // groups/{g}/invites/{email}        doc id == lowercase email == field email
 //   email, role, profiles: list ≤ 20, invitedBy: uid (== creator), created: int
 // groups/{g}/profiles/{id}          name: string 1..40, color: string 1..32
@@ -268,8 +269,9 @@ service cloud.firestore {
     }
 
     function isValidMember(d) {
-      return d.keys().hasOnly(['name', 'email', 'role', 'profiles', 'notifications', 'joined'])
+      return d.keys().hasOnly(['name', 'email', 'role', 'profiles', 'notifications', 'joined', 'lang'])
         && d.keys().hasAll(['name', 'email', 'role', 'profiles', 'notifications', 'joined'])
+        && (!('lang' in d) || d.lang in ['nl', 'en', 'fr', 'de', 'es'])
         && isStr(d.name, 1, 80)
         && isStr(d.email, 3, 254)
         && isRole(d.role)
@@ -547,13 +549,13 @@ service cloud.firestore {
           && request.resource.data.email == authEmail()
           && (isBootstrap() || isInviteAcceptance());
 
-        // Beheerder may change anything but e-mail/joined; a member may only
-        // change their own name and notification preferences.
+        // Beheerder may change anything but e-mail/joined (and another member's language); a member may
+        // only change their own name, notification preferences and language.
         allow update: if isFamily()
           && isValidMember(request.resource.data)
           && unchanged(['email', 'joined'])
-          && (isAdminBefore(g)
-              || (request.auth.uid == uid && changed().hasOnly(['name', 'notifications'])));
+          && ((isAdminBefore(g) && (request.auth.uid == uid || unchanged(['lang'])))
+              || (request.auth.uid == uid && changed().hasOnly(['name', 'notifications', 'lang'])));
 
         allow delete: if isSelf(uid) || isAdminBefore(g);
       }

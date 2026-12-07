@@ -3,32 +3,35 @@ import { Empty, Icon, Page, SectionHeader } from '../../ui';
 import { List, Row } from '../group/kit';
 import { VEHICLE_CATALOGUE } from './catalogue';
 import { groupByMake, searchTemplates, templateSummary, type VehicleTemplate } from './helpers';
+import { useI18n } from '../../i18n';
+import { catalogueText } from './catalogueText';
 
 /**
  * "Kies je camper": searchable list of predefined vehicles (merk → model) plus "Leeg beginnen".
  * Lives in its own chunk together with the catalogue (loaded with lazyScreen from the editor).
  */
-export function TemplatePicker({ onPick, onEmpty, emptyLabel = 'Leeg beginnen' }: {
+export function TemplatePicker({ onPick, onEmpty, emptyLabel }: {
   onPick(t: VehicleTemplate): void;
   onEmpty(): void;
   emptyLabel?: string;
 }) {
+  const { t, lang } = useI18n();
   const [q, setQ] = useState('');
-  const groups = useMemo(() => groupByMake(searchTemplates(VEHICLE_CATALOGUE, q)), [q]);
+  const groups = useMemo(() => groupByMake(searchTemplates(VEHICLE_CATALOGUE, q)), [q, lang]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
     <Page>
       <p className="muted" style={{ margin: '8px 4px 12px' }}>
-        Kies merk en model: we vullen de gegevens van de fabrikant in. Controleer daarna je eigen camper, want uitvoering en opties verschillen.
+        {t('tpl.intro')}
       </p>
       <div className="field">
-        <input type="search" inputMode="search" placeholder="Zoek merk of model, bijv. Carado T338" aria-label="Zoek merk of model"
+        <input type="search" inputMode="search" placeholder={t('tpl.searchPh')} aria-label={t('tpl.searchAria')}
           value={q} onChange={e => setQ(e.target.value)} />
       </div>
       <button type="button" className="btn tonal" style={{ width: '100%', minHeight: 48, marginBottom: 8 }} onClick={onEmpty}>
-        <Icon name="plus" size={18} /> {emptyLabel}
+        <Icon name="plus" size={18} /> {emptyLabel ?? t('ve.startEmpty')}
       </button>
-      {groups.length === 0 && <Empty>Geen model gevonden. Begin leeg en vul de gegevens zelf in.</Empty>}
+      {groups.length === 0 && <Empty>{t('tpl.none')}</Empty>}
       {groups.map(g => (
         <section key={g.make}>
           <SectionHeader aside={g.items.length}>{g.make}</SectionHeader>
@@ -45,22 +48,24 @@ export function TemplatePicker({ onPick, onEmpty, emptyLabel = 'Leeg beginnen' }
 
 /** Note under a prefilled vehicle: model year and sources of the template. */
 export function TemplateNote({ templateId }: { templateId: string }) {
+  const { t: tx, lang } = useI18n();
   const t = VEHICLE_CATALOGUE.find(x => x.id === templateId);
   if (!t) return null;
+  const c = (s: string) => catalogueText(s, lang);
   const extra = [
-    t.heatingLabel && `verwarming ${t.heatingLabel}`,
-    t.fridgeLabel && `koelkast ${t.fridgeLabel}`,
-    t.batteryLabel && `accu ${t.batteryLabel}`,
+    t.heatingLabel && tx('tpl.heating', { x: c(t.heatingLabel) }),
+    t.fridgeLabel && tx('tpl.fridge', { x: c(t.fridgeLabel) }),
+    t.batteryLabel && tx('tpl.battery', { x: c(t.batteryLabel) }),
   ].filter(Boolean).join(', ');
   return (
     <div className="note" role="note">
       <Icon name="alert" />
       <div>
-        Gegevens {t.make} {t.model}, modeljaar {t.modelYear} volgens fabrikant — controleer je eigen camper.
-        {extra && <> Standaard: {extra}.</>}
-        {t.note && <> {t.note}</>}
-        {' '}Wat de fabrikant niet vermeldt, is leeg gelaten of staat op de standaardwaarde.
-        {' '}Bron: {t.sources.map((s, i) => (
+        {tx('tpl.data', { name: `${t.make} ${t.model}`, year: t.modelYear })}
+        {extra && <> {tx('tpl.standard', { list: extra })}</>}
+        {t.note && <> {c(t.note)}</>}
+        {' '}{tx('tpl.unlisted')}
+        {' '}{tx('tpl.source')} {t.sources.map((s, i) => (
           <span key={s}>{i > 0 && ', '}<a href={s} target="_blank" rel="noreferrer">{sourceLabel(s)}</a></span>
         ))}
       </div>

@@ -7,14 +7,16 @@ import type { Account } from '../../model/access';
 import { Avatar, List, Row, errText, useSnack } from '../group/kit';
 import { useAccess } from './AccessProvider';
 import { approveUser, rejectUser } from './ops';
+import { getLocale, useT } from '../../i18n';
 
 function when(ms: number): string {
-  return new Date(ms).toLocaleString('nl-NL', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', hour12: false });
+  return new Date(ms).toLocaleString(getLocale(), { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', hour12: false });
 }
 
 /** Meer → Aanvragen (Camperwijzer admins only): pending access requests with Goedkeuren / Afwijzen. */
 export function AanvragenPage() {
   const { isAdmin } = useAccess();
+  const t = useT();
   // Only admins may list accounts (rules); others skip the listener.
   const list = useCollection<Account>(isAdmin ? P.accounts() : null, where('status', '==', 'pending'));
   const [busy, setBusy] = useState<string | null>(null);
@@ -25,18 +27,18 @@ export function AanvragenPage() {
     setBusy(a.id); haptic(20);
     try {
       await (approve ? approveUser : rejectUser)(a.id);
-      show(approve ? `${a.name || a.email} heeft nu toegang` : `Aanvraag van ${a.name || a.email} afgewezen`);
+      show(approve ? t('access.approved', { name: a.name || a.email }) : t('access.rejectedX', { name: a.name || a.email }));
     } catch (e) { show(errText(e)); }
     setBusy(null);
   }
 
   return (<>
-    <AppBar title="Aanvragen" back="/meer" />
+    <AppBar title={t('access.requests')} back="/meer" />
     <Page>
-      {!isAdmin ? <Empty>Alleen beheerders van Camperwijzer zien de aanvragen.</Empty>
-        : list.loading ? <Empty>Laden…</Empty>
-        : list.error ? <Empty>Aanvragen konden niet geladen worden.</Empty>
-        : pending.length === 0 ? <Empty>Geen open aanvragen.</Empty>
+      {!isAdmin ? <Empty>{t('access.adminOnly')}</Empty>
+        : list.loading ? <Empty>{t('common.loading')}</Empty>
+        : list.error ? <Empty>{t('access.loadFailed')}</Empty>
+        : pending.length === 0 ? <Empty>{t('access.none')}</Empty>
         : (
           <List>
             {pending.map(a => (
@@ -44,15 +46,15 @@ export function AanvragenPage() {
                 title={a.name || a.email}
                 sub={<>{a.email} · {when(a.requested)}
                   <span className="row" style={{ display: 'flex', gap: 8, marginTop: 8 }}>
-                    <button className="btn filled" disabled={!!busy} onClick={() => act(a, true)}>{busy === a.id ? 'Bezig…' : 'Goedkeuren'}</button>
-                    <button className="btn danger" disabled={!!busy} onClick={() => act(a, false)}>Afwijzen</button>
+                    <button className="btn filled" disabled={!!busy} onClick={() => act(a, true)}>{busy === a.id ? t('common.busy') : t('access.approve')}</button>
+                    <button className="btn danger" disabled={!!busy} onClick={() => act(a, false)}>{t('access.reject')}</button>
                   </span>
                 </>} />
             ))}
           </List>
         )}
       <p className="muted" style={{ fontSize: 14, margin: '12px 4px' }}>
-        Wie je goedkeurt, kan een eigen gezin maken. Wie door een gezin is uitgenodigd, heeft al toegang en staat hier niet.
+        {t('access.footer')}
       </p>
     </Page>
     {snack}
