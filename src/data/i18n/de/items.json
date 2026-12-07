@@ -1,1 +1,818 @@
-{}
+{
+  "vignet-at": {
+    "text": "Österreichische Vignette besorgen (nur digital; online gekaufte Jahres- oder 2-Monats-Vignette erst nach 18 Tagen gültig)",
+    "detail": "1- und 10-Tages-Vignetten sowie Vignetten von einer Vertriebsstelle gelten sofort. Kauf nur über asfinag.at oder eine offizielle Vertriebsstelle."
+  },
+  "tol-zwaar-at": {
+    "text": "Wohnmobil über 3,5 t: GO-Box für die fahrleistungsabhängige Maut in Österreich besorgen (eine Vignette gilt nicht)",
+    "detail": "Maßgeblich ist die technisch zulässige Gesamtmasse. Die GO-Box muss im Wohnmobil sein, bevor du auf die Autobahn fährst; du kaufst sie bei einer GO-Vertriebsstelle mit deinem Fahrzeugschein."
+  },
+  "imv-printen": {
+    "text": "IVK (Versicherungsnachweis) ausdrucken und prüfen"
+  },
+  "pechhulp-nummer": {
+    "text": "Pannenhilfe-Nummer griffbereit: {breakdown.name} {breakdown.phone}",
+    "detail": "Speichere die Nummer auch in deinem Handy und nimm deine Mitglieds- oder Policennummer mit. Unterwegs steht sie oben in der Reise (Panne unterwegs?)."
+  },
+  "pechhulp-invullen": {
+    "text": "Trag deine Pannenhilfe beim Wohnmobil ein (Wohnmobil › Pannenhilfe)",
+    "detail": "Wähle deine Pannenhilfe (z. B. über deine Kfz-Versicherung oder einen Automobilclub): Die Nummer steht dann unterwegs oben in der Reise, bereit zum Anrufen."
+  },
+  "reisverzekering": {
+    "text": "Reiseversicherung und EHIC-Karte"
+  },
+  "apk-onderhoud": {
+    "text": "HU (TÜV) und Wartung in Ordnung"
+  },
+  "gas-keuring": {
+    "text": "Gasprüfung gültig; Druckregler und Schläuche jünger als 10 Jahre"
+  },
+  "camping-mailen": {
+    "text": "Campingplatz anschreiben: Strom (Ampere, Stecker, mit Zähler), Wasser, Abwasser, Gas und Flaschentausch"
+  },
+  "camping-winterafvoer": {
+    "text": "Frag nach einem Platz mit Abwasseranschluss, der auch im Winter funktioniert",
+    "detail": "Im Winter funktioniert der Abwasseranschluss am Platz oft nur in einem Teil des Campingplatzes, und die Wasserhähne am Platz sind abgestellt."
+  },
+  "camping-16a": {
+    "text": "Frag nach einem Platz mit 16 A, wenn du elektrisch heizen willst"
+  },
+  "camping-gas-aansluitstuk": {
+    "text": "Gas am Platz? Frag, welches Anschlussstück hinter der DuoControl nötig ist (Absperrhahn und Kupplung)"
+  },
+  "camping-alu-ruil": {
+    "text": "Frag, ob der Campingplatz Aluminium-Gasflaschen tauscht; wenn nicht, plane Gas über den Platz oder eine Stahlflasche vor Ort ein"
+  },
+  "kettingen-oefenen": {
+    "text": "Schneeketten zu Hause einmal üben (richtige Größe, ≥ 50 mm Freiraum, sind sie für diese Felgen zulässig?)"
+  },
+  "kettingen-regelen": {
+    "text": "Keine Schneeketten? Kauf oder miete sie in der richtigen Größe (Pflicht beim Schild in den Bergen)",
+    "detail": "Schau in der Betriebsanleitung nach, ob Ketten auf deinen Rädern erlaubt sind und welche Größe passt. Übe das Montieren einmal zu Hause."
+  },
+  "winterbanden-profiel": {
+    "text": "Winterreifen prüfen: Schneeflocke oder M+S, Profil mindestens 4 mm"
+  },
+  "winterbanden-regelen": {
+    "text": "Keine Winterreifen? Lass rechtzeitig Winterreifen mit Schneeflocke (3PMSF) montieren",
+    "detail": "U. a. in Deutschland und Österreich sind Winterreifen bei Schnee und Eis Pflicht (in Österreich dürfen es auch Ketten sein). Siehe die Länderregeln."
+  },
+  "paspoorten-buiten-eu": {
+    "text": "(Gültige) Reisepässe für Länder außerhalb der EU"
+  },
+  "kosovo-grensverzekering": {
+    "text": "Kosovo gehört nicht zum Grüne-Karte-System: Deine eigene Kfz-Versicherung (Haftpflicht, Kasko) und Pannenhilfe gelten dort nicht. Kauf an der Grenze eine Grenzversicherung."
+  },
+  "vragen-dealer": {
+    "text": "Offene Fragen zum Wohnmobil rechtzeitig beim Händler oder in der Werkstatt klären (z. B. sind Ketten für diese Felgen zulässig?)"
+  },
+  "land-be-lez": {
+    "text": "LEZ-Registrierung Belgien, wenn du durch Antwerpen, Gent oder Brüssel fährst"
+  },
+  "land-de-umweltplakette": {
+    "text": "Grüne Umweltplakette bestellen (Deutschland)"
+  },
+  "land-fr-critair": {
+    "text": "Crit'Air-Vignette bestellen (Frankreich, offizielle Website)"
+  },
+  "land-fr-winteruitrusting": {
+    "text": "Ketten oder Winterreifen für französische Berggebiete"
+  },
+  "land-ch-vignet": {
+    "text": "E-Vignette Schweiz kaufen (sofort gültig)"
+  },
+  "tol-zwaar-ch": {
+    "text": "Wohnmobil über 3,5 t: pauschale Schwerverkehrsabgabe (PSVA) statt der Vignette bezahlen (Schweiz)",
+    "detail": "Die PSVA gilt auf allen Straßen und pro Kalendertag in der Schweiz, auch wenn das Wohnmobil steht."
+  },
+  "land-it-es-fietsbord": {
+    "text": "Rot-weiße Warntafel für den Fahrradträger (Italien/Spanien)"
+  },
+  "land-it-free-flow": {
+    "text": "Free-Flow-Maut registrieren, wenn du über die A36, A33, A59 oder A60 fährst"
+  },
+  "land-it-winteruitrusting": {
+    "text": "Ketten oder Winterreifen für italienische Bergstraßen"
+  },
+  "land-es-zbe": {
+    "text": "ZBE-Registrierung, wenn du nach Barcelona oder Madrid hineinfährst"
+  },
+  "land-pt-tol": {
+    "text": "Elektronische Maut Portugal regeln (EASYToll oder Mautbox)"
+  },
+  "land-gb-eta": {
+    "text": "UK ETA für jeden Reisenden beantragen"
+  },
+  "land-gb-paspoort": {
+    "text": "Reisepässe (Personalausweis gilt im Vereinigten Königreich nicht)"
+  },
+  "land-se-no-epass24": {
+    "text": "Bei EPASS24 für die Maut in Schweden/Norwegen registrieren"
+  },
+  "land-cz-vignet": {
+    "text": "E-Vignette Tschechien kaufen"
+  },
+  "land-sk-vignet": {
+    "text": "E-Vignette Slowakei kaufen"
+  },
+  "land-hu-vignet": {
+    "text": "E-Vignette Ungarn (D1) kaufen"
+  },
+  "land-si-vignet": {
+    "text": "E-Vignette Slowenien Klasse 2A kaufen"
+  },
+  "tol-zwaar-oost": {
+    "text": "Wohnmobil über 3,5 t: Die E-Vignette gilt nicht; regle die fahrleistungsabhängige Maut für Tschechien, die Slowakei, Ungarn oder Slowenien"
+  },
+  "land-ba-groene-kaart": {
+    "text": "Grüne Karte / IVK auf Papier: BA nicht durchgestrichen"
+  },
+  "land-me-groene-kaart": {
+    "text": "Grüne Karte / IVK auf Papier: ME nicht durchgestrichen"
+  },
+  "land-al-groene-kaart": {
+    "text": "Grüne Karte / IVK auf Papier: AL nicht durchgestrichen"
+  },
+  "land-xk-groene-kaart": {
+    "text": "Grüne Karte / IVK auf Papier: XK nicht durchgestrichen"
+  },
+  "land-rs-groene-kaart": {
+    "text": "Grüne Karte / IVK auf Papier: RS nicht durchgestrichen"
+  },
+  "land-mk-groene-kaart": {
+    "text": "Grüne Karte / IVK auf Papier: MK nicht durchgestrichen"
+  },
+  "kosovo-geld": {
+    "text": "Kosovo: Geld für die vorgeschriebene Grenzversicherung bereithalten (deine eigene Versicherung gilt dort nicht)"
+  },
+  "gasflessen-vol": {
+    "text": "Gasflaschen voll: {gasBottles.count}× {gasBottles.kg} kg"
+  },
+  "gas-propaan": {
+    "text": "Winter: Propan, kein Butan (Butan versagt um 0 °C)"
+  },
+  "route-gepland": {
+    "text": "Route und erste Übernachtung geplant"
+  },
+  "vloeistoffen": {
+    "text": "Öl, Kühlmittel und Scheibenwaschwasser (Winter: Frostschutz bis −20 °C) geprüft"
+  },
+  "rubbers-verzorgen": {
+    "text": "Gummidichtungen von Türen und Klappen gegen Festfrieren einreiben"
+  },
+  "skipassen": {
+    "text": "Skipässe besorgt"
+  },
+  "documenten-kopie": {
+    "text": "Dokumente kopieren oder scannen; Nummer zum Sperren der Bankkarten griffbereit"
+  },
+  "thuis-geregeld": {
+    "text": "Zu Hause geregelt: Post, Pflanzen, Haustiere, Schlüssel bei den Nachbarn"
+  },
+  "kinderzitjes": {
+    "text": "Kindersitze und Sitzplätze mit Gurt für die Kinder geregelt"
+  },
+  "fietsen-gewicht": {
+    "text": "Fahrräder dabei? Träger und Räder zusammen max. {bikeRackMaxKg} kg",
+    "detail": "E-Bikes wiegen schnell 25 kg pro Stück: Nimm den Akku ab und rechne nach, ob es passt."
+  },
+  "koelkast-winterafdekking-klaar": {
+    "text": "Winterabdeckung für die Kühlschrankgitter bereitlegen"
+  },
+  "accu-laden": {
+    "text": "Wohnmobil an den Strom: Aufbaubatterie ganz vollladen"
+  },
+  "bandenspanning-vooraf": {
+    "text": "Reifendruck auf den Wert für ein voll beladenes Wohnmobil"
+  },
+  "weer-wegen": {
+    "text": "Wetter, Straßensperrungen und Fahrverbote checken"
+  },
+  "lawinebericht": {
+    "text": "Lawinenbericht und Verkehrsinfos für die Bergstraßen checken"
+  },
+  "boekingsbevestiging": {
+    "text": "Buchungsbestätigung ausdrucken und ins Fahrerhaus legen",
+    "detail": "In Tirol gelten an verkehrsreichen Wintertagen Fahrverbote auf Ausweichrouten; mit einer Buchungsbestätigung darfst du zu deiner Unterkunft fahren."
+  },
+  "adblue-diesel": {
+    "text": "Diesel tanken und AdBlue bis unter die Max-Markierung nachfüllen (nicht überfüllen)"
+  },
+  "boodschappenlijst": {
+    "text": "Einkaufsliste schreiben"
+  },
+  "offline-downloaden": {
+    "text": "Offline-Karten, Musik und Filme herunterladen"
+  },
+  "kinderen-tas-plan": {
+    "text": "Überlegen, was du für unterwegs mitnehmen willst (Spiel, Buch, Ladegerät)"
+  },
+  "eigen-tas": {
+    "text": "Eigene Tasche packen"
+  },
+  "pak-papieren": {
+    "text": "Fahrzeugschein, Führerschein, Reisepässe oder Ausweis"
+  },
+  "pak-veiligheid": {
+    "text": "Warnwesten für alle, Warndreieck, Verbandkasten"
+  },
+  "pak-cee": {
+    "text": "CEE-Kabel und Adapterstecker"
+  },
+  "pak-waterslang": {
+    "text": "Wasserschlauch und Hahnadapter"
+  },
+  "pak-oprijblokken": {
+    "text": "Auffahrkeile"
+  },
+  "pak-toilet": {
+    "text": "Toilettenzusatz und schnell auflösendes Papier"
+  },
+  "pak-handschoenen": {
+    "text": "Einweghandschuhe"
+  },
+  "pak-zaklamp": {
+    "text": "Taschenlampe und Powerbank"
+  },
+  "pak-brandblusser": {
+    "text": "Feuerlöscher und CO-Melder"
+  },
+  "pak-gasadapters": {
+    "text": "Europäisches Gasadapter-Set"
+  },
+  "pak-deurmat": {
+    "text": "Fußmatte"
+  },
+  "pak-boodschappen": {
+    "text": "Einkäufe und Getränke einladen"
+  },
+  "koelkast-voorkoelen": {
+    "text": "Kühlschrank einschalten und vorkühlen, erst danach befüllen",
+    "detail": "Ein Absorberkühlschrank braucht 8–12 Stunden, ein Kompressorkühlschrank ein paar Stunden."
+  },
+  "pak-kinderen-onderweg": {
+    "text": "Spiele, Buch und geladenes Tablet oder Handy für unterwegs"
+  },
+  "pak-thermomatten": {
+    "text": "Thermomatten für die Fenster"
+  },
+  "pak-horren": {
+    "text": "Fliegengitter geprüft, Mückenschutzmittel"
+  },
+  "pak-zonnebrand": {
+    "text": "Sonnencreme, Kappen, Trinkwasser"
+  },
+  "pak-stoelen": {
+    "text": "Campingstühle, Tisch, Bodenplane"
+  },
+  "pak-haringen": {
+    "text": "Heringe und Spanngurte für die Markise"
+  },
+  "pak-ventilator": {
+    "text": "12-V- oder USB-Ventilator"
+  },
+  "pak-winterbanden": {
+    "text": "Winterreifen (3PMSF) geprüft"
+  },
+  "pak-kettingen": {
+    "text": "Schneeketten, zu Hause geübt"
+  },
+  "pak-propaan": {
+    "text": "Propangas (kein Butan) + Reserveflasche"
+  },
+  "pak-antivries": {
+    "text": "Frostschutz im Scheibenwaschwasser"
+  },
+  "pak-sneeuwschep": {
+    "text": "Schneeschaufel, Besen, Eiskratzer"
+  },
+  "pak-startkabels": {
+    "text": "Starthilfekabel und Arbeitshandschuhe"
+  },
+  "pak-droogrek": {
+    "text": "Wäscheständer für nasse Kleidung"
+  },
+  "pak-slotontdooier": {
+    "text": "Türschlossenteiser"
+  },
+  "pak-ruitisolatie": {
+    "text": "Isoliermatte für die Windschutzscheibe (außen)"
+  },
+  "pak-lange-bezem": {
+    "text": "Langer Besen oder Teleskop-Schneebesen für das Dach"
+  },
+  "pak-hoofdlamp": {
+    "text": "Stirnlampe und Kniematte für die Ketten"
+  },
+  "pak-wielkeggen": {
+    "text": "Unterlegkeile (oder Keile, die als Unterlegkeil dienen)"
+  },
+  "pak-jerrycan": {
+    "text": "Wasserkanister oder kurzer Trinkwasserschlauch für die zentrale Wasserzapfstelle"
+  },
+  "pak-koelkast-winterafdekking": {
+    "text": "Winterabdeckung für die Kühlschrankgitter"
+  },
+  "pak-regenkleding": {
+    "text": "Regenkleidung und Stiefel"
+  },
+  "pak-dekens": {
+    "text": "Zusätzliche Decken"
+  },
+  "pak-thermomatten-koud": {
+    "text": "Thermomatten (kalte Nächte)"
+  },
+  "pak-kettingen-passen": {
+    "text": "Schneeketten, wenn du über hohe Pässe fährst"
+  },
+  "pak-ski-garage": {
+    "text": "Skier und Boards gesichert (Heckgarage, Skibox oder Skisack)"
+  },
+  "pak-skischoenen": {
+    "text": "Skischuhe, Helme, Brillen"
+  },
+  "pak-weinig-water": {
+    "text": "Skiausrüstung ist schwer: Fahr mit wenig Wasser und behalte das Gesamtgewicht im Blick"
+  },
+  "pak-skistandaard": {
+    "text": "Skiständer oder Skihalter"
+  },
+  "rondje": {
+    "text": "Runde ums Wohnmobil: Klappen, Trittstufe, Kabel, Dachluke, Antenne"
+  },
+  "dakluiken-dicht": {
+    "text": "Dachluken und Fenster zu und verriegelt"
+  },
+  "kastjes-slot": {
+    "text": "Schränke, Schubladen und Kühlschranktür verriegelt"
+  },
+  "losse-spullen": {
+    "text": "Lose Sachen verstaut: Tisch leer, Duschkopf fest"
+  },
+  "hefbed-vergrendeld": {
+    "text": "Hubbett oben und verriegelt"
+  },
+  "opstap-in": {
+    "text": "Trittstufe eingefahren"
+  },
+  "stroomkabel-thuis": {
+    "text": "Stromkabel zu Hause abgesteckt und verstaut"
+  },
+  "toiletschuif": {
+    "text": "Toilettenschieber zu"
+  },
+  "water-20l": {
+    "text": "Abwasser leer, wenig Frischwasser an Bord",
+    "detail": "Jeder Liter ist ein Kilo: Füll erst am Ziel auf. In der Betriebsanleitung steht, wie viel Wasser in der Masse in fahrbereitem Zustand enthalten ist."
+  },
+  "banden-spiegels": {
+    "text": "Reifendruck und Spiegel geprüft"
+  },
+  "fietsen-vast": {
+    "text": "Fahrräder dabei: mit allen Spanngurten gesichert, lose Taschen ab; leerer Träger hochgeklappt"
+  },
+  "achteruit-begeleiden": {
+    "text": "Jemand draußen, der dich beim Rückwärtsfahren einweist"
+  },
+  "gas-duocontrol-rijden": {
+    "text": "Beide Gasflaschen auf, Hebel auf der Betriebsflasche; Heizung darf auf Gas an bleiben"
+  },
+  "gas-dicht-rijden": {
+    "text": "Gasflaschen während der Fahrt zu (außer dein Gasregler hat einen Crashsensor)"
+  },
+  "eisex-aan": {
+    "text": "EisEx an (unter ± 5 °C)"
+  },
+  "sneeuw-dak-thuis": {
+    "text": "Schnee und Eis von Dach und Scheiben"
+  },
+  "koelkast-12v": {
+    "text": "Kühlschrank für unterwegs auf Auto oder 12 V"
+  },
+  "huis-afsluiten": {
+    "text": "Haus: Heizung runter, Wasserhähne zu, Stecker raus, Fenster zu"
+  },
+  "lampjes-uit": {
+    "text": "Lampen innen aus"
+  },
+  "tus-parkeren": {
+    "text": "Erst die Handbremse, dann P, Motor aus"
+  },
+  "tus-parkeren-hand": {
+    "text": "Handbremse anziehen, ersten Gang oder Rückwärtsgang einlegen, Motor aus"
+  },
+  "tus-blokken": {
+    "text": "Auffahrkeile unter die tiefe Seite (nur wenn nötig)"
+  },
+  "tus-blokken-terug": {
+    "text": "Auffahrkeile eingeladen"
+  },
+  "tus-stroom": {
+    "text": "Stromkabel anschließen (ganz abrollen)"
+  },
+  "tus-stroom-terug": {
+    "text": "Stromkabel ab: erst an der Säule, dann am Wohnmobil"
+  },
+  "tus-geen-stroom": {
+    "text": "Kein Strom an diesem Platz: sparsam mit Licht und Geräten, Batteriespannung im Blick behalten"
+  },
+  "tus-ruitisolatie": {
+    "text": "Isoliermatte für die Windschutzscheibe"
+  },
+  "tus-ruitisolatie-terug": {
+    "text": "Isoliermatte von der Windschutzscheibe eingeladen"
+  },
+  "tus-koelkast": {
+    "text": "Kühlschrank auf 230 V oder Gas (Gas klappt erst 15 Minuten nach dem Parken)"
+  },
+  "tus-verwarming": {
+    "text": "Heizung an, bei Frost mindestens 15 °C"
+  },
+  "tus-slot": {
+    "text": "Nachts Türen abschließen, nichts sichtbar im Fahrerhaus"
+  },
+  "tus-camperplaats": {
+    "text": "Wohnmobilstellplatz: am Automaten oder in der App bezahlen, Beleg sichtbar hinter die Windschutzscheibe",
+    "detail": "Auf vielen Wohnmobilstellplätzen darfst du nicht außerhalb des Wohnmobils campen: Stell keine Stühle oder Tische raus und klapp nichts aus."
+  },
+  "tus-rondje": {
+    "text": "Runde ums Wohnmobil: Klappen, Trittstufe, Dachluke"
+  },
+  "tus-vast": {
+    "text": "Schränke, Kühlschranktür und lose Sachen gesichert"
+  },
+  "tus-sneeuw": {
+    "text": "Schnee und Eis von Dach und Scheiben"
+  },
+  "tus-opstap": {
+    "text": "Trittstufe eingefahren und Fußmatte drinnen"
+  },
+  "best-plek": {
+    "text": "Platz wählen: eben und nicht unter toten Ästen",
+    "detail": "Im Winter nicht an einen Schneewall und nicht unter schneebeladene Bäume."
+  },
+  "best-parkeren": {
+    "text": "Erst die (elektrische) Handbremse, dann P, Motor aus"
+  },
+  "best-parkeren-hand": {
+    "text": "Handbremse anziehen, ersten Gang oder Rückwärtsgang einlegen, Motor aus"
+  },
+  "best-blokken": {
+    "text": "Auffahrkeile unter die tiefe Seite; Boden in der Waage"
+  },
+  "best-blokken-terug": {
+    "text": "Auffahrkeile geholt und eingeladen"
+  },
+  "best-cee": {
+    "text": "CEE-Kabel ganz abrollen und anschließen: erst am Wohnmobil, dann an der Säule",
+    "detail": "Im Winter das Kabel so legen, dass es nicht einfriert oder beim Schneeräumen beschädigt wird."
+  },
+  "best-cee-terug": {
+    "text": "CEE-Kabel ab (erst an der Säule, dann am Wohnmobil) und eingeladen"
+  },
+  "best-geen-stroom": {
+    "text": "Kein Strom an diesem Platz: sparsam mit Licht und Geräten, Batteriespannung im Blick behalten"
+  },
+  "best-stroom-10a": {
+    "text": "Weniger als 16 A an diesem Platz: Combi auf 900 W (Mix), kein Heizlüfter oder Wasserkocher gleichzeitig"
+  },
+  "best-stroom-16a": {
+    "text": "16 A: Combi 1800 W geht, aber nicht zusammen mit Heizlüfter und Wasserkocher"
+  },
+  "best-meterstand": {
+    "text": "Strom wird gezählt: Zählerstand notieren (Foto)"
+  },
+  "best-gasslang": {
+    "text": "Gasschlauch vom Platz anschließen (lass das den Campingplatz machen; achte auf die Anschlusszeiten)"
+  },
+  "best-gasslang-terug": {
+    "text": "Gasschlauch vom Platz abgekoppelt und Flaschen wieder auf"
+  },
+  "best-alu-niet-ruilen": {
+    "text": "Dieser Campingplatz tauscht keine Aluminium-Gasflaschen: Gasstand im Blick behalten und rechtzeitig eine Stahlflasche oder Gas über den Platz besorgen"
+  },
+  "best-gas-open": {
+    "text": "Gas auf; Kühlschrank und Heizung an"
+  },
+  "best-koelkast": {
+    "text": "Kühlschrank auf 230 V (über ± 1000 m zündet Gas manchmal schlecht)"
+  },
+  "best-koelkast-winter": {
+    "text": "Kühlschrank: unter 6 °C Winterabdeckung drauf und eine niedrigere Stufe"
+  },
+  "best-frostcontrol": {
+    "text": "Erst Heizung an, dann FrostControl schließen und den Boiler füllen"
+  },
+  "best-boiler-vullen": {
+    "text": "Erst Heizung an, dann Ablasshähne zu und Wassersystem und Boiler füllen",
+    "detail": "Folge der Anleitung deiner eigenen Heizung und deines Boilers."
+  },
+  "best-water": {
+    "text": "Wasser auffüllen (im Winter oft nur an der zentralen Wasserzapfstelle)"
+  },
+  "slotontdooier": {
+    "text": "Türschlossenteiser draußen unter das Wohnmobil legen",
+    "detail": "Friert das Türschloss ein, kommst du von außen dran. Im Wohnmobil nützt er dir nichts."
+  },
+  "slotontdooier-terug": {
+    "text": "Türschlossenteiser unter dem Wohnmobil hervorholen"
+  },
+  "best-ruitisolatie": {
+    "text": "Isoliermatte für die Windschutzscheibe"
+  },
+  "best-ruitisolatie-terug": {
+    "text": "Isoliermatte von der Windschutzscheibe abgenommen und eingeladen"
+  },
+  "best-deurmat": {
+    "text": "Fußmatte draußen"
+  },
+  "best-deurmat-terug": {
+    "text": "Fußmatte drinnen"
+  },
+  "best-sneeuwschep": {
+    "text": "Schneeschaufel und Besen draußen bereitstellen"
+  },
+  "best-sneeuwschep-terug": {
+    "text": "Schneeschaufel und Besen eingeladen"
+  },
+  "best-wielkeggen": {
+    "text": "Frost: Keile vor die Räder und Handbremse lösen, damit sie nicht festfriert (nur auf ebenem Boden, in P oder mit eingelegtem Gang)"
+  },
+  "best-wielkeggen-terug": {
+    "text": "Handbremse angezogen und Keile entfernt"
+  },
+  "best-luifel": {
+    "text": "Markise raus (nur bei Windstille)"
+  },
+  "best-luifel-terug": {
+    "text": "Markise eingedreht (später trocknen lassen)"
+  },
+  "best-stoelen": {
+    "text": "Campingstühle, Tisch und Bodenplane draußen"
+  },
+  "best-stoelen-terug": {
+    "text": "Stühle, Tisch und Bodenplane eingeladen"
+  },
+  "best-skirek": {
+    "text": "Skiständer draußen aufstellen"
+  },
+  "best-skirek-terug": {
+    "text": "Skiständer eingeladen"
+  },
+  "best-sat": {
+    "text": "SAT-Antenne ausfahren (erst wenn das Wohnmobil in der Waage steht)"
+  },
+  "best-sat-terug": {
+    "text": "SAT-Antenne eingefahren und TV verriegelt"
+  },
+  "best-afvoerslang": {
+    "text": "Abwasserschlauch für das Grauwasser an den Abfluss anschließen"
+  },
+  "best-afvoerslang-terug": {
+    "text": "Abwasserschlauch ab, Hahn zu und Schlauch eingeladen"
+  },
+  "best-waterslang": {
+    "text": "Wasserschlauch an den Wasserhahn am Platz"
+  },
+  "best-waterslang-terug": {
+    "text": "Wasserschlauch ab und eingeladen"
+  },
+  "best-ventilatie": {
+    "text": "Dachluke einen Spalt offen, Lüftungsgitter frei, Kamin schneefrei"
+  },
+  "best-eisex": {
+    "text": "EisEx anlassen und Gaskasten schneefrei"
+  },
+  "best-inchecken": {
+    "text": "Einchecken: Gästekarte, Kurtaxe und Infos zur Umgebung"
+  },
+  "best-camperplaats": {
+    "text": "Wohnmobilstellplatz: am Automaten oder in der App bezahlen, Beleg sichtbar hinter die Windschutzscheibe",
+    "detail": "Auf vielen Wohnmobilstellplätzen darfst du nicht außerhalb des Wohnmobils campen: Stell keine Stühle oder Tische raus und klapp nichts aus."
+  },
+  "dag-sneeuw-dak": {
+    "text": "Schnee auf dem Dach? Nassschnee ist schwer: rechtzeitig räumen"
+  },
+  "dag-schoorsteen": {
+    "text": "Kamin der Heizung und Lüftungsgitter schnee- und eisfrei",
+    "detail": "Abgasabführung und Luftansaugung der Heizung sitzen oft in der Seitenwand: Halte dort großzügig Platz frei, auch von Schnee, der vom Dach fällt oder den du selbst wegschaufelst. Kein Schneewall am Wohnmobil."
+  },
+  "dag-gasniveau": {
+    "text": "Gasstand checken; leere Flasche sofort wechseln",
+    "detail": "Mit Gas heizen kostet in den Bergen schnell ein paar Kilo pro Tag. Schaltet die Umschaltautomatik auf die Reserveflasche um oder ist eine Flasche leer, besorg sofort eine volle (Flaschentausch oder Gasanschluss)."
+  },
+  "dag-vuilwater": {
+    "text": "Abwasser ablassen, bevor es gefriert",
+    "detail": "Bei strengem Frost den Hahn offen lassen, einen Eimer darunterstellen und den Eimer täglich leeren. Hahn eingefroren? Nicht mit Gewalt; mit warmem Wasser oder einem Föhn auftauen, nie mit offener Flamme."
+  },
+  "dag-eisex": {
+    "text": "EisEx noch an, Gaskasten schneefrei"
+  },
+  "dag-drogen": {
+    "text": "Nasse Skikleidung und Schuhe trocknen und gut lüften gegen Kondenswasser",
+    "detail": "Nicht direkt auf den Warmluftauslass der Heizung legen. Hat der Campingplatz einen Trockenraum? Nutze ihn: weniger Kondenswasser im Wohnmobil."
+  },
+  "dag-cassette": {
+    "text": "Toilettenkassette leeren, wenn die Anzeige es meldet"
+  },
+  "dag-weer": {
+    "text": "Wetterbericht und Warnungen checken (Gewitter, Sturm, Schnee)"
+  },
+  "dag-luifel-wind": {
+    "text": "Wind oder Gewitter angesagt? Markise einrollen und lose Sachen wegräumen"
+  },
+  "dag-hitte": {
+    "text": "Tagsüber Fenster zu und Thermomatten davor, abends offen mit geschlossenen Fliegengittern"
+  },
+  "dag-water-verversen": {
+    "text": "Frischwasser alle paar Tage erneuern"
+  },
+  "vb-sneeuw-dak": {
+    "text": "Allen Schnee und alles Eis von Dach und Scheiben",
+    "detail": "U. a. in Österreich Pflicht; auch anderswo riskierst du ein Bußgeld und eine Gefahr, wenn Schnee oder Eis vom Dach fliegt."
+  },
+  "vb-vuilwater": {
+    "text": "Abwasser und Kassette leeren; wenig Frischwasser an Bord"
+  },
+  "vb-binnen-vast": {
+    "text": "Schränke, Schubladen und Kühlschranktür zu; lose Sachen verstaut"
+  },
+  "vb-dakluiken": {
+    "text": "Dachluken und Fenster zu und verriegelt"
+  },
+  "vb-hefbed": {
+    "text": "Hubbett oben und verriegelt"
+  },
+  "vb-opstap": {
+    "text": "Trittstufe eingefahren"
+  },
+  "vb-rondje": {
+    "text": "Runde ums Wohnmobil: nichts mehr unter oder neben dem Wohnmobil?"
+  },
+  "vb-afrekenen": {
+    "text": "Bezahlen (Strom, Kurtaxe)"
+  },
+  "vb-meterstand": {
+    "text": "Endstand des Stromzählers notieren"
+  },
+  "vb-koelkast": {
+    "text": "Kühlschrank für unterwegs auf Auto oder 12 V"
+  },
+  "vb-gas-rijden": {
+    "text": "Gasflaschen während der Fahrt zu (außer dein Gasregler hat einen Crashsensor)"
+  },
+  "vb-banden": {
+    "text": "Reifendruck (kalt) geprüft"
+  },
+  "th-koelkast": {
+    "text": "Kühlschrank leer, mit Essigwasser reinigen, Tür in Lüftungsstellung"
+  },
+  "th-water-aftappen": {
+    "text": "Frost erwartet? Ganzes Wassersystem entleeren (Pumpe aus, Wasserhähne in Mittelstellung, Ablasshähne auf)"
+  },
+  "th-cassette": {
+    "text": "Toilettenkassette leeren, spülen und trocknen lassen"
+  },
+  "th-vuilwater": {
+    "text": "Abwassertank leeren und nachspülen"
+  },
+  "th-beddengoed": {
+    "text": "Bettwäsche abziehen, Matratzen hochkant lüften lassen"
+  },
+  "th-uitruimen": {
+    "text": "Eigene Sachen ausräumen"
+  },
+  "th-accu-agm": {
+    "text": "AGM-Batterie vollladen; im Winterlager alle 6–8 Wochen nachladen"
+  },
+  "th-accu-lithium": {
+    "text": "Lithium-Batterie bei 40–60 % lassen und bei längerem Stillstand abschalten"
+  },
+  "th-gas": {
+    "text": "Gasflaschen zu; leere Flasche füllen oder tauschen lassen"
+  },
+  "th-tanken": {
+    "text": "Diesel volltanken gegen Kondenswasser; AdBlue nicht über die Max-Markierung"
+  },
+  "th-wassen": {
+    "text": "Wohnmobil von Hand waschen (keine Waschstraße); Streusalz runter"
+  },
+  "th-schade": {
+    "text": "Schäden und Defekte für die Werkstatt notieren"
+  },
+  "dag-w-co-melder": {
+    "text": "CO-Melder und Rauchmelder funktionieren (Lämpchen an)",
+    "detail": "Alle paar Tage die Testtaste drücken. Piept der CO-Melder: Heizung und Gas aus, Tür und Fenster auf, alle nach draußen."
+  },
+  "dag-w-luchten": {
+    "text": "Morgens und abends 5 Minuten kräftig lüften: Fenster und Dachluke weit auf",
+    "detail": "Kurz und kräftig lüften trocknet besser als ein den ganzen Tag gekipptes Fenster. Auch nach dem Kochen und Duschen."
+  },
+  "dag-w-dakluik": {
+    "text": "Dachluke einen Spalt offen; Isolierkissen nie über die festen Lüftungsöffnungen",
+    "detail": "Isolierkissen in den Dachluken sind okay, aber die Zwangsbelüftung muss immer frei bleiben (Kohlenmonoxid und Kondenswasser)."
+  },
+  "dag-w-condens": {
+    "text": "Kondenswasser mit dem Abzieher oder einem Tuch von den Fenstern wischen",
+    "detail": "Das nasse Tuch danach draußen oder im Trockenraum des Campingplatzes trocknen, nicht drinnen."
+  },
+  "dag-w-vocht-check": {
+    "text": "Alle paar Tage: unter Matratzen, Kissen und in Eckschränken fühlen, ob es feucht ist",
+    "detail": "Feucht? Matratze tagsüber hochkant oder auf die Seite stellen, Schranktüren einen Spalt offen, Bettwäsche nicht an der Außenwand."
+  },
+  "dag-w-koelkastroosters": {
+    "text": "Kühlschrankgitter mit Winterabdeckung schneefrei halten",
+    "detail": "Abdeckung ab, sobald es über 6 °C ist."
+  },
+  "dag-w-ijspegels": {
+    "text": "Eiszapfen und Schneerand über der Tür und an der Dachkante vorsichtig abschlagen",
+    "detail": "Mach das, bevor jemand darunter durchgeht. Nicht auf die Dachkante oder das Dach hacken."
+  },
+  "dag-w-opstap": {
+    "text": "Schnee von der Trittstufe, der Fußmatte und dem Weg zur Tür fegen",
+    "detail": "Glatt? Eine Handvoll Sand oder Streusalz vom Campingplatz hilft."
+  },
+  "dag-w-water": {
+    "text": "Frischwassertank checken und mit dem Kanister an der Zapfstelle auffüllen",
+    "detail": "Im Winter ist der Hahn am Platz oft abgestellt; die zentrale Wasserzapfstelle ist aber offen. Ein Schlauch draußen friert schnell ein."
+  },
+  "dag-w-waterslang": {
+    "text": "Nach dem Befüllen den Wasserschlauch leerlaufen lassen und drinnen aufbewahren"
+  },
+  "dag-w-stroomkabel": {
+    "text": "CEE-Stecker und Kabel trocken und schneefrei; Kabel nicht unter einem Schneehaufen",
+    "detail": "Vorsicht mit der Schaufel: Ein beschädigtes Kabel sofort ersetzen oder prüfen lassen."
+  },
+  "dag-w-stroombudget": {
+    "text": "Strom innerhalb der Ampere der Säule: nicht alles gleichzeitig an",
+    "detail": "Elektrisch heizen, Heizlüfter, Wasserkocher und Föhn zusammen lassen die Sicherung fliegen. Siehe Elektrisch heizen für 10 und 16 A."
+  },
+  "dag-w-kacheltje": {
+    "text": "Elektrischen Heizlüfter beim Weggehen und vor dem Schlafen aus",
+    "detail": "Brandgefahr: nicht unbeaufsichtigt laufen lassen, nicht über eine Kabeltrommel und weg von Bettwäsche und Vorhängen."
+  },
+  "dag-w-accu": {
+    "text": "Batteriespannung am Panel checken",
+    "detail": "Am Landstrom muss das Ladegerät laden (± 13 V oder mehr). Ohne Ladegerät: AGM bei etwa 12,7 V ist voll; unter ± 12,2 V nachladen."
+  },
+  "dag-w-lithium": {
+    "text": "Lithium-Batterie: nicht bei Frost laden, Batteriefach frostfrei halten",
+    "detail": "Viele LiFePO₄-Batterien dürfen erst ab 0 oder +5 °C laden (siehe Hersteller); Laden bei Frost kann sie dauerhaft beschädigen. Eine Batterie mit eingebauter Heizung kann auch in der Kälte laden."
+  },
+  "dag-w-verwarming-weg": {
+    "text": "Beim Weggehen: Heizung auf mindestens 15 °C und Schranktüren einen Spalt offen",
+    "detail": "So gefriert kein Wasser in Leitungen und Boiler, und der Frostschutz lässt den Boiler nicht leerlaufen."
+  },
+  "dag-w-dieselkachel": {
+    "text": "Dieselheizung: Fahrzeugtank nicht bis auf Reserve leeren",
+    "detail": "Die Heizung bezieht Diesel aus dem Fahrzeugtank. Sinkt die Tankanzeige bis auf Reserve, kann die Heizung Luft in die Leitung bekommen und ausfallen. Tank rechtzeitig nach."
+  },
+  "dag-w-skischoenen": {
+    "text": "Eigene Skischuhe öffnen, Innenschuhe raus und mit den Handschuhen zum Trocknen aufstellen",
+    "detail": "Nicht direkt auf den Warmluftauslass der Heizung. Hat der Campingplatz einen Trockenraum? Dann dort."
+  },
+  "dag-w-ski-klaar": {
+    "text": "Skipass, Helm, Brille und Handschuhe für morgen bereitlegen"
+  },
+  "dag-w-kettingen": {
+    "text": "Schneeketten und Schaufel erreichbar, nicht eingeschneit",
+    "detail": "Vor allem, wenn du am nächsten Tag abfährst oder viel Schnee kommt."
+  },
+  "dag-w-ruitisolatie": {
+    "text": "Isoliermatte für die Windschutzscheibe sitzt noch fest"
+  },
+  "dag-w-wielen": {
+    "text": "Keile noch richtig vor den Rädern und das Wohnmobil steht still",
+    "detail": "Bei strengem Frost die Handbremse möglichst nicht benutzen: Sie kann festfrieren (nur auf ebenem Platz, in P oder mit eingelegtem Gang und mit Keilen). Ist sie festgefroren, nicht mit Gewalt lösen oder wegfahren: erst auftauen lassen. Folge im Zweifel der Betriebsanleitung deines Wohnmobils."
+  },
+  "weer-kettingen-vertrek": {
+    "text": "Schnee oder Glätte angesagt: Schneeketten, Handschuhe, Kniematte und Stirnlampe obenauf legen",
+    "detail": "Beim Schild mit Schneeketten sind Ketten Pflicht (u. a. in Österreich, der Schweiz, Italien und Frankreich). Siehe die Länderregeln."
+  },
+  "weer-reistijd-vertrek": {
+    "text": "Winterliche Route: zusätzliche Reisezeit einplanen, Tank voll und Scheibenwaschwasser mit Frostschutz"
+  },
+  "weer-wind-vertrek": {
+    "text": "Starke Windböen angesagt: ruhig fahren, Vorsicht auf Brücken und offenen Strecken"
+  },
+  "weer-kettingen-tus": {
+    "text": "Schnee oder Glätte angesagt: Schneeketten, Handschuhe, Kniematte und Stirnlampe obenauf legen",
+    "detail": "Beim Schild mit Schneeketten sind Ketten Pflicht (u. a. in Österreich, der Schweiz, Italien und Frankreich). Siehe die Länderregeln."
+  },
+  "weer-reistijd-tus": {
+    "text": "Winterliche Route: zusätzliche Reisezeit einplanen, Tank voll und Scheibenwaschwasser mit Frostschutz"
+  },
+  "weer-wind-tus": {
+    "text": "Starke Windböen angesagt: ruhig fahren, Vorsicht auf Brücken und offenen Strecken"
+  },
+  "weer-kettingen-best": {
+    "text": "Schnee oder Glätte angesagt: Schneeketten, Handschuhe, Kniematte und Stirnlampe obenauf legen",
+    "detail": "Beim Schild mit Schneeketten sind Ketten Pflicht (u. a. in Österreich, der Schweiz, Italien und Frankreich). Siehe die Länderregeln."
+  },
+  "weer-reistijd-best": {
+    "text": "Winterliche Route: zusätzliche Reisezeit einplanen, Tank voll und Scheibenwaschwasser mit Frostschutz"
+  },
+  "weer-wind-best": {
+    "text": "Starke Windböen angesagt: ruhig fahren, Vorsicht auf Brücken und offenen Strecken"
+  }
+}

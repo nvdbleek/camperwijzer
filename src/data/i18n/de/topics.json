@@ -1,1 +1,716 @@
-{}
+{
+  "vertrek": {
+    "title": "Checkliste vor der Abfahrt",
+    "sum": "Die Runde ums Wohnmobil, jedes Mal.",
+    "intro": "Geh diese Liste durch, bevor du den Motor startest. Nach ein paar Mal geht es wie von selbst.",
+    "steps": [
+      "<b>Dachluken und Fenster</b> zu und verriegelt.",
+      "<b>Schränke, Schubladen und Kühlschranktür</b> verriegelt.",
+      "<b>Lose Sachen</b> verstaut: Tisch leer, Duschkopf fest.",
+      "<b>Hubbett</b> oben und verriegelt.",
+      "<b>Trittstufe</b> eingefahren, <b>Markise</b> eingedreht.",
+      "<b>Stromkabel</b> ab und verstaut, <b>Auffahrkeile</b> eingeladen.",
+      "<b>Toilettenschieber</b> zu.",
+      "<b>Abwasser</b> abgelassen, max. ± 20 L Frischwasser an Bord.",
+      "<b>Reifendruck</b> und Spiegel geprüft.",
+      "<b>Jemand draußen</b>, der dich beim Rückwärtsfahren einweist.",
+      "<b>Gas</b>: Mit DuoControl CS darf die Heizung auf Gas an bleiben; ohne Crashsensor die Flaschen zu.",
+      "<b>Winter</b>: Schnee und Eis von Dach und Scheiben, Kamin frei."
+    ],
+    "tips": [
+      "Gib jedem eine feste Aufgabe: den Kindern die Fußmatte und die Trittstufe, dem Fahrer die Runde ums Wohnmobil.",
+      "Schau vor dem Losfahren noch kurz, ob draußen nichts mehr unter dem Wohnmobil liegt (Keile, Türschlossenteiser, Kabel)."
+    ],
+    "warn": "Die Trittstufe und die Dachluke zu vergessen ist der Klassiker. Schau nach dem Einsteigen noch einmal nach oben."
+  },
+  "rijden": {
+    "title": "Fahren mit dem Wohnmobil",
+    "sum": "Kurven, Höhe, bergab (Automatik oder Schaltgetriebe) und Parken.",
+    "intro": "Ein Wohnmobil von 6 bis 8 Metern fährt sich leichter, als du denkst, reagiert aber anders als ein Auto.",
+    "steps": [
+      "<b>Weit ausholen.</b> Das Heck schwenkt in engen Kurven nach außen aus.",
+      "<b>Fahr 90–100 km/h.</b> Ruhiger, sparsamer und stabiler bei Seitenwind.",
+      "<b>Bergab: niedriger, fester Gang.</b> Schalte zurück (bei Automatik: die manuelle Stellung, bei Fiat Autostick) und wähle einen niedrigeren Gang, damit der Motor mitbremst und deine Bremsen kühl bleiben. Brems mit Pausen und lass den Motor nicht lange mit sehr hoher Drehzahl laufen.",
+      "<b>Hill Descent Control (HDC)</b> hilft bei steilen Abfahrten unter ± 25 km/h.",
+      "<b>Automatik: Warnleuchte Getriebe überhitzt?</b> Sicher anhalten und im Leerlauf laufen lassen, bis die Leuchte ausgeht.",
+      "<b>Nie im Leerlauf rollen lassen</b>; bei Automatik nie P wählen, solange das Wohnmobil noch rollt.",
+      "<b>Kenn deine Höhe</b> (oft ± 2,90–3,20 m): keine Parkhäuser, Vorsicht bei Tunneln, Ästen und Vordächern.",
+      "<b>Parken:</b> Fuß auf der Bremse, erst die (elektrische) Handbremse, dann die Automatik auf P oder beim Schaltwagen den ersten Gang (bergab: Rückwärtsgang), Motor aus. Rückwärts nur mit jemandem draußen.",
+      "<b>Wechselt euch</b> alle 2 Stunden ab."
+    ],
+    "tips": [
+      "Halte viel mehr Abstand: Der Bremsweg ist länger.",
+      "Bei starkem Seitenwind: Tempo runter, beide Hände ans Lenkrad.",
+      "Ducato mit 9-Gang-Automatik: Das Fiat-Handbuch sagt, bergab einen niedrigeren festen Gang zu wählen, auch wenn man manchmal den umgekehrten Rat hört. Frag den Händler, ob das Software-Update für dieses Automatikgetriebe durchgeführt wurde.",
+      "Bei Frost raten Hersteller (u. a. Carado), die Handbremse zu lösen, damit sie nicht festfriert: nur auf ebenem Platz, in P oder mit eingelegtem Gang und mit Keilen oder Unterlegkeilen vor den Rädern."
+    ]
+  },
+  "aankomst": {
+    "title": "Ankommen & aufstellen",
+    "sum": "Vom Platz aussuchen bis zum Stehen in der Waage.",
+    "intro": "So stellst du das Wohnmobil in ein paar Minuten richtig hin.",
+    "steps": [
+      "<b>Platz wählen.</b> So eben wie möglich, nicht unter toten Ästen. Im Winter nicht an einen Schneewall.",
+      "<b>In die Waage.</b> Wasserwaage oder App auf den Boden; die tiefe Seite auf die Auffahrkeile.",
+      "<b>Handbremse anziehen, dann P</b>, Motor aus.",
+      "<b>Strom anschließen</b> (siehe Strom 230 V). Schau, wie viel Ampere die Säule liefert.",
+      "<b>Gas auf</b>, Kühlschrank und Heizung an. Der Kühlschrank zündet auf Gas erst 15 Minuten nach dem Parken.",
+      "<b>Wasser auffüllen</b>, wenn möglich. Im Winter oft nur an einer zentralen Wasserzapfstelle.",
+      "<b>Markise raus</b> nur bei Windstille.",
+      "<b>Draußen hingestellt = bei der Abfahrt wieder einpacken.</b> Hak es in der App ab, dann erinnert dich die Abfahrtsliste daran."
+    ]
+  },
+  "stroom": {
+    "title": "Strom 230 V",
+    "sum": "Anschließen auf dem Campingplatz und die Batterie.",
+    "intro": "Auf dem Campingplatz schließt du mit einem CEE-Kabel (blauer Stecker) an. Ohne Landstrom läuft alles über die Batterie.",
+    "steps": [
+      "<b>Kabel ganz abrollen.</b> Ein aufgerolltes Kabel kann überhitzen.",
+      "<b>Erst das Wohnmobil</b> anschließen, danach die Säule.",
+      "<b>Prüfe</b> am Panel, ob 230 V ankommen.",
+      "<b>Abfahrt:</b> erst an der Säule abstecken, dann am Wohnmobil.",
+      "<b>Wisse, was die Säule liefert</b>: 6, 10 oder 16 A. Siehe Elektrisch heizen, was du gleichzeitig nutzen kannst.",
+      "<b>Winter</b>: Leg das Kabel so, dass es nicht einfriert und beim Schneeräumen nicht beschädigt wird."
+    ],
+    "tips": [
+      "Nimm einen Adapterstecker CEE ↔ Schuko mit.",
+      "Ohne Landstrom: sparsam mit Licht und Ventilator, Batteriespannung im Blick behalten.",
+      "Fährt die SAT-Antenne nicht hoch, während das Wohnmobil am Strom hängt? Zieh kurz den CEE-Stecker am Wohnmobil und versuch es erneut."
+    ],
+    "warn": "Fällt der Strom immer wieder aus? Dann ziehst du zu viel gleichzeitig. Nicht gleichzeitig elektrisch heizen, Wasserkocher und Föhn."
+  },
+  "combi-e": {
+    "title": "Elektrisch heizen (Combi E)",
+    "sum": "900 oder 1800 W, und was ein Anschluss mit 10 oder 16 A verkraftet.",
+    "intro": "Die Truma Combi 6 E heizt mit Gas, elektrisch oder gemischt (Mix). Elektrisch hat zwei Stufen: 900 W (3,9 A) und 1800 W (7,8 A). Wie viel du gleichzeitig einschalten kannst, hängt von der Sicherung der Stromsäule ab.",
+    "steps": [
+      "<b>Schau, was die Säule liefert.</b> 10 A ≈ 2.300 W, 16 A ≈ 3.680 W. Halte selbst ± 10 % Reserve.",
+      "<b>Rechne die festen Verbraucher mit:</b> Kühlschrank auf 230 V ± 200 W, Batterieladegerät ± 250 W.",
+      "<b>10 A:</b> Combi auf <b>900 W Mix</b>. Kein elektrischer Heizlüfter dazu; Wasserkocher oder Föhn nur, wenn der Rest kurz aus ist.",
+      "<b>16 A:</b> Combi auf 1800 W, oder Combi 900 W plus ein Heizlüfter. Nie 1800 W, Heizlüfter und Wasserkocher gleichzeitig.",
+      "<b>Mix-Stufe</b>: Gas ergänzt, was die elektrische Stufe nicht schafft. So sparst du Gas und es bleibt warm.",
+      "<b>Strom pro kWh bezahlt?</b> Elektrisch heizen ist dann oft teurer als Gas. Nutze Strom vor allem, um Gas zu sparen, oder als Reserve.",
+      "<b>Fliegt die Sicherung?</b> Erst Verbraucher ausschalten, dann erst die Säule zurücksetzen lassen (oft über die Rezeption)."
+    ],
+    "tips": [
+      "1800 W den ganzen Tag an sind ± 43 kWh pro Tag; rechne das kurz durch, wenn du pro kWh bezahlst.",
+      "Roll das Kabel ganz ab: Ein aufgerolltes Kabel wird bei viel Strom heiß.",
+      "Ein Keramik-Heizlüfter erzeugt kein Kohlenmonoxid, ist aber brandgefährlich: nicht unbeaufsichtigt oder nachts an, weg von Bettwäsche und Vorhängen und direkt in eine feste Steckdose (nicht über eine Kabeltrommel)."
+    ],
+    "warn": "Combi 1800 W (7,8 A) plus ein Heizlüfter mit 1200 W (5,2 A) sind ± 13 A. Das hält ein Anschluss mit 10 A nicht aus."
+  },
+  "gas": {
+    "title": "Gas, DuoControl CS & EisEx",
+    "sum": "Flaschen wechseln, Gas während der Fahrt, Crashsensor (DuoControl CS) und EisEx bei Frost.",
+    "intro": "Kochfeld, Heizung und Boiler laufen oft mit Gas aus einer oder zwei Flaschen. Eine Umschaltautomatik mit Crashsensor, wie die Truma DuoControl CS, schaltet von selbst auf die Reserveflasche um und sperrt das Gas bei einem Unfall ab, sodass die Heizung auch während der Fahrt auf Gas an bleiben darf. EisEx ist ein Heizelement in diesem Druckregler, damit er bei Frost nicht einfriert.",
+    "steps": [
+      "<b>Zwei Flaschen mit Umschaltautomatik:</b> beide auf und den Umschalthebel auf die Flasche, die du zuerst nutzt (die Betriebsflasche).",
+      "<b>Anzeige rot:</b> Die Betriebsflasche ist leer und die DuoControl nutzt jetzt die Reserveflasche.",
+      "<b>Hebel umlegen</b> auf die volle Flasche. Sie wird die neue Betriebsflasche und die Anzeige springt wieder auf Grün.",
+      "<b>Ventil der leeren Flasche zu</b> und den Schlauch abschrauben. Meist ein <i>Linksgewinde</i>: Lösen geht im Uhrzeigersinn.",
+      "<b>Volle Flasche rein</b>, Gummiring prüfen, Schlauch festschrauben (gegen den Uhrzeigersinn) und die Flasche sichern.",
+      "<b>Ventil auf</b> und mit Seifenlauge oder Lecksuchspray auf Dichtheit prüfen: Bläschen = Leck.",
+      "<b>Gas während der Fahrt</b> ist in ganz Europa nur mit einem Crashsensor wie der DuoControl CS erlaubt. Ohne Crashsensor: Flaschen während der Fahrt zu.",
+      "<b>Tanken, Fähre, Werkstatt</b>: Gasgeräte aus, auch mit Crashsensor. Folge auf der Fähre den Regeln der Reederei.",
+      "<b>EisEx an</b> (falls vorhanden), sobald es unter ± 5 °C geht (Rat u. a. von Carado). Auf der Fernbedienung: Stellung Winter, gelbe LED.",
+      "<b>Strom</b>: EisEx braucht ± 160 mA, ungefähr 4 Ah pro Tag. Ohne Landstrom merkst du das an der Batterie.",
+      "<b>Kein Gas nach einem Stoß oder einer Notbremsung?</b> Der Crashsensor hat das Gas abgesperrt. Prüfe, ob alles in Ordnung ist, und setze ihn laut Anleitung zurück.",
+      "<b>Gaskasten schneefrei</b> halten, damit die Umschaltung und die Belüftung weiter funktionieren."
+    ],
+    "tips": [
+      "Ersetze eine leere Flasche sofort: Dann hast du immer eine volle Reserve.",
+      "Im Ausland kannst du niederländische Flaschen meist nicht tauschen, und Aluminiumflaschen fast nirgends: Fahr mit vollen Flaschen los.",
+      "Kochst du mit Gas? Teste ab und zu die Zündsicherung: Kochfeld an, Gas zudrehen; nach ± 20 Sekunden hörst du ein Klicken.",
+      "Truma nennt 0 °C als Grenze für EisEx, Carado 5 °C. Mit 5 °C liegst du immer richtig.",
+      "Ein Gasanschluss auf dem Campingplatz braucht hinter dem Druckregler (z. B. DuoControl) einen Absperrhahn und ein Anschlussstück. Frag vorher, welches."
+    ],
+    "warn": "Nach 10 Jahren müssen Druckregler, Crashsensor und Schläuche ersetzt werden. Schau auf das Datum am Regler."
+  },
+  "water": {
+    "title": "Frischwasser füllen",
+    "sum": "Tank füllen und den Boiler in Betrieb nehmen.",
+    "intro": "Du füllst den Frischwassertank über einen Einfüllstutzen außen. Danach füllt sich der Boiler einmal.",
+    "steps": [
+      "<b>Richtige Öffnung:</b> der Deckel mit dem Wassersymbol, nicht der Dieseldeckel.",
+      "<b>Füllen</b> mit Trinkwasser. Unterwegs ± 20 L; den Rest auf dem Campingplatz auffüllen (Gewicht).",
+      "<b>Wasserpumpe an</b> am Panel.",
+      "<b>FrostControl schließen</b> (Ablassventil des Boilers). Klappt das nicht, ist es zu kalt: erst Heizung an. Es schließt erst über ± 7 °C.",
+      "<b>Warmwasserhahn auf</b>, bis Wasser ohne Luftblasen kommt.",
+      "<b>Boiler einschalten</b> am Truma-Panel."
+    ],
+    "tips": [
+      "Im Winter sind die Wasserhähne am Platz oft abgestellt. Nimm einen Wasserkanister oder einen kurzen Trinkwasserschlauch für die zentrale Wasserzapfstelle mit."
+    ],
+    "warn": "Den Boiler nie einschalten, wenn er leer ist."
+  },
+  "vuilwater": {
+    "title": "Grauwasser ablassen",
+    "sum": "Spül- und Duschwasser entsorgen.",
+    "intro": "Grauwasser entsorgst du an einer Ver- und Entsorgungsstation oder einem Bodenablauf für Wohnmobile.",
+    "steps": [
+      "<b>Fahr über den Bodenablauf.</b>",
+      "<b>Öffne den Ablasshahn</b> unter dem Wohnmobil.",
+      "<b>Leerlaufen lassen.</b>",
+      "<b>Hahn zu</b>, bevor du losfährst."
+    ],
+    "tips": [
+      "Grauwasser nie in der Natur oder am Straßenrand ablassen.",
+      "Grauwasser vor der Abfahrt ablassen: Das spart Gewicht.",
+      "Riecht es? Spül den Tank ab und zu mit viel sauberem Wasser und halte die Abflüsse sauber."
+    ]
+  },
+  "cassette": {
+    "title": "Kassette leeren",
+    "sum": "Die Toilette leer, sauber und wieder bereit.",
+    "intro": "Die Toilettenkassette leerst du über eine Klappe außen an einer Entsorgungsstelle für Chemietoiletten. Leere sie, wenn die Anzeige orange wird, nicht erst bei Rot.",
+    "steps": [
+      "<b>Toilettenschieber zu</b> (innen in der Schüssel).",
+      "<b>Klappe außen öffnen</b> mit dem Schlüssel.",
+      "<b>Kassette entriegeln</b> und herausziehen; ausziehbarer Griff und Rollen.",
+      "<b>Zur Entsorgungsstelle</b> für Chemietoiletten.",
+      "<b>Ausguss nach oben drehen</b> und den Deckel abnehmen.",
+      "<b>Schräg halten und ausgießen.</b> Drück beim Ausgießen auf den Entlüftungsknopf: Dann gluckert und spritzt es nicht.",
+      "<b>Nachspülen</b> mit ein paar Litern Wasser, zweimal.",
+      "<b>Toilettenzusatz</b> laut Packung hinein, mit ± 2 Litern Wasser.",
+      "<b>Deckel drauf, Ausguss zurück</b>, Kassette zurückschieben, bis sie einrastet, Klappe zu."
+    ],
+    "tips": [
+      "Gib vor der Benutzung etwas Wasser in die Schüssel.",
+      "Benutze schnell auflösendes Toilettenpapier."
+    ],
+    "warn": "Zieh Einweghandschuhe an und wasch dir danach die Hände."
+  },
+  "koelkast": {
+    "title": "Kühlschrank",
+    "sum": "Gas, 230 V oder 12 V: was wann.",
+    "intro": "In der Automatikstellung wählt der Kühlschrank selbst die beste Energiequelle.",
+    "steps": [
+      "<b>Schon zu Hause einschalten</b>: mindestens 8 Stunden (Thetford), besser 12 Stunden vor der Abfahrt, erst dann befüllen.",
+      "<b>Unterwegs</b> kühlt er mit 12 V, aber nur, wenn der Motor läuft.",
+      "<b>Auf dem Campingplatz</b> mit 230 V, sonst mit Gas. Gas zündet erst 15 Minuten nach dem Parken (Tankstopp-Sicherung).",
+      "<b>Über ± 1000 m</b> kann Gas schlecht zünden. Das ist Physik, kein Defekt: Nutze dort 230 V.",
+      "<b>Sommer</b>: Stufe 2–3 reicht meist. Eine höhere Stufe erzeugt hinter dem Kühlschrank mehr Wärme und kühlt bei Hitze sogar schlechter.",
+      "<b>Winter</b>: eine niedrigere Stufe und unter 6 °C die Winterabdeckung (siehe Kühlschrank im Winter).",
+      "<b>Tür verriegeln</b> vor der Fahrt; keine schweren Flaschen in die Tür."
+    ],
+    "tips": [
+      "Campst du in der Hitze, stell die Kühlschrankseite in den Schatten und halte die Gitter außen frei.",
+      "Eine Kühlbox für Getränke erspart viel Türöffnen.",
+      "Brenner reinigen lassen, wenn er schlecht zündet: Spinnen nisten dort gern."
+    ]
+  },
+  "verwarming": {
+    "title": "Heizung & Warmwasser",
+    "sum": "Truma Combi, FrostControl und andere Heizungen.",
+    "intro": "Viele Wohnmobile haben eine Truma Combi (z. B. Combi 6 E): Heizung und Warmwasser, mit Gas, 230 V (E-Version) oder Mix, oder mit Diesel (Combi D). Hast du eine andere Heizung, etwa eine Alde-Warmwasserheizung oder eine separate Dieselheizung, folge vor allem deren eigener Anleitung; die Tipps zu Frost, Belüftung und Kamin gelten für jede Heizung.",
+    "steps": [
+      "<b>Wähle die Energie</b>: Gas, elektrisch oder Mix.",
+      "<b>Stell die Temperatur ein</b> für den Raum.",
+      "<b>Warmwasser</b>: eco (± 40 °C) oder hot (± 60 °C).",
+      "<b>Boiler erst füllen</b> (siehe Frischwasser füllen).",
+      "<b>Bei Frost</b>: auf mindestens 15 °C heizen, Gebläse auf Automatik und Schranktüren einen Spalt offen.",
+      "<b>Kamin außen</b> frei von Schnee und Eis. Eine Haube oder Abdeckung auf dem Kamin ist verboten."
+    ],
+    "tips": [
+      "In der Höhe: Truma nennt für die Gasversion keine Höhengrenze. Die Probleme in großer Höhe betreffen Dieselheizungen (Combi D).",
+      "Fehlercode am Panel? Die meisten Meldungen behebst du mit einem Reset; siehe das Video.",
+      "Dieselheizung (Combi D oder eine separate Dieselheizung): Die Heizung bezieht Diesel aus dem Fahrzeugtank. Lass den Tank während des Betriebs nicht bis auf Reserve sinken."
+    ],
+    "warn": "FrostControl: Fällt die Heizung oder der Strom aus und wird es am Ventil kälter als ± 3 °C, läuft der Boiler automatisch leer. Es schließt erst wieder über ± 7 °C. Schutz, kein Defekt."
+  },
+  "luifel": {
+    "title": "Markise",
+    "sum": "Ausdrehen, sichern und rechtzeitig einholen.",
+    "intro": "Die Markise spendet Schatten, ist aber windempfindlich.",
+    "steps": [
+      "<b>Ausdrehen</b> mit der Kurbel.",
+      "<b>Stützbeine</b> auf den Boden, mit Heringen oder Gurten sichern.",
+      "<b>Bei Regen</b> eine Seite tiefer stellen.",
+      "<b>Einrollen</b> und später trocknen lassen.",
+      "<b>Sonne</b>: Ein warmes Tuch dehnt sich. Nicht straff nachdrehen, während die Beine fixiert sind, und nicht heiß einrollen.",
+      "<b>Weg vom Platz oder Gewitter im Anzug?</b> Immer einrollen. Sturmgurte machen eine Markise nicht sturmfest."
+    ],
+    "warn": "Wind im Anzug oder gehst du weg? Markise einrollen."
+  },
+  "hefbed": {
+    "title": "Hubbett",
+    "sum": "Das Bett über dem Fahrerhaus.",
+    "intro": "Das Hubbett geht tagsüber nach oben und abends nach unten.",
+    "steps": [
+      "<b>Vordersitze</b> in Fahrposition drehen.",
+      "<b>Bett nach unten</b> ziehen.",
+      "<b>Leiter</b> einhängen.",
+      "<b>Tagsüber</b> mit dem Bettzeug darin hochschieben.",
+      "<b>Vor der Fahrt</b> verriegeln."
+    ]
+  },
+  "gewicht": {
+    "title": "Gewicht & Zuladung",
+    "sum": "Innerhalb der zulässigen Gesamtmasse bleiben, auch mit der ganzen Familie.",
+    "intro": "Mit Führerschein B darf das Wohnmobil höchstens 3.500 kg wiegen, alles inklusive; schwerere Wohnmobile haben ihr eigenes Maximum im Fahrzeugschein. Die Zuladung ist kleiner, als du denkst.",
+    "steps": [
+      "<b>Was ist schon in der Masse in fahrbereitem Zustand enthalten?</b> Fahrer (75 kg), 90 % Diesel, die Fahrfüllung Wasser, eine volle Gasflasche und der Boiler.",
+      "<b>Zuladung</b>: zulässige Gesamtmasse minus Masse in fahrbereitem Zustand und Sonderausstattung. Bei einem Integrierten mit 3,5 t bleiben oft nur 300–500 kg übrig (z. B. Carado I338: ± 340–400 kg). Schau auf deinen eigenen Wiegeschein oder in den Fahrzeugschein.",
+      "<b>Mitfahrer zählen mit:</b> Drei Mitfahrer wiegen zusammen schnell 180–225 kg. Dann bleiben manchmal nur ± 150 kg für Gepäck, Essen, zweite Gasflasche, Fahrräder und Skier.",
+      "<b>Fahr mit wenig Wasser</b> (die Fahrfüllung aus der Betriebsanleitung, oft ± 20 L) und füll auf dem Campingplatz auf.",
+      "<b>Grauwasser ablassen</b> vor der Abfahrt.",
+      "<b>Schweres tief und zwischen die Achsen.</b> Schau, wie viel deine Heckgarage tragen darf (oft 100–150 kg).",
+      "<b>Schnee auf dem Dach</b> zählt auch: Nassschnee sind Hunderte Kilo.",
+      "<b>Wieg das beladene Wohnmobil</b> vor einer langen Reise auf einer öffentlichen Waage."
+    ],
+    "tips": [
+      "Eine zweite Gasflasche: Aluminium 11 kg ≈ 16 kg voll, Stahl 11 kg ≈ 24 kg voll.",
+      "Lithium statt AGM spart ± 15 kg pro Batterie."
+    ],
+    "warn": "Zu schwer: Bußgeld, längerer Bremsweg und möglicherweise Probleme mit der Versicherung. Österreich kennt keine Toleranz: Ab 2 % Überladung kann die Weiterfahrt untersagt werden, bis du abgeladen hast."
+  },
+  "lt100": {
+    "title": "Bedienpanel (Schaudt LT 100)",
+    "sum": "Hauptschalter, Pumpe, Batterie und Tanks auf einen Blick.",
+    "intro": "Am Panel an der Tür schaltest du die 12-V-Anlage ein und aus und liest Batteriespannung und Tankfüllstände ab. Das Ladegerät selbst (der Elektroblock) sitzt woanders im Wohnmobil.",
+    "steps": [
+      "<b>Hauptschalter</b> an: Licht, Pumpe und Heizungspanel bekommen Strom.",
+      "<b>Wasserpumpe</b> separat ein und aus.",
+      "<b>Batterie</b>: Aufbau- oder Starterbatterie wählen und die Spannung ablesen.",
+      "<b>Tanks</b>: Füllstand von Frisch- und Abwasser.",
+      "<b>230 V</b>: Das Panel zeigt, ob Landstrom ankommt.",
+      "<b>Bei längerem Stillstand</b>: Hauptschalter aus, damit sich die Batterie nicht entlädt."
+    ],
+    "tips": [
+      "AGM-Batterie: ± 12,7 V ist voll, ± 12,2 V ist halb leer. Miss, wenn gerade nichts eingeschaltet ist; mit Verbrauch oder in der Kälte weicht die Spannung ab.",
+      "Umstieg auf Lithium: Frag den Händler, ob dieses Panel und der Elektroblock ein Lithiumprofil haben."
+    ]
+  },
+  "accu": {
+    "title": "Batterie (AGM und Lithium)",
+    "sum": "Voll halten, im Winterlager nachladen, Lithium nicht unter 0 °C laden.",
+    "intro": "Die Aufbaubatterie versorgt Licht, Pumpe, Heizungsgebläse und Panels. AGM und Lithium brauchen einen unterschiedlichen Umgang.",
+    "steps": [
+      "<b>AGM: Halte sie voll.</b> Eine leere Bleibatterie kann knapp unter 0 °C einfrieren, eine volle nicht.",
+      "<b>AGM im Winterlager</b>: vollladen und alle 6–8 Wochen nachladen, wenn sie unter ± 12,6 V sinkt.",
+      "<b>Winter</b>: Bleib am Landstrom. Heizung und EisEx ziehen dauernd 12 V; eine einzelne AGM-Batterie hält das bei Frost nicht lange durch.",
+      "<b>Lithium (LiFePO₄)</b> darf nicht unter 0 °C geladen werden. Ohne eingebaute Heizung lädt sie erst, wenn es drinnen warm ist.",
+      "<b>Lithium im Winterlager</b>: bei 40–60 % stehen lassen und abschalten, wenn du sie 1–2 Wochen nicht nutzt (Solarmodul zuerst abklemmen).",
+      "<b>Laden während der Fahrt</b>: Ein moderner Ducato lädt die Aufbaubatterie nur mäßig. Zu Lithium gehört ein Ladebooster mit Lithiumprofil."
+    ],
+    "tips": [
+      "Wähl für Wintertrips eine Lithiumbatterie mit eingebauter Heizung und frag den Händler, welche freigegeben ist.",
+      "Nach dem Winterlager: vollladen und noch 24 Stunden am Strom lassen."
+    ]
+  },
+  "tv-sat": {
+    "title": "TV und SAT-Antenne",
+    "sum": "Ausfahren, suchen und vor der Abfahrt wieder einfahren.",
+    "intro": "Die SAT-Antenne auf dem Dach sucht den Satelliten selbst. Der Fernseher sitzt im Schrank und muss vor der Fahrt fixiert werden.",
+    "steps": [
+      "<b>Erst in die Waage</b> stellen, dann die Antenne starten.",
+      "<b>Freie Sicht</b> nach Süden: keine Bäume oder Gebäude im Weg.",
+      "<b>Fährt sie nicht hoch?</b> Zieh den blauen CEE-Stecker am Wohnmobil und starte die Antenne erneut.",
+      "<b>Vor der Abfahrt</b>: Antenne eingefahren und TV verriegelt."
+    ],
+    "tips": [
+      "Roll die Kabeltrommel immer ganz ab."
+    ],
+    "warn": "Nie mit ausgefahrener SAT-Antenne fahren. Prüfe es bei der Runde ums Wohnmobil."
+  },
+  "fietsendrager": {
+    "title": "Fahrradträger",
+    "sum": "Maximale Belastung der Rückwand, Warntafel in Italien und Spanien.",
+    "intro": "Die Rückwand eines Wohnmobils darf nur ein begrenztes Gewicht tragen (bei einem Carado zum Beispiel 60 kg): Träger und Fahrräder zusammen, auch wenn der Träger selbst mehr aushält. Dein eigenes Maximum steht beim Fahrzeug und in der Betriebsanleitung.",
+    "steps": [
+      "<b>Rechne</b>: Träger ± 10–15 kg; bei max. 60 kg bleiben bei drei Rädern dann ± 15 kg pro Rad. E-Bikes (± 25 kg) passen da nicht hinein.",
+      "<b>Sichern</b> mit allen Gurten; lose Taschen und Kindersitze ab.",
+      "<b>Leerer Träger</b>: hochklappen. Mit ausgeklapptem leeren Träger fahren ist nicht erlaubt.",
+      "<b>Italien und Spanien</b>: rot-weiß gestreifte Tafel (50 × 50 cm) Pflicht, in Italien auch bei hochgeklapptem Träger.",
+      "<b>Schweiz</b>: Fahrräder dürfen pro Seite max. 20 cm überstehen.",
+      "<b>Sturm</b>: Hüllen ab, Gurte nachprüfen."
+    ],
+    "tips": [
+      "Gewicht hinten entlastet die Vorderräder: weniger Grip bei Frontantrieb (wie beim Ducato).",
+      "Fahrradträger und Anhängerkupplung dürfen oft nicht gleichzeitig genutzt werden (u. a. Carado): siehe deine Betriebsanleitung."
+    ]
+  },
+  "onderhoud": {
+    "title": "Waschen und Pflege",
+    "sum": "Keine Waschstraße, Gummidichtungen und Schlösser pflegen.",
+    "intro": "Ein Wohnmobil ist kein Auto: Wasser kann über Kühlschrankgitter, Kamin und Lüftung eindringen.",
+    "steps": [
+      "<b>Nie durch die Waschstraße.</b> Nur auf einem Waschplatz für Fahrzeuge.",
+      "<b>Mit viel Wasser</b>, einer weichen Bürste oder einem Schwamm; bei hartnäckigem Schmutz etwas Spülmittel.",
+      "<b>Nicht in der prallen Sonne</b> waschen.",
+      "<b>GFK-Teile</b> ab und zu gegen Vergilben polieren.",
+      "<b>Gummidichtungen</b> von Türen und Klappen mit Gummipflege einreiben.",
+      "<b>Schlösser</b> mit Graphitpulver behandeln.",
+      "<b>Streusalz</b> nach einem Wintertrip abspülen, auch unter dem Wohnmobil."
+    ]
+  },
+  "voorjaarscheck": {
+    "title": "Frühjahrscheck",
+    "sum": "Aus dem Winterlager: Wasser, Reifen, Gas, Kühlschrank und Batterie.",
+    "intro": "Hol das Wohnmobil mindestens zwei Wochen vor der ersten Reise aus dem Winterlager. Dann bleibt noch Zeit für die Werkstatt, falls etwas ist.",
+    "steps": [
+      "<b>Prüfungen</b>: HU (TÜV) und Gasprüfung noch gültig?",
+      "<b>Wasser</b>: Tank füllen (eventuell mit Reiniger) und die Pumpe erst nach 2–3 Stunden einschalten, damit sich die Dichtungen setzen. Danach Hähne warm und kalt ein paar Minuten öffnen. Mit Reiniger: über die Ablasshähne entleeren, nicht über die Wasserhähne.",
+      "<b>Reifen</b>: Druck zurück auf den vorgeschriebenen Wert, Profil (am besten 3–4 mm) und Alter (nicht älter als 6 Jahre, siehe DOT-Nummer).",
+      "<b>Gas</b>: Flaschen voll, Dichtungen intakt, Schläuche ohne Risse und jünger als 10 Jahre. Teste die Zündsicherung des Kochfelds.",
+      "<b>Kühlschrank und Heizung</b>: Probelauf auf Gas. Schlechte Zündung? Brenner reinigen lassen (Spinnweben).",
+      "<b>Batterie</b>: vollladen und noch 24 Stunden am Strom lassen.",
+      "<b>Außen</b>: Moos und Schmutz weg, Gummidichtungen pflegen, Scharniere und Fensteraussteller schmieren, alle Lampen testen.",
+      "<b>Motor</b>: Öl, Bremsflüssigkeit, Kühlmittel und Scheibenwaschwasser."
+    ]
+  },
+  "wintercheck": {
+    "title": "Wintercheck und Winterlager",
+    "sum": "Wasser raus, Batterie voll, Reifen und Tank in Ordnung.",
+    "intro": "Steht das Wohnmobil im Winter still, verhindert eine Stunde Arbeit im Herbst teure Frostschäden.",
+    "steps": [
+      "<b>Wasser ablassen, in dieser Reihenfolge:</b> Tank leer, Pumpe stromlos, alle Hähne offen in Mittelstellung, Duschkopf auf den Boden (kein Wassersack), Ablasshähne und Boilerventil auf, Toilette kurz durchspülen.",
+      "<b>Hähne leerblasen</b>: einen Ballon über den Hahn stülpen und von kalt auf warm drehen.",
+      "<b>Toilette</b>: Folge der Anleitung des Herstellers; kein Frostschutz in die Toilette.",
+      "<b>Kühlschrank</b>: abtauen, mit Essigwasser trocken wischen, Tür in Lüftungsstellung.",
+      "<b>Matratzen und Kissen</b> hochkant oder auf Abstandshalter, Bettwäsche ab.",
+      "<b>Batterie</b>: AGM voll und alle 6–8 Wochen nachladen; Lithium bei 40–60 % und abschalten.",
+      "<b>Reifen</b>: auf maximalen Reifendruck oder auf Wheel Saver, und das Wohnmobil ab und zu bewegen.",
+      "<b>Diesel</b>: Tank voll gegen Kondenswasser. <b>AdBlue</b> nicht über die Max-Markierung (gefriert bei −11 °C).",
+      "<b>Gummidichtungen und Schlösser</b> pflegen, Lüftung offen lassen, eventuell einen Luftentfeuchter."
+    ],
+    "tips": [
+      "Wintertauglich ist etwas anderes als winterfest: Winterfest (EN 1646-1, Klasse 3) bedeutet Aufheizen von −15 °C auf 20 °C in 4 Stunden. Das ist ein Labortest, kein Versprechen für wochenlanges Wohnen im Frost."
+    ]
+  },
+  "koelkast-winter": {
+    "title": "Kühlschrank im Winter",
+    "sum": "Niedrigere Stufe, Winterabdeckung unter 6 °C.",
+    "intro": "Ein Absorberkühlschrank (Thetford) braucht in der Kälte weniger Wärme, als die alte App sagte. Mit der richtigen Stufe und der Abdeckung funktioniert er auch bei Frost gut.",
+    "steps": [
+      "<b>Niedrigere Kühlstufe</b>, wenn es draußen kalt ist. Höher stellen hilft nicht.",
+      "<b>Winterabdeckung</b> auf die Außengitter, sobald es <b>unter 6 °C</b> ist; ab, sobald es wieder wärmer ist.",
+      "<b>Auf dem Campingplatz mit 230 V</b>; in der Höhe zündet Gas manchmal schlecht.",
+      "<b>Gitter schneefrei</b> halten, auch mit Abdeckung.",
+      "<b>Tauwasser oder Eis?</b> Tür nur kurz öffnen, warme Sachen erst abkühlen lassen, Türdichtung prüfen."
+    ],
+    "warn": "Die alte App sagte: je kälter, desto höher die Stufe (3–5), und Abdeckung ab 8 °C. Thetford sagt jetzt: niedrigere Stufe bei Kälte und Abdeckung unter 6 °C."
+  },
+  "winteruitrusting": {
+    "title": "Winterausrüstung",
+    "sum": "Zusätzlich einpacken für den Schnee.",
+    "intro": "Bei einem Wintertrip kommen diese Dinge automatisch auf deine Liste.",
+    "steps": [
+      "Winterreifen mit Schneeflockensymbol (3PMSF)",
+      "Schneeketten in deiner Reifengröße",
+      "Propan, kein Butan (Butan versagt um 0 °C)",
+      "Reserve-Gasflasche",
+      "Frostschutz im Scheibenwaschwasser",
+      "Schneeschaufel, Besen, Eiskratzer",
+      "Starthilfekabel und Arbeitshandschuhe",
+      "CO-Melder (getestet)",
+      "Langer Besen oder Teleskop-Schneebesen: Das Dach ist ± 2,90 m hoch",
+      "Türschlossenteiser (draußen aufbewahren, nicht im Wohnmobil)",
+      "Isoliermatte für die Windschutzscheibe (außen)",
+      "Winterabdeckung für die Kühlschrankgitter",
+      "Handschuhe, Stirnlampe und Kniematte für die Ketten"
+    ],
+    "tips": [
+      "Winterreifen: mindestens 4 mm Profil in Österreich; ± 6 mm zu Winterbeginn sind besser."
+    ]
+  },
+  "kettingen": {
+    "title": "Schneeketten montieren",
+    "sum": "Übe es einmal zu Hause.",
+    "intro": "Montier Ketten nie zum ersten Mal im Schnee. Folge der Anleitung deines Sets.",
+    "steps": [
+      "<b>Ebener, sicherer Platz</b>, Warnweste an, Warnblinker an.",
+      "<b>Wählhebel auf P, Handbremse anziehen.</b>",
+      "<b>Auspacken und entwirren</b> neben dem Rad.",
+      "<b>Um den Reifen legen</b>, meist an den angetriebenen Vorderrädern.",
+      "<b>Ein Stück fahren</b> und nachspannen.",
+      "<b>Ruhig fahren</b>, max. ± 40–50 km/h.",
+      "<b>Ducato</b>: Ketten nur auf den Vorderrädern (angetrieben), max. 16 mm dick bei 225/75 R16, max. 50 km/h.",
+      "<b>Freiraum</b>: mindestens 50 mm zwischen Reifen und Karosserie, auch bei voll eingeschlagenem Lenkrad.",
+      "<b>Nachspannen</b> nach den ersten ± 100 m.",
+      "<b>Abnehmen</b>, sobald die Straße wieder frei ist."
+    ],
+    "tips": [
+      "Anfahren im Schnee klappt manchmal besser mit ausgeschaltetem ASR (Fiat).",
+      "Die Carado-Anleitung sagt: keine Ketten auf Leichtmetallfelgen. Frag den Händler schriftlich, ob deine Ketten auf deinen Felgen zulässig sind."
+    ]
+  },
+  "vorst": {
+    "title": "Wasser bei Frost",
+    "sum": "Nichts einfrieren lassen.",
+    "intro": "Der Frischwassertank sitzt im beheizten Bereich. Solange die Heizung läuft, geht alles gut.",
+    "steps": [
+      "<b>Heizung immer an</b>, auch wenn du Ski fahren gehst: mindestens 15 °C, Gebläse auf Automatik, Schranktüren einen Spalt offen.",
+      "<b>Grauwasser oft ablassen</b>, auch wenn der Tank isoliert ist: Er ist nicht beheizt.",
+      "<b>Geht die Heizung aus</b>: ganzes Wassersystem entleeren.",
+      "<b>Toilette</b>: keinen Frostschutz verwenden; leeren, wenn sie nicht frostfrei steht.",
+      "<b>FrostControl</b> schließt erst wieder über ± 7 °C: erst heizen, dann Wasser füllen."
+    ],
+    "warn": "Heizung aus bei Frost = FrostControl lässt den Boiler leerlaufen."
+  },
+  "ventilatie": {
+    "title": "Lüftung & Kondenswasser",
+    "sum": "Warm, trocken und sicher drinnen.",
+    "intro": "Im Winter ist es verlockend, alles dichtzumachen. Tu das nicht.",
+    "steps": [
+      "<b>Lüftungsgitter nie abkleben</b> (Kohlenmonoxid).",
+      "<b>Dachluke einen Spalt offen</b> gegen Kondenswasser.",
+      "<b>Nasse Skikleidung</b> an der Heizung trocknen.",
+      "<b>Kamin außen schneefrei.</b>",
+      "<b>Keine Abdeckung</b> auf dem Kamin und kein Schneewall am Wohnmobil.",
+      "<b>Nie</b> einen Katalytofen oder Infrarot-Gasstrahler drinnen benutzen.",
+      "<b>CO-Melder</b> an und getestet."
+    ]
+  },
+  "winter-dagelijks": {
+    "title": "Wintercamping: tägliche Routine",
+    "sum": "Jeden Tag kurz Schnee, Luft, Wasser, Gas und Strom checken.",
+    "intro": "Eine Woche auf einem Wintercampingplatz läuft gut, wenn du jeden Tag dieselben Runden drehst. Die Tagesliste in der App folgt dieser Routine; die meisten Aufgaben dauern ein paar Minuten.",
+    "steps": [
+      "<b>Morgens: lüften.</b> 5 Minuten Fenster und Dachluke weit auf, Kondenswasser von den Fenstern wischen, Bettzeug kurz aufschlagen.",
+      "<b>Schnee ums Wohnmobil.</b> Kamin und Luftansaugung der Heizung in der Seitenwand frei, Kühlschrankgitter frei, Gaskasten frei. Dann das Dach, wenn viel liegt, und der Weg zur Tür.",
+      "<b>Sicherheit.</b> CO- und Rauchmelder an; elektrischen Heizlüfter aus, wenn du weggehst oder schlafen gehst.",
+      "<b>Weggehen (Skifahren).</b> Heizung auf mindestens 15 °C, Schranktüren einen Spalt offen, Dachluke einen Spalt offen.",
+      "<b>Heimkommen: trocknen.</b> Skischuhe öffnen und Innenschuhe raus; Handschuhe und Kleidung in den Trockenraum des Campingplatzes oder an die Heizung, nicht auf den Warmluftauslass.",
+      "<b>Abends: Wasser und Gas.</b> Abwasser ablassen oder den Eimer unter dem offenen Hahn leeren, Frischwasser mit dem Kanister auffüllen, Gasstand checken.",
+      "<b>Strom.</b> Kabel und Stecker schneefrei, Batteriespannung in Ordnung, nicht alles gleichzeitig an.",
+      "<b>Alle paar Tage.</b> Unter Matratzen und in Eckschränken fühlen, ob es feucht ist, Testtaste des CO-Melders, Keile und Isoliermatte für die Windschutzscheibe nachprüfen."
+    ],
+    "tips": [
+      "Gib allen feste Aufgaben: Die Kinder fegen die Trittstufe, stellen ihre eigenen Skischuhe zum Trocknen auf und legen ihre Sachen für morgen bereit.",
+      "Ein Fensterabzieher oder ein kleiner Fenstersauger macht das Kondenswasser-Wischen zu einer Sache von einer Minute.",
+      "Mit Gas heizen kostet in den Bergen schnell ein paar Kilo pro Tag: Frag rechtzeitig nach Flaschentausch.",
+      "Fährst du am nächsten Tag ab? Leg Ketten und Schaufel schon griffbereit."
+    ],
+    "warn": "Schnee am Kamin der Heizung oder abgedeckte Lüftungsgitter können Kohlenmonoxid ins Wohnmobil bringen. Halte sie immer frei und schalte den CO-Melder nie aus."
+  },
+  "ski": {
+    "title": "Ski & Board einladen",
+    "sum": "Sicher und innerhalb des Gewichts.",
+    "intro": "Vier Sets Skier oder Boards mit Schuhen und Winterkleidung schlagen ordentlich zu Buche.",
+    "steps": [
+      "<b>Schweres unten</b> in die Heckgarage und festzurren.",
+      "<b>Schuhe und Handschuhe</b> auf einen Trockenständer.",
+      "<b>Wenig Wasser</b> an Bord (± 20 L)."
+    ],
+    "tips": [
+      "Fahrradträger während eines Skitrips hochgeklappt und leer."
+    ]
+  },
+  "diesel-adblue": {
+    "title": "Diesel und AdBlue in der Kälte",
+    "sum": "Winterdiesel, AdBlue nicht überfüllen, Dieselpest vermeiden.",
+    "intro": "In den Bergen und bei strengem Frost solltest du kurz über den Kraftstoff nachdenken.",
+    "steps": [
+      "<b>Tank in den Bergen</b> lokalen Winterdiesel und halte den Tank über halb voll (Fiat).",
+      "<b>Winterdiesel</b>: in Österreich ab 1. Oktober (bis −20 °C), in Deutschland ab Mitte November, in Belgien ab 1. November.",
+      "<b>AdBlue</b> gefriert unter −11 °C; das Wohnmobil heizt es selbst. Nie über die Max-Markierung füllen.",
+      "<b>Kein Reservekanister AdBlue</b> in der unbeheizten Heckgarage.",
+      "<b>AdBlue leer?</b> Dann startet der Motor erst wieder mit mindestens 5 L im Tank.",
+      "<b>Langer Stillstand</b>: Tank voll gegen Kondenswasser. Ein antibakterielles Additiv (1:1000) hilft gegen Dieselpest, aber nicht bei einer Dieselheizung."
+    ]
+  },
+  "zomercheck": {
+    "title": "Sommer-Packliste",
+    "sum": "Extra dabei für warmes Wetter.",
+    "intro": "Diese Dinge machen einen Sommer im Süden angenehmer. Bei einer Reise kommen sie automatisch auf deine Liste.",
+    "steps": [
+      "Thermomatten für Windschutzscheibe und Seitenfenster",
+      "Fliegengitter geprüft, Mückenschutzmittel",
+      "Wasserschlauch mit Hahnadapter-Set",
+      "CEE-Adapterstecker und 25 m Kabel",
+      "Volle Gasflaschen",
+      "Sonnencreme und reichlich Trinkwasser",
+      "Campingstühle, Tisch, Bodenplane",
+      "Heringe und Spanngurte für die Markise",
+      "12-V- oder USB-Ventilator"
+    ]
+  },
+  "hitte": {
+    "title": "Kühl bleiben in der Hitze",
+    "sum": "Wohnmobil, Kühlschrank und Menschen kühl halten.",
+    "intro": "Ein Wohnmobil heizt sich in der Sonne schnell auf. Mit ein paar Gewohnheiten bleibt es erträglich.",
+    "steps": [
+      "<b>Park clever:</b> Windschutzscheibe aus der Sonne, Schatten am Nachmittag.",
+      "<b>Thermomatten</b> vor die Fahrerhausfenster.",
+      "<b>Tagsüber zu, abends auf</b> mit geschlossenen Fliegengittern.",
+      "<b>Dachluken auf Lüftung.</b>",
+      "<b>Kühlschrank</b> nicht zu voll, Gitter außen frei; Getränke in eine Kühlbox.",
+      "<b>Fahr früh</b> und mach in den heißesten Stunden Pause.",
+      "<b>Kühlschrank</b> auf Stufe 2–3; bei Hitze kühlt er mit Gas oft besser als mit schwachem 230 V."
+    ],
+    "warn": "Lass nie Kinder oder Haustiere in einem geschlossenen Wohnmobil in der Sonne zurück."
+  },
+  "drinkwater": {
+    "title": "Trinkwasser & Hygiene",
+    "sum": "Sauberer Tank, sicheres Wasser.",
+    "intro": "Wasser, das in der Wärme steht, wird weniger frisch.",
+    "steps": [
+      "<b>Vor der Saison</b> Tank und Leitungen reinigen und nachspülen.",
+      "<b>Erneuere das Wasser</b> alle paar Tage.",
+      "<b>Nur an Trinkwasserhähnen</b> füllen.",
+      "<b>Trinkwasser</b> in Süd- und Osteuropa am besten aus Flaschen; Tankwasser für Abwasch und Dusche."
+    ]
+  },
+  "bura": {
+    "title": "Wind an der Küste (Bora)",
+    "sum": "Fallwind an der Adriaküste.",
+    "intro": "Die Bora kommt plötzlich auf und ist auf Brücken und offenen Küstenabschnitten am gefährlichsten.",
+    "steps": [
+      "<b>Check das Wetter</b> und die Verkehrsinfos (z. B. HAK), bevor du an der Küste entlangfährst.",
+      "<b>Brücken und Küstenstraßen</b> werden bei starker Bora für Wohnmobile gesperrt.",
+      "<b>Markise rein</b>, sobald der Wind auffrischt.",
+      "<b>Park mit der Nase in den Wind.</b>"
+    ],
+    "warn": "Fahr bei starkem Seitenwind nicht weiter. Oft lässt der Wind innerhalb von ein paar Stunden nach."
+  },
+  "gas-buitenland": {
+    "title": "Gas im Ausland",
+    "sum": "Adapter, Propan oder Butan, und was du füllen darfst und was nicht.",
+    "intro": "Jedes Land hat eigene Flaschen und Anschlüsse. Niederländische und deutsche Tauschflaschen werden im Ausland selten getauscht. Mit den richtigen Adaptern und einem Plan kommst du trotzdem klar.",
+    "steps": [
+      "<b>Fahr mit zwei vollen Flaschen los.</b> Dann hast du immer eine Reserve.",
+      "<b>Adapter-Set mitnehmen</b> für Füllstationen: Dish (Frankreich, Spanien, Italien), ACME (Deutschland, Österreich, Schweiz), Bayonet (UK, Irland) und das niederländische Bajonett.",
+      "<b>Winter: Propan.</b> Propan funktioniert bis ± −42 °C; Butan versagt um 0 °C.",
+      "<b>LPG-Zapfsäule (Autogas)</b> kann im Süden viel Butan enthalten. Dort dürfen nur befüllbare Tankflaschen mit 80-%-Füllstopp befüllt werden.",
+      "<b>Tauschflaschen</b> nie selbst an einer LPG-Zapfsäule füllen.",
+      "<b>Eine lokale Flasche</b> zu kaufen oder zu mieten ist bei längerem Aufenthalt oft am einfachsten. Prüfe, ob sie in den Gaskasten passt."
+    ],
+    "tips": [
+      "Graue deutsche Tauschflaschen sind bereits Propan. Sommer- und Wintergas spielt vor allem bei LPG aus der Zapfsäule eine Rolle.",
+      "Österreichische Flaschen entsprechen den deutschen; Tauschen klappt dort oft."
+    ]
+  },
+  "alu-gasflessen": {
+    "title": "Aluminium-Gasflaschen im Ausland",
+    "sum": "Leicht, aber fast nirgends tauschbar. So planst du dein Gas.",
+    "intro": "Aluminiumflaschen (wie Alugas 11 kg) sind leichter als Stahl, aber das Tauschsystem funktioniert praktisch nur in Deutschland. Auf vielen Campingplätzen im Ausland werden sie nicht getauscht.",
+    "steps": [
+      "<b>Frag den Campingplatz vorab</b>, ob er Aluminiumflaschen tauscht oder befüllt.",
+      "<b>Gasanschluss am Platz?</b> Dann brauchst du keine Flaschen. Frag, welches Anschlussstück hinter dem Druckregler nötig ist.",
+      "<b>Sonst: lokale Stahlflasche</b> an der Rezeption kaufen oder mieten. Prüfe Größe und Anschluss (Adapter).",
+      "<b>Rechne deinen Verbrauch aus.</b> Die Combi braucht 160–460 g Gas pro Stunde; bei Frost ist eine 11-kg-Flasche in 1 bis 3 Tagen leer.",
+      "<b>Spar Gas</b> mit der Elektro- oder Mix-Stufe, wenn der Stromanschluss es zulässt.",
+      "<b>Nie</b> eine Tausch- oder Alugas-Flasche an einer LPG-Zapfsäule füllen."
+    ],
+    "warn": "Zwei volle 11-kg-Flaschen reichen bei Frost nicht für eine Woche Heizen nur mit Gas. Kläre vorab, wie du an Gas kommst."
+  },
+  "verzekering": {
+    "title": "Versicherung im Ausland",
+    "sum": "Wo die NKC-Wohnmobilversicherung gilt.",
+    "intro": "Die NKC-Wohnmobilversicherung (und die Pannenhilfe) gilt in allen Ländern, die auf deiner Internationalen Versicherungskarte (IVK, früher Grüne Karte) stehen und nicht durchgestrichen sind, auch während der Fahrt zwischen diesen Ländern.",
+    "steps": [
+      "<b>Kosovo (RKS):</b> gehört nicht zum Grüne-Karte-System. Du musst an der Grenze eine Grenzversicherung kaufen; Kasko und Pannenhilfe von NKC gelten dort nicht.",
+      "<b>Russland und Belarus:</b> Seit Juni 2023 sind niederländische Versicherungsnachweise dort ungültig.",
+      "<b>Iran:</b> seit 2024 kein Mitglied des Systems mehr.",
+      "<b>Außerhalb der EU</b> (u. a. Bosnien, Montenegro, Albanien, Serbien, Nordmazedonien, Türkei, Marokko): Nimm die IVK auf Papier mit und prüfe, dass das Feld mit dem Ländercode nicht durchgestrichen ist.",
+      "<b>Länger als 6 Monate</b> im Ausland abgestellt: Dann erlischt die Versicherung."
+    ],
+    "tips": [
+      "Bist du dir bei einem Land unsicher, ruf NKC an: 033 467 70 80.",
+      "Bei einem Schaden außerhalb der EU: immer einen Polizeibericht anfertigen lassen."
+    ]
+  },
+  "papieren": {
+    "title": "Außerhalb der EU: Papiere & Grenze",
+    "sum": "Was du bei einer Grenzkontrolle vorzeigst.",
+    "intro": "Fährst du in ein Land außerhalb der EU, wird an der Grenze kontrolliert.",
+    "steps": [
+      "<b>Reisepass</b> oder Personalausweis von allen (UK: nur Reisepass).",
+      "<b>Führerschein</b> und <b>Fahrzeugschein</b>.",
+      "<b>IVK / Grüne Karte</b> auf Papier, Ländercode nicht durchgestrichen.",
+      "<b>Warnwesten</b> für alle Insassen, Warndreieck, Verbandkasten.",
+      "<b>Schäden bei der Einreise</b> notieren lassen."
+    ],
+    "tips": [
+      "In Montenegro und einigen Nachbarländern musst du dich innerhalb von 24 Stunden anmelden; Campingplätze erledigen das meistens."
+    ]
+  },
+  "camping-vragen": {
+    "title": "Fragen an den Campingplatz",
+    "sum": "Strom, Wasser, Abwasser und Gas: Frag vor dem Buchen.",
+    "intro": "Auf der Website steht oft nicht alles. Eine kurze Mail vorab erspart Überraschungen, gerade im Winter.",
+    "steps": [
+      "<b>Strom</b>: wie viel Ampere (6, 10 oder 16 A)? CEE- oder Schuko-Stecker? Mit Zähler, und was kostet eine kWh?",
+      "<b>Winter-Abwasser</b>: Frag nach einem Platz mit einem Abwasseranschluss, der auch im Winter funktioniert. Oft geht das nur in einem Teil des Campingplatzes.",
+      "<b>Wasser</b>: Hahn am Platz oder im Winter nur eine zentrale Wasserzapfstelle?",
+      "<b>Gas am Platz</b>: Welches Anschlussstück ist hinter dem Druckregler (DuoControl) nötig, und zu welchen Zeiten wird angeschlossen?",
+      "<b>Gasflaschen</b>: Welche werden getauscht (Stahl oder Aluminium, welche Größen), und was kostet eine Flasche?",
+      "<b>Schnee</b>: Werden Plätze und Wege geräumt? Selbst eine Schaufel mitbringen?",
+      "<b>Skibus</b>: Wo ist die Haltestelle und wann fährt der erste Bus?",
+      "<b>Kurtaxe</b>: pro Person und Nacht, und sind Kinder befreit?",
+      "<b>Ankunft und Abreise</b>: ab wann Check-in, bis wann Check-out?"
+    ],
+    "tips": [
+      "Behalte die Buchungsbestätigung im Fahrerhaus: In Tirol brauchst du sie bei den Wochenend-Fahrverboten.",
+      "Größere (Komfort-)Plätze haben häufiger 16 A, Wasser und Abwasser."
+    ]
+  },
+  "kinderen": {
+    "title": "Reisen mit Kindern",
+    "sum": "Sitzplätze, eigene Aufgaben und sicher auf dem Campingplatz.",
+    "intro": "Mit ein paar festen Absprachen sind alle schneller fertig und es bleibt unterwegs entspannt.",
+    "steps": [
+      "<b>Während der Fahrt</b> sitzen alle auf einem Platz mit Gurt, nie hinten auf dem Bett.",
+      "<b>Kindersitz</b> nach den Regeln des Landes (Österreich: bis 14 Jahre und 1,35 m).",
+      "<b>Eigene Aufgaben</b>: Fußmatte und Trittstufe rein, Lampen aus, eigene Sachen verstaut.",
+      "<b>Eigene Tasche</b> mit Spielen, Buch und einem geladenen Tablet oder Handy.",
+      "<b>Auf dem Campingplatz</b>: einen Treffpunkt ausmachen und beim Rangieren nicht hinter dem Wohnmobil spielen."
+    ],
+    "warn": "Lass Kinder nie in einem geschlossenen Wohnmobil in der Sonne zurück."
+  },
+  "storing": {
+    "title": "Störung & Notfälle",
+    "sum": "Gasgeruch, Stromausfall, Panne.",
+    "intro": "Ruhig bleiben und diese Reihenfolge einhalten.",
+    "steps": [
+      "<b>Gasgeruch:</b> Ventil zu, Fenster auf, keine Schalter betätigen, nach draußen.",
+      "<b>Kein Strom:</b> Panel, Sicherungskasten, Stromsäule am Campingplatz.",
+      "<b>Panne:</b> Warnwesten an, Warndreieck aufstellen, alle hinter die Leitplanke.",
+      "<b>Pannenhilfe NKC:</b> SOS International +31 33 467 70 88.",
+      "<b>Notruf:</b> 112.",
+      "<b>Notrufnummern pro Land</b>: siehe Länder. Österreich: Polizei 133."
+    ],
+    "tips": [
+      "Motorkontrollleuchte an? Ruhig weiter zu einem sicheren Platz und die Pannenhilfe anrufen, wenn sie blinkt oder das Wohnmobil weniger Leistung hat."
+    ]
+  },
+  "onweer-hagel": {
+    "title": "Sturm, Gewitter und Hagel",
+    "sum": "Rechtzeitig reinholen, was wegfliegen kann.",
+    "intro": "Fallböen vor einem Gewitter kommen oft schon Minuten vor dem ersten Tropfen. Wer die Warnung ernst nimmt, verhindert die meisten Schäden.",
+    "steps": [
+      "<b>Wetter verfolgen</b>: Aktiviere Warnungen in einer Wetter- oder Gewitterradar-App. Du hast oft 20–30 Minuten.",
+      "<b>Markise rein</b>, auch mit Sturmgurten: Eine Markise ist ein Segel.",
+      "<b>Lose Sachen weg</b>: Stühle, Tisch, Wäscheständer, Matte, Grill.",
+      "<b>Fenster und Dachluken zu.</b>",
+      "<b>Platz</b>: nicht unter einem einzelnen hohen oder alten Baum, nicht auf einer Hügelkuppe oder in einer Senke am Wasser.",
+      "<b>Stromkabel</b> nur abstecken, wenn das Gewitter noch weit weg ist.",
+      "<b>Während des Gewitters</b>: drinnen bleiben, keine Metallteile berühren, nicht duschen oder abwaschen. Ein Steingebäude in der Nähe ist sicherer, wenn du es noch sicher erreichst.",
+      "<b>Danach</b>: Dach, Dachluken, Markise und Träger kontrollieren und Schäden sofort für die Versicherung fotografieren."
+    ],
+    "tips": [
+      "Ein Wohnmobil mit GFK-Aufbau ist kein Faradayscher Käfig wie ein Auto.",
+      "Hagelmatten helfen gegen kleinen Hagel, aber geh dafür nicht mehr raus, wenn das Unwetter schon da ist."
+    ],
+    "warn": "Geh während eines Gewitters nicht mehr raus, um die Markise einzudrehen. Deine eigene Sicherheit geht vor."
+  },
+  "diefstal": {
+    "title": "Diebstahl vorbeugen",
+    "sum": "Sicher übernachten und Tricks auf Parkplätzen.",
+    "intro": "Die meisten Diebstähle passieren auf Autobahnparkplätzen und in belebten Städten. Ein paar Gewohnheiten helfen viel.",
+    "steps": [
+      "<b>Übernachte</b> auf einem Campingplatz oder bewachten Wohnmobilstellplatz, nicht auf einem Autobahnparkplatz.",
+      "<b>Türen abschließen</b>, auch wenn du kurz draußen bist und beim Fahren in der Stadt.",
+      "<b>Nichts sichtbar</b> im Fahrerhaus liegen lassen.",
+      "<b>Auf einem Parkplatz angesprochen</b> (\"mit deinem Reifen stimmt was nicht\")? Schlüssel abziehen und Wohnmobil abschließen. Oft lenkt einer ab, während der andere stiehlt.",
+      "<b>Nach einem Stopp</b>: Runde ums Wohnmobil, vor allem die Reifen.",
+      "<b>Dokumente</b> kopieren oder scannen und die Nummer zum Sperren der Bankkarten griffbereit haben.",
+      "<b>Geld verteilen</b> auf mehrere Stellen."
+    ],
+    "tips": [
+      "Die Fahrerhaustüren kannst du nachts zusätzlich mit einem Spanngurt zwischen den Griffen sichern.",
+      "In Städten: am Stadtrand parken (P+R) und öffentliche Verkehrsmittel nehmen."
+    ]
+  }
+}
