@@ -2,6 +2,7 @@
  * App shell for signed-in users that are not approved yet (DESIGN §11a): the guide and the country pages are
  * public, everything else shows the "nog alleen op uitnodiging" screen.
  */
+import type { ReactNode } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import { Icon } from '../../ui';
 import { lazyScreen } from '../../ui/lazy';
@@ -19,11 +20,12 @@ const NAV = [
   { to: '/landen', icon: 'globe', label: 'Landen' },
 ];
 
-export function PendingShell() {
+/** Also used signed out, with the welcome screen as `home` instead of the pending page. */
+export function PendingShell({ home }: { home?: ReactNode }) {
   const { pathname } = useLocation();
   return (
     <div className="shell">
-      {isPublicPath(pathname) ? <Outlet /> : <PendingPage />}
+      {isPublicPath(pathname) ? <Outlet /> : home ?? <PendingPage />}
       <nav className="navbar" aria-label="Hoofdmenu">
         {NAV.map(n => (
           <NavLink key={n.to} to={n.to} end={n.end}>

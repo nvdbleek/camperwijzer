@@ -5,6 +5,7 @@ import { NativeBridge } from './NativeBridge';
 import { PermissionNudge } from '../features/settings/NativePermissions';
 import { initNative, isNative, onNativeForegroundPush } from '../native';
 import { SessionProvider, useSession } from './session';
+import { Landing } from './Landing';
 import { Icon, Page, Empty } from '../ui';
 import { tripRoutes } from '../features/trips/routes';
 import { guideRoutes } from '../features/guide/routes';
@@ -29,7 +30,8 @@ function Shell() {
   // Native start-up (splash, back button, deep links) must also run on the login screen.
   useEffect(() => { void initNative(path => navigate(path)); }, [navigate]);
   if (s.authLoading) return <Page><Empty>Laden…</Empty></Page>;
-  if (!s.user) return <Login />;
+  // Signed out: welcome screen, with the guide and country pages open to everyone.
+  if (!s.user) return <PendingShell home={<Landing />} />;
   // Approval layer (DESIGN §11a): not approved yet → only the public guide + "nog alleen op uitnodiging".
   if (access.status === 'loading') return <Page><Empty>Laden…</Empty></Page>;
   if (access.status !== 'approved') return <PendingShell />;
@@ -59,20 +61,6 @@ function Shell() {
         ))}
       </nav>
     </div>
-  );
-}
-
-function Login() {
-  const s = useSession();
-  return (
-    <Page>
-      <div style={{ textAlign: 'center', paddingTop: '18vh' }}>
-        <Icon name="van" size={64} />
-        <h1 style={{ fontWeight: 500 }}>Camperwijzer</h1>
-        <p className="muted">Log in met je Google-account. Camperwijzer is nog alleen op uitnodiging.</p>
-        <button className="btn filled" onClick={() => s.login().catch(e => alert(e.message))}>Inloggen met Google</button>
-      </div>
-    </Page>
   );
 }
 
