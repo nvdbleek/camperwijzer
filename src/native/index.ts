@@ -92,6 +92,18 @@ export async function nativeGoogleSignIn(): Promise<OAuthCredential> {
   return GoogleAuthProvider.credential(idToken, res.credential?.accessToken);
 }
 
+/** Opens a travel document (PDF/image) with the Android system viewer (own plugin, temp file in the app cache). */
+export async function openNativeDocument(blob: Blob, mimeType: 'application/pdf' | 'image/jpeg' | 'image/png'): Promise<void> {
+  const { Geofence } = await import('@camperwijzer/geofence');
+  const data = await new Promise<string>((resolve, reject) => {
+    const r = new FileReader();
+    r.onload = () => resolve(String(r.result).replace(/^data:[^,]*,/, ''));
+    r.onerror = () => reject(r.error ?? new Error('read failed'));
+    r.readAsDataURL(blob);
+  });
+  await Geofence.openDocument({ data, mimeType });
+}
+
 /** Native uitloggen (naast signOut van de web-SDK) en geofences opruimen. */
 export async function nativeSignOut(): Promise<void> {
   if (!isNative()) return;
@@ -101,6 +113,7 @@ export async function nativeSignOut(): Promise<void> {
   ]);
   lastRegionsKey = null;
   await Geofence.clear().catch(() => {});
+  await Geofence.clearDocuments().catch(() => {});
   await FirebaseAuthentication.signOut();
 }
 

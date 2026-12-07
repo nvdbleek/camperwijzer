@@ -10,10 +10,12 @@ import { breakdownLabel } from '../../i18n/domain';
 
 const HOME_COUNTRY: Record<string, Key> = { NL: 'pech.inNL', BE: 'pech.inBE', DE: 'pech.inDE', AT: 'pech.inAT' };
 
-export function BreakdownCard({ vehicle, tripName }: {
+export function BreakdownCard({ vehicle, tripName, docs }: {
   vehicle: Vehicle | null;
   /** Shown on the trips list, where the card belongs to one of several trips. */
   tripName?: string;
+  /** Link to the breakdown card / insurance documents (adults only: kids can't see documents). */
+  docs?: boolean;
 }) {
   const t = useT();
   const [copied, setCopied] = useState(false);
@@ -56,6 +58,14 @@ export function BreakdownCard({ vehicle, tripName }: {
       </>) : (
         <p className="pech-line">
           {rich(t('pech.none'), { link: c => <Link to={vehicle ? `/camper/${vehicle.id}` : '/camper'}>{c}</Link> })}
+        </p>
+      )}
+
+      {docs && (
+        <p className="pech-line">
+          <Link to={vehicle ? `/documenten?vehicle=${encodeURIComponent(vehicle.id)}` : '/documenten'}>
+            <Icon name="doc" size={16} /> {t('docs.breakdownLink')}
+          </Link>
         </p>
       )}
 

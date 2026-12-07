@@ -105,6 +105,47 @@ class GeofencePlugin : Plugin() {
         call.resolve()
     }
 
+    /**
+     * Opent een reisdocument (PDF/JPEG/PNG, base64) met de systeemviewer van Android ("Documenten bij de hand").
+     * Het bestand staat alleen in de cache-map van de app (cw-docs, via de FileProvider van de app) en er staat
+     * er hooguit één tegelijk; uitloggen wist de map (clearDocuments).
+     */
+    @PluginMethod
+    fun openDocument(call: PluginCall) {
+        val data = call.getString("data") ?: return call.reject("data ontbreekt")
+        val mime = call.getString("mimeType") ?: return call.reject("mimeType ontbreekt")
+        val ext = when (mime) {
+            "application/pdf" -> "pdf"
+            "image/jpeg" -> "jpg"
+            "image/png" -> "png"
+            else -> return call.reject("Bestandstype niet ondersteund", "UNSUPPORTED")
+        }
+        try {
+            val dir = java.io.File(context.cacheDir, DOC_DIR)
+            dir.deleteRecursively()
+            dir.mkdirs()
+            val file = java.io.File(dir, "document.$ext")
+            file.writeBytes(android.util.Base64.decode(data, android.util.Base64.DEFAULT))
+            val uri = androidx.core.content.FileProvider.getUriForFile(context, context.packageName + ".fileprovider", file)
+            val view = android.content.Intent(android.content.Intent.ACTION_VIEW)
+                .setDataAndType(uri, mime)
+                .addFlags(android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            activity.startActivity(android.content.Intent.createChooser(view, null))
+            call.resolve()
+        } catch (e: android.content.ActivityNotFoundException) {
+            call.reject("Geen app gevonden om dit document te openen", "NO_VIEWER")
+        } catch (e: Exception) {
+            call.reject("Document openen mislukt", "OPEN_FAILED")
+        }
+    }
+
+    /** Wist de tijdelijke kopie van het laatst geopende document (bij uitloggen). */
+    @PluginMethod
+    fun clearDocuments(call: PluginCall) {
+        java.io.File(context.cacheDir, DOC_DIR).deleteRecursively()
+        call.resolve()
+    }
+
     private fun status(): JSObject {
         val cfg = Geofences.load(context)
         return permissions().apply {
@@ -125,5 +166,9 @@ class GeofencePlugin : Plugin() {
         PermissionState.GRANTED -> "granted"
         PermissionState.DENIED -> "denied"
         else -> "prompt"
+    }
+
+    private companion object {
+        const val DOC_DIR = "cw-docs"
     }
 }

@@ -1,0 +1,83 @@
+rules_version = '2';
+
+// ===============================================================
+// Camperwijzer: Cloud Storage Security Rules ("Documenten bij de hand")
+// ===============================================================
+//
+// Only travel documents live in Cloud Storage:
+//
+//   groups/{g}/documents/{docId}/{fileName}
+//
+// The metadata is the Firestore document groups/{g}/documents/{docId}
+// (firestore.rules, src/model/documents.ts). Everything else is denied.
+//
+// - Read (get): adult members of the group (role 'beheerder' or 'lid'). Kids and
+//   outsiders get nothing: documents may carry policy and membership numbers.
+//   No listing: the app knows the file name from the metadata.
+// - Write: the metadata comes FIRST. An upload is only accepted when the
+//   metadata document already exists, was created by the uploader and
+//   announces exactly this file: file.name == {fileName}, the same content type
+//   (application/pdf, image/jpeg or image/png) and the same size (≤ 10 MB).
+//   So nobody can park arbitrary files in the bucket or overwrite the file of
+//   someone else's document.
+// - Delete: any adult member (just like the metadata in Firestore).
+// - The app never asks for a download URL (getDownloadURL): files are read with
+//   the authenticated SDK (getBytes), so no long-lived token links exist.
+//
+// Cross-service rules: firestore.get() reads the default Firestore database.
+// Max. 2 distinct documents per evaluation; we read the member doc and the
+// metadata doc. The first deploy asks to grant Storage access to Firestore
+// (role "Firebase Rules Firestore Service Agent"); answer yes.
+// getBytes() in the browser needs CORS on the bucket: storage.cors.json
+// (gcloud storage buckets update gs://<bucket> --cors-file=storage.cors.json).
+// ===============================================================
+
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    function signedIn() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email is string;
+    }
+
+    // Role in the group (the member document must exist, else the get() fails = deny).
+    function isAdult(g) {
+      return signedIn()
+        && firestore.get(/databases/(default)/documents/groups/$(g)/members/$(request.auth.uid)).data.role
+             in ['beheerder', 'lid'];
+    }
+
+    function isAllowedType(t) {
+      return t in ['application/pdf', 'image/jpeg', 'image/png'];
+    }
+
+    match /groups/{g}/documents/{docId}/{fileName} {
+      // The upload must match the metadata the same user wrote just before.
+      function matchesMetadata() {
+        let meta = firestore.get(/databases/(default)/documents/groups/$(g)/documents/$(docId)).data;
+        return meta.createdBy == request.auth.uid
+          && meta.file.name == fileName
+          && meta.file.type == request.resource.contentType
+          && meta.file.size == request.resource.size;
+      }
+
+      allow get: if isAdult(g);
+      allow list: if false;
+
+      allow create, update: if isAdult(g)
+        && fileName.matches('^[a-z0-9_-]{1,40}[.](pdf|jpg|png)$')
+        && request.resource.size > 0
+        && request.resource.size <= 10 * 1024 * 1024
+        && isAllowedType(request.resource.contentType)
+        && matchesMetadata();
+
+      allow delete: if isAdult(g);
+    }
+
+    // Deny everything else explicitly.
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

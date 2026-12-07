@@ -10,6 +10,9 @@ class GeofenceWeb extends WebPlugin {
   setRegions() { return this.fail(); }
   clear() { return this.fail(); }
   getStatus() { return this.fail(); }
+  openSettings() { return this.fail(); }
+  openDocument() { return this.fail(); }
+  clearDocuments() { return Promise.resolve(); }
 }
 
 export const Geofence = registerPlugin('Geofence', { web: () => new GeofenceWeb() });

@@ -60,6 +60,7 @@ export function MeerPage() {
         <Row icon="people" title={t('nav.family')} sub={t('meer.familySub')} to="/gezin" />
         <Row icon="pin" title={t('meer.home')} to="/gezin/thuis" />
         <Row icon="map" title={t('supplies.title')} sub={t('supplies.meerSub')} to="/voorzieningen" />
+        {s.me && s.me.role !== 'kind' && <Row icon="doc" title={t('docs.title')} sub={t('docs.meerSub')} to="/documenten" />}
       </List>
 
       <SectionHeader>{t('meer.forMe')}</SectionHeader>

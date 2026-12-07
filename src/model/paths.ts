@@ -21,6 +21,9 @@ export const P = {
   load: (g: string, t: string) => `groups/${g}/trips/${t}/load/plan`,
   /** Weather and road warnings, written only by the Cloud Functions (src/model/weather.ts). */
   weather: (g: string, t: string) => `groups/${g}/trips/${t}/weather/current`,
+  /** Travel documents (metadata; the file is in Cloud Storage, model/documents.ts docFilePath). Adults only. */
+  documents: (g: string) => `groups/${g}/documents`,
+  document: (g: string, id: string) => `groups/${g}/documents/${id}`,
   home: (g: string) =>`groups/${g}/places/home`,
   events: (g: string) => `groups/${g}/events`,
   notifications: (g: string) => `groups/${g}/notifications`,

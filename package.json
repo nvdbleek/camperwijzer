@@ -9,14 +9,15 @@
     "lint": "oxlint",
     "preview": "vite preview",
     "test": "vitest run",
-    "test:rules": "firebase emulators:exec --only firestore --project demo-camperwijzer \"npx vitest run -c vitest.rules.config.ts\"",
+    "test:rules": "firebase emulators:exec --only firestore,storage --project demo-camperwijzer \"npx vitest run -c vitest.rules.config.ts\"",
     "typecheck": "tsc -b",
     "android:sync": "vite build && cap sync android",
     "android:apk": "npm run android:sync && cd android && ./gradlew assembleDebug",
     "android:distribute": "npm run android:apk && firebase appdistribution:distribute android/app/build/outputs/apk/debug/app-debug.apk --app 1:208722944416:android:667a139dd8b318ca7604c5 --project camperwijzer-cabc --groups gezin --release-notes \"$(git log -1 --format=%s)\"",
     "dev:emu": "VITE_USE_EMULATORS=1 vite --port 5180",
-    "emulators": "firebase emulators:start --only auth,firestore --project camperwijzer-cabc",
+    "emulators": "firebase emulators:start --only auth,firestore,storage --project camperwijzer-cabc",
     "deploy:rules": "firebase deploy --only firestore:rules,firestore:indexes --project camperwijzer-cabc",
+    "deploy:storage": "firebase deploy --only storage --project camperwijzer-cabc",
     "deploy:functions": "firebase deploy --only functions --project camperwijzer-cabc"
   },
   "dependencies": {

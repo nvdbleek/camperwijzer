@@ -19,6 +19,7 @@ import { tempsFromWeather } from '../../engine/gas';
 import { WeatherCard } from './weather';
 import { RestrictionsCard } from './RestrictionsCard';
 import { ShoppingCard } from './ShoppingCard';
+import { TripDocsCard } from '../documents/TripDocsCard';
 import { TripMaintenanceNote } from './maintenance';
 import { SuppliesCard } from '../supplies/SuppliesCard';
 import { background } from '../../lib/sync';
@@ -72,7 +73,7 @@ export function TripDetail() {
         <Link to={`/trips/${trip.id}/bewerken`} className="icon-btn" aria-label={t('trips.edit')} style={{ color: 'inherit' }}><Icon name="edit" /></Link>
       </>} />
       <Page>
-        {isUnderway(trip, now) && <BreakdownCard vehicle={m.input?.vehicle ?? null} />}
+        {isUnderway(trip, now) && <BreakdownCard vehicle={m.input?.vehicle ?? null} docs={!!me && me.role !== 'kind'} />}
         <div className="trip-hero">
           <span className="phase"><Icon name="trips" size={16} />{phaseLabel(trip)}</span>
           <div className="dates">
@@ -96,6 +97,7 @@ export function TripDetail() {
         <WeatherCard trip={trip} weather={m.weather} loading={m.weatherLoading} tz={tz} />
         <RestrictionsCard trip={trip} matches={m.restrictions} />
         <ShoppingCard g={g} tripId={trip.id} />
+        <TripDocsCard g={g} trip={trip} adult={!!me && me.role !== 'kind'} />
         {isUnderway(trip, now) && <SuppliesCard trip={trip} />}
 
         <ol className="timeline" aria-label={t('trips.timeline')}>
