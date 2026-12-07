@@ -13,7 +13,8 @@ import type { Auth } from 'firebase-admin/auth';
 import type { Messaging } from 'firebase-admin/messaging';
 import { P } from '../../src/model/paths';
 import type { Account, AccountStatus, ApprovalVia } from '../../src/model/access';
-import { sendToUsers, type OutMessage } from './send';
+import { sendToUsers, userLang, type OutMessage } from './send';
+import { perLang, t, type Lang } from './i18n';
 
 export interface AccessStore {
   getAccount(uid: string): Promise<Account | null>;
@@ -25,6 +26,8 @@ export interface AccessStore {
   /** True when an open invite exists for this (lowercase) e-mail address. */
   hasInvite(email: string): Promise<boolean>;
   adminUids(): Promise<string[]>;
+  /** The user's language for pushes (Dutch when unknown). */
+  langOf(uid: string): Promise<Lang>;
   push(messages: OutMessage[]): Promise<void>;
 }
 
@@ -50,10 +53,11 @@ export interface Caller {
 
 const clip = (s: string, n: number) => s.trim().slice(0, n);
 
-/** The push to every admin about a new request. */
-export function requestMessage(a: Pick<Account, 'name' | 'email'>): OutMessage['data'] {
+/** The push to every admin about a new request, in the admin's language. */
+export function requestMessage(a: Pick<Account, 'name' | 'email'>, lang: Lang = 'nl'): OutMessage['data'] {
   const who = a.name ? `${a.name} (${a.email})` : a.email;
-  return { title: 'Nieuwe aanvraag', body: `${who} vraagt toegang tot Camperwijzer.`, url: '/meer/aanvragen', tag: 'toegang' };
+  const T = t(lang);
+  return { title: T.accessTitle, body: T.accessBody(who), url: '/meer/aanvragen', tag: 'toegang' };
 }
 
 /**
@@ -86,7 +90,11 @@ export async function requestAccess(store: AccessStore, caller: Caller, now: num
   }
   if (account.status === 'pending' && !(await store.hasInvite(email))) {
     const admins = await store.adminUids();
-    if (admins.length) await store.push(admins.map(uid => ({ uid, data: requestMessage(account) })));
+    if (admins.length) {
+      const msg = perLang(lang => requestMessage(account, lang));
+      const langs = await Promise.all(admins.map(uid => store.langOf(uid)));
+      await store.push(admins.map((uid, i) => ({ uid, data: msg(langs[i]!) })));
+    }
   }
   return { status: account.status };
 }
@@ -168,6 +176,7 @@ export function firestoreStore(db: Firestore, messaging: Messaging, auth: Auth):
       return !q.empty;
     },
     adminUids: () => listAdminUids(auth),
+    langOf: uid => userLang(db, uid),
     async push(messages) { await sendToUsers(db, messaging, messages); },
   };
 }

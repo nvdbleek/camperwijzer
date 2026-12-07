@@ -14,10 +14,11 @@ import { fetchRoadItems, roadWarnings, touchesGermany, type RoadItem } from './a
 import { fetchElevations, fetchForecasts, roadElevation, type Fetch } from './openmeteo';
 import {
   dangerMessage, eveningFor, isEveningRun, MIN_REFRESH_MS, newDangers, travelWarnings, underway,
-  weatherAudience, weatherRecipients, weatherWindow,
+  weatherAudience, weatherWindow,
 } from './plan';
 import { buildRoute, type LatLng, type Route } from './route';
 import { evaluate } from './rules';
+import { perLang } from '../i18n';
 
 const inRange = (d: string, start: string, end: string) => d >= start && d <= end;
 
@@ -140,8 +141,10 @@ export async function sendWeatherPushes(
   if (!underway(trip, today)) return;
   const dangers: WeatherWarning[] = newDangers(prev, doc, today).filter(w => !announced.has(w.id));
   for (const w of dangers) {
+    const msg = perLang(lang => dangerMessage(trip.id, w, today, lang));
+    const to = weatherAudience(await members(), now, tz).filter(a => a.alarm);
     await runOnce(env, groupId, `${trip.id}_weer_gevaar_${w.id}`,
       { tripId: trip.id, moment: 'weer', phase: 'weer-gevaar', day: w.day, warning: w.id },
-      { messages: weatherRecipients(await members(), now, tz, 'weer-alarm').map(uid => ({ uid, data: dangerMessage(trip.id, w, today) })), deferred: [], open: 1 });
+      { messages: to.map(a => ({ uid: a.uid, data: msg(a.lang) })), deferred: [], open: 1 });
   }
 }

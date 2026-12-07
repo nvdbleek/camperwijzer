@@ -45,14 +45,10 @@ class GeofencePlugin : Plugin() {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q || state("background") == "granted") return afterBackground(call)
         activity.runOnUiThread {
             AlertDialog.Builder(activity)
-                .setTitle("Locatie: altijd toestaan")
-                .setMessage(
-                    "Camperwijzer merkt zo wanneer je thuis vertrekt of bij een stop aankomt, ook als de app dicht is, " +
-                        "en zet dan de juiste checklist klaar. Kies in het volgende scherm \"Altijd toestaan\".\n\n" +
-                        "Alleen aankomst en vertrek worden bewaard, geen locatiespoor.",
-                )
-                .setPositiveButton("Verder") { _, _ -> requestPermissionForAlias("background", call, "afterBackground") }
-                .setNegativeButton("Niet nu") { _, _ -> afterBackground(call) }
+                .setTitle(R.string.cw_geo_background_title)
+                .setMessage(R.string.cw_geo_background_message)
+                .setPositiveButton(R.string.cw_geo_continue) { _, _ -> requestPermissionForAlias("background", call, "afterBackground") }
+                .setNegativeButton(R.string.cw_geo_not_now) { _, _ -> afterBackground(call) }
                 .setCancelable(false)
                 .show()
         }
@@ -85,7 +81,7 @@ class GeofencePlugin : Plugin() {
         }
         Geofences.save(context, Geofences.Config(groupId, tripId, regions))
         Geofences.register(context) { ok, error ->
-            if (ok) call.resolve(status()) else call.reject(error ?: "Geofences registreren mislukt", "REGISTER_FAILED")
+            if (ok) call.resolve(status()) else call.reject(error ?: context.getString(R.string.cw_geo_register_failed), "REGISTER_FAILED")
         }
     }
 

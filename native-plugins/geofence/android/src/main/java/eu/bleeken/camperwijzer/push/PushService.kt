@@ -40,11 +40,15 @@ class PushService : FirebaseMessagingService() {
 
         data class TaskCheck(val id: String, val text: String)
 
+        /**
+         * Maakt het kanaal aan of werkt naam en omschrijving bij (taal van het toestel, res/values-xx).
+         * MainActivity maakt hetzelfde kanaal met dezelfde teksten.
+         */
         fun ensureChannel(ctx: Context) {
             val nm = ctx.getSystemService(NotificationManager::class.java)
             nm.createNotificationChannel(
-                NotificationChannel(CHANNEL, "Taken en checklists", NotificationManager.IMPORTANCE_HIGH)
-                    .apply { description = "Wat er nu te doen is: inpakken, vertrek, aankomst en herinneringen." },
+                NotificationChannel(CHANNEL, ctx.getString(R.string.cw_push_channel_name), NotificationManager.IMPORTANCE_HIGH)
+                    .apply { description = ctx.getString(R.string.cw_push_channel_description) },
             )
         }
 
@@ -71,10 +75,10 @@ class PushService : FirebaseMessagingService() {
         fun tripIdOf(path: String): String? = Regex("^/trips/([^/?#]+)").find(path)?.groupValues?.get(1)
 
         /** "a · b · c en nog 2". */
-        fun listText(texts: List<String>, more: Int, max: Int = 3): String {
+        fun listText(ctx: Context, texts: List<String>, more: Int, max: Int = 3): String {
             val rest = texts.size - minOf(max, texts.size) + more
             val head = texts.take(max).joinToString(" · ")
-            return if (rest > 0) "$head en nog $rest" else head
+            return if (rest > 0) "$head ${ctx.getString(R.string.cw_push_more, rest)}" else head
         }
 
         /** Tik op de melding: app openen op `path` (de web-app krijgt de URL via App 'appUrlOpen'). */
@@ -121,20 +125,20 @@ class PushService : FirebaseMessagingService() {
                 val inbox = NotificationCompat.InboxStyle().setBigContentTitle(title)
                 checks.take(MAX_LINES).forEach { inbox.addLine("• ${it.text}") }
                 val rest = maxOf(0, checks.size - MAX_LINES) + more
-                if (rest > 0) inbox.setSummaryText("en nog $rest")
+                if (rest > 0) inbox.setSummaryText(ctx.getString(R.string.cw_push_more, rest))
                 b.setStyle(inbox)
                 checks.take(MAX_ACTIONS).forEach { c ->
-                    b.addAction(0, "✓ ${c.text}", PushActionReceiver.tickIntent(ctx, d, tripId!!, c.id))
+                    b.addAction(0, ctx.getString(R.string.cw_push_tick, c.text), PushActionReceiver.tickIntent(ctx, d, tripId!!, c.id))
                     actions++
                 }
             } else {
                 b.setStyle(NotificationCompat.BigTextStyle().bigText(body))
                 if (checkId != null && groupId != null && tripId != null) {
-                    b.addAction(0, "Klaar", PushActionReceiver.doneIntent(ctx, id, tag, groupId, tripId, checkId))
+                    b.addAction(0, ctx.getString(R.string.cw_push_done), PushActionReceiver.doneIntent(ctx, id, tag, groupId, tripId, checkId))
                     actions++
                 }
             }
-            if (actions < MAX_ACTIONS) b.addAction(0, "Openen", openIntent(ctx, path, id + 1))
+            if (actions < MAX_ACTIONS) b.addAction(0, ctx.getString(R.string.cw_push_open), openIntent(ctx, path, id + 1))
 
             try {
                 NotificationManagerCompat.from(ctx).notify(tag, id, b.build())

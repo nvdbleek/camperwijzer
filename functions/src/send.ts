@@ -3,8 +3,9 @@ import type { Firestore } from 'firebase-admin/firestore';
 import type { BatchResponse, Messaging } from 'firebase-admin/messaging';
 import { logger } from 'firebase-functions';
 import { P } from '../../src/model/paths';
-import type { FcmToken } from '../../src/model/types';
+import type { FcmToken, Member } from '../../src/model/types';
 import type { PushData } from './messages';
+import { isLang, type Lang } from './i18n';
 
 /** Error codes that mean "this token is dead": delete it. */
 const DEAD = new Set(['messaging/registration-token-not-registered', 'messaging/invalid-registration-token']);
@@ -65,4 +66,20 @@ export async function sendToUsers(db: Firestore, messaging: Messaging, messages:
     }
   }
   return result;
+}
+
+/**
+ * A user's language outside a group context (admin pushes, test push): `lang` of their member doc in the
+ * first group of users/{uid}.groups that has one; Dutch otherwise.
+ */
+export async function userLang(db: Firestore, uid: string): Promise<Lang> {
+  const u = await db.doc(P.user(uid)).get();
+  const groups = ((u.exists ? u.get('groups') : null) ?? []) as unknown[];
+  for (const g of groups.slice(0, 5)) {
+    if (typeof g !== 'string' || !g) continue;
+    const m = await db.doc(P.member(g, uid)).get();
+    const lang = m.exists ? (m.data() as Member).lang : undefined;
+    if (isLang(lang)) return lang;
+  }
+  return 'nl';
 }

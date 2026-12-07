@@ -8,6 +8,8 @@
 import type { GeoPoint, Stop, Trip } from '../../../src/model/types';
 import { momentKey } from '../../../src/engine/index';
 import { addDays, dateOf, isValidLocal } from '../../../src/engine/time';
+import type { TrLang } from '../i18n';
+import { inAllLangs } from './texts';
 
 export const HOME_MARGIN_KM = 30;
 const R_KM = 6371;
@@ -51,6 +53,8 @@ export interface RoutePoint extends LatLng {
   id: string;
   kind: 'stop' | 'onderweg';
   label: string;
+  /** `label` in the other languages (for warning texts); falls back to `label`. Never sent out. */
+  labelTr?: Record<TrLang, string>;
   stopId?: string;
   country?: string;
   /** Dates this point is relevant for. */
@@ -63,6 +67,8 @@ export interface RouteLeg {
   fromStopId: string | null;
   toStopId: string | null;
   label: string;
+  /** `label` in the other languages (always set by buildRoute). */
+  labelTr?: Record<TrLang, string>;
   pointIds: string[];
   /** Countries of the stops at either end (for country rules). */
   countries: string[];
@@ -88,7 +94,8 @@ export function buildRoute(trip: Pick<Trip, 'depart' | 'stops'>, home: LatLng | 
     if (!hasLoc(s) || !isValidLocal(s.arrive) || !isValidLocal(s.depart)) continue;
     const dates: string[] = [];
     for (let d = dateOf(s.arrive); d <= dateOf(s.depart); d = addDays(d, 1)) dates.push(d);
-    points.set(s.id, { id: s.id, kind: 'stop', label: s.name || 'Stop', stopId: s.id, country: s.country, ...roundLatLng(s.location), dates });
+    const label = inAllLangs(T => s.name || T.stop);
+    points.set(s.id, { id: s.id, kind: 'stop', label: label.nl, labelTr: label.tr, stopId: s.id, country: s.country, ...roundLatLng(s.location), dates });
   }
 
   const legs: RouteLeg[] = [];
@@ -116,17 +123,18 @@ export function buildRoute(trip: Pick<Trip, 'depart' | 'stops'>, home: LatLng | 
         // Never near home: keep only points at least HOME_MARGIN_KM away from it.
         if (home && distanceKm(p, home) < HOME_MARGIN_KM) continue;
         const id = `leg${i + 1}-${k}`;
-        const toName = to ? to.name || 'volgende stop' : 'huis';
-        points.set(id, { id, kind: 'onderweg', label: `Onderweg naar ${toName} (${k}/${n})`, ...roundLatLng(p), dates: [from.date] });
+        const label = inAllLangs(T => T.enRoute(to ? to.name || '' : null, k, n));
+        points.set(id, { id, kind: 'onderweg', label: label.nl, labelTr: label.tr, ...roundLatLng(p), dates: [from.date] });
         ids.push(id);
       }
     }
     if (b) line.push(b);
     if (to && hasLoc(to)) { ids.push(to.id); addDates(points.get(to.id)!, [from.date]); }
     const countries = [from.stop?.country, to?.country].filter((c): c is string => !!c);
+    const label = inAllLangs(T => T.legLabel(from.stop ? from.stop.name || '' : null, to ? to.name || '' : null));
     legs.push({
       moment: from.moment, date: from.date, fromStopId: from.stop?.id ?? null, toStopId: to?.id ?? null,
-      label: `${from.stop?.name || 'Thuis'} → ${to ? to.name || 'stop' : 'thuis'}`,
+      label: label.nl, labelTr: label.tr,
       pointIds: ids, countries, line,
     });
   }

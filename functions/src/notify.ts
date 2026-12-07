@@ -11,11 +11,12 @@ import type { Messaging } from 'firebase-admin/messaging';
 import { logger } from 'firebase-functions';
 import { P } from '../../src/model/paths';
 import type { Check, CustomItem, Group, Member, MomentRef, Trip, Vehicle } from '../../src/model/types';
-import { CONTENT_ITEMS } from '../../src/data/index';
 import { weatherFlagsByMoment, type TripWeather } from '../../src/model/weather';
 import { engine, momentKey } from './engineAdapter';
 import { planPhase, type Phase, type Plan, type TripCtx } from './plan';
 import { sendToUsers } from './send';
+import { contentFor } from './content';
+import type { Lang } from './i18n';
 
 export const DEFAULT_TZ = 'Europe/Amsterdam';
 const ALREADY_EXISTS = 6;
@@ -42,7 +43,7 @@ export async function loadTripCtx(db: Firestore, groupId: string, trip: Trip, ti
   const input = {
     trip,
     vehicle: vehicle?.exists ? ({ ...(vehicle.data() as Vehicle), id: vehicle.id }) : null,
-    content: CONTENT_ITEMS,
+    content: contentFor('nl'),
     custom: custom.docs.map(d => ({ ...(d.data() as CustomItem), id: d.id })),
     done,
     // Forecast flags per travel moment: weather items (ItemCondition.weather) join those lists.
@@ -53,7 +54,7 @@ export async function loadTripCtx(db: Firestore, groupId: string, trip: Trip, ti
     members: members.docs.map(d => ({ ...(d.data() as Member), uid: (d.data() as Member).uid || d.id })),
     checks: checkMap,
     timezone,
-    list: (ref: MomentRef) => engine.listFor(ref, input),
+    list: (ref: MomentRef, lang: Lang = 'nl') => engine.listFor(ref, { ...input, content: contentFor(lang) }),
   };
 }
 

@@ -12,6 +12,7 @@ import type { PushData } from './messages';
 import type { Plan } from './plan';
 import { inQuietHours, prefsOf, responsibleFor } from './routing';
 import { runOnce, type Env } from './notify';
+import { langOf, LOCALE, perLang, t, type Lang } from './i18n';
 
 const HOUR = 3_600_000;
 /** Content item whose assignee also gets the gas reminder. */
@@ -22,31 +23,29 @@ export const GAS_URGENT_MS = 3 * HOUR;
 export const gasLogId = (tripId: string, est: Pick<GasEstimate, 'inUseSince'>) => `${tripId}_gas_${est.inUseSince}`;
 
 /** Bottle exchange advice for the stop (aluminium bottles are rarely exchanged). */
-export function exchangeText(trip: Pick<Trip, 'stops'>, stopId: string | undefined, material: Vehicle['equipment']['gasBottles']['material']): string {
+export function exchangeText(trip: Pick<Trip, 'stops'>, stopId: string | undefined, material: Vehicle['equipment']['gasBottles']['material'], lang: Lang = 'nl'): string {
+  const T = t(lang);
   const bx = trip.stops.find(s => s.id === stopId)?.site?.bottleExchange;
   const sizes = bx?.sizesKg?.length ? ` (${bx.sizesKg.join('/')} kg)` : '';
   if (material !== 'alu') {
-    if (bx?.steel) return `De camping ruilt stalen flessen${sizes}.`;
-    return bx ? 'De camping ruilt geen flessen: laat vullen of koop een fles ter plaatse.' : '';
+    if (bx?.steel) return T.gasSwapSteel(sizes);
+    return bx ? T.gasNoSwap : '';
   }
-  if (bx?.alu) return `De camping ruilt aluminium flessen${sizes}.`;
-  if (bx?.steel) return `De camping ruilt alleen stalen flessen${sizes}: aluminium wordt niet geruild, overweeg een stalen fles of gas via de plek.`;
-  return 'Aluminium flessen worden zelden geruild: vraag de camping naar vullen, een stalen ruilfles of gas via de plek.';
+  if (bx?.alu) return T.gasSwapAlu(sizes);
+  if (bx?.steel) return T.gasSteelOnly(sizes);
+  return T.gasAluRare;
 }
 
-const fmt = (ms: number, tz: string) =>
-  new Intl.DateTimeFormat('nl-NL', { timeZone: tz, weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }).format(ms);
+const fmt = (ms: number, tz: string, lang: Lang) =>
+  new Intl.DateTimeFormat(LOCALE[lang], { timeZone: tz, weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }).format(ms);
 
-export function gasMessage(trip: Trip, est: GasEstimate, material: Vehicle['equipment']['gasBottles']['material'], tz: string, urgent: boolean): PushData {
-  const when = est.currentEmpty || est.currentEmptyAt === null
-    ? 'De fles in gebruik is naar schatting leeg.'
-    : `De fles in gebruik is naar schatting rond ${fmt(est.currentEmptyAt, tz)} leeg.`;
-  const spares = est.bottlesFull > 0
-    ? `Nog ${est.bottlesFull} volle fles${est.bottlesFull === 1 ? '' : 'sen'}; tik na het wisselen op "Fles gewisseld".`
-    : 'Geen volle reservefles meer.';
+export function gasMessage(trip: Trip, est: GasEstimate, material: Vehicle['equipment']['gasBottles']['material'], tz: string, urgent: boolean, lang: Lang = 'nl'): PushData {
+  const T = t(lang);
+  const when = est.currentEmpty || est.currentEmptyAt === null ? T.gasEmptyNow : T.gasEmptyAt(fmt(est.currentEmptyAt, tz, lang));
+  const spares = est.bottlesFull > 0 ? T.gasSpares(est.bottlesFull) : T.gasNoSpares;
   return {
-    title: 'Gasfles bijna leeg — wissel of ruil om',
-    body: [when, spares, exchangeText(trip, est.stopId, material)].filter(Boolean).join(' '),
+    title: T.gasTitle,
+    body: [when, spares, exchangeText(trip, est.stopId, material, lang)].filter(Boolean).join(' '),
     url: `/trips/${trip.id}`,
     tag: `${trip.id}_gas`,
     ...(urgent ? { urgent: '1' as const } : {}),
@@ -69,8 +68,8 @@ export function planGasReminder(args: {
   const to = members.filter(m => uids.includes(m.uid) && prefsOf(m).enabled);
   const urgent = est.currentEmpty || (est.currentEmptyAt !== null && est.currentEmptyAt - now <= GAS_URGENT_MS);
   if (!urgent && to.some(m => inQuietHours(now, timezone, prefsOf(m).quietHours))) return 'wait';
-  const data = gasMessage(trip, est, vehicle.equipment.gasBottles.material, trip.timezone || timezone, urgent);
-  return { messages: to.map(m => ({ uid: m.uid, data })), deferred: [], open: 1 };
+  const data = perLang(lang => gasMessage(trip, est, vehicle.equipment.gasBottles.material, trip.timezone || timezone, urgent, lang));
+  return { messages: to.map(m => ({ uid: m.uid, data: data(langOf(m)) })), deferred: [], open: 1 };
 }
 
 /** Tick step for one trip: cheap checks first, members and the log only when a reminder is due. */

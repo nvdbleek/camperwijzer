@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Teksten van de native meldingen en dialogen (Español). Android kiest op basis van de taal van het toestel. -->
+<resources>
+    <string name="cw_push_channel_name">Tareas y listas</string>
+    <string name="cw_push_channel_description">Lo que hay que hacer ahora: equipaje, salida, llegada y recordatorios.</string>
+    <string name="cw_push_done">Hecho</string>
+    <string name="cw_push_tick">✓ %1$s</string>
+    <string name="cw_push_open">Abrir</string>
+    <string name="cw_push_more">y %1$d más</string>
+    <string name="cw_push_left_list">Quedan %1$d pendientes: %2$s</string>
+    <string name="cw_push_left_open">Quedan %1$d pendientes. Toca para abrir la lista.</string>
+    <string name="cw_geo_channel_name">Llegada y salida</string>
+    <string name="cw_geo_channel_description">Aviso al llegar a casa o a una parada, o al salir de ellas</string>
+    <string name="cw_geo_home_enter">De vuelta en casa</string>
+    <string name="cw_geo_home_exit">Has salido de casa</string>
+    <string name="cw_geo_stop_enter">Has llegado a %1$s</string>
+    <string name="cw_geo_stop_exit">Has salido de %1$s</string>
+    <string name="cw_geo_stop_enter_unnamed">Has llegado a la parada</string>
+    <string name="cw_geo_stop_exit_unnamed">Has salido de la parada</string>
+    <string name="cw_geo_tap_to_open">Toca para abrir la lista</string>
+    <string name="cw_geo_background_title">Ubicación: permitir siempre</string>
+    <string name="cw_geo_background_message">Así Camperwijzer detecta cuándo sales de casa o llegas a una parada, incluso con la app cerrada, y prepara la lista adecuada. Elige «Permitir siempre» en la siguiente pantalla.\n\nSolo se guardan la llegada y la salida, sin historial de ubicaciones.</string>
+    <string name="cw_geo_continue">Continuar</string>
+    <string name="cw_geo_not_now">Ahora no</string>
+    <string name="cw_geo_no_background_permission">Sin permiso de ubicación «permitir siempre»</string>
+    <string name="cw_geo_register_failed">No se pudieron registrar las geovallas</string>
+</resources>

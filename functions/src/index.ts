@@ -22,7 +22,9 @@ import { runTick } from './tick';
 import { runWeather } from './weather/refresh';
 import type { Fetch } from './weather/openmeteo';
 import { handleTripEvent } from './events';
-import { sendToUsers } from './send';
+import { sendToUsers, userLang } from './send';
+import { isLang } from './i18n';
+import { testMessage } from './messages';
 import type { Env } from './notify';
 import { AccessError, approveMember, decide, firestoreStore, requestAccess as runRequestAccess, type AccessStore, type Caller } from './access';
 
@@ -51,10 +53,10 @@ export const onTripEvent = onDocumentCreated('groups/{groupId}/events/{eventId}'
 export const sendTestPush = onCall(async req => {
   const uid = req.auth?.uid;
   if (!uid) throw new HttpsError('unauthenticated', 'Log eerst in.');
-  const r = await sendToUsers(getEnv().db, getEnv().messaging, [{
-    uid,
-    data: { title: 'Testmelding', body: 'Meldingen werken op dit toestel.', url: '/meer', tag: 'test' },
-  }]);
+  // The app may pass its current language; otherwise the member doc's `lang`.
+  const asked = (req.data as { lang?: unknown } | null)?.lang;
+  const lang = isLang(asked) ? asked : await userLang(getEnv().db, uid);
+  const r = await sendToUsers(getEnv().db, getEnv().messaging, [{ uid, data: testMessage(lang) }]);
   return { sent: r.sent, failed: r.failed };
 });
 

@@ -4,6 +4,8 @@
  */
 import type { DayForecast, WarningLevel, WeatherFlag, WeatherLeg, WeatherWarning } from '../../../src/model/weather';
 import type { RouteLeg, RoutePoint } from './route';
+import { num, TR_LANGS, type Lang } from '../i18n';
+import { inAllLangs, type WeatherTexts } from './texts';
 
 export const T = {
   snowLegCm: 0.5, // any real snowfall on the route
@@ -32,15 +34,21 @@ export function inAustrianWinterPeriod(date: string): boolean {
 
 const maxOf = (xs: (number | null | undefined)[]) => { const v = xs.filter((x): x is number => x != null); return v.length ? Math.max(...v) : null; };
 const minOf = (xs: (number | null | undefined)[]) => { const v = xs.filter((x): x is number => x != null); return v.length ? Math.min(...v) : null; };
-const fmt = (n: number) => (Math.round(n * 10) / 10).toString().replace('.', ',');
 
 export interface Forecasts { [pointId: string]: { elevation: number | null; days: DayForecast[] } }
 
 const dayAt = (f: Forecasts, pointId: string, date: string) => f[pointId]?.days.find(d => d.date === date);
 
-function warn(id: string, level: WarningLevel, title: string, detail: string, extra: Partial<WeatherWarning>): WeatherWarning {
-  return { id, level, title, detail, day: null, stopId: null, moment: null, source: 'open-meteo', url: null, ...extra };
+type Texts = { title: string; detail: string };
+
+/** A warning with the Dutch texts in title/detail and the other languages in `tr`. */
+function warn(id: string, level: WarningLevel, texts: (T: WeatherTexts, lang: Lang) => Texts, extra: Partial<WeatherWarning>): WeatherWarning {
+  const all = inAllLangs(texts);
+  return { id, level, title: all.nl.title, detail: all.nl.detail, day: null, stopId: null, moment: null, source: 'open-meteo', url: null, ...extra, tr: all.tr };
 }
+
+const labelIn = (p: Pick<RoutePoint, 'label' | 'labelTr'> | undefined, lang: Lang): string | undefined =>
+  p ? (lang === 'nl' ? p.label : p.labelTr?.[lang] ?? p.label) : undefined;
 
 /** Summary + flags + warnings of one leg on its travel day. */
 export function evaluateLeg(leg: RouteLeg, points: RoutePoint[], f: Forecasts, season?: string): { leg: WeatherLeg; warnings: WeatherWarning[] } {
@@ -55,36 +63,37 @@ export function evaluateLeg(leg: RouteLeg, points: RoutePoint[], f: Forecasts, s
   const out: WeatherWarning[] = [];
   const base = { day: leg.date, moment: leg.moment, stopId: leg.toStopId };
   const snowyPoint = leg.pointIds.find(id => { const d = dayAt(f, id, leg.date); return d && isSnowDay(d); });
-  const where = snowyPoint ? ` (o.a. ${points.find(p => p.id === snowyPoint)?.label ?? 'onderweg'}${f[snowyPoint]?.elevation != null ? `, ± ${Math.round(f[snowyPoint]!.elevation!)} m` : ''})` : '';
+  const where = (X: WeatherTexts, lang: Lang) => (snowyPoint
+    ? X.where(labelIn(points.find(p => p.id === snowyPoint), lang) ?? X.underway, f[snowyPoint]?.elevation ?? null)
+    : '');
   if ((snow ?? 0) >= T.snowLegHeavyCm) {
-    out.push(warn(`sneeuw-veel_${leg.moment}`, 'gevaar', 'Veel sneeuw op de route',
-      `Tot ${fmt(snow!)} cm verse sneeuw${where}. Kettingen klaarleggen, ruim extra reistijd, overweeg later te vertrekken.`, base));
+    out.push(warn(`sneeuw-veel_${leg.moment}`, 'gevaar', (X, l) => ({ title: X.snowHeavy.title, detail: X.snowHeavy.detail(num(snow!, l), where(X, l)) }), base));
   } else if (flags.includes('sneeuw')) {
-    out.push(warn(`sneeuw_${leg.moment}`, 'let-op', 'Sneeuw op de route',
-      `${snow ? `Tot ${fmt(snow)} cm sneeuw` : 'Sneeuwval'}${where}. Winterbanden, kettingen bij de hand, extra reistijd.`, base));
+    out.push(warn(`sneeuw_${leg.moment}`, 'let-op', (X, l) => ({
+      title: X.snow.title, detail: X.snow.detail(X.snow.amount(snow ? num(snow, l) : null), where(X, l)),
+    }), base));
   }
   if (days.some(isFreezingRain)) {
-    out.push(warn(`ijzel_${leg.moment}`, 'gevaar', 'IJzel op de route', 'Onderkoelde regen voorspeld: spiegelglad. Stel de rit uit als het kan.', base));
+    out.push(warn(`ijzel_${leg.moment}`, 'gevaar', X => ({ title: X.ice.title, detail: X.ice.detail }), base));
   } else if (flags.includes('gladheid') && !flags.includes('sneeuw')) {
     const min = minOf(days.map(d => d.min));
-    out.push(warn(`glad_${leg.moment}`, 'let-op', 'Kans op gladheid', `Neerslag bij ${min != null ? `${fmt(min)} °C` : 'temperaturen rond het vriespunt'}: bevriezende natte wegen mogelijk.`, base));
+    out.push(warn(`glad_${leg.moment}`, 'let-op', (X, l) => ({ title: X.slippery.title, detail: X.slippery.detail(min != null ? `${num(min, l)} °C` : null) }), base));
   }
   if ((gust ?? 0) >= T.gustGevaar) {
-    out.push(warn(`wind-zwaar_${leg.moment}`, 'gevaar', 'Zware windstoten', `Windstoten tot ${Math.round(gust!)} km/u: gevaarlijk voor een camper. Rijden afraden op open stukken en bruggen.`, base));
+    out.push(warn(`wind-zwaar_${leg.moment}`, 'gevaar', X => ({ title: X.windHeavy.title, detail: X.windHeavy.detail(Math.round(gust!)) }), base));
   } else if (flags.includes('storm')) {
-    out.push(warn(`wind_${leg.moment}`, 'let-op', 'Harde windstoten', `Windstoten tot ${Math.round(gust!)} km/u: rustig rijden, let op bruggen en open stukken.`, base));
+    out.push(warn(`wind_${leg.moment}`, 'let-op', X => ({ title: X.wind.title, detail: X.wind.detail(Math.round(gust!)) }), base));
   }
   if (leg.countries.includes('AT') && season !== 'zomer' && inAustrianWinterPeriod(leg.date)) {
     const wintry = flags.includes('sneeuw') || flags.includes('gladheid');
     out.push(warn(wintry ? `at-winter-plicht_${leg.moment}` : `at-winter-info_${leg.moment}`, wintry ? 'let-op' : 'info',
-      wintry ? 'Oostenrijk: winterbanden verplicht, kettingen mogelijk' : 'Oostenrijk: situatieve winteruitrustingsplicht',
-      'Van 1 november tot 15 april zijn bij sneeuw, sneeuwmodder of ijs winterbanden verplicht (min. 4 mm profiel). '
-      + 'Bij het bord "Schneeketten" moeten kettingen op de aandrijfwielen. Live: ÖAMTC en ASFINAG.',
+      X => ({ title: wintry ? X.atWintry : X.atInfo, detail: X.atDetail }),
       { ...base, source: 'regel', url: 'https://www.oeamtc.at/thema/vorschriften-strafen/winterausruestungspflicht-welche-bestimmungen-gelten-16186948' }));
   }
   return {
     leg: {
       moment: leg.moment, date: leg.date, fromStopId: leg.fromStopId, toStopId: leg.toStopId, label: leg.label,
+      ...(leg.labelTr ? { tr: Object.fromEntries(TR_LANGS.map(l => [l, { label: leg.labelTr![l] }])) } : {}),
       pointIds: leg.pointIds, flags,
       min: minOf(days.map(d => d.min)), max: maxOf(days.map(d => d.max)), snowCm: snow, gustKmh: gust,
       code: maxOf(days.map(d => d.code)),
@@ -96,20 +105,18 @@ export function evaluateLeg(leg: RouteLeg, points: RoutePoint[], f: Forecasts, s
 /** Warnings for staying at a stop (days that are not the departure day). */
 export function evaluateStay(point: RoutePoint, f: Forecasts, travelDates: Set<string>): WeatherWarning[] {
   const out: WeatherWarning[] = [];
+  const name = (l: Lang) => labelIn(point, l)!;
   for (const d of f[point.id]?.days ?? []) {
     if (!point.dates.includes(d.date) || travelDates.has(`${point.stopId}|${d.date}`)) continue;
     const base = { day: d.date, stopId: point.stopId ?? null };
     if ((d.snowCm ?? 0) >= T.snowStayHeavyCm) {
-      out.push(warn(`stop-sneeuw_${point.id}_${d.date}`, 'let-op', `Veel sneeuw in ${point.label}`,
-        `Tot ${fmt(d.snowCm!)} cm: sneeuw op tijd van het dak, schoorsteen en ventilatie vrijhouden.`, base));
+      out.push(warn(`stop-sneeuw_${point.id}_${d.date}`, 'let-op', (X, l) => ({ title: X.staySnow.title(name(l)), detail: X.staySnow.detail(num(d.snowCm!, l)) }), base));
     }
     if (d.min != null && d.min <= T.frostSevere) {
-      out.push(warn(`stop-vorst_${point.id}_${d.date}`, 'let-op', `Strenge vorst in ${point.label}`,
-        `Tot ${fmt(d.min)} °C: verwarming aan houden, waterleidingen en accu in de gaten.`, base));
+      out.push(warn(`stop-vorst_${point.id}_${d.date}`, 'let-op', (X, l) => ({ title: X.stayFrost.title(name(l)), detail: X.stayFrost.detail(num(d.min!, l)) }), base));
     }
     if ((d.gustKmh ?? 0) >= T.gustLetOp) {
-      out.push(warn(`stop-wind_${point.id}_${d.date}`, 'let-op', `Harde wind in ${point.label}`,
-        `Windstoten tot ${Math.round(d.gustKmh!)} km/u: luifel in, losse spullen binnen.`, base));
+      out.push(warn(`stop-wind_${point.id}_${d.date}`, 'let-op', (X, l) => ({ title: X.stayWind.title(name(l)), detail: X.stayWind.detail(Math.round(d.gustKmh!)) }), base));
     }
   }
   return out;

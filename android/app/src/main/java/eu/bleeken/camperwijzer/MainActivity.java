@@ -17,8 +17,11 @@ public class MainActivity extends BridgeActivity {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            NotificationChannel channel = new NotificationChannel(PUSH_CHANNEL, "Taken en checklists", NotificationManager.IMPORTANCE_HIGH);
-            channel.setDescription("Wat er nu te doen is: inpakken, vertrek, aankomst en herinneringen.");
+            // Naam en omschrijving in de taal van het toestel (res/values-xx van de geofence-plugin, net als
+            // PushService). Bij elke start opnieuw, zodat een andere toesteltaal het kanaal ook hernoemt.
+            NotificationChannel channel = new NotificationChannel(PUSH_CHANNEL,
+                getString(eu.bleeken.camperwijzer.geofence.R.string.cw_push_channel_name), NotificationManager.IMPORTANCE_HIGH);
+            channel.setDescription(getString(eu.bleeken.camperwijzer.geofence.R.string.cw_push_channel_description));
             getSystemService(NotificationManager.class).createNotificationChannel(channel);
         }
     }
