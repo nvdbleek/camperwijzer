@@ -1,1 +1,818 @@
-{}
+{
+  "vignet-at": {
+    "text": "Get the Austrian vignette (digital only; an online annual or 2-month vignette is only valid after 18 days)",
+    "detail": "1-day and 10-day vignettes and vignettes bought at a sales outlet are valid immediately. Only buy via asfinag.at or an official sales outlet."
+  },
+  "tol-zwaar-at": {
+    "text": "Motorhome over 3.5 t: get a GO-Box for the distance-based toll in Austria (a vignette is not valid)",
+    "detail": "The technically permissible maximum mass is what counts. The GO-Box must be in the motorhome before you drive onto the motorway; you buy it at a GO sales outlet with your vehicle registration certificate."
+  },
+  "imv-printen": {
+    "text": "Print and check the IMV (proof of insurance)"
+  },
+  "pechhulp-nummer": {
+    "text": "Breakdown number at hand: {breakdown.name} {breakdown.phone}",
+    "detail": "Also save the number in your phone and take your membership or policy number with you. On the road it is shown at the top of the trip (Broken down?)."
+  },
+  "pechhulp-invullen": {
+    "text": "Add your breakdown service to the motorhome (Motorhome › Breakdown cover)",
+    "detail": "Choose your breakdown cover (e.g. via your car insurance or a motoring club): the number is then shown at the top of the trip on the road, ready to call."
+  },
+  "reisverzekering": {
+    "text": "Travel insurance and EHIC card"
+  },
+  "apk-onderhoud": {
+    "text": "MOT (APK) and servicing up to date"
+  },
+  "gas-keuring": {
+    "text": "Gas inspection valid; pressure regulator and hoses less than 10 years old"
+  },
+  "camping-mailen": {
+    "text": "Email the campsite: electricity (amps, plug, metered), water, drainage, gas and bottle exchange"
+  },
+  "camping-winterafvoer": {
+    "text": "Ask for a pitch with drainage that also works in winter",
+    "detail": "In winter, pitch drainage often only works in part of the campsite, and taps on the pitch are turned off."
+  },
+  "camping-16a": {
+    "text": "Ask for a pitch with 16 A if you want to heat electrically"
+  },
+  "camping-gas-aansluitstuk": {
+    "text": "Gas on the pitch? Ask which connector you need after the DuoControl (shut-off valve and coupling)"
+  },
+  "camping-alu-ruil": {
+    "text": "Ask whether the campsite exchanges aluminium gas bottles; if not, plan gas via the pitch or a steel bottle on site"
+  },
+  "kettingen-oefenen": {
+    "text": "Practise fitting snow chains at home once (right size, ≥ 50 mm clearance, are they allowed on these rims?)"
+  },
+  "kettingen-regelen": {
+    "text": "No snow chains? Buy or rent them in the right size (mandatory at the sign in the mountains)",
+    "detail": "Check the owner's manual to see whether chains are allowed on your wheels and which size fits. Practise fitting them at home once."
+  },
+  "winterbanden-profiel": {
+    "text": "Check winter tyres: snowflake or M+S, tread at least 4 mm"
+  },
+  "winterbanden-regelen": {
+    "text": "No winter tyres? Have winter tyres with the snowflake symbol (3PMSF) fitted in good time",
+    "detail": "In Germany and Austria, among others, winter tyres are mandatory in snow and ice (in Austria chains are also allowed). See the country rules."
+  },
+  "paspoorten-buiten-eu": {
+    "text": "Passports (valid) for countries outside the EU"
+  },
+  "kosovo-grensverzekering": {
+    "text": "Kosovo is not part of the green card system: your own car insurance (third party, comprehensive) and breakdown cover do not apply there. Buy border insurance at the border."
+  },
+  "vragen-dealer": {
+    "text": "Ask the dealer or garage any open questions about the motorhome in good time (e.g. are chains allowed on these rims?)"
+  },
+  "land-be-lez": {
+    "text": "Belgian LEZ registration if you drive through Antwerp, Ghent or Brussels"
+  },
+  "land-de-umweltplakette": {
+    "text": "Order the green Umweltplakette (Germany)"
+  },
+  "land-fr-critair": {
+    "text": "Order the Crit'Air sticker (France, official website)"
+  },
+  "land-fr-winteruitrusting": {
+    "text": "Chains or winter tyres for French mountain areas"
+  },
+  "land-ch-vignet": {
+    "text": "Buy the Swiss e-vignette (valid immediately)"
+  },
+  "tol-zwaar-ch": {
+    "text": "Motorhome over 3.5 t: pay the flat-rate heavy vehicle charge (PSVA) instead of the vignette (Switzerland)",
+    "detail": "The PSVA applies on all roads and per calendar day in Switzerland, even when the motorhome is parked."
+  },
+  "land-it-es-fietsbord": {
+    "text": "Red-and-white warning sign for the bike rack (Italy/Spain)"
+  },
+  "land-it-free-flow": {
+    "text": "Register for free-flow tolls if you drive on the A36, A33, A59 or A60"
+  },
+  "land-it-winteruitrusting": {
+    "text": "Chains or winter tyres for Italian mountain roads"
+  },
+  "land-es-zbe": {
+    "text": "ZBE registration if you drive into Barcelona or Madrid"
+  },
+  "land-pt-tol": {
+    "text": "Arrange electronic tolls in Portugal (EASYToll or toll transponder)"
+  },
+  "land-gb-eta": {
+    "text": "Apply for a UK ETA for every traveller"
+  },
+  "land-gb-paspoort": {
+    "text": "Passports (ID cards are not valid in the UK)"
+  },
+  "land-se-no-epass24": {
+    "text": "Register with EPASS24 for tolls in Sweden/Norway"
+  },
+  "land-cz-vignet": {
+    "text": "Buy the Czech e-vignette"
+  },
+  "land-sk-vignet": {
+    "text": "Buy the Slovak e-vignette"
+  },
+  "land-hu-vignet": {
+    "text": "Buy the Hungarian e-vignette (D1)"
+  },
+  "land-si-vignet": {
+    "text": "Buy the Slovenian e-vignette, class 2A"
+  },
+  "tol-zwaar-oost": {
+    "text": "Motorhome over 3.5 t: the e-vignette is not valid; arrange the distance-based toll for Czechia, Slovakia, Hungary or Slovenia"
+  },
+  "land-ba-groene-kaart": {
+    "text": "Green card / IMV on paper: BA not crossed out"
+  },
+  "land-me-groene-kaart": {
+    "text": "Green card / IMV on paper: ME not crossed out"
+  },
+  "land-al-groene-kaart": {
+    "text": "Green card / IMV on paper: AL not crossed out"
+  },
+  "land-xk-groene-kaart": {
+    "text": "Green card / IMV on paper: XK not crossed out"
+  },
+  "land-rs-groene-kaart": {
+    "text": "Green card / IMV on paper: RS not crossed out"
+  },
+  "land-mk-groene-kaart": {
+    "text": "Green card / IMV on paper: MK not crossed out"
+  },
+  "kosovo-geld": {
+    "text": "Kosovo: have money ready for the mandatory border insurance (your own insurance does not apply there)"
+  },
+  "gasflessen-vol": {
+    "text": "Gas bottles full: {gasBottles.count}× {gasBottles.kg} kg"
+  },
+  "gas-propaan": {
+    "text": "Winter: propane, not butane (butane stops working at around 0 °C)"
+  },
+  "route-gepland": {
+    "text": "Route and first overnight stop planned"
+  },
+  "vloeistoffen": {
+    "text": "Oil, coolant and screenwash (winter: antifreeze down to −20 °C) checked"
+  },
+  "rubbers-verzorgen": {
+    "text": "Treat the rubber seals of doors and hatches to stop them freezing shut"
+  },
+  "skipassen": {
+    "text": "Ski passes sorted"
+  },
+  "documenten-kopie": {
+    "text": "Copy or scan documents; have the number to block bank cards at hand"
+  },
+  "thuis-geregeld": {
+    "text": "Home sorted: post, plants, pets, key with the neighbours"
+  },
+  "kinderzitjes": {
+    "text": "Child seats and seats with seatbelts for the children sorted"
+  },
+  "fietsen-gewicht": {
+    "text": "Taking bikes? Rack and bikes together max. {bikeRackMaxKg} kg",
+    "detail": "E-bikes easily weigh 25 kg each: remove the battery and check that it fits within the limit."
+  },
+  "koelkast-winterafdekking-klaar": {
+    "text": "Get the winter covers for the fridge vents ready"
+  },
+  "accu-laden": {
+    "text": "Motorhome on mains power: fully charge the leisure battery"
+  },
+  "bandenspanning-vooraf": {
+    "text": "Tyre pressure at the value for a fully loaded motorhome"
+  },
+  "weer-wegen": {
+    "text": "Check the weather, road closures and driving bans"
+  },
+  "lawinebericht": {
+    "text": "Check the avalanche report and traffic info for the mountain roads"
+  },
+  "boekingsbevestiging": {
+    "text": "Print the booking confirmation and put it in the cab",
+    "detail": "In Tyrol, driving bans apply on diversion routes on busy winter days; with a booking confirmation you are allowed to drive to your accommodation."
+  },
+  "adblue-diesel": {
+    "text": "Fill up with diesel and top up AdBlue to below the max (do not overfill)"
+  },
+  "boodschappenlijst": {
+    "text": "Make a shopping list"
+  },
+  "offline-downloaden": {
+    "text": "Download offline maps, music and films"
+  },
+  "kinderen-tas-plan": {
+    "text": "Think about what you want to take for the journey (game, book, charger)"
+  },
+  "eigen-tas": {
+    "text": "Pack your own bag"
+  },
+  "pak-papieren": {
+    "text": "Vehicle registration certificate, driving licence, passports or ID"
+  },
+  "pak-veiligheid": {
+    "text": "Hi-vis vests for everyone, warning triangle, first-aid kit"
+  },
+  "pak-cee": {
+    "text": "CEE cable and plug adapter"
+  },
+  "pak-waterslang": {
+    "text": "Water hose and tap adapters"
+  },
+  "pak-oprijblokken": {
+    "text": "Levelling ramps"
+  },
+  "pak-toilet": {
+    "text": "Toilet chemicals and quick-dissolving paper"
+  },
+  "pak-handschoenen": {
+    "text": "Disposable gloves"
+  },
+  "pak-zaklamp": {
+    "text": "Torch and power bank"
+  },
+  "pak-brandblusser": {
+    "text": "Fire extinguisher and CO detector"
+  },
+  "pak-gasadapters": {
+    "text": "European gas adapter set"
+  },
+  "pak-deurmat": {
+    "text": "Doormat"
+  },
+  "pak-boodschappen": {
+    "text": "Load groceries and drinks"
+  },
+  "koelkast-voorkoelen": {
+    "text": "Switch on the fridge and pre-cool it, only then fill it",
+    "detail": "An absorption fridge needs 8–12 hours, a compressor fridge a few hours."
+  },
+  "pak-kinderen-onderweg": {
+    "text": "Games, a book and a charged tablet or phone for the journey"
+  },
+  "pak-thermomatten": {
+    "text": "Thermal screens for the windows"
+  },
+  "pak-horren": {
+    "text": "Fly screens checked, insect repellent"
+  },
+  "pak-zonnebrand": {
+    "text": "Sunscreen, caps, drinking water"
+  },
+  "pak-stoelen": {
+    "text": "Camping chairs, table, groundsheet"
+  },
+  "pak-haringen": {
+    "text": "Pegs and tie-down straps for the awning"
+  },
+  "pak-ventilator": {
+    "text": "12 V or USB fan"
+  },
+  "pak-winterbanden": {
+    "text": "Winter tyres (3PMSF) checked"
+  },
+  "pak-kettingen": {
+    "text": "Snow chains, practised at home"
+  },
+  "pak-propaan": {
+    "text": "Propane gas (not butane) + spare bottle"
+  },
+  "pak-antivries": {
+    "text": "Antifreeze in the screenwash"
+  },
+  "pak-sneeuwschep": {
+    "text": "Snow shovel, broom, ice scraper"
+  },
+  "pak-startkabels": {
+    "text": "Jump leads and work gloves"
+  },
+  "pak-droogrek": {
+    "text": "Drying rack for wet clothes"
+  },
+  "pak-slotontdooier": {
+    "text": "Lock de-icer"
+  },
+  "pak-ruitisolatie": {
+    "text": "Insulating cover for the windscreen (outside)"
+  },
+  "pak-lange-bezem": {
+    "text": "Long broom or telescopic snow brush for the roof"
+  },
+  "pak-hoofdlamp": {
+    "text": "Head torch and kneeling mat for the chains"
+  },
+  "pak-wielkeggen": {
+    "text": "Wheel chocks (or blocks that work as chocks)"
+  },
+  "pak-jerrycan": {
+    "text": "Jerrycan or short drinking-water hose for the central water point"
+  },
+  "pak-koelkast-winterafdekking": {
+    "text": "Winter covers for the fridge vents"
+  },
+  "pak-regenkleding": {
+    "text": "Rainwear and boots"
+  },
+  "pak-dekens": {
+    "text": "Extra blankets"
+  },
+  "pak-thermomatten-koud": {
+    "text": "Thermal screens (cold nights)"
+  },
+  "pak-kettingen-passen": {
+    "text": "Snow chains if you drive over high passes"
+  },
+  "pak-ski-garage": {
+    "text": "Skis and boards secured (garage, roof box or ski bag)"
+  },
+  "pak-skischoenen": {
+    "text": "Ski boots, helmets, goggles"
+  },
+  "pak-weinig-water": {
+    "text": "Ski gear is heavy: drive with little water and keep an eye on the total weight"
+  },
+  "pak-skistandaard": {
+    "text": "Ski stand or ski rack"
+  },
+  "rondje": {
+    "text": "Walk round the motorhome: hatches, step, cables, roof hatch, antenna"
+  },
+  "dakluiken-dicht": {
+    "text": "Roof hatches and windows closed and locked"
+  },
+  "kastjes-slot": {
+    "text": "Cupboards, drawers and fridge door locked"
+  },
+  "losse-spullen": {
+    "text": "Loose items stowed: table cleared, shower head secured"
+  },
+  "hefbed-vergrendeld": {
+    "text": "Drop-down bed raised and locked"
+  },
+  "opstap-in": {
+    "text": "Step retracted"
+  },
+  "stroomkabel-thuis": {
+    "text": "Power cable at home unplugged and stowed"
+  },
+  "toiletschuif": {
+    "text": "Toilet blade closed"
+  },
+  "water-20l": {
+    "text": "Waste water empty, little fresh water on board",
+    "detail": "Every litre is a kilo: only top up at your destination. The owner's manual states how much water is included in the mass in running order."
+  },
+  "banden-spiegels": {
+    "text": "Tyre pressure and mirrors checked"
+  },
+  "fietsen-vast": {
+    "text": "Taking bikes: secured with all straps, loose bags removed; empty rack folded up"
+  },
+  "achteruit-begeleiden": {
+    "text": "Someone outside to guide you when reversing"
+  },
+  "gas-duocontrol-rijden": {
+    "text": "Both gas bottles open, lever on the bottle in use; the heating may stay on gas"
+  },
+  "gas-dicht-rijden": {
+    "text": "Gas bottles closed while driving (unless your gas regulator has a crash sensor)"
+  },
+  "eisex-aan": {
+    "text": "EisEx on (below ± 5 °C)"
+  },
+  "sneeuw-dak-thuis": {
+    "text": "Snow and ice off the roof and windows"
+  },
+  "koelkast-12v": {
+    "text": "Fridge on auto or 12 V for the journey"
+  },
+  "huis-afsluiten": {
+    "text": "House: heating turned down, taps off, plugs out, windows closed"
+  },
+  "lampjes-uit": {
+    "text": "Interior lights off"
+  },
+  "tus-parkeren": {
+    "text": "Handbrake first, then P, engine off"
+  },
+  "tus-parkeren-hand": {
+    "text": "Handbrake on, in first gear or reverse, engine off"
+  },
+  "tus-blokken": {
+    "text": "Levelling ramps under the low side (only if needed)"
+  },
+  "tus-blokken-terug": {
+    "text": "Levelling ramps loaded"
+  },
+  "tus-stroom": {
+    "text": "Connect the power cable (fully unrolled)"
+  },
+  "tus-stroom-terug": {
+    "text": "Power cable unplugged: first at the bollard, then at the motorhome"
+  },
+  "tus-geen-stroom": {
+    "text": "No electricity at this pitch: go easy on lights and appliances, keep an eye on the battery voltage"
+  },
+  "tus-ruitisolatie": {
+    "text": "Insulating cover for the windscreen"
+  },
+  "tus-ruitisolatie-terug": {
+    "text": "Windscreen insulating cover packed away"
+  },
+  "tus-koelkast": {
+    "text": "Fridge on 230 V or gas (gas only works 15 minutes after parking)"
+  },
+  "tus-verwarming": {
+    "text": "Heating on, at least 15 °C when it is freezing"
+  },
+  "tus-slot": {
+    "text": "Doors locked at night, nothing visible in the cab"
+  },
+  "tus-camperplaats": {
+    "text": "Motorhome stopover: pay at the machine or in the app, proof visible behind the windscreen",
+    "detail": "At many motorhome stopovers you are not allowed to camp outside the motorhome: do not put chairs or a table outside and do not fold anything out."
+  },
+  "tus-rondje": {
+    "text": "Walk round the motorhome: hatches, step, roof hatch"
+  },
+  "tus-vast": {
+    "text": "Cupboards, fridge door and loose items secured"
+  },
+  "tus-sneeuw": {
+    "text": "Snow and ice off the roof and windows"
+  },
+  "tus-opstap": {
+    "text": "Step retracted and doormat inside"
+  },
+  "best-plek": {
+    "text": "Choose your spot: level and not under dead branches",
+    "detail": "In winter, not against a snowbank and not under trees laden with snow."
+  },
+  "best-parkeren": {
+    "text": "First the (electric) handbrake, then P, engine off"
+  },
+  "best-parkeren-hand": {
+    "text": "Handbrake on, in first gear or reverse, engine off"
+  },
+  "best-blokken": {
+    "text": "Levelling ramps under the low side; spirit level on the floor"
+  },
+  "best-blokken-terug": {
+    "text": "Levelling ramps collected and loaded"
+  },
+  "best-cee": {
+    "text": "Fully unroll the CEE cable and connect it: first the motorhome, then the bollard",
+    "detail": "In winter, lay the cable so that it does not freeze in or get damaged when snow is cleared."
+  },
+  "best-cee-terug": {
+    "text": "CEE cable unplugged (first the bollard, then the motorhome) and loaded"
+  },
+  "best-geen-stroom": {
+    "text": "No electricity at this pitch: go easy on lights and appliances, keep an eye on the battery voltage"
+  },
+  "best-stroom-10a": {
+    "text": "Less than 16 A at this pitch: Combi on 900 W (mix), no fan heater or kettle at the same time"
+  },
+  "best-stroom-16a": {
+    "text": "16 A: Combi 1800 W is fine, but not together with a fan heater and a kettle"
+  },
+  "best-meterstand": {
+    "text": "Electricity is metered: note the meter reading (photo)"
+  },
+  "best-gasslang": {
+    "text": "Connect the pitch gas hose (let the campsite do it; mind the connection times)"
+  },
+  "best-gasslang-terug": {
+    "text": "Pitch gas hose disconnected and bottles open again"
+  },
+  "best-alu-niet-ruilen": {
+    "text": "This campsite does not exchange aluminium gas bottles: monitor the gas level and arrange a steel bottle or gas via the pitch in good time"
+  },
+  "best-gas-open": {
+    "text": "Gas on; fridge and heating on"
+  },
+  "best-koelkast": {
+    "text": "Fridge on 230 V (above ± 1000 m gas sometimes ignites poorly)"
+  },
+  "best-koelkast-winter": {
+    "text": "Fridge: winter covers on below 6 °C and a lower setting"
+  },
+  "best-frostcontrol": {
+    "text": "Heating on first, then close the FrostControl and fill the boiler"
+  },
+  "best-boiler-vullen": {
+    "text": "Heating on first, then close the drain valves and fill the water system and the boiler",
+    "detail": "Follow the manual of your own heating and boiler."
+  },
+  "best-water": {
+    "text": "Top up water (in winter often only at the central water point)"
+  },
+  "slotontdooier": {
+    "text": "Put the lock de-icer outside under the motorhome",
+    "detail": "If the door lock freezes, you can reach it from outside. Inside the motorhome it is no use to you."
+  },
+  "slotontdooier-terug": {
+    "text": "Take the lock de-icer from under the motorhome"
+  },
+  "best-ruitisolatie": {
+    "text": "Insulating cover for the windscreen"
+  },
+  "best-ruitisolatie-terug": {
+    "text": "Windscreen insulating cover removed and packed away"
+  },
+  "best-deurmat": {
+    "text": "Doormat outside"
+  },
+  "best-deurmat-terug": {
+    "text": "Doormat inside"
+  },
+  "best-sneeuwschep": {
+    "text": "Put the snow shovel and broom ready outside"
+  },
+  "best-sneeuwschep-terug": {
+    "text": "Snow shovel and broom loaded"
+  },
+  "best-wielkeggen": {
+    "text": "Frost: chocks or blocks in front of the wheels and the handbrake off, so it does not freeze on (only on level ground, in P or in gear)"
+  },
+  "best-wielkeggen-terug": {
+    "text": "Handbrake on and chocks removed"
+  },
+  "best-luifel": {
+    "text": "Awning out (only when there is no wind)"
+  },
+  "best-luifel-terug": {
+    "text": "Awning wound in (let it dry later)"
+  },
+  "best-stoelen": {
+    "text": "Camping chairs, table and groundsheet outside"
+  },
+  "best-stoelen-terug": {
+    "text": "Chairs, table and groundsheet loaded"
+  },
+  "best-skirek": {
+    "text": "Set up the ski stand outside"
+  },
+  "best-skirek-terug": {
+    "text": "Ski stand loaded"
+  },
+  "best-sat": {
+    "text": "Raise the satellite dish (only once the motorhome is level)"
+  },
+  "best-sat-terug": {
+    "text": "Satellite dish lowered and TV locked"
+  },
+  "best-afvoerslang": {
+    "text": "Connect the grey water drain hose to the drain"
+  },
+  "best-afvoerslang-terug": {
+    "text": "Drain hose disconnected, valve closed and hose loaded"
+  },
+  "best-waterslang": {
+    "text": "Water hose on the tap at the pitch"
+  },
+  "best-waterslang-terug": {
+    "text": "Water hose disconnected and loaded"
+  },
+  "best-ventilatie": {
+    "text": "Roof hatch ajar, ventilation grilles clear, flue free of snow"
+  },
+  "best-eisex": {
+    "text": "Leave EisEx on and keep the gas locker free of snow"
+  },
+  "best-inchecken": {
+    "text": "Check in: guest card, tourist tax and information about the area"
+  },
+  "best-camperplaats": {
+    "text": "Motorhome stopover: pay at the machine or in the app, proof visible behind the windscreen",
+    "detail": "At many motorhome stopovers you are not allowed to camp outside the motorhome: do not put chairs or a table outside and do not fold anything out."
+  },
+  "dag-sneeuw-dak": {
+    "text": "Snow on the roof? Wet snow is heavy: clear it in time"
+  },
+  "dag-schoorsteen": {
+    "text": "Heating flue and ventilation grilles free of snow and ice",
+    "detail": "The heating exhaust and air intake are often in the side wall: keep a wide area clear there, including of snow that falls off the roof or that you shovel away yourself. No snowbank against the motorhome."
+  },
+  "dag-gasniveau": {
+    "text": "Check the gas level; change an empty bottle straight away",
+    "detail": "Heating with gas in the mountains easily uses a few kilos a day. If the automatic changeover switches to the reserve bottle or a bottle is empty, get a full one straight away (bottle exchange or gas connection)."
+  },
+  "dag-vuilwater": {
+    "text": "Empty the waste water before it freezes",
+    "detail": "In severe frost, leave the valve open with a bucket underneath and empty the bucket every day. Frozen valve? Do not force it; thaw it with warm water or a hairdryer, never with an open flame."
+  },
+  "dag-eisex": {
+    "text": "EisEx still on, gas locker free of snow"
+  },
+  "dag-drogen": {
+    "text": "Dry wet ski clothes and boots and ventilate well against condensation",
+    "detail": "Do not put them directly on the heating's warm-air outlet. Does the campsite have a drying room? Use it: less condensation in the motorhome."
+  },
+  "dag-cassette": {
+    "text": "Empty the toilet cassette when the indicator shows it"
+  },
+  "dag-weer": {
+    "text": "Check the weather forecast and warnings (thunderstorms, storms, snow)"
+  },
+  "dag-luifel-wind": {
+    "text": "Wind or thunderstorms forecast? Roll in the awning and put loose items away"
+  },
+  "dag-hitte": {
+    "text": "During the day keep windows closed with thermal screens in front, open them in the evening with the fly screens closed"
+  },
+  "dag-water-verversen": {
+    "text": "Refresh the fresh water every few days"
+  },
+  "vb-sneeuw-dak": {
+    "text": "All snow and ice off the roof and windows",
+    "detail": "Mandatory in Austria, among others; elsewhere too you risk a fine and danger if snow or ice flies off the roof."
+  },
+  "vb-vuilwater": {
+    "text": "Empty the waste water and cassette; little fresh water on board"
+  },
+  "vb-binnen-vast": {
+    "text": "Cupboards, drawers and fridge door closed; loose items stowed"
+  },
+  "vb-dakluiken": {
+    "text": "Roof hatches and windows closed and locked"
+  },
+  "vb-hefbed": {
+    "text": "Drop-down bed raised and locked"
+  },
+  "vb-opstap": {
+    "text": "Step retracted"
+  },
+  "vb-rondje": {
+    "text": "Walk round the motorhome: nothing left under or next to it?"
+  },
+  "vb-afrekenen": {
+    "text": "Settle the bill (electricity, tourist tax)"
+  },
+  "vb-meterstand": {
+    "text": "Note the final electricity meter reading"
+  },
+  "vb-koelkast": {
+    "text": "Fridge on auto or 12 V for the journey"
+  },
+  "vb-gas-rijden": {
+    "text": "Gas bottles closed while driving (unless your gas regulator has a crash sensor)"
+  },
+  "vb-banden": {
+    "text": "Tyre pressure (cold) checked"
+  },
+  "th-koelkast": {
+    "text": "Fridge empty, cleaned with vinegar water, door in the ventilation position"
+  },
+  "th-water-aftappen": {
+    "text": "Frost expected? Drain the entire water system (pump off, taps in the middle position, drain valves open)"
+  },
+  "th-cassette": {
+    "text": "Empty, rinse and dry the toilet cassette"
+  },
+  "th-vuilwater": {
+    "text": "Empty and rinse the waste water tank"
+  },
+  "th-beddengoed": {
+    "text": "Bedding off, stand mattresses upright to air"
+  },
+  "th-uitruimen": {
+    "text": "Unpack your own things"
+  },
+  "th-accu-agm": {
+    "text": "Fully charge the AGM battery; recharge every 6–8 weeks while in storage"
+  },
+  "th-accu-lithium": {
+    "text": "Leave the lithium battery at 40–60 % and switch it off during longer periods out of use"
+  },
+  "th-gas": {
+    "text": "Gas bottles closed; have the empty bottle refilled or exchanged"
+  },
+  "th-tanken": {
+    "text": "Fill the diesel tank to prevent condensation; AdBlue not above the max"
+  },
+  "th-wassen": {
+    "text": "Wash the motorhome by hand (no car wash); remove road salt"
+  },
+  "th-schade": {
+    "text": "Note damage and faults for the garage"
+  },
+  "dag-w-co-melder": {
+    "text": "CO detector and smoke alarm working (light on)",
+    "detail": "Press the test button every few days. If the CO detector beeps: heating and gas off, door and windows open, everyone outside."
+  },
+  "dag-w-luchten": {
+    "text": "Air thoroughly for 5 minutes in the morning and evening: windows and roof hatch wide open",
+    "detail": "Short, thorough airing dries better than a window ajar all day. Also after cooking and showering."
+  },
+  "dag-w-dakluik": {
+    "text": "Roof hatch ajar; never put insulating cushions over the fixed ventilation openings",
+    "detail": "Insulating cushions in the roof hatches are fine, but the forced ventilation must always stay clear (carbon monoxide and condensation)."
+  },
+  "dag-w-condens": {
+    "text": "Wipe condensation off the windows with a squeegee or cloth",
+    "detail": "Then dry the wet cloth outside or in the campsite's drying room, not inside."
+  },
+  "dag-w-vocht-check": {
+    "text": "Every few days: feel under mattresses, cushions and in corner cupboards for damp",
+    "detail": "Damp? Stand the mattress upright or on its side during the day, leave cupboards ajar, keep bedding away from the outer wall."
+  },
+  "dag-w-koelkastroosters": {
+    "text": "Keep the fridge vents with winter covers free of snow",
+    "detail": "Remove the covers as soon as it is above 6 °C."
+  },
+  "dag-w-ijspegels": {
+    "text": "Carefully knock off icicles and the snow edge above the door and along the roof edge",
+    "detail": "Do this before anyone walks underneath. Do not hack at the roof edge or the roof."
+  },
+  "dag-w-opstap": {
+    "text": "Sweep snow off the step, the doormat and the path to the door",
+    "detail": "Slippery? A handful of sand or grit from the campsite helps."
+  },
+  "dag-w-water": {
+    "text": "Check the fresh water tank and top it up with the jerrycan at the water point",
+    "detail": "In winter the tap on the pitch is often turned off; the central water point is open. A hose outside freezes quickly."
+  },
+  "dag-w-waterslang": {
+    "text": "After filling, let the water hose drain and store it inside"
+  },
+  "dag-w-stroomkabel": {
+    "text": "CEE plug and cable dry and free of snow; cable not under a pile of snow",
+    "detail": "Careful with the shovel: replace a damaged cable immediately or have it checked."
+  },
+  "dag-w-stroombudget": {
+    "text": "Electricity within the amps of the bollard: do not switch everything on at once",
+    "detail": "Electric heating, a fan heater, kettle and hairdryer together will trip the fuse. See Electric heating for 10 and 16 A."
+  },
+  "dag-w-kacheltje": {
+    "text": "Electric heater off when you go out and before sleeping",
+    "detail": "Fire risk: do not leave it running unattended, not via a cable reel, and away from bedding and curtains."
+  },
+  "dag-w-accu": {
+    "text": "Check the battery voltage on the panel",
+    "detail": "On mains hook-up the charger should be charging (± 13 V or more). Without a charger: an AGM at around 12.7 V is full; recharge below ± 12.2 V."
+  },
+  "dag-w-lithium": {
+    "text": "Lithium battery: do not charge in freezing conditions, keep the battery compartment frost-free",
+    "detail": "Many LiFePO₄ batteries may only be charged from 0 or +5 °C (see the manufacturer); charging in frost can damage them permanently. A battery with built-in heating can also charge in the cold."
+  },
+  "dag-w-verwarming-weg": {
+    "text": "When you go out: heating on at least 15 °C and cupboard doors ajar",
+    "detail": "That way no water freezes in the pipes and boiler, and the frost protection does not drain the boiler."
+  },
+  "dag-w-dieselkachel": {
+    "text": "Diesel heating: do not let the vehicle tank drop to reserve",
+    "detail": "The heating draws diesel from the vehicle tank. If the fuel gauge drops to reserve, the heater can get air in the line and cut out. Fill up in good time."
+  },
+  "dag-w-skischoenen": {
+    "text": "Open your own ski boots, take out the liners and put them to dry with the gloves",
+    "detail": "Not directly on the heating's warm-air outlet. Does the campsite have a drying room? Then use that."
+  },
+  "dag-w-ski-klaar": {
+    "text": "Lay out ski pass, helmet, goggles and gloves for tomorrow"
+  },
+  "dag-w-kettingen": {
+    "text": "Snow chains and shovel within reach, not snowed under",
+    "detail": "Especially if you are leaving the next day or a lot of snow is coming."
+  },
+  "dag-w-ruitisolatie": {
+    "text": "Windscreen insulating cover still firmly in place"
+  },
+  "dag-w-wielen": {
+    "text": "Chocks still in place in front of the wheels and the motorhome is not moving",
+    "detail": "In severe frost preferably do not use the handbrake: it can freeze on (only on a level spot, in P or in gear and with chocks). If it is stuck, do not force it or pull away: let it thaw first. If in doubt, follow your motorhome's owner's manual."
+  },
+  "weer-kettingen-vertrek": {
+    "text": "Snow or ice forecast: put snow chains, gloves, kneeling mat and head torch on top",
+    "detail": "At the snow chains sign, chains are mandatory (in Austria, Switzerland, Italy and France, among others). See the country rules."
+  },
+  "weer-reistijd-vertrek": {
+    "text": "Wintry route: plan extra travel time, full tank and screenwash with antifreeze"
+  },
+  "weer-wind-vertrek": {
+    "text": "Strong gusts forecast: drive calmly, watch out on bridges and exposed stretches"
+  },
+  "weer-kettingen-tus": {
+    "text": "Snow or ice forecast: put snow chains, gloves, kneeling mat and head torch on top",
+    "detail": "At the snow chains sign, chains are mandatory (in Austria, Switzerland, Italy and France, among others). See the country rules."
+  },
+  "weer-reistijd-tus": {
+    "text": "Wintry route: plan extra travel time, full tank and screenwash with antifreeze"
+  },
+  "weer-wind-tus": {
+    "text": "Strong gusts forecast: drive calmly, watch out on bridges and exposed stretches"
+  },
+  "weer-kettingen-best": {
+    "text": "Snow or ice forecast: put snow chains, gloves, kneeling mat and head torch on top",
+    "detail": "At the snow chains sign, chains are mandatory (in Austria, Switzerland, Italy and France, among others). See the country rules."
+  },
+  "weer-reistijd-best": {
+    "text": "Wintry route: plan extra travel time, full tank and screenwash with antifreeze"
+  },
+  "weer-wind-best": {
+    "text": "Strong gusts forecast: drive calmly, watch out on bridges and exposed stretches"
+  }
+}

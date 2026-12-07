@@ -1,1 +1,716 @@
-{}
+{
+  "vertrek": {
+    "title": "Checklist before departure",
+    "sum": "The walk round the motorhome, every time.",
+    "intro": "Go through this list before you start the engine. After a few times it becomes second nature.",
+    "steps": [
+      "<b>Roof hatches and windows</b> closed and locked.",
+      "<b>Cupboards, drawers and fridge door</b> locked.",
+      "<b>Loose items</b> stowed: table cleared, shower head secured.",
+      "<b>Drop-down bed</b> raised and locked.",
+      "<b>Step</b> retracted, <b>awning</b> wound in.",
+      "<b>Power cable</b> unplugged and stowed, <b>levelling ramps</b> loaded.",
+      "<b>Toilet blade</b> closed.",
+      "<b>Waste water</b> emptied, max. ± 20 L of fresh water on board.",
+      "<b>Tyre pressure</b> and mirrors checked.",
+      "<b>Someone outside</b> to guide you when reversing.",
+      "<b>Gas</b>: with DuoControl CS the heating may stay on gas; without a crash sensor close the bottles.",
+      "<b>Winter</b>: snow and ice off the roof and windows, flue clear."
+    ],
+    "tips": [
+      "Give everyone one fixed task: the children the doormat and the step, the driver the walk round the motorhome.",
+      "Before driving off, take one more look to check nothing is left outside under the motorhome (blocks, lock de-icer, cable)."
+    ],
+    "warn": "Forgetting the step and the roof hatch is the classic. After getting in, look up one more time."
+  },
+  "rijden": {
+    "title": "Driving the motorhome",
+    "sum": "Bends, height, going downhill (automatic or manual) and parking.",
+    "intro": "A 6 to 8 metre motorhome is easier to drive than you think, but it responds differently from a car.",
+    "steps": [
+      "<b>Take bends wide.</b> The rear swings out in sharp bends.",
+      "<b>Drive at 90–100 km/h.</b> Calmer, more economical and more stable in crosswinds.",
+      "<b>Downhill: low, fixed gear.</b> Shift down (with an automatic: the manual mode, Autostick on a Fiat) and choose a lower gear so the engine helps brake and your brakes stay cool. Brake intermittently and do not let the engine run at very high revs for long.",
+      "<b>Hill Descent Control (HDC)</b> helps on steep descents below ± 25 km/h.",
+      "<b>Automatic: gearbox overheating light?</b> Stop safely and let it idle until the light goes out.",
+      "<b>Never coast in neutral</b>; with an automatic never select P while the motorhome is still moving.",
+      "<b>Know your height</b> (often ± 2.90–3.20 m): no multi-storey car parks, watch out for tunnels, branches and canopies.",
+      "<b>Parking:</b> foot on the brake, first the (electric) handbrake, then the automatic in P or a manual motorhome in first gear (downhill: reverse), engine off. Only reverse with someone outside.",
+      "<b>Take turns</b> every 2 hours."
+    ],
+    "tips": [
+      "Keep a much bigger distance: the braking distance is longer.",
+      "In strong crosswinds: reduce speed, both hands on the wheel.",
+      "Ducato with 9-speed automatic: the Fiat manual says to choose a lower fixed gear downhill, even though you sometimes hear the opposite advice. Ask the dealer whether the software update for this automatic has been carried out.",
+      "In frost, manufacturers (including Carado) advise releasing the handbrake so it does not freeze on: only on a level spot, in P or in gear and with blocks or chocks in front of the wheels."
+    ]
+  },
+  "aankomst": {
+    "title": "Arriving & setting up",
+    "sum": "From choosing a spot to getting level.",
+    "intro": "This is how you set up the motorhome properly in a few minutes.",
+    "steps": [
+      "<b>Choose a spot.</b> As level as possible, not under dead branches. In winter, not against a snowbank.",
+      "<b>Level.</b> Spirit level or app on the floor; low side on the levelling ramps.",
+      "<b>Handbrake on, then P</b>, engine off.",
+      "<b>Connect electricity</b> (see Electricity 230 V). Check how many amps the bollard supplies.",
+      "<b>Gas on</b>, fridge and heating on. The fridge only ignites on gas 15 minutes after parking.",
+      "<b>Top up water</b> if possible. In winter often only at a central water point.",
+      "<b>Awning out</b> only when there is no wind.",
+      "<b>Put outside = take back on departure.</b> Tick it off in the app and the departure list will remind you."
+    ]
+  },
+  "stroom": {
+    "title": "Electricity 230 V",
+    "sum": "Hooking up at the campsite and the battery.",
+    "intro": "At the campsite you hook up with a CEE cable (blue plug). Without mains hook-up everything runs on the battery.",
+    "steps": [
+      "<b>Fully unroll the cable.</b> A coiled cable can overheat.",
+      "<b>Connect the motorhome first</b>, then the bollard.",
+      "<b>Check</b> on the panel that 230 V is coming in.",
+      "<b>Departure:</b> unplug at the bollard first, then the motorhome.",
+      "<b>Know what the bollard supplies</b>: 6, 10 or 16 A. See Electric heating for what you can use at the same time.",
+      "<b>Winter</b>: lay the cable so that it does not freeze in and is not damaged when snow is cleared."
+    ],
+    "tips": [
+      "Bring a CEE ↔ Schuko plug adapter.",
+      "Without mains hook-up: go easy on lights and fan, keep an eye on the battery voltage.",
+      "Satellite dish will not go up while the motorhome is on mains power? Briefly pull the CEE plug out of the motorhome and try again."
+    ],
+    "warn": "Does the power keep cutting out? Then you are drawing too much at once. Do not use electric heating, kettle and hairdryer at the same time."
+  },
+  "combi-e": {
+    "title": "Electric heating (Combi E)",
+    "sum": "900 or 1800 W, and what a 10 or 16 A hook-up can handle.",
+    "intro": "The Truma Combi 6 E heats on gas, electricity or both (mix). Electric has two settings: 900 W (3.9 A) and 1800 W (7.8 A). How much you can switch on at once depends on the fuse of the campsite bollard.",
+    "steps": [
+      "<b>Check what the bollard supplies.</b> 10 A ≈ 2,300 W, 16 A ≈ 3,680 W. Keep a margin of ± 10 % yourself.",
+      "<b>Include the fixed consumers:</b> fridge on 230 V ± 200 W, battery charger ± 250 W.",
+      "<b>10 A:</b> Combi on <b>900 W mix</b>. No electric heater on top; kettle or hairdryer only if the rest is briefly switched off.",
+      "<b>16 A:</b> Combi on 1800 W, or Combi 900 W plus a fan heater. Never 1800 W, fan heater and kettle at the same time.",
+      "<b>Mix mode</b>: gas tops up what the electric setting cannot reach. That way you save gas and it stays warm.",
+      "<b>Paying for electricity per kWh?</b> Electric heating is then often more expensive than gas. Use electric mainly to save gas or as a backup.",
+      "<b>Fuse tripped?</b> First switch consumers off, only then have the bollard reset (often via reception)."
+    ],
+    "tips": [
+      "1800 W on all day is ± 43 kWh per day; work it out if you pay per kWh.",
+      "Fully unroll the cable: a coiled cable gets hot with a lot of current.",
+      "A ceramic fan heater does not produce carbon monoxide, but it is a fire risk: not on unattended or at night, away from bedding and curtains, and plugged directly into a fixed socket (not via a cable reel)."
+    ],
+    "warn": "Combi 1800 W (7.8 A) plus a 1200 W fan heater (5.2 A) is ± 13 A. A 10 A hook-up cannot handle that."
+  },
+  "gas": {
+    "title": "Gas, DuoControl CS & EisEx",
+    "sum": "Changing bottles, gas while driving, crash sensor (DuoControl CS) and EisEx in frost.",
+    "intro": "The hob, heating and boiler often run on gas from one or two bottles. An automatic changeover with crash sensor, such as the Truma DuoControl CS, switches to the reserve bottle by itself and shuts off the gas in an accident, so the heating may also stay on gas while driving. EisEx is a heating element in that pressure regulator so it does not freeze in frost.",
+    "steps": [
+      "<b>Two bottles with automatic changeover:</b> both open and the changeover lever towards the bottle you use first (the bottle in use).",
+      "<b>Indicator red:</b> the bottle in use is empty and the DuoControl is now using the reserve bottle.",
+      "<b>Flip the lever</b> to the full bottle. That becomes the new bottle in use and the indicator turns green again.",
+      "<b>Close the valve of the empty bottle</b> and unscrew the hose. Usually a <i>left-hand</i> thread: you unscrew it clockwise.",
+      "<b>Put in the full bottle</b>, check the rubber seal, screw the hose on (anticlockwise) and secure the bottle.",
+      "<b>Open the valve</b> and check for leaks with soapy water or leak spray: bubbles = leak.",
+      "<b>Gas while driving</b> is only allowed throughout Europe with a crash sensor such as the DuoControl CS. Without a crash sensor: bottles closed while driving.",
+      "<b>Refuelling, ferry, garage</b>: gas appliances off, even with a crash sensor. On the ferry, follow the shipping company's rules.",
+      "<b>EisEx on</b> (if you have it) as soon as it drops below ± 5 °C (advice from Carado, among others). On the remote control: winter setting, yellow LED.",
+      "<b>Electricity</b>: EisEx uses ± 160 mA, roughly 4 Ah per day. Without mains hook-up you will notice it on the battery.",
+      "<b>No gas after a bump or emergency stop?</b> The crash sensor has shut off the gas. Check that everything is in order and reset it according to the manual.",
+      "<b>Keep the gas locker free of snow</b>, so the changeover and ventilation keep working."
+    ],
+    "tips": [
+      "Replace an empty bottle straight away: then you always have a full reserve.",
+      "Abroad you usually cannot exchange Dutch bottles, and aluminium bottles almost nowhere: set off with full bottles.",
+      "Cooking on gas? Test the flame failure device now and then: hob on, turn off the gas; after ± 20 seconds you hear a click.",
+      "Truma gives 0 °C as the threshold for EisEx, Carado 5 °C. With 5 °C you are always safe.",
+      "A gas connection at the campsite needs a shut-off valve and a connector after the pressure regulator (e.g. DuoControl). Ask in advance which one."
+    ],
+    "warn": "After 10 years the pressure regulator, crash sensor and hoses must be replaced. Check the date on the regulator."
+  },
+  "water": {
+    "title": "Filling fresh water",
+    "sum": "Filling the tank and putting the boiler into use.",
+    "intro": "You fill the fresh water tank via a filler opening outside. The boiler then fills itself once.",
+    "steps": [
+      "<b>Right opening:</b> the cap with the water symbol, not the diesel cap.",
+      "<b>Fill</b> with drinking water. On the road ± 20 L; fill the rest at the campsite (weight).",
+      "<b>Water pump on</b> at the panel.",
+      "<b>Close the FrostControl</b> (boiler drain valve). If it will not close, it is too cold: heating on first. It only closes above ± 7 °C.",
+      "<b>Open the hot water tap</b> until water comes out without air bubbles.",
+      "<b>Switch the boiler on</b> at the Truma panel."
+    ],
+    "tips": [
+      "In winter, taps on the pitch are often turned off. Bring a jerrycan or short drinking-water hose for the central water point."
+    ],
+    "warn": "Never switch the boiler on when it is empty."
+  },
+  "vuilwater": {
+    "title": "Emptying grey water",
+    "sum": "Draining washing-up and shower water.",
+    "intro": "You drain grey water at a service point or a motorhome drain.",
+    "steps": [
+      "<b>Drive over the drain.</b>",
+      "<b>Open the drain valve</b> under the motorhome.",
+      "<b>Let it empty.</b>",
+      "<b>Close the valve</b> before you drive off."
+    ],
+    "tips": [
+      "Never drain grey water in nature or on the verge.",
+      "Empty grey water before departure: it saves weight.",
+      "Does it smell? Rinse the tank now and then with plenty of clean water and keep the drains clean."
+    ]
+  },
+  "cassette": {
+    "title": "Emptying the cassette",
+    "sum": "The toilet empty, clean and ready again.",
+    "intro": "You empty the toilet cassette via a hatch outside at a chemical toilet disposal point. Empty it when the indicator turns orange, not only when it is red.",
+    "steps": [
+      "<b>Toilet blade closed</b> (inside the bowl).",
+      "<b>Open the hatch outside</b> with the key.",
+      "<b>Unlock the cassette</b> and pull it out; pull-out handle and wheels.",
+      "<b>Go to the disposal point</b> for chemical toilets.",
+      "<b>Turn the spout up</b> and remove the cap.",
+      "<b>Tilt and pour.</b> Press the vent button while pouring: then it does not glug or splash.",
+      "<b>Rinse</b> with a few litres of water, twice.",
+      "<b>Toilet chemicals</b> in as directed on the pack, with ± 2 litres of water.",
+      "<b>Cap on, spout back</b>, cassette back in until it clicks, hatch closed."
+    ],
+    "tips": [
+      "Put a layer of water in the bowl before use.",
+      "Use quick-dissolving toilet paper."
+    ],
+    "warn": "Wear disposable gloves and wash your hands afterwards."
+  },
+  "koelkast": {
+    "title": "Fridge",
+    "sum": "Gas, 230 V or 12 V: what to use when.",
+    "intro": "In automatic mode the fridge chooses the best energy source itself.",
+    "steps": [
+      "<b>Switch it on at home</b>: at least 8 hours (Thetford), preferably 12 hours before departure, only then fill it.",
+      "<b>On the road</b> it cools on 12 V, but only while the engine is running.",
+      "<b>At the campsite</b> on 230 V, otherwise on gas. Gas only ignites 15 minutes after parking (refuelling protection).",
+      "<b>Above ± 1000 m</b> gas can be hard to ignite. That is physics, not a fault: use 230 V there.",
+      "<b>Summer</b>: setting 2–3 is usually enough. A higher setting produces more heat behind the fridge and actually cools worse in hot weather.",
+      "<b>Winter</b>: a lower setting and the winter covers below 6 °C (see Fridge in winter).",
+      "<b>Lock the door</b> before driving; no heavy bottles in the door."
+    ],
+    "tips": [
+      "Camping in the heat? Put the fridge side in the shade and keep the vents outside clear.",
+      "A cool box for drinks saves a lot of opening of the door.",
+      "Have the burner cleaned if it ignites poorly: spiders love to nest in it."
+    ]
+  },
+  "verwarming": {
+    "title": "Heating & hot water",
+    "sum": "Truma Combi, FrostControl and other heaters.",
+    "intro": "Many motorhomes have a Truma Combi (e.g. Combi 6 E): heating and hot water, on gas, 230 V (E version) or a mix, or on diesel (Combi D). If you have a different heater, such as an Alde wet heating system or a separate diesel heater, mainly follow its own manual; the tips on frost, ventilation and the flue apply to every heater.",
+    "steps": [
+      "<b>Choose the energy</b>: gas, electric or mix.",
+      "<b>Set the temperature</b> for the living area.",
+      "<b>Hot water</b>: eco (± 40 °C) or hot (± 60 °C).",
+      "<b>Fill the boiler first</b> (see Filling fresh water).",
+      "<b>In frost</b>: keep heating to at least 15 °C, fan on automatic and cupboard doors ajar.",
+      "<b>Flue outside</b> free of snow and ice. A cap or cover on the flue is prohibited."
+    ],
+    "tips": [
+      "At altitude: Truma gives no altitude limit for the gas version. The problems at high altitude apply to diesel heaters (Combi D).",
+      "Error code on the panel? Most messages can be solved with a reset; see the video.",
+      "Diesel heating (Combi D or a separate diesel heater): the heater draws diesel from the vehicle tank. Do not let the tank drop to reserve while in use."
+    ],
+    "warn": "FrostControl: if the heating or power fails and it gets colder than ± 3 °C at the valve, the boiler drains automatically. It only closes again above ± 7 °C. Protection, not a fault."
+  },
+  "luifel": {
+    "title": "Awning",
+    "sum": "Winding out, securing and in on time.",
+    "intro": "The awning gives shade, but is sensitive to wind.",
+    "steps": [
+      "<b>Wind it out</b> with the crank.",
+      "<b>Support legs</b> on the ground, secured with pegs or straps.",
+      "<b>In rain</b> set one side lower.",
+      "<b>Roll it in</b> and let it dry later.",
+      "<b>Sun</b>: warm fabric stretches. Do not tighten it while the legs are fixed, and do not roll it in hot.",
+      "<b>Leaving the pitch or a thunderstorm on the way?</b> Always roll it in. Storm straps do not make an awning stormproof."
+    ],
+    "warn": "Wind on the way or are you going out? Roll in the awning."
+  },
+  "hefbed": {
+    "title": "Drop-down bed",
+    "sum": "The bed above the cab.",
+    "intro": "The drop-down bed goes up during the day and down in the evening.",
+    "steps": [
+      "<b>Turn the front seats</b> to the driving position.",
+      "<b>Pull the bed down</b>.",
+      "<b>Put the ladder</b> in place.",
+      "<b>During the day</b> push it up with the bedding inside.",
+      "<b>Before driving</b> lock it."
+    ]
+  },
+  "gewicht": {
+    "title": "Weight & payload",
+    "sum": "Staying within the permitted mass, even with the whole family.",
+    "intro": "With a category B driving licence the motorhome may weigh a maximum of 3,500 kg, everything included; heavier motorhomes have their own maximum on the registration certificate. The payload is smaller than you think.",
+    "steps": [
+      "<b>What is already included in the mass in running order?</b> Driver (75 kg), 90 % diesel, the travel fill of water, one full gas bottle and the boiler.",
+      "<b>Payload</b>: permitted mass minus the mass in running order and options. With a 3.5 t A-class motorhome often only 300–500 kg remains (e.g. Carado I338: ± 340–400 kg). Check your own weighbridge ticket or registration certificate.",
+      "<b>Passengers count:</b> three passengers easily weigh 180–225 kg together. Then sometimes only ± 150 kg remains for luggage, food, a second gas bottle, bikes and skis.",
+      "<b>Drive with little water</b> (the travel fill from the owner's manual, often ± 20 L) and fill up at the campsite.",
+      "<b>Grey water empty</b> before departure.",
+      "<b>Heavy items low and between the axles.</b> Check how much your garage may carry (often 100–150 kg).",
+      "<b>Snow on the roof</b> counts too: wet snow is hundreds of kilos.",
+      "<b>Weigh the loaded motorhome</b> on a public weighbridge before a long trip."
+    ],
+    "tips": [
+      "A second gas bottle: aluminium 11 kg ≈ 16 kg full, steel 11 kg ≈ 24 kg full.",
+      "Lithium instead of AGM saves ± 15 kg per battery."
+    ],
+    "warn": "Overweight: a fine, longer braking distance and possible problems with your insurance. Austria has no tolerance: from 2 % overweight you can be stopped until you have unloaded."
+  },
+  "lt100": {
+    "title": "Control panel (Schaudt LT 100)",
+    "sum": "Main switch, pump, battery and tanks at a glance.",
+    "intro": "On the panel by the door you switch the 12 V system on and off and read the battery voltage and tank levels. The charger itself (the power unit) is elsewhere in the motorhome.",
+    "steps": [
+      "<b>Main switch</b> on: lights, pump and heating panel get power.",
+      "<b>Water pump</b> on and off separately.",
+      "<b>Battery</b>: select leisure or starter battery and read the voltage.",
+      "<b>Tanks</b>: fresh and waste water levels.",
+      "<b>230 V</b>: the panel shows whether mains power is coming in.",
+      "<b>During longer periods out of use</b>: main switch off, so the battery does not drain."
+    ],
+    "tips": [
+      "AGM battery: ± 12.7 V is full, ± 12.2 V is half empty. Measure when nothing is switched on for a moment; with consumers running or in the cold the voltage differs.",
+      "Switching to lithium: ask the dealer whether this panel and the power unit have a lithium profile."
+    ]
+  },
+  "accu": {
+    "title": "Battery (AGM and lithium)",
+    "sum": "Keep it full, recharge in storage, do not charge lithium below 0 °C.",
+    "intro": "The leisure battery powers lights, pump, heating fan and panels. AGM and lithium need a different approach.",
+    "steps": [
+      "<b>AGM: keep it full.</b> An empty lead battery can freeze just below 0 °C, a full one cannot.",
+      "<b>AGM in storage</b>: charge fully and recharge every 6–8 weeks if it drops below ± 12.6 V.",
+      "<b>Winter</b>: stay on mains hook-up. Heating and EisEx draw 12 V continuously; a single AGM battery cannot keep that up for long in frost.",
+      "<b>Lithium (LiFePO₄)</b> must not be charged below 0 °C. Without built-in heating it only charges when it is warm inside.",
+      "<b>Lithium in storage</b>: leave it at 40–60 % and switch it off if you are not using it for 1–2 weeks (disconnect the solar panel first).",
+      "<b>Charging while driving</b>: a modern Ducato charges the leisure battery only moderately. Lithium needs a charge booster with a lithium profile."
+    ],
+    "tips": [
+      "For winter trips choose a lithium battery with built-in heating, and ask the dealer which one is approved.",
+      "After winter storage: charge fully and leave it on mains power for another 24 hours."
+    ]
+  },
+  "tv-sat": {
+    "title": "TV and satellite dish",
+    "sum": "Raising it, searching and lowering it again before departure.",
+    "intro": "The satellite dish on the roof finds the satellite by itself. The TV is in the cupboard and must be secured before driving.",
+    "steps": [
+      "<b>Get level first</b>, then start the dish.",
+      "<b>Clear view</b> to the south: no trees or buildings in the way.",
+      "<b>Will it not go up?</b> Pull the blue CEE plug out of the motorhome and start the dish again.",
+      "<b>Before departure</b>: dish lowered and TV locked."
+    ],
+    "tips": [
+      "Always fully unroll the cable reel."
+    ],
+    "warn": "Never drive with the satellite dish raised. Check it on the walk round the motorhome."
+  },
+  "fietsendrager": {
+    "title": "Bike rack",
+    "sum": "Maximum load on the rear wall, sign in Italy and Spain.",
+    "intro": "The rear wall of a motorhome can only carry a limited weight (on a Carado, for example, 60 kg): rack and bikes together, even if the rack itself can take more. Your own maximum is shown with the vehicle and in the owner's manual.",
+    "steps": [
+      "<b>Do the maths</b>: rack ± 10–15 kg; with a 60 kg max. that leaves ± 15 kg per bike with three bikes. E-bikes (± 25 kg) do not fit within that.",
+      "<b>Secure</b> with all straps; remove loose bags and child seats.",
+      "<b>Empty rack</b>: fold it up. Driving with an empty rack folded down is not allowed.",
+      "<b>Italy and Spain</b>: red-and-white striped sign (50 × 50 cm) mandatory, in Italy even when the rack is folded up.",
+      "<b>Switzerland</b>: bikes may protrude max. 20 cm on each side.",
+      "<b>Storm</b>: covers off, check the straps."
+    ],
+    "tips": [
+      "Weight on the back makes the front wheels lighter: less grip with front-wheel drive (like a Ducato).",
+      "Bike rack and tow bar often cannot be used at the same time (including Carado): see your owner's manual."
+    ]
+  },
+  "onderhoud": {
+    "title": "Washing and maintenance",
+    "sum": "No car wash, look after seals and locks.",
+    "intro": "A motorhome is not a car: water can get in via the fridge vents, flue and ventilation.",
+    "steps": [
+      "<b>Never use an automatic car wash.</b> Only at a vehicle washing bay.",
+      "<b>With plenty of water</b>, a soft brush or sponge; a little washing-up liquid for stubborn dirt.",
+      "<b>Do not wash</b> in full sun.",
+      "<b>Polish fibreglass parts</b> now and then against yellowing.",
+      "<b>Treat the rubber seals</b> of doors and hatches with rubber care.",
+      "<b>Treat locks</b> with graphite powder.",
+      "<b>Rinse off road salt</b> after a winter trip, also under the motorhome."
+    ]
+  },
+  "voorjaarscheck": {
+    "title": "Spring check",
+    "sum": "Out of storage: water, tyres, gas, fridge and battery.",
+    "intro": "Take the motorhome out of storage at least two weeks before the first trip. That leaves time for the garage if something is wrong.",
+    "steps": [
+      "<b>Inspections</b>: MOT (APK) and gas inspection still valid?",
+      "<b>Water</b>: fill the tank (with cleaner if needed) and only switch the pump on after 2–3 hours, so seals can settle. Then open the hot and cold taps for a few minutes. With cleaner: drain via the drain valves, not via the taps.",
+      "<b>Tyres</b>: pressure back to the prescribed value, tread (preferably 3–4 mm) and age (no older than 6 years, see the DOT code).",
+      "<b>Gas</b>: bottles full, seals intact, hoses without cracks and less than 10 years old. Test the hob's flame failure device.",
+      "<b>Fridge and heating</b>: test run on gas. Poor ignition? Have the burner cleaned (cobwebs).",
+      "<b>Battery</b>: charge fully and leave it on mains power for another 24 hours.",
+      "<b>Exterior</b>: remove moss and dirt, treat the seals, lubricate hinges and window stays, test all lights.",
+      "<b>Engine</b>: oil, brake fluid, coolant and screenwash."
+    ]
+  },
+  "wintercheck": {
+    "title": "Winter check and storage",
+    "sum": "Water out, battery full, tyres and tank in order.",
+    "intro": "If the motorhome stands idle in winter, an hour's work in autumn prevents expensive frost damage.",
+    "steps": [
+      "<b>Drain the water, in this order:</b> tank empty, pump disconnected from power, all taps open in the middle position, shower head on the floor (no water pocket), drain valves and boiler valve open, flush the toilet briefly.",
+      "<b>Blow the taps dry</b>: a balloon over the tap and turn it from cold to hot.",
+      "<b>Toilet</b>: follow the manufacturer's instructions; no antifreeze in the toilet.",
+      "<b>Fridge</b>: defrost, dry with vinegar water, door in the ventilation position.",
+      "<b>Mattresses and cushions</b> upright or on spacers, bedding off.",
+      "<b>Battery</b>: AGM full and recharge every 6–8 weeks; lithium at 40–60 % and switched off.",
+      "<b>Tyres</b>: at maximum tyre pressure or on wheel savers, and move the motorhome now and then.",
+      "<b>Diesel</b>: tank full to prevent condensation. <b>AdBlue</b> not above the max (freezes at −11 °C).",
+      "<b>Look after seals and locks</b>, leave the ventilation open, possibly a moisture absorber."
+    ],
+    "tips": [
+      "Wintertauglich is not the same as winterfest: winterfest (EN 1646-1, class 3) means heating up from −15 °C to 20 °C in 4 hours. That is a lab test, not a promise for living in frost for weeks."
+    ]
+  },
+  "koelkast-winter": {
+    "title": "Fridge in winter",
+    "sum": "Lower setting, winter covers below 6 °C.",
+    "intro": "An absorption fridge (Thetford) needs less heat in the cold than the old app said. With the right setting and the covers it works well even in frost.",
+    "steps": [
+      "<b>Lower cooling setting</b> when it is cold outside. Turning it up does not help.",
+      "<b>Winter covers</b> on the outside vents as soon as it is <b>below 6 °C</b>; off as soon as it gets warmer again.",
+      "<b>At the campsite on 230 V</b>; at altitude gas sometimes ignites poorly.",
+      "<b>Keep the vents free of snow</b>, even with the covers on.",
+      "<b>Meltwater or ice?</b> Open the door only briefly, let warm items cool first, check the door seal."
+    ],
+    "warn": "The old app said: the colder, the higher the setting (3–5), and covers from 8 °C. Thetford now says: lower setting in the cold and covers below 6 °C."
+  },
+  "winteruitrusting": {
+    "title": "Winter equipment",
+    "sum": "Extra packing for the snow.",
+    "intro": "On a winter trip these items appear on your list automatically.",
+    "steps": [
+      "Winter tyres with the snowflake symbol (3PMSF)",
+      "Snow chains in your tyre size",
+      "Propane, not butane (butane stops working at around 0 °C)",
+      "Spare gas bottle",
+      "Antifreeze in the screenwash",
+      "Snow shovel, broom, ice scraper",
+      "Jump leads and work gloves",
+      "CO detector (tested)",
+      "Long broom or telescopic snow brush: the roof is ± 2.90 m high",
+      "Lock de-icer (keep it outside, not in the motorhome)",
+      "Insulating cover for the windscreen (outside)",
+      "Winter covers for the fridge vents",
+      "Gloves, head torch and kneeling mat for the chains"
+    ],
+    "tips": [
+      "Winter tyres: at least 4 mm tread in Austria; ± 6 mm at the start of the winter is better."
+    ]
+  },
+  "kettingen": {
+    "title": "Fitting snow chains",
+    "sum": "Practise it at home once.",
+    "intro": "Never fit chains for the first time in the snow. Follow the instructions for your set.",
+    "steps": [
+      "<b>Level, safe spot</b>, hi-vis vest on, hazard lights on.",
+      "<b>Selector in P, handbrake on.</b>",
+      "<b>Unpack and untangle</b> next to the wheel.",
+      "<b>Fit around the tyre</b>, usually the driven front wheels.",
+      "<b>Drive a short distance</b> and retighten.",
+      "<b>Drive calmly</b>, max. ± 40–50 km/h.",
+      "<b>Ducato</b>: chains only on the front wheels (driven), max. 16 mm thick with 225/75 R16, max. 50 km/h.",
+      "<b>Clearance</b>: at least 50 mm between tyre and bodywork, even with full steering lock.",
+      "<b>Retighten</b> after the first ± 100 m.",
+      "<b>Take them off</b> as soon as the road is clear again."
+    ],
+    "tips": [
+      "Pulling away in snow sometimes works better with ASR off (Fiat).",
+      "The Carado manual says: no chains on alloy wheels. Ask the dealer in writing whether your chains are allowed on your rims."
+    ]
+  },
+  "vorst": {
+    "title": "Water in frost",
+    "sum": "Do not let anything freeze.",
+    "intro": "The fresh water tank is in the heated part. As long as the heating is on, all is well.",
+    "steps": [
+      "<b>Heating always on</b>, even when you go skiing: at least 15 °C, fan on automatic, cupboard doors ajar.",
+      "<b>Empty grey water often</b>, even if the tank is insulated: it is not heated.",
+      "<b>If the heating goes off</b>: drain the entire water system.",
+      "<b>Toilet</b>: do not use antifreeze; empty it if it is not frost-free.",
+      "<b>FrostControl</b> only closes again above ± 7 °C: heat first, then fill with water."
+    ],
+    "warn": "Heating off in frost = the FrostControl drains the boiler."
+  },
+  "ventilatie": {
+    "title": "Ventilation & condensation",
+    "sum": "Warm, dry and safe inside.",
+    "intro": "In winter it is tempting to close everything. Do not do it.",
+    "steps": [
+      "<b>Never tape over ventilation grilles</b> (carbon monoxide).",
+      "<b>Roof hatch ajar</b> against condensation.",
+      "<b>Dry wet ski clothes</b> by the heating.",
+      "<b>Flue outside free of snow.</b>",
+      "<b>No cover</b> on the flue and no snowbank against the motorhome.",
+      "<b>Never</b> use a catalytic or infrared gas heater inside.",
+      "<b>CO detector</b> on and tested."
+    ]
+  },
+  "winter-dagelijks": {
+    "title": "Winter camping: daily routine",
+    "sum": "Every day a quick check of snow, air, water, gas and electricity.",
+    "intro": "A week at a winter campsite goes well if you do the same rounds every day. The daily list in the app follows this routine; most tasks take a few minutes.",
+    "steps": [
+      "<b>Morning: air out.</b> Windows and roof hatch wide open for 5 minutes, wipe condensation off the windows, turn back the bedding.",
+      "<b>Snow around the motorhome.</b> Heating flue and air intake in the side wall clear, fridge vents clear, gas locker clear. Then the roof if there is a lot, and the path to the door.",
+      "<b>Safety.</b> CO and smoke detectors on; electric heater off when you go out or go to sleep.",
+      "<b>Going out (skiing).</b> Heating on at least 15 °C, cupboard doors ajar, roof hatch ajar.",
+      "<b>Coming back: drying.</b> Ski boots open and liners out; gloves and clothes in the campsite's drying room or by the heating, not on the outlet.",
+      "<b>Evening: water and gas.</b> Empty the waste water or the bucket under the open valve, top up fresh water with the jerrycan, check the gas level.",
+      "<b>Electricity.</b> Cable and plug free of snow, battery voltage OK, not everything on at once.",
+      "<b>Every few days.</b> Feel under mattresses and in corner cupboards for damp, press the CO detector's test button, check the chocks and the windscreen insulating cover."
+    ],
+    "tips": [
+      "Give everyone fixed tasks: the children sweep the step, put their own ski boots to dry and lay out their things for tomorrow.",
+      "A window squeegee or small window vacuum turns wiping condensation into a one-minute job.",
+      "Heating with gas in the mountains easily uses a few kilos a day: ask about bottle exchange in good time.",
+      "Leaving the next day? Put the chains and shovel within reach in advance."
+    ],
+    "warn": "Snow against the heating flue or covered ventilation grilles can bring carbon monoxide into the motorhome. Always keep them clear and never switch off the CO detector."
+  },
+  "ski": {
+    "title": "Loading skis & boards",
+    "sum": "Safely and within the weight.",
+    "intro": "Four sets of skis or boards with boots and winter clothes add up considerably.",
+    "steps": [
+      "<b>Heavy items at the bottom</b> of the garage and strapped down.",
+      "<b>Boots and gloves</b> on a drying rack.",
+      "<b>Little water</b> on board (± 20 L)."
+    ],
+    "tips": [
+      "Bike rack folded up and empty during a ski trip."
+    ]
+  },
+  "diesel-adblue": {
+    "title": "Diesel and AdBlue in the cold",
+    "sum": "Winter diesel, do not overfill AdBlue, prevent diesel bug.",
+    "intro": "In the mountains and in severe frost you need to give fuel some thought.",
+    "steps": [
+      "<b>Fill up in the mountains</b> with local winter diesel and keep the tank above half (Fiat).",
+      "<b>Winter diesel</b>: in Austria from 1 October (down to −20 °C), in Germany from mid-November, in Belgium from 1 November.",
+      "<b>AdBlue</b> freezes below −11 °C; the motorhome heats it itself. Never fill above the max.",
+      "<b>No spare jerrycan of AdBlue</b> in the unheated garage.",
+      "<b>AdBlue run out?</b> Then the engine will only start again with at least 5 L in it.",
+      "<b>Long periods out of use</b>: tank full to prevent condensation. An antibacterial additive (1:1000) helps against diesel bug, but not with a diesel heater."
+    ]
+  },
+  "zomercheck": {
+    "title": "Summer packing list",
+    "sum": "Extras for warm weather.",
+    "intro": "These items make a summer in the south more pleasant. On a trip they appear on your list automatically.",
+    "steps": [
+      "Thermal screens for the windscreen and side windows",
+      "Fly screens checked, insect repellent",
+      "Water hose with tap adapter set",
+      "CEE plug adapter and 25 m cable",
+      "Full gas bottles",
+      "Sunscreen and plenty of drinking water",
+      "Camping chairs, table, groundsheet",
+      "Pegs and tie-down straps for the awning",
+      "12 V or USB fan"
+    ]
+  },
+  "hitte": {
+    "title": "Staying cool in the heat",
+    "sum": "Keeping the motorhome, fridge and people cool.",
+    "intro": "A motorhome heats up quickly in the sun. With a few habits it stays bearable.",
+    "steps": [
+      "<b>Park smart:</b> windscreen out of the sun, shade in the afternoon.",
+      "<b>Thermal screens</b> for the cab windows.",
+      "<b>Closed during the day, open in the evening</b> with the fly screens closed.",
+      "<b>Roof hatches on ventilation.</b>",
+      "<b>Fridge</b> not too full, outside vents clear; drinks in a cool box.",
+      "<b>Drive early</b> and take a break in the hottest hours.",
+      "<b>Fridge</b> on setting 2–3; in the heat it often cools better on gas than on a weak 230 V supply."
+    ],
+    "warn": "Never leave children or pets behind in a closed motorhome in the sun."
+  },
+  "drinkwater": {
+    "title": "Drinking water & hygiene",
+    "sum": "Clean tank, safe water.",
+    "intro": "Water that stands still in the heat becomes less fresh.",
+    "steps": [
+      "<b>Before the season</b> clean and rinse the tank and pipes.",
+      "<b>Refresh the water</b> every few days.",
+      "<b>Only fill</b> at drinking water taps.",
+      "<b>Drinking water</b> in southern and eastern Europe preferably from bottles; tank water for washing up and showering."
+    ]
+  },
+  "bura": {
+    "title": "Wind on the coast (bura)",
+    "sum": "Katabatic wind along the Adriatic coast.",
+    "intro": "The bura comes up suddenly and is most dangerous on bridges and exposed stretches of coast.",
+    "steps": [
+      "<b>Check the weather</b> and the traffic info (e.g. HAK) before you drive along the coast.",
+      "<b>Bridges and coastal roads</b> close to motorhomes in a strong bura.",
+      "<b>Awning in</b> as soon as the wind picks up.",
+      "<b>Park with the nose into the wind.</b>"
+    ],
+    "warn": "Do not keep driving in strong crosswinds. The wind often drops within a few hours."
+  },
+  "gas-buitenland": {
+    "title": "Gas abroad",
+    "sum": "Adapters, propane or butane, and what you may and may not refill.",
+    "intro": "Every country has its own bottles and connections. Dutch and German exchange bottles are rarely exchanged abroad. With the right adapters and a plan you will manage.",
+    "steps": [
+      "<b>Set off with two full bottles.</b> Then you always have a reserve.",
+      "<b>Bring an adapter set</b> for filling points: Dish (France, Spain, Italy), ACME (Germany, Austria, Switzerland), Bayonet (UK, Ireland) and the Dutch bayonet.",
+      "<b>Winter: propane.</b> Propane works down to ± −42 °C; butane stops working at around 0 °C.",
+      "<b>LPG pump (autogas)</b> in the south can contain a lot of butane. Only refillable tank bottles with an 80 % stop may be filled there.",
+      "<b>Never refill exchange bottles</b> yourself at an LPG pump.",
+      "<b>Buying or renting a local bottle</b> is often easiest for a longer stay. Check that it fits in the gas locker."
+    ],
+    "tips": [
+      "Grey German exchange bottles are already propane. Summer and winter gas is mainly an issue with LPG from the pump.",
+      "Austrian bottles are the same as the German ones; exchanging them often works there."
+    ]
+  },
+  "alu-gasflessen": {
+    "title": "Aluminium gas bottles abroad",
+    "sum": "Light, but hardly anywhere to exchange them. This is how you plan your gas.",
+    "intro": "Aluminium bottles (such as Alugas 11 kg) are lighter than steel, but the exchange system works almost only in Germany. Many campsites abroad do not exchange them.",
+    "steps": [
+      "<b>Ask the campsite in advance</b> whether they exchange or refill aluminium bottles.",
+      "<b>Gas connection on the pitch?</b> Then you do not need bottles. Ask which connector you need after the pressure regulator.",
+      "<b>Otherwise: a local steel bottle</b>, bought or rented at reception. Check the size and connection (adapter).",
+      "<b>Work out your consumption.</b> The Combi uses 160–460 g of gas per hour; in frost an 11 kg bottle is empty in 1 to 3 days.",
+      "<b>Save gas</b> with the electric or mix setting if the hook-up allows it.",
+      "<b>Never</b> fill an exchange or Alugas bottle at an LPG pump."
+    ],
+    "warn": "Two full 11 kg bottles are not enough in frost for a week of heating on gas alone. Arrange in advance how you will get gas."
+  },
+  "verzekering": {
+    "title": "Insurance abroad",
+    "sum": "Where the NKC motorhome insurance applies.",
+    "intro": "The NKC motorhome insurance (and the breakdown cover) applies in all countries listed on your International Motor Insurance Certificate (IMV, formerly green card) that are NOT crossed out, including while driving between those countries.",
+    "steps": [
+      "<b>Kosovo (RKS):</b> is not part of the green card system. You must buy border insurance at the border; NKC comprehensive cover and breakdown assistance do not apply there.",
+      "<b>Russia and Belarus:</b> since June 2023, Dutch insurance certificates are invalid there.",
+      "<b>Iran:</b> no longer a member of the system since 2024.",
+      "<b>Outside the EU</b> (including Bosnia, Montenegro, Albania, Serbia, North Macedonia, Turkey, Morocco): take the IMV on paper and check that the country code box is not crossed out.",
+      "<b>Stored abroad for longer than 6 months</b>: then the insurance lapses."
+    ],
+    "tips": [
+      "In doubt about a country? Call NKC: 033 467 70 80.",
+      "In case of damage outside the EU: always have a police report made."
+    ]
+  },
+  "papieren": {
+    "title": "Outside the EU: documents & border",
+    "sum": "What you show at a border check.",
+    "intro": "If you drive to a country outside the EU, there are checks at the border.",
+    "steps": [
+      "<b>Passport</b> or ID card for everyone (UK: passport only).",
+      "<b>Driving licence</b> and <b>vehicle registration certificate</b>.",
+      "<b>IMV / green card</b> on paper, country code not crossed out.",
+      "<b>Hi-vis vests</b> for all occupants, warning triangle, first-aid kit.",
+      "<b>Have any damage</b> recorded on entry."
+    ],
+    "tips": [
+      "In Montenegro and some neighbouring countries you must register within 24 hours; campsites usually arrange this."
+    ]
+  },
+  "camping-vragen": {
+    "title": "Questions for the campsite",
+    "sum": "Electricity, water, drainage and gas: ask before you book.",
+    "intro": "The website often does not list everything. An email in advance prevents surprises, especially in winter.",
+    "steps": [
+      "<b>Electricity</b>: how many amps (6, 10 or 16 A)? CEE or Schuko plug? Metered, and what does a kWh cost?",
+      "<b>Winter drainage</b>: ask for a pitch with drainage that also works in winter. Often this is only possible in part of the campsite.",
+      "<b>Water</b>: a tap on the pitch, or only a central water point in winter?",
+      "<b>Gas on the pitch</b>: which connector is needed after the pressure regulator (DuoControl), and at what times do they connect it?",
+      "<b>Gas bottles</b>: which ones do they exchange (steel or aluminium, which sizes), and what does a bottle cost?",
+      "<b>Snow</b>: are pitches and roads cleared? Bring your own shovel?",
+      "<b>Ski bus</b>: where is the stop and what time is the first bus?",
+      "<b>Tourist tax</b>: per person per night, and are children exempt?",
+      "<b>Arrival and departure</b>: check-in from what time, check-out until what time?"
+    ],
+    "tips": [
+      "Keep the booking confirmation in the cab: in Tyrol you need it for the weekend driving bans.",
+      "Larger (comfort) pitches more often have 16 A, water and drainage."
+    ]
+  },
+  "kinderen": {
+    "title": "Travelling with children",
+    "sum": "Seats, their own tasks and safe at the campsite.",
+    "intro": "With a few fixed agreements everyone is ready sooner and the journey stays relaxed.",
+    "steps": [
+      "<b>While driving</b> everyone sits in a seat with a seatbelt, never in the back on the bed.",
+      "<b>Child seat</b> according to the rules of the country (Austria: up to 14 years and 1.35 m).",
+      "<b>Their own tasks</b>: doormat and step inside, lights off, their own things stowed.",
+      "<b>Their own bag</b> with games, a book and a charged tablet or phone.",
+      "<b>At the campsite</b>: agree where to meet, and no playing behind the motorhome while manoeuvring."
+    ],
+    "warn": "Never leave children behind in a closed motorhome in the sun."
+  },
+  "storing": {
+    "title": "Faults & emergencies",
+    "sum": "Smell of gas, power failure, breakdown.",
+    "intro": "Stay calm and follow this order.",
+    "steps": [
+      "<b>Smell of gas:</b> valve closed, windows open, no switches, get outside.",
+      "<b>No electricity:</b> panel, fuse box, campsite bollard.",
+      "<b>Breakdown:</b> hi-vis vests on, place the triangle, everyone behind the crash barrier.",
+      "<b>NKC breakdown assistance:</b> SOS International +31 33 467 70 88.",
+      "<b>Emergency:</b> 112.",
+      "<b>Emergency numbers per country</b>: see Countries. Austria: police 133."
+    ],
+    "tips": [
+      "Engine warning light on? Carry on calmly to a safe place and call breakdown assistance if it flashes or the motorhome loses power."
+    ]
+  },
+  "onweer-hagel": {
+    "title": "Storms, thunderstorms and hail",
+    "sum": "Bring in anything that can blow away in time.",
+    "intro": "Downbursts ahead of a thunderstorm often arrive minutes before the first drop. Taking the warning seriously prevents most damage.",
+    "steps": [
+      "<b>Follow the weather</b>: turn on warnings in a weather or lightning radar app. You often have 20–30 minutes.",
+      "<b>Awning in</b>, even with storm straps: an awning is a sail.",
+      "<b>Loose items away</b>: chairs, table, drying rack, mat, barbecue.",
+      "<b>Windows and roof hatches closed.</b>",
+      "<b>Spot</b>: not under a single tall or old tree, not on a hilltop or in a hollow near water.",
+      "<b>Only disconnect the power cable</b> if the storm is still far away.",
+      "<b>During a thunderstorm</b>: stay inside, do not touch metal parts, do not shower or wash up. A brick building nearby is safer if you can still get there safely.",
+      "<b>Afterwards</b>: check the roof, roof hatches, awning and rack, and photograph any damage straight away for the insurance."
+    ],
+    "tips": [
+      "A motorhome with a fibreglass body is not a Faraday cage like a car.",
+      "Hail mats help against small hail, but do not go outside for them once the storm has arrived."
+    ],
+    "warn": "Do not go outside during a thunderstorm to wind in the awning. Your own safety comes first."
+  },
+  "diefstal": {
+    "title": "Preventing theft",
+    "sum": "Safe overnight stays and tricks in car parks.",
+    "intro": "Most theft happens at motorway rest areas and in busy cities. A few habits help a lot.",
+    "steps": [
+      "<b>Stay overnight</b> at a campsite or a supervised motorhome stopover, not at a motorway rest area.",
+      "<b>Doors locked</b>, even when you are briefly outside and while driving in the city.",
+      "<b>Leave nothing visible</b> in the cab.",
+      "<b>Approached in a car park</b> (\"there's something wrong with your tyre\")? Key out of the ignition and lock the motorhome. Often one person distracts while the other steals.",
+      "<b>After a stop</b>: walk round the motorhome, especially the tyres.",
+      "<b>Copy or scan documents</b> and have the number to block bank cards at hand.",
+      "<b>Spread your money</b> over several places."
+    ],
+    "tips": [
+      "At night you can secure the cab doors extra with a strap between the handles.",
+      "In cities: park on the outskirts (P+R) and take public transport."
+    ]
+  }
+}

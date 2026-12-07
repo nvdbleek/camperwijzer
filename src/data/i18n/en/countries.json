@@ -1,1 +1,369 @@
-{}
+{
+  "NL": {
+    "name": "Netherlands",
+    "toll": "No tolls, except the Westerschelde Tunnel and the Kil Tunnel.",
+    "alcohol": "0.5 ‰ (novice drivers 0.2 ‰)",
+    "lights": "No daytime running lights requirement.",
+    "winter": "No winter tyre requirement.",
+    "overnight": "Wild camping prohibited. Many motorhome stopovers."
+  },
+  "BE": {
+    "name": "Belgium",
+    "toll": "No tolls up to 3,500 kg, except the Liefkenshoek Tunnel.",
+    "alcohol": "0.5 ‰",
+    "lights": "No daytime running lights requirement.",
+    "winter": "No winter tyre requirement.",
+    "overnight": "Wild camping prohibited.",
+    "extra": [
+      "Low emission zones (LEZ) in Antwerp, Ghent and Brussels: foreign vehicles must register in advance (free of charge)."
+    ],
+    "todo": [
+      "Belgian LEZ registration if you drive through Antwerp, Ghent or Brussels"
+    ]
+  },
+  "LU": {
+    "name": "Luxembourg",
+    "toll": "No tolls.",
+    "alcohol": "0.5 ‰",
+    "lights": "No daytime running lights requirement.",
+    "winter": "Winter tyres mandatory in wintry conditions.",
+    "overnight": "Wild camping prohibited.",
+    "extra": [
+      "Diesel is usually cheap there: fill up."
+    ]
+  },
+  "DE": {
+    "name": "Germany",
+    "toll": "No tolls up to 3,500 kg.",
+    "alcohol": "0.5 ‰",
+    "lights": "No daytime running lights requirement.",
+    "winter": "Winter tyres (3PMSF) mandatory in wintry conditions. Snow and ice off the roof.",
+    "overnight": "One night in a car park to rest is usually tolerated, without camping behaviour (no chairs, awning). A Stellplatz is better.",
+    "extra": [
+      "Green Umweltplakette required in low emission zones (Umweltzonen).",
+      "Form an emergency corridor (Rettungsgasse) in traffic jams."
+    ],
+    "todo": [
+      "Order the green Umweltplakette (Germany)"
+    ]
+  },
+  "FR": {
+    "name": "France",
+    "toll": "Péage per km. Motorhome up to 3,500 kg and higher than 2 m: class 2.",
+    "alcohol": "0.5 ‰",
+    "lights": "No daytime running lights requirement.",
+    "winter": "1 Nov – 31 Mar in mountain areas winter tyres, or chains on board (Loi Montagne).",
+    "overnight": "Many aires de camping-car. Wild camping often prohibited by the municipality.",
+    "extra": [
+      "Crit'Air sticker required in a number of cities with a low emission zone (ZFE). Only order via the official website certificat-air.gouv.fr.",
+      "Hi-vis vest within reach, warning triangle mandatory. Speed camera detectors prohibited."
+    ],
+    "todo": [
+      "Order the Crit'Air sticker (France, official website)"
+    ],
+    "winterTodo": [
+      "Chains or winter tyres for French mountain areas"
+    ]
+  },
+  "CH": {
+    "name": "Switzerland",
+    "toll": "Vignette CHF 40, also for motorhomes up to 3,500 kg. The 2027 vignette is valid from 1 December 2026 up to and including 31 January 2028. The e-vignette (BAZG, \"Via\") is valid immediately; the sticker vignette is still sold at the border. From 3.5 t: heavy vehicle charge (PSVA) instead of the vignette. Extra tolls only for the Great St Bernard Tunnel and Munt la Schera.",
+    "alcohol": "0.5 ‰ (0.0 ‰ for novice drivers < 3 years)",
+    "lights": "Lights always on, also during the day.",
+    "winter": "No general winter tyre requirement, but with summer tyres in wintry conditions you are liable to prosecution and liable for damage. Chains at the sign; stricter rules regionally.",
+    "overnight": "Wild camping regulated per canton, usually prohibited.",
+    "emergency": "112 · police 117 · fire brigade 118 · ambulance 144",
+    "extra": [
+      "Warning triangle within reach.",
+      "Not in the EU: watch out for customs with large quantities of food or alcohol.",
+      "Bikes on the back: max. 20 cm protruding on each side, total width max. 2 m."
+    ],
+    "todo": [
+      "Buy the Swiss e-vignette (valid immediately)"
+    ]
+  },
+  "AT": {
+    "name": "Austria",
+    "toll": "Vignette up to 3,500 kg, digital only since 1 December 2026 (no more sticker vignette). Vignette prices 2027: 1 day € 9.80 · 10 days € 13.10 · 2 months € 32.64 · year € 108.90. An annual or 2-month vignette bought online is only valid after 18 days; a 1-day or 10-day vignette and a vignette from a sales outlet are valid immediately. Only buy via asfinag.at or official sales outlets. Extra section tolls: A9 Pyhrn, A10 Tauern, A11 Karawanken, A13 Brenner and S16 Arlberg. Over 3,500 kg: GO-Box.",
+    "alcohol": "0.5 ‰ (novice drivers 0.1 ‰)",
+    "lights": "No daytime running lights requirement.",
+    "winter": "1 Nov – 15 Apr: in snow, slush or ice, winter tyres (M+S or snowflake, min. 4 mm tread) on all wheels, or chains on two driven wheels on a continuous snow cover. Sign \"Schneeketten vorgeschrieben\": chains mandatory, max. 50 km/h. Snow and ice off the roof before you drive off (mandatory).",
+    "overnight": "Wild camping prohibited in Tyrol (high fines) and Vienna, among others; often restricted elsewhere. Overnight stays in car parks at ski areas are usually prohibited.",
+    "emergency": "112 · police 133 · fire brigade 122 · ambulance 144 · mountain rescue 140 · out-of-hours GP 141 · gas leak 128 · breakdown assistance ÖAMTC 120",
+    "extra": [
+      "No weight tolerance: from 2 % overweight you can be stopped until you have unloaded. There are weighing stations on motorways.",
+      "Tyrol: in winter, driving bans on diversion routes at weekends (Sat/Sun 7 am–7 pm). Holidaymakers on their way to their accommodation are exempt; keep the booking confirmation at hand.",
+      "Mountain passes such as the Timmelsjoch and glacier roads are closed in winter. Roads can close due to avalanche danger: check lawinen.report and the ÖAMTC traffic info.",
+      "Mandatory on board: warning triangle, first-aid kit and at least one hi-vis vest (wear it if you break down). A wheel chock is only mandatory above 3,500 kg.",
+      "Child seat up to 14 years and 1.35 m. Phone calls hands-free only.",
+      "Emergency corridor (Rettungsgasse) in traffic jams.",
+      "More and more cities restrict access with cameras: park on the outskirts (P+R) or at a motorhome stopover.",
+      "Winter diesel from as early as 1 October. In the mountains keep the tank well above half full.",
+      "There may also be checks at internal borders: bring your ID or passport."
+    ],
+    "todo": [
+      "Austrian vignette: online annual or 2-month vignette well over 18 days in advance, or a 1-day or 10-day vignette (valid immediately)"
+    ],
+    "winterTodo": [
+      "Winter tyres (min. 4 mm) and snow chains on board for Austria",
+      "Print the booking confirmation for the driving bans in Tyrol"
+    ]
+  },
+  "IT": {
+    "name": "Italy",
+    "toll": "Toll per km on most motorways. Motorhome with a height above the front axle > 1.30 m: class B. Free-flow sections without toll gates (including A36, A33, A59, A60): register and pay online in advance. City tolls in Milan (vehicles > 7.5 m banned; older diesels), Bologna and Palermo.",
+    "alcohol": "0.5 ‰ (0.0 ‰ for novice drivers)",
+    "lights": "Lights on all year round on motorways and outside built-up areas.",
+    "winter": "Regulated per region. Recommended: 15 Oct – 15 Apr winter tyres or chains on board. Brenner–Affi and Bolzano: 15 Nov – 15 Apr winter equipment mandatory. In South Tyrol, chains on board all year round.",
+    "overnight": "Aree di sosta for motorhomes. Outside campsites only where the municipality allows it; prohibited in national parks and in many northern municipalities.",
+    "extra": [
+      "ZTL zones in historic centres: do not drive in, cameras issue fines automatically.",
+      "Bike rack or protruding load: red-and-white striped aluminium sign (50 × 50 cm) mandatory, even when the rack is folded up.",
+      "On narrow mountain roads, uphill traffic has priority (except buses).",
+      "Italian gas bottles and filling points use a different connection (Dish): bring an adapter."
+    ],
+    "todo": [
+      "Red-and-white warning sign for the bike rack (Italy/Spain)",
+      "Register for free-flow tolls if you drive on the A36, A33, A59 or A60"
+    ],
+    "winterTodo": [
+      "Chains or winter tyres for Italian mountain roads"
+    ]
+  },
+  "ES": {
+    "name": "Spain",
+    "toll": "Many motorways have become toll-free; on toll roads a motorhome up to 3,500 kg with single rear wheels usually pays the light vehicle rate.",
+    "alcohol": "0.5 ‰",
+    "lights": "No daytime running lights requirement.",
+    "winter": "Chains or winter tyres where indicated.",
+    "overnight": "Sleeping in the motorhome in an ordinary parking space is often allowed; camping behaviour (chairs, awning, levelling jacks) is not.",
+    "extra": [
+      "Low emission zones (ZBE) in large cities; in Barcelona, among others, you must register a foreign number plate.",
+      "Protruding bike rack: red-and-white sign V-20 mandatory."
+    ],
+    "todo": [
+      "Red-and-white warning sign for the bike rack (Italy/Spain)",
+      "ZBE registration if you drive into Barcelona or Madrid"
+    ]
+  },
+  "PT": {
+    "name": "Portugal",
+    "toll": "Partly electronic tolls without toll gates. Arrange EASYToll at the border or a toll transponder. Motorhomes with a front axle height ≥ 1.10 m: class 2.",
+    "alcohol": "0.5 ‰",
+    "lights": "No daytime running lights requirement.",
+    "winter": "No winter tyre requirement.",
+    "overnight": "Wild camping and overnight stays outside designated places prohibited; max. 48 hours at permitted places.",
+    "todo": [
+      "Arrange electronic tolls in Portugal (EASYToll or toll transponder)"
+    ]
+  },
+  "GB": {
+    "name": "United Kingdom",
+    "toll": "Few tolls. Dartford Crossing: pay online. London: ULEZ and congestion charge.",
+    "alcohol": "0.8 ‰ (Scotland 0.5 ‰)",
+    "lights": "No daytime running lights requirement.",
+    "winter": "No winter tyre requirement.",
+    "overnight": "Wild camping prohibited (except parts of Scotland, not for motorhomes).",
+    "extra": [
+      "Drive on the left.",
+      "Passport only, no ID card.",
+      "Every traveller needs a UK ETA (electronic travel authorisation)."
+    ],
+    "todo": [
+      "Apply for a UK ETA for every traveller",
+      "Passports (ID cards are not valid in the UK)"
+    ]
+  },
+  "DK": {
+    "name": "Denmark",
+    "toll": "No tolls, except the Great Belt Bridge and the Øresund Bridge (vehicles longer than 6 m pay more).",
+    "alcohol": "0.5 ‰",
+    "lights": "Lights always on.",
+    "winter": "No winter tyre requirement.",
+    "overnight": "Wild camping prohibited."
+  },
+  "SE": {
+    "name": "Sweden",
+    "toll": "Øresund Bridge, a few bridges and congestion charges in Stockholm and Gothenburg (invoice via EPASS24).",
+    "alcohol": "0.2 ‰",
+    "lights": "Lights always on.",
+    "winter": "1 Dec – 31 Mar winter tyres in wintry conditions.",
+    "overnight": "The right of public access does not cover camping with a motorhome: stay overnight where parking is permitted.",
+    "todo": [
+      "Register with EPASS24 for tolls in Sweden/Norway"
+    ]
+  },
+  "NO": {
+    "name": "Norway",
+    "toll": "Electronic tolls everywhere (AutoPASS) and many ferries. Register your number plate with EPASS24.",
+    "alcohol": "0.2 ‰",
+    "lights": "Lights always on.",
+    "winter": "Winter tyres in wintry conditions; carry chains in the mountains.",
+    "overnight": "The right of public access does not apply to motorhomes on unpaved ground; stay overnight where it is allowed.",
+    "extra": [
+      "Not in the EU: customs limits for alcohol and food."
+    ],
+    "todo": [
+      "Register with EPASS24 for tolls in Sweden/Norway"
+    ]
+  },
+  "PL": {
+    "name": "Poland",
+    "toll": "Tolls on parts of the A1, A2 and A4. State-run sections via the e-TOLL app, private sections at the toll gate.",
+    "alcohol": "0.2 ‰",
+    "lights": "Lights always on.",
+    "winter": "No winter tyre requirement.",
+    "overnight": "Wild camping prohibited, except at designated places.",
+    "extra": [
+      "Fire extinguisher on board recommended."
+    ]
+  },
+  "CZ": {
+    "name": "Czechia",
+    "toll": "E-vignette for the motorway (up to 3,500 kg).",
+    "alcohol": "0.0 ‰",
+    "lights": "Lights always on.",
+    "winter": "1 Nov – 31 Mar winter tyres in wintry conditions.",
+    "overnight": "Wild camping prohibited.",
+    "todo": [
+      "Buy the Czech e-vignette"
+    ]
+  },
+  "SK": {
+    "name": "Slovakia",
+    "toll": "E-vignette for the motorway (up to 3,500 kg).",
+    "alcohol": "0.0 ‰",
+    "lights": "Lights always on.",
+    "winter": "Winter tyres in wintry conditions.",
+    "overnight": "Wild camping prohibited.",
+    "todo": [
+      "Buy the Slovak e-vignette"
+    ]
+  },
+  "HU": {
+    "name": "Hungary",
+    "toll": "E-vignette (e-matrica), category D1 for a motorhome up to 3,500 kg.",
+    "alcohol": "0.0 ‰",
+    "lights": "Lights always on outside built-up areas.",
+    "winter": "No winter tyre requirement.",
+    "overnight": "Wild camping prohibited.",
+    "todo": [
+      "Buy the Hungarian e-vignette (D1)"
+    ]
+  },
+  "SI": {
+    "name": "Slovenia",
+    "toll": "E-vignette. Motorhome up to 3,500 kg: class 2A, regardless of height.",
+    "alcohol": "0.5 ‰",
+    "lights": "Lights always on.",
+    "winter": "15 Nov – 15 Mar winter tyres, or summer tyres with chains on board.",
+    "overnight": "Wild camping prohibited, high fines.",
+    "todo": [
+      "Buy the Slovenian e-vignette, class 2A"
+    ]
+  },
+  "HR": {
+    "name": "Croatia",
+    "toll": "Toll per km at the toll gate. Motorhome higher than 1.90 m: category II. Euro, cash or card.",
+    "alcohol": "0.5 ‰ (0 ‰ under 25 years)",
+    "lights": "Lights on from the last Sunday in Oct to the last Sunday in Mar.",
+    "winter": "Winter equipment inland in wintry conditions.",
+    "overnight": "Wild camping prohibited.",
+    "extra": [
+      "Watch out for the bura along the coast: bridges close to motorhomes."
+    ]
+  },
+  "BA": {
+    "name": "Bosnia and Herzegovina",
+    "toll": "Toll on the A1 motorway at the toll gate.",
+    "alcohol": "0.3 ‰",
+    "lights": "Lights always on.",
+    "winter": "15 Nov – 15 Apr winter equipment mandatory.",
+    "overnight": "Campsites and designated places.",
+    "extra": [
+      "The coastal road at Neum is ± 10 km of Bosnian territory: border checks on both sides."
+    ],
+    "todo": [
+      "Green card / IMV on paper: BA not crossed out"
+    ]
+  },
+  "ME": {
+    "name": "Montenegro",
+    "toll": "Smokovac–Mateševo motorway and the Sozina Tunnel (motorhome ± € 5).",
+    "alcohol": "0.3 ‰",
+    "lights": "Lights always on.",
+    "winter": "15 Nov – 31 Mar winter tyres or chains in wintry conditions.",
+    "overnight": "Wild camping prohibited; registration within 24 hours (the campsite arranges this).",
+    "extra": [
+      "Bay of Kotor: the Kamenari–Lepetane ferry saves a long, narrow drive.",
+      "The euro is the currency; bring cash.",
+      "In case of damage, get a police report, otherwise you cannot leave the country."
+    ],
+    "todo": [
+      "Green card / IMV on paper: ME not crossed out"
+    ]
+  },
+  "AL": {
+    "name": "Albania",
+    "toll": "Few tolls (including the Kalimash Tunnel towards Kosovo).",
+    "alcohol": "Very low limit: do not drink if you are driving.",
+    "lights": "Lights always on.",
+    "winter": "Chains in the mountains.",
+    "overnight": "Free overnight stays are often tolerated; ask permission on private land.",
+    "extra": [
+      "Roads inland vary in quality; do not drive in the dark."
+    ],
+    "todo": [
+      "Green card / IMV on paper: AL not crossed out"
+    ]
+  },
+  "XK": {
+    "name": "Kosovo",
+    "toll": "No motorway tolls to speak of.",
+    "alcohol": "0.5 ‰",
+    "lights": "Lights always on.",
+    "winter": "Winter equipment in the mountains.",
+    "overnight": "Limited campsites.",
+    "extra": [
+      "Your green card and NKC insurance are not valid here. Buy mandatory border insurance at the border.",
+      "Serbia does not recognise the border: if you entered Kosovo from Albania, Montenegro or North Macedonia, do not drive on to Serbia."
+    ],
+    "todo": [
+      "Kosovo: have money ready for the mandatory border insurance (NKC does not apply there)",
+      "Green card / IMV on paper: XK not crossed out"
+    ]
+  },
+  "RS": {
+    "name": "Serbia",
+    "toll": "Tolls on motorways at the toll gate.",
+    "alcohol": "0.2 ‰",
+    "lights": "Lights always on.",
+    "winter": "1 Nov – 1 Apr winter equipment in wintry conditions.",
+    "overnight": "Campsites and designated places.",
+    "todo": [
+      "Green card / IMV on paper: RS not crossed out"
+    ]
+  },
+  "MK": {
+    "name": "North Macedonia",
+    "toll": "Tolls on motorways at the toll gate (cash is handy).",
+    "alcohol": "0.5 ‰",
+    "lights": "Lights always on.",
+    "winter": "15 Nov – 15 Mar winter equipment.",
+    "overnight": "Campsites and designated places.",
+    "todo": [
+      "Green card / IMV on paper: MK not crossed out"
+    ]
+  },
+  "GR": {
+    "name": "Greece",
+    "toll": "Tolls at toll gates; a motorhome usually pays class 2.",
+    "alcohol": "0.5 ‰ (novice drivers 0.2 ‰)",
+    "lights": "No daytime running lights requirement.",
+    "winter": "Chains in the mountains at the sign.",
+    "overnight": "Wild camping officially prohibited.",
+    "extra": [
+      "Ferries from Italy: book a motorhome space well in advance."
+    ]
+  }
+}
