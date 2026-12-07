@@ -7,9 +7,13 @@ import {
 import type { Member, Profile } from '../../model/types';
 import { PROFILE_COLORS, profileSlug, sortProfiles } from './helpers';
 import { List, Row, errText, useSnack } from './kit';
+import { useT } from '../../i18n';
+import { rich } from '../../i18n/rich';
+import { profileName } from '../../i18n/domain';
 
 export function ProfilesPage() {
   const g = useSession().groupId!;
+  const t = useT();
   const admin = useIsAdmin();
   const profiles = useProfiles();
   const members = useMembers().data;
@@ -21,23 +25,23 @@ export function ProfilesPage() {
   const who = (p: Profile) => p.id === 'iedereen' ? members : members.filter(m => (m.profiles ?? []).includes(p.id));
 
   return (<>
-    <AppBar title="Profielen" back="/gezin" />
+    <AppBar title={t('list.profiles')} back="/gezin" />
     <Page>
       <p className="muted" style={{ margin: '0 4px 16px', fontSize: 14 }}>
-        Een profiel is een groep mensen waaraan taken worden toegewezen. Iemand kan in meerdere profielen zitten.
+        {t('prof.intro')}
       </p>
-      {profiles.loading ? <Empty>Laden…</Empty> : (
+      {profiles.loading ? <Empty>{t('common.loading')}</Empty> : (
         <List>
           {sorted.map(p => {
             const ms = who(p);
             return (
               <Row key={p.id} lead={<span className="k-dot" style={{ background: p.color, width: 20, height: 20 }} />}
-                title={p.name}
-                sub={ms.length ? ms.map(m => m.name).join(', ') : 'Nog niemand'}
+                title={profileName(p)}
+                sub={ms.length ? ms.map(m => m.name).join(', ') : t('prof.nobody')}
                 onClick={admin ? () => setEditing(p) : undefined} />
             );
           })}
-          {admin && <Row icon="plus" title="Profiel toevoegen" onClick={() => setEditing('nieuw')} />}
+          {admin && <Row icon="plus" title={t('prof.add')} onClick={() => setEditing('nieuw')} />}
         </List>
       )}
     </Page>
@@ -45,7 +49,7 @@ export function ProfilesPage() {
       <ProfileSheet g={g} profile={editing === 'nieuw' ? null : editing} taken={profiles.data.map(p => p.id)} members={members}
         onClose={() => setEditing(null)}
         onDelete={async p => {
-          try { await deleteProfile(g, p.id, members, invites); setEditing(null); show(`${p.name} verwijderd`); } catch (e) { show(errText(e)); }
+          try { await deleteProfile(g, p.id, members, invites); setEditing(null); show(t('prof.deleted', { name: profileName(p) })); } catch (e) { show(errText(e)); }
         }}
         onDone={msg => { setEditing(null); show(msg); }} />
     )}
@@ -56,8 +60,11 @@ export function ProfilesPage() {
 function ProfileSheet({ g, profile, taken, members, onClose, onDone, onDelete }: {
   g: string; profile: Profile | null; taken: string[]; members: Member[]; onClose(): void; onDone(msg: string): void; onDelete(p: Profile): void;
 }) {
+  const t = useT();
   const everyone = profile?.id === 'iedereen';
-  const [name, setName] = useState(profile?.name ?? '');
+  // Default profiles are shown in the app language; unchanged, the stored name stays as it is.
+  const shown = profile ? profileName(profile) : '';
+  const [name, setName] = useState(shown);
   const [color, setColor] = useState(profile?.color ?? PROFILE_COLORS[(taken.length + 1) % PROFILE_COLORS.length]!);
   const [inSet, setInSet] = useState(() => new Set(profile ? members.filter(m => (m.profiles ?? []).includes(profile.id)).map(m => m.uid) : []));
   const [confirm, setConfirm] = useState(false);
@@ -65,44 +72,44 @@ function ProfileSheet({ g, profile, taken, members, onClose, onDone, onDelete }:
   const [err, setErr] = useState<string | null>(null);
 
   async function save() {
-    if (!name.trim()) { setErr('Geef het profiel een naam.'); return; }
+    if (!name.trim()) { setErr(t('prof.nameRequired')); return; }
     setBusy(true); setErr(null);
     try {
       const id = profile?.id ?? profileSlug(name, taken);
-      await saveProfile(g, { id, name, color });
+      await saveProfile(g, { id, name: profile && name === shown ? profile.name : name, color });
       if (!everyone) await setProfileMembers(g, id, members, inSet);
-      onDone(profile ? 'Profiel opgeslagen' : `${name.trim()} toegevoegd`);
+      onDone(profile ? t('prof.saved') : t('prof.added', { name: name.trim() }));
     } catch (e) { setErr(errText(e)); setBusy(false); }
   }
 
   return (
     <Sheet open onClose={onClose}>
-      <h2 className="k-sheet-h">{profile ? 'Profiel bewerken' : 'Nieuw profiel'}</h2>
+      <h2 className="k-sheet-h">{profile ? t('prof.edit') : t('prof.new')}</h2>
       {err && <Note kind="bad">{err}</Note>}
       {confirm && profile ? (<>
-        <p>Profiel <b>{profile.name}</b> verwijderen? Leden en uitnodigingen verliezen dit profiel.</p>
+        <p>{rich(t('prof.deleteQ', { name: shown }))}</p>
         <div className="k-sheet-actions">
-          <button className="btn" onClick={() => setConfirm(false)}>Annuleren</button>
-          <button className="btn filled" style={{ background: 'var(--c-bad)' }} onClick={() => { haptic(30); onDelete(profile); }}>Verwijderen</button>
+          <button className="btn" onClick={() => setConfirm(false)}>{t('common.cancel')}</button>
+          <button className="btn filled" style={{ background: 'var(--c-bad)' }} onClick={() => { haptic(30); onDelete(profile); }}>{t('common.delete')}</button>
         </div>
       </>) : (
         <form onSubmit={e => { e.preventDefault(); void save(); }}>
           <div className="field">
-            <label htmlFor="p-name">Naam</label>
+            <label htmlFor="p-name">{t('common.name')}</label>
             <input id="p-name" value={name} maxLength={30} onChange={e => setName(e.target.value)} autoFocus={!profile} />
           </div>
           <div className="field">
-            <span className="l">Kleur</span>
+            <span className="l">{t('prof.color')}</span>
             <div className="k-swatches">
               {PROFILE_COLORS.map(c => (
-                <button key={c} type="button" className="k-swatch" aria-label={`Kleur ${c}`} aria-pressed={c === color}
+                <button key={c} type="button" className="k-swatch" aria-label={t('prof.colorX', { c })} aria-pressed={c === color}
                   style={{ background: c }} onClick={() => { haptic(); setColor(c); }} />
               ))}
             </div>
           </div>
-          {everyone ? <p className="muted" style={{ fontSize: 14 }}>Iedereen in het gezin zit altijd in dit profiel.</p> : (
+          {everyone ? <p className="muted" style={{ fontSize: 14 }}>{t('prof.everyone')}</p> : (
             <div className="field">
-              <span className="l">Wie zit erin</span>
+              <span className="l">{t('prof.who')}</span>
               {members.map(m => (
                 <label key={m.uid} className="k-check">
                   <input type="checkbox" checked={inSet.has(m.uid)} onChange={e => {
@@ -117,11 +124,11 @@ function ProfileSheet({ g, profile, taken, members, onClose, onDone, onDelete }:
           <div className="k-sheet-actions">
             {profile && !everyone && (
               <button type="button" className="btn danger" style={{ marginRight: 'auto' }} disabled={busy} onClick={() => setConfirm(true)}>
-                <Icon name="close" size={18} /> Verwijderen
+                <Icon name="close" size={18} /> {t('common.delete')}
               </button>
             )}
-            <button type="button" className="btn" disabled={busy} onClick={onClose}>Annuleren</button>
-            <button type="submit" className="btn filled" disabled={busy}>{busy ? 'Opslaan…' : 'Opslaan'}</button>
+            <button type="button" className="btn" disabled={busy} onClick={onClose}>{t('common.cancel')}</button>
+            <button type="submit" className="btn filled" disabled={busy}>{busy ? t('common.saving') : t('common.save')}</button>
           </div>
         </form>
       )}

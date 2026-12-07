@@ -1,5 +1,6 @@
 /** Conversion of trips from the first app (top-level trips/{id}) to the v2 Trip shape. Pure, unit-tested. */
 import type { Check, CustomItem, Season, Trip } from '../../model/types';
+import { t } from '../../i18n';
 
 /** A trip document as the legacy app stored it (all fields optional: old data may be incomplete). */
 export interface LegacyTrip {
@@ -24,7 +25,7 @@ export function convertLegacyTrip(id: string, old: LegacyTrip, ctx: { uid: strin
     : [];
   return {
     id,
-    name: typeof old.name === 'string' && old.name.trim() ? old.name.trim() : 'Trip uit de oude app',
+    name: typeof old.name === 'string' && old.name.trim() ? old.name.trim() : t('legacy.tripName'),
     vehicleId: null,
     season,
     ski: old.ski === true && season === 'winter',

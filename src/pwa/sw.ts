@@ -16,7 +16,9 @@ import { CacheableResponsePlugin } from 'workbox-cacheable-response';
 import { initializeApp } from 'firebase/app';
 import { getMessaging, onBackgroundMessage } from 'firebase/messaging/sw';
 import { firebaseConfig } from '../lib/firebaseConfig';
-import { checkIdForAction, notificationAfterDone, notificationFromData, urlForAction, type NotificationState, type PushData } from './notification';
+import {
+  checkIdForAction, notifLang, notificationAfterDone, notificationFromData, urlForAction, type NotifLang, type NotificationState, type PushData,
+} from './notification';
 
 declare const self: ServiceWorkerGlobalScope & { __WB_MANIFEST: Array<string | { url: string; revision: string | null }> };
 
@@ -48,8 +50,18 @@ self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
 const messaging = getMessaging(initializeApp(firebaseConfig));
 const maxActions = () => (typeof Notification !== 'undefined' && (Notification as unknown as { maxActions?: number }).maxActions) || 2;
 
-onBackgroundMessage(messaging, payload => {
-  const n = notificationFromData((payload.data ?? {}) as Partial<PushData>, maxActions());
+/** App language of this device: stored by the app in Cache Storage (src/i18n setLang), else the browser language. */
+async function appLang(): Promise<NotifLang> {
+  try {
+    const r = await (await caches.open('cw-meta')).match('/__cw/lang');
+    const l = notifLang(r ? await r.text() : null);
+    if (l) return l;
+  } catch { /* no cache */ }
+  return notifLang(self.navigator.language) ?? 'nl';
+}
+
+onBackgroundMessage(messaging, async payload => {
+  const n = notificationFromData((payload.data ?? {}) as Partial<PushData>, maxActions(), await appLang());
   return self.registration.showNotification(n.title, n.options);
 });
 

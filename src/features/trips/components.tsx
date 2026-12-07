@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { Icon } from '../../ui';
 import type { Assignee, Profile } from '../../model/types';
 import type { PersonLite } from './tripUtils';
+import { useT } from '../../i18n';
 
 export function Switch({ label, checked, onChange, hint }: { label: ReactNode; checked: boolean; onChange(v: boolean): void; hint?: ReactNode }) {
   return (
@@ -17,13 +18,14 @@ export function Switch({ label, checked, onChange, hint }: { label: ReactNode; c
 }
 
 export function Counter({ label, value, min = 0, max = 20, onChange }: { label: string; value: number; min?: number; max?: number; onChange(v: number): void }) {
+  const t = useT();
   return (
     <div className="switch-row" role="group" aria-label={label}>
       <span>{label}</span>
       <span className="counter">
-        <button type="button" aria-label={`${label} minder`} disabled={value <= min} onClick={() => onChange(Math.max(min, value - 1))}>−</button>
+        <button type="button" aria-label={t('ui.less', { label })} disabled={value <= min} onClick={() => onChange(Math.max(min, value - 1))}>−</button>
         <output aria-live="polite">{value}</output>
-        <button type="button" aria-label={`${label} meer`} disabled={value >= max} onClick={() => onChange(Math.min(max, value + 1))}>+</button>
+        <button type="button" aria-label={t('ui.more', { label })} disabled={value >= max} onClick={() => onChange(Math.min(max, value + 1))}>+</button>
       </span>
     </div>
   );
@@ -31,7 +33,8 @@ export function Counter({ label, value, min = 0, max = 20, onChange }: { label: 
 
 /** Ja / Nee / Onbekend for optional booleans (unknown ≠ false for the checklist conditions). */
 export function TriState({ label, value, onChange }: { label: string; value: boolean | undefined; onChange(v: boolean | undefined): void }) {
-  const opts: [string, boolean | undefined][] = [['Onbekend', undefined], ['Ja', true], ['Nee', false]];
+  const t = useT();
+  const opts: [string, boolean | undefined][] = [[t('common.unknown'), undefined], [t('common.yes'), true], [t('common.no'), false]];
   return (
     <div className="field">
       <span className="l">{label}</span>
@@ -66,9 +69,10 @@ export function ProgressPill({ done, total }: { done: number; total: number }) {
 }
 
 export function RouteChips({ countries }: { countries: string[] }) {
+  const t = useT();
   if (!countries?.length) return null;
   return (
-    <span className="route" aria-label={`Route: ${countries.join(', ')}`}>
+    <span className="route" aria-label={t('ui.route', { route: countries.join(', ') })}>
       {countries.map((c, i) => (
         <span key={`${c}${i}`} className="row" style={{ gap: 4 }}>
           {i > 0 && <span className="arrow">›</span>}<span className="cc">{c}</span>
@@ -79,9 +83,10 @@ export function RouteChips({ countries }: { countries: string[] }) {
 }
 
 export function AssigneeChip({ a, profiles, members, onClick }: { a: Assignee; profiles: Profile[]; members: PersonLite[]; onClick?(): void }) {
+  const t = useT();
   let name: string, color: string, letter: string;
   if (a.type === 'member') {
-    name = members.find(m => m.uid === a.uid)?.name ?? 'Iemand';
+    name = members.find(m => m.uid === a.uid)?.name ?? t('common.someone');
     color = 'var(--c-secondary)';
     letter = name.slice(0, 1).toUpperCase();
   } else {
@@ -91,7 +96,7 @@ export function AssigneeChip({ a, profiles, members, onClick }: { a: Assignee; p
     letter = '';
   }
   return (
-    <button type="button" className="a-chip" onClick={onClick} aria-label={`Toegewezen aan ${name}. Wijzigen`}>
+    <button type="button" className="a-chip" onClick={onClick} aria-label={t('ui.assignedTo', { name })}>
       <span className="sw" style={{ background: color }}>{letter || <Icon name="people" size={13} />}</span>
       <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{name}</span>
     </button>

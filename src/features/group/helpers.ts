@@ -1,5 +1,6 @@
 /** Pure helpers for the group feature (no Firebase imports, unit-tested). */
 import type { GeoPoint, MemberRole, NotificationPrefs, Profile } from '../../model/types';
+import { t, type Key } from '../../i18n';
 
 /** Lowercased, trimmed e-mail address. */
 export function normalizeEmail(email: string): string {
@@ -20,18 +21,17 @@ export function isAllowedEmail(email: string): boolean {
 /** Explains what is wrong with an invite address, or null when it is fine. */
 export function emailProblem(email: string): string | null {
   const e = normalizeEmail(email);
-  if (!e) return 'Vul een e-mailadres in.';
-  if (!e.includes('@')) return 'Dit is geen e-mailadres.';
-  if (!isAllowedEmail(e)) return 'Dit e-mailadres klopt niet.';
+  if (!e) return t('email.empty');
+  if (!e.includes('@')) return t('email.notEmail');
+  if (!isAllowedEmail(e)) return t('email.invalid');
   return null;
 }
 
-export const ROLE_LABEL: Record<MemberRole, string> = { beheerder: 'Beheerder', lid: 'Lid', kind: 'Kind' };
-export const ROLE_HELP: Record<MemberRole, string> = {
-  beheerder: 'Mag uitnodigen en leden, profielen en voertuigen wijzigen.',
-  lid: 'Trips plannen en taken afwerken.',
-  kind: 'Kan afvinken en oppakken, maar niets aan het gezin of de camper wijzigen.',
-};
+/** Catalog keys of the role names and explanations. */
+export const ROLE_LABEL: Record<MemberRole, Key> = { beheerder: 'role.beheerder', lid: 'role.lid', kind: 'role.kind' };
+export const ROLE_HELP: Record<MemberRole, Key> = { beheerder: 'role.help.beheerder', lid: 'role.help.lid', kind: 'role.help.kind' };
+/** "Als beheerder", "Als lid", … */
+export const ROLE_AS: Record<MemberRole, Key> = { beheerder: 'role.as.beheerder', lid: 'role.as.lid', kind: 'role.as.kind' };
 
 export const DEFAULT_NOTIFICATIONS: NotificationPrefs = {
   enabled: true,

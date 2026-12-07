@@ -1,9 +1,10 @@
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { AppBar, Empty, Icon, Page, SectionHeader } from '../../ui';
-import { COUNTRIES, countryByCode } from '../../data/countries';
+import { countriesFor, countryByCodeFor } from '../../data/localized/countries';
 import type { Country } from '../../model/types';
+import { useI18n } from '../../i18n';
 
-const byName = (a: Country, b: Country) => a.name.localeCompare(b.name, 'nl');
+const byName = (locale: string) => (a: Country, b: Country) => a.name.localeCompare(b.name, locale);
 
 function CountryCard({ c }: { c: Country }) {
   return (
@@ -20,22 +21,23 @@ function CountryCard({ c }: { c: Country }) {
 }
 
 export function CountryList() {
+  const { t, lang, locale } = useI18n();
   const [params, setParams] = useSearchParams();
   const q = (params.get('q') ?? '').trim().toLowerCase();
-  const found = COUNTRIES.filter(c => !q || c.name.toLowerCase().includes(q) || c.code.toLowerCase() === q);
+  const found = countriesFor(lang).filter(c => !q || c.name.toLowerCase().includes(q) || c.code.toLowerCase() === q);
   const groups = [
-    { label: 'EU', list: found.filter(c => c.eu).sort(byName) },
-    { label: 'Buiten de EU', list: found.filter(c => !c.eu).sort(byName) },
+    { label: t('countries.eu'), list: found.filter(c => c.eu).sort(byName(locale)) },
+    { label: t('countries.nonEu'), list: found.filter(c => !c.eu).sort(byName(locale)) },
   ];
   return (
     <>
-      <AppBar title="Landen" />
+      <AppBar title={t('nav.countries')} />
       <Page>
         <div className="field" style={{ marginTop: 8 }}>
-          <input type="search" inputMode="search" placeholder="Zoek een land" aria-label="Zoek een land"
+          <input type="search" inputMode="search" placeholder={t('countries.search')} aria-label={t('countries.search')}
             value={params.get('q') ?? ''} onChange={e => setParams(e.target.value ? { q: e.target.value } : {}, { replace: true })} />
         </div>
-        {found.length === 0 && <Empty>Geen land gevonden.</Empty>}
+        {found.length === 0 && <Empty>{t('countries.none')}</Empty>}
         {groups.map(g => g.list.length ? (
           <section key={g.label}>
             <SectionHeader aside={g.list.length}>{g.label}</SectionHeader>
@@ -76,27 +78,28 @@ function Bullets({ title, items }: { title: string; items?: string[] }) {
 
 export function CountryDetail() {
   const { code = '' } = useParams();
-  const c = countryByCode(code.toUpperCase());
-  if (!c) return <><AppBar title="Landen" back="/landen" /><Page><Empty>Dit land staat er (nog) niet in.</Empty></Page></>;
+  const { t, lang, locale } = useI18n();
+  const c = countryByCodeFor(code.toUpperCase(), lang);
+  if (!c) return <><AppBar title={t('nav.countries')} back="/landen" /><Page><Empty>{t('countries.notFound')}</Empty></Page></>;
   return (
     <>
       <AppBar title={c.name} back="/landen" />
       <Page>
         <div className="row" style={{ gap: 6, margin: '8px 0 4px' }}>
           <span className="badge">{c.code}</span>
-          <span className="badge">{c.eu ? 'EU' : 'Buiten de EU'}</span>
-          {c.updated && <span className="badge">bijgewerkt {new Date(c.updated).toLocaleDateString('nl-NL', { day: 'numeric', month: 'short', year: 'numeric' })}</span>}
+          <span className="badge">{c.eu ? t('countries.eu') : t('countries.nonEu')}</span>
+          {c.updated && <span className="badge">{t('countries.updated', { date: new Date(c.updated).toLocaleDateString(locale, { day: 'numeric', month: 'short', year: 'numeric' }) })}</span>}
         </div>
-        <SectionHeader>Regels</SectionHeader>
-        <Fact icon="map" label="Tol en vignet" text={c.toll} />
-        <Fact icon="snow" label="Winter" text={c.winter} />
-        <Fact icon="sun" label="Verlichting" text={c.lights} />
-        <Fact icon="alert" label="Alcohol" text={c.alcohol} />
-        <Fact icon="bed" label="Overnachten" text={c.overnight} />
-        <Fact icon="shield" label="Noodnummers" text={c.emergency} />
-        <Bullets title="Goed om te weten" items={c.extra} />
-        <Bullets title="Vooraf regelen" items={c.todo} />
-        <Bullets title="Extra in de winter" items={c.winterTodo} />
+        <SectionHeader>{t('countries.rules')}</SectionHeader>
+        <Fact icon="map" label={t('countries.toll')} text={c.toll} />
+        <Fact icon="snow" label={t('season.winter')} text={c.winter} />
+        <Fact icon="sun" label={t('countries.lights')} text={c.lights} />
+        <Fact icon="alert" label={t('countries.alcohol')} text={c.alcohol} />
+        <Fact icon="bed" label={t('countries.overnight')} text={c.overnight} />
+        <Fact icon="shield" label={t('countries.emergency')} text={c.emergency} />
+        <Bullets title={t('countries.extra')} items={c.extra} />
+        <Bullets title={t('countries.todo')} items={c.todo} />
+        <Bullets title={t('countries.winterTodo')} items={c.winterTodo} />
       </Page>
     </>
   );

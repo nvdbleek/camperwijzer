@@ -9,6 +9,8 @@ import {
   type TripEvent, type TripGas, type TripPhase, type Vehicle,
 } from '../../model/types';
 import { clean, type PersonLite } from './tripUtils';
+import { t, useLang } from '../../i18n';
+import { withProfileNames } from '../../i18n/domain';
 
 export const newId = (path: string) => doc(collection(db, path)).id;
 
@@ -22,15 +24,17 @@ export const useCustom = (g: string | null, t: string | undefined) => useCollect
 /** Profiles of the group, or the defaults when none are stored yet. */
 export function useProfiles(g: string | null): Profile[] {
   const live = useCollection<Profile>(g ? P.profiles(g) : null);
+  // Default profiles still named in Dutch are shown in the app language.
+  const lang = useLang();
   return useMemo(() => {
     const list = live.data.length ? live.data.map(p => ({ ...p, id: p.id })) : DEFAULT_PROFILES;
-    return list.some(p => p.id === 'iedereen') ? list : [DEFAULT_PROFILES[0], ...list];
-  }, [live.data]);
+    return withProfileNames(list.some(p => p.id === 'iedereen') ? list : [DEFAULT_PROFILES[0], ...list]);
+  }, [live.data, lang]); // eslint-disable-line react-hooks/exhaustive-deps
 }
 
 export function useMembers(g: string | null): PersonLite[] {
   const live = useCollection<Member>(g ? P.members(g) : null);
-  return useMemo(() => live.data.map(m => ({ uid: m.uid ?? m.id, name: m.name || m.email || 'Lid', profiles: m.profiles ?? [] })), [live.data]);
+  return useMemo(() => live.data.map(m => ({ uid: m.uid ?? m.id, name: m.name || m.email || t('role.lid'), profiles: m.profiles ?? [] })), [live.data]);
 }
 
 /* ---------------- writes ---------------- */

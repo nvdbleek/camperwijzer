@@ -3,6 +3,8 @@ import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom';
 import { Icon, haptic } from '../../ui';
 import type { Profile } from '../../model/types';
+import { t as tr, useT } from '../../i18n';
+import { profileName } from '../../i18n/domain';
 import './kit.css';
 
 export function List({ children }: { children: ReactNode }) { return <div className="k-list">{children}</div>; }
@@ -97,13 +99,14 @@ export function Segmented<T extends string>({ value, options, onChange, label }:
 
 /** Sticky bar with Annuleren/Opslaan, shown while there are unsaved changes. */
 export function SaveBar({ dirty, busy, onSave, onReset, msg }: { dirty: boolean; busy?: boolean; onSave(): void; onReset(): void; msg?: string }) {
+  const t = useT();
   if (!dirty) return null;
   return (<>
     <div className="k-pad-savebar" />
-    <div className="k-savebar" role="region" aria-label="Wijzigingen opslaan">
-      <span className="k-msg">{msg ?? 'Niet opgeslagen wijzigingen'}</span>
-      <button className="btn" type="button" disabled={busy} onClick={onReset}>Annuleren</button>
-      <button className="btn filled" type="button" disabled={busy} onClick={() => { haptic(20); onSave(); }}>{busy ? 'Opslaan…' : 'Opslaan'}</button>
+    <div className="k-savebar" role="region" aria-label={t('kit.saveChanges')}>
+      <span className="k-msg">{msg ?? t('kit.unsaved')}</span>
+      <button className="btn" type="button" disabled={busy} onClick={onReset}>{t('common.cancel')}</button>
+      <button className="btn filled" type="button" disabled={busy} onClick={() => { haptic(20); onSave(); }}>{busy ? t('common.saving') : t('common.save')}</button>
     </div>
   </>);
 }
@@ -120,7 +123,7 @@ export function ProfileChips({ ids, profiles }: { ids: string[]; profiles: Profi
   return (
     <span className="k-pchips">
       {shown.map(id => { const p = byId.get(id); return (
-        <span key={id} className="k-pchip"><span className="k-dot" style={{ background: p?.color ?? 'var(--c-outline)' }} />{p?.name ?? id}</span>
+        <span key={id} className="k-pchip"><span className="k-dot" style={{ background: p?.color ?? 'var(--c-outline)' }} />{p ? profileName(p) : id}</span>
       ); })}
     </span>
   );
@@ -139,10 +142,10 @@ export function useSnack(): [ReactNode, (msg: string) => void] {
   return [msg ? <div className="k-snack" role="status">{msg}</div> : null, show];
 }
 
-/** Firestore error code → Dutch message. */
+/** Firestore error code → message in the app language. */
 export function errText(e: unknown): string {
   const code = (e as { code?: string })?.code ?? '';
-  if (code === 'permission-denied') return 'Geen toestemming voor deze wijziging.';
-  if (code === 'unavailable') return 'Geen verbinding. Probeer het straks opnieuw.';
-  return 'Er ging iets mis. Probeer het opnieuw.';
+  if (code === 'permission-denied') return tr('err.permission');
+  if (code === 'unavailable') return tr('err.offline');
+  return tr('err.generic');
 }

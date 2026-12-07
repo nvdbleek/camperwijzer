@@ -6,11 +6,14 @@ import { ROLE_LABEL } from '../group/helpers';
 import { Avatar, List, Row, errText, useSnack } from '../group/kit';
 import { quietSummary, normalizePrefs } from './helpers';
 import { useAccess } from '../access/AccessProvider';
+import { LANG_NAMES, useI18n } from '../../i18n';
+import { LanguageList } from '../../i18n/LanguagePicker';
 
-const VERSION = (import.meta.env.VITE_APP_VERSION as string | undefined) ?? (import.meta.env.DEV ? 'ontwikkeling' : '2.0');
+const VERSION = (import.meta.env.VITE_APP_VERSION as string | undefined) ?? (import.meta.env.DEV ? 'dev' : '2.0');
 
 export function MeerPage() {
   const s = useSession();
+  const { t, lang } = useI18n();
   const admin = useIsAdmin();
   const { isAdmin: appAdmin } = useAccess();
   const vehicles = useVehicles().data;
@@ -20,6 +23,7 @@ export function MeerPage() {
   const [busy, setBusy] = useState(false);
   const [logout, setLogout] = useState(false);
   const [naming, setNaming] = useState(false);
+  const [picking, setPicking] = useState(false);
   const prefs = normalizePrefs(s.me?.notifications);
 
   useEffect(() => {
@@ -33,88 +37,96 @@ export function MeerPage() {
     setBusy(true);
     try {
       const r = await migrateLegacyTrips(s.groupId!, s.user!.uid, s.group?.timezone ?? 'Europe/Amsterdam');
-      show(r.copied ? `${r.copied} trip${r.copied === 1 ? '' : 's'} overgenomen${r.skipped ? `, ${r.skipped} stonden er al` : ''}` : 'Alle oude trips stonden er al');
+      show(r.copied ? `${t('meer.copied', { count: r.copied })}${r.skipped ? t('meer.skipped', { n: r.skipped }) : ''}` : t('meer.allThere'));
       setMigrating(false);
     } catch (e) { show(errText(e)); }
     setBusy(false);
   }
 
   return (<>
-    <AppBar title="Meer" />
+    <AppBar title={t('nav.more')} />
     <Page>
       <List>
         <Row lead={<Avatar name={s.me?.name ?? s.user?.displayName ?? '?'} />}
-          title={s.me?.name ?? s.user?.displayName ?? 'Ik'}
-          sub={<>{s.user?.email}{s.me ? ` · ${ROLE_LABEL[s.me.role]}` : ''}{s.group ? ` · ${s.group.name}` : ''}</>}
+          title={s.me?.name ?? s.user?.displayName ?? t('meer.me')}
+          sub={<>{s.user?.email}{s.me ? ` · ${t(ROLE_LABEL[s.me.role])}` : ''}{s.group ? ` · ${s.group.name}` : ''}</>}
           onClick={() => setNaming(true)} />
       </List>
 
-      <SectionHeader>Gezin & camper</SectionHeader>
+      <SectionHeader>{t('meer.familyCamper')}</SectionHeader>
       <List>
-        <Row icon="van" title="Camper" sub={vehicles.length ? vehicles.map(v => v.name).join(', ') : 'Voertuigprofiel en onderhoud'} to="/camper" />
-        <Row icon="people" title="Gezin" sub="Leden, uitnodigingen en profielen" to="/gezin" />
-        <Row icon="pin" title="Thuislocatie" to="/gezin/thuis" />
+        <Row icon="van" title={t('meer.camper')} sub={vehicles.length ? vehicles.map(v => v.name).join(', ') : t('meer.camperSub')} to="/camper" />
+        <Row icon="people" title={t('nav.family')} sub={t('meer.familySub')} to="/gezin" />
+        <Row icon="pin" title={t('meer.home')} to="/gezin/thuis" />
       </List>
 
-      <SectionHeader>Voor mij</SectionHeader>
+      <SectionHeader>{t('meer.forMe')}</SectionHeader>
       <List>
-        <Row icon="bell" title="Meldingen" sub={prefs.enabled ? `Aan · stille uren ${quietSummary(prefs.quietHours)}` : 'Uit'} to="/meer/meldingen" />
+        <Row icon="bell" title={t('notif.title')} sub={prefs.enabled ? t('meer.notifOn', { quiet: quietSummary(prefs.quietHours) }) : t('common.off')} to="/meer/meldingen" />
+        <Row icon="globe" title={t('lang.title')} sub={LANG_NAMES[lang]} onClick={() => setPicking(true)} />
       </List>
 
-      <SectionHeader>Hulp</SectionHeader>
+      <SectionHeader>{t('meer.help')}</SectionHeader>
       <List>
-        <Row icon="book" title="Gids" sub="Handleidingen en uitleg" to="/gids" />
+        <Row icon="book" title={t('nav.guide')} sub={t('meer.guideSub')} to="/gids" />
         {admin && legacy.length > 0 && (
-          <Row icon="swap" title="Oude trips overnemen" sub={`${legacy.length} trip${legacy.length === 1 ? '' : 's'} uit de eerste versie`} onClick={() => setMigrating(true)} />
+          <Row icon="swap" title={t('meer.legacy')} sub={t('meer.legacySub', { count: legacy.length })} onClick={() => setMigrating(true)} />
         )}
       </List>
 
-      <SectionHeader>Account</SectionHeader>
+      <SectionHeader>{t('meer.account')}</SectionHeader>
       <List>
-        {appAdmin && <Row icon="shield" title="Aanvragen" sub="Nieuwe accounts goedkeuren of afwijzen" to="/meer/aanvragen" />}
-        <Row icon="back" title="Uitloggen" onClick={() => setLogout(true)} />
-        <Row icon="info" title="Versie" trail={<span className="muted">{VERSION}</span>} />
+        {appAdmin && <Row icon="shield" title={t('access.requests')} sub={t('meer.requestsSub')} to="/meer/aanvragen" />}
+        <Row icon="back" title={t('common.logout')} onClick={() => setLogout(true)} />
+        <Row icon="info" title={t('meer.version')} trail={<span className="muted">{VERSION}</span>} />
       </List>
     </Page>
 
+    <Sheet open={picking} onClose={() => setPicking(false)}>
+      <h2 className="k-sheet-h">{t('lang.title')}</h2>
+      <p className="muted" style={{ marginTop: 0 }}>{t('lang.hint')}</p>
+      <LanguageList onPick={() => setPicking(false)} />
+    </Sheet>
+
     <Sheet open={logout} onClose={() => setLogout(false)}>
-      <h2 className="k-sheet-h">Uitloggen?</h2>
-      <p>Je krijgt op dit toestel geen meldingen meer tot je weer inlogt.</p>
+      <h2 className="k-sheet-h">{t('meer.logoutQ')}</h2>
+      <p>{t('meer.logoutText')}</p>
       <div className="k-sheet-actions">
-        <button className="btn" onClick={() => setLogout(false)}>Annuleren</button>
-        <button className="btn filled" onClick={() => { haptic(20); void s.logout(); }}>Uitloggen</button>
+        <button className="btn" onClick={() => setLogout(false)}>{t('common.cancel')}</button>
+        <button className="btn filled" onClick={() => { haptic(20); void s.logout(); }}>{t('common.logout')}</button>
       </div>
     </Sheet>
 
     <Sheet open={migrating} onClose={() => !busy && setMigrating(false)}>
-      <h2 className="k-sheet-h">Oude trips overnemen</h2>
-      <p>Deze trips uit de eerste versie worden naar jullie gezin gekopieerd, met wat er al afgevinkt is. De originelen blijven bestaan; trips die er al staan worden overgeslagen.</p>
-      <ul>{legacy.map(t => <li key={t.id}>{t.name}</li>)}</ul>
-      <Note>Vertrekdatum en stops vul je daarna zelf in bij de trip.</Note>
+      <h2 className="k-sheet-h">{t('meer.legacy')}</h2>
+      <p>{t('meer.legacyText')}</p>
+      <ul>{legacy.map(x => <li key={x.id}>{x.name}</li>)}</ul>
+      <Note>{t('meer.legacyNote')}</Note>
       <div className="k-sheet-actions">
-        <button className="btn" disabled={busy} onClick={() => setMigrating(false)}>Annuleren</button>
-        <button className="btn filled" disabled={busy} onClick={migrate}>{busy ? 'Bezig…' : 'Overnemen'}</button>
+        <button className="btn" disabled={busy} onClick={() => setMigrating(false)}>{t('common.cancel')}</button>
+        <button className="btn filled" disabled={busy} onClick={migrate}>{busy ? t('common.busy') : t('meer.legacyGo')}</button>
       </div>
     </Sheet>
 
     {naming && <NameSheet initial={s.me?.name ?? ''} onClose={() => setNaming(false)} onSave={async name => {
-      try { await saveMyName(s.groupId!, s.user!.uid, name); setNaming(false); show('Naam opgeslagen'); } catch (e) { show(errText(e)); }
+      try { await saveMyName(s.groupId!, s.user!.uid, name); setNaming(false); show(t('meer.nameSaved')); } catch (e) { show(errText(e)); }
     }} />}
     {snack}
   </>);
 }
 
 function NameSheet({ initial, onClose, onSave }: { initial: string; onClose(): void; onSave(name: string): Promise<void> }) {
+  const t = useI18n().t;
   const [v, setV] = useState(initial);
   const [busy, setBusy] = useState(false);
   return (
     <Sheet open onClose={onClose}>
       <form onSubmit={async e => { e.preventDefault(); if (!v.trim()) return; setBusy(true); await onSave(v); setBusy(false); }}>
-        <h2 className="k-sheet-h">Mijn naam</h2>
-        <div className="field"><label htmlFor="my-name">Zo zien de anderen je</label><input id="my-name" value={v} maxLength={40} onChange={e => setV(e.target.value)} /></div>
+        <h2 className="k-sheet-h">{t('meer.myName')}</h2>
+        <div className="field"><label htmlFor="my-name">{t('meer.myNameHint')}</label><input id="my-name" value={v} maxLength={40} onChange={e => setV(e.target.value)} /></div>
         <div className="k-sheet-actions">
-          <button type="button" className="btn" onClick={onClose}>Annuleren</button>
-          <button type="submit" className="btn filled" disabled={busy || !v.trim()}>Opslaan</button>
+          <button type="button" className="btn" onClick={onClose}>{t('common.cancel')}</button>
+          <button type="submit" className="btn filled" disabled={busy || !v.trim()}>{t('common.save')}</button>
         </div>
       </form>
     </Sheet>

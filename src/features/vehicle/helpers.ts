@@ -2,6 +2,7 @@
 import type { Vehicle, VehicleEquipment } from '../../model/types';
 import { MAINTENANCE_DEFAULTS } from '../../model/maintenance';
 import { cleanBreakdown } from '../../model/breakdown';
+import { getLocale, t as tr, type Key } from '../../i18n';
 
 export {
   MAINTENANCE_DEFAULTS, MAINTENANCE_HINTS, addMonths, daysUntil, dueInfo, isoDate, markDone, needsAttention, worstDue,
@@ -20,8 +21,9 @@ export interface VehicleExtra {
 }
 export type VehicleDoc = Vehicle & VehicleExtra;
 
-export const BODY_TYPE_LABEL: Record<NonNullable<VehicleExtra['bodyType']>, string> = {
-  integraal: 'Integraal', halfintegraal: 'Halfintegraal', alkoof: 'Alkoof', buscamper: 'Buscamper',
+/** Catalog keys of the body types. */
+export const BODY_TYPE_LABEL: Record<NonNullable<VehicleExtra['bodyType']>, Key> = {
+  integraal: 've.body.integraal', halfintegraal: 've.body.halfintegraal', alkoof: 've.body.alkoof', buscamper: 've.body.buscamper',
 };
 
 export const DEFAULT_EQUIPMENT: VehicleEquipment = {
@@ -152,9 +154,10 @@ export function applyTemplate(v: VehicleDoc, t: VehicleTemplate): VehicleDoc {
   return out;
 }
 
-/** Search text of a template: make, model, body type and base vehicle. */
+/** Search text of a template: make, model, body type (Dutch and app language) and base vehicle. */
 function templateHaystack(t: VehicleTemplate): string {
-  return [t.make, t.model, BODY_TYPE_LABEL[t.bodyType], t.specs.chassis ?? ''].join(' ').toLowerCase();
+  const body = BODY_TYPE_LABEL[t.bodyType];
+  return [t.make, t.model, t.bodyType, tr(body), t.specs.chassis ?? ''].join(' ').toLowerCase();
 }
 
 /** Templates matching every word of `query` (case-insensitive), sorted by make, then model. */
@@ -178,10 +181,10 @@ export function groupByMake(list: VehicleTemplate[]): { make: string; items: Veh
 /** One-line summary for the picker, e.g. "Halfintegraal · Ford Transit · 6,99 m · modeljaar 2027". */
 export function templateSummary(t: VehicleTemplate): string {
   return [
-    BODY_TYPE_LABEL[t.bodyType],
+    tr(BODY_TYPE_LABEL[t.bodyType]),
     t.specs.chassis,
-    t.specs.lengthM ? `${t.specs.lengthM.toLocaleString('nl-NL', { minimumFractionDigits: 2 })} m` : '',
-    `modeljaar ${t.modelYear}`,
+    t.specs.lengthM ? `${t.specs.lengthM.toLocaleString(getLocale(), { minimumFractionDigits: 2 })} m` : '',
+    tr('tpl.modelYear', { year: t.modelYear }),
   ].filter(Boolean).join(' · ');
 }
 

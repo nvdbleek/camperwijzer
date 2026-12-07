@@ -13,7 +13,7 @@ Status: voorstel, december 2026. Dit document beschrijft hoe Camperwijzer groeit
 
 - **Geen persoons- of reisgegevens in de repository.** De repo is openbaar. Namen, e-mailadressen, reisdata, campings en voertuignummers staan alleen in Firestore. Een openbare reisplanning verraadt wanneer het huis leeg staat.
 - **Toegang:** inloggen met elk Google-account met een bevestigd e-mailadres; de app is nog **alleen op uitnodiging**: een nieuw account wacht op goedkeuring door een beheerder of komt binnen via een uitnodiging van een gezin (§11a). Gezinsgegevens alleen voor leden van de groep.
-- **Taal:** de app is Nederlands. Video's: Engels heeft de voorkeur, dan Nederlands, Duits alleen als er niets anders is (§9.3).
+- **Taal:** Nederlands is de brontaal; de app is er ook in het Engels, Frans, Duits en Spaans (Meer › Taal, en op het welkomstscherm). Eerste keer: de taal van de browser, anders Nederlands. UI-teksten staan in `src/i18n/messages/*.ts` (Nederlands meegebundeld, de rest per taal een eigen chunk; ontbrekende sleutel → Nederlands). Inhoud (taken, gids, landen) krijgt per taal een overlay in `src/data/i18n/<taal>/*.json` met dezelfde sleutels; wat ontbreekt blijft Nederlands. De gekozen taal staat ook in `members/{uid}.lang`, zodat meldingen in die taal komen. Video's: Engels heeft de voorkeur, dan Nederlands, Duits alleen als er niets anders is (§9.3).
 - **Bronvermelding:** elk advies toont waar het vandaan komt en of het extern is gecontroleerd (§9.2).
 - **Klein houden:** statische site op GitHub Pages, Firebase (project `camperwijzer-cabc`) als enige backend. Geen eigen server.
 

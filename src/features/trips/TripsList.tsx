@@ -9,14 +9,17 @@ import { TripsFamilyNudge } from '../group/onboarding/FamilyNudge';
 import { RouteChips } from './components';
 import { bucketOf, fmtLocalDate, isUnderway, phaseLabel, type TripBucket } from './tripUtils';
 import { BreakdownCard } from './BreakdownCard';
+import { useT, type Key } from '../../i18n';
+import { rich } from '../../i18n/rich';
 
-const SECTIONS: { id: TripBucket; title: string }[] = [
-  { id: 'nu', title: 'Nu' }, { id: 'gepland', title: 'Gepland' }, { id: 'voorbij', title: 'Voorbij' },
+const SECTIONS: { id: TripBucket; title: Key }[] = [
+  { id: 'nu', title: 'trips.now' }, { id: 'gepland', title: 'trips.planned' }, { id: 'voorbij', title: 'trips.past' },
 ];
 
 export function TripsList() {
   const { groupId } = useSession();
   const nav = useNavigate();
+  const t = useT();
   const trips = useTrips(groupId);
   const vehicles = useVehicles(groupId);
   const now = Date.now();
@@ -31,36 +34,37 @@ export function TripsList() {
 
   return (
     <>
-      <AppBar title="Trips" />
+      <AppBar title={t('nav.trips')} />
       <Page>
         {active && <BreakdownCard vehicle={activeVehicle} tripName={active.name} />}
         <MaintenanceNote vehicles={vehicles.data} />
         <TripsFamilyNudge />
-        {trips.error && <Note kind="bad">Trips laden lukt niet ({trips.error}).</Note>}
-        {trips.loading && !trips.data.length && <Empty>Laden…</Empty>}
+        {trips.error && <Note kind="bad">{t('trips.loadFailed', { error: trips.error })}</Note>}
+        {trips.loading && !trips.data.length && <Empty>{t('common.loading')}</Empty>}
         {!trips.loading && !trips.data.length && !trips.error && (
-          <Empty>Nog geen trips.<br />Tik op <b>Nieuwe trip</b> om te beginnen.</Empty>
+          <Empty>{rich(t('trips.empty'))}</Empty>
         )}
         {SECTIONS.map(s => groups[s.id].length > 0 && (
           <section key={s.id}>
-            <SectionHeader aside={String(groups[s.id].length)}>{s.title}</SectionHeader>
-            {groups[s.id].map(t => <TripCard key={t.id} t={t} now={s.id === 'nu'} />)}
+            <SectionHeader aside={String(groups[s.id].length)}>{t(s.title)}</SectionHeader>
+            {groups[s.id].map(x => <TripCard key={x.id} t={x} now={s.id === 'nu'} />)}
           </section>
         ))}
         <div style={{ height: 72 }} />
       </Page>
-      <button className="fab" onClick={() => nav('/trips/nieuw')}><Icon name="plus" />Nieuwe trip</button>
+      <button className="fab" onClick={() => nav('/trips/nieuw')}><Icon name="plus" />{t('trips.new')}</button>
     </>
   );
 }
 
 function TripCard({ t, now }: { t: Trip; now: boolean }) {
-  const dates = isValidLocal(t.depart) ? `${fmtLocalDate(t.depart)} – ${fmtLocalDate(t.returnHome)} ${t.depart.slice(0, 4)}` : 'Geen datum';
+  const tr = useT();
+  const dates = isValidLocal(t.depart) ? `${fmtLocalDate(t.depart)} – ${fmtLocalDate(t.returnHome)} ${t.depart.slice(0, 4)}` : tr('trips.noDate');
   return (
     <Link to={`/trips/${t.id}`} className={`card trip-card ${now ? 'now' : ''}`}>
       <span className={`ic ${t.season}`}><Icon name={t.ski ? 'ski' : t.season === 'winter' ? 'snow' : t.season === 'zomer' ? 'sun' : 'van'} /></span>
       <span className="body">
-        <div className="t">{t.name || 'Naamloze trip'}</div>
+        <div className="t">{t.name || tr('trips.unnamed')}</div>
         <div className="s">{dates}{now ? ` · ${phaseLabel(t)}` : ''}</div>
         <RouteChips countries={t.countries} />
       </span>

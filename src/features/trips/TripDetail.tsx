@@ -3,7 +3,10 @@ import { Link, useParams } from 'react-router-dom';
 import { useSession } from '../../app/session';
 import { AppBar, Empty, Icon, Note, Page, Sheet, haptic } from '../../ui';
 import type { MomentRef, Trip } from '../../model/types';
-import { currentMoment, momentKey, momentLabel, PRE_TRIP_KINDS, scheduleByKey, tripTimezone } from '../../engine';
+import { currentMoment, momentKey, PRE_TRIP_KINDS, scheduleByKey, tripTimezone } from '../../engine';
+import { useT } from '../../i18n';
+import { momentTitle } from '../../i18n/format';
+import { rich } from '../../i18n/rich';
 import { setPhase } from './data';
 import { ProgressPill, RouteChips, StickyActions } from './components';
 import { countryName } from './countries';
@@ -19,6 +22,7 @@ import { TripMaintenanceNote } from './maintenance';
 export function TripDetail() {
   const { id } = useParams();
   const { groupId: g, group, user } = useSession();
+  const t = useT();
   const m = useTripModel(g, id, group?.timezone);
   const [phaseSheet, setPhaseSheet] = useState(false);
   const [now] = useState(() => Date.now());
@@ -26,8 +30,8 @@ export function TripDetail() {
   const gasTemps = useMemo(() => (m.trip ? tempsFromWeather(m.trip, m.weather) : undefined), [m.trip, m.weather]);
 
   if (!g) return null;
-  if (m.loading) return <><AppBar title="Trip" back="/" /><Page><Empty>Laden…</Empty></Page></>;
-  if (!m.trip) return <><AppBar title="Trip" back="/" /><Page><Empty>{m.error ? `Laden mislukt (${m.error}).` : 'Deze trip bestaat niet (meer).'}</Empty></Page></>;
+  if (m.loading) return <><AppBar title={t('trips.trip')} back="/" /><Page><Empty>{t('common.loading')}</Empty></Page></>;
+  if (!m.trip) return <><AppBar title={t('trips.trip')} back="/" /><Page><Empty>{m.error ? t('trips.loadError', { error: m.error }) : t('trips.notFound')}</Empty></Page></>;
   const trip = m.trip;
   const tz = tripTimezone(trip, group);
   const byKey = scheduleByKey(m.sched);
@@ -37,7 +41,7 @@ export function TripDetail() {
 
   const go = (phase: Trip['phase'], event: { stopId: string; kind: 'enter' | 'exit' } | null) => {
     haptic(20);
-    setPhase(g, trip, phase, event, user?.uid ?? null).catch(e => alert(`Opslaan mislukt: ${e.message}`));
+    setPhase(g, trip, phase, event, user?.uid ?? null).catch(e => alert(t('common.saveFailed', { msg: e.message })));
   };
 
   // Group the timeline: preparation, each stop, home.
@@ -47,9 +51,9 @@ export function TripDetail() {
     let grp = groups.find(x => x.key === gk);
     if (!grp) {
       const stop = trip.stops.find(s => s.id === ref.stopId);
-      const title = gk === 'pre' ? <><Icon name="bag" size={18} />Voorbereiding</>
+      const title = gk === 'pre' ? <><Icon name="bag" size={18} />{t('phase.prep')}</>
         : stop ? <><Icon name={stop.type === 'bestemming' ? 'pin' : 'map'} size={18} />{stop.name}{stop.country ? ` · ${countryName(stop.country)}` : ''}</>
-          : <><Icon name="van" size={18} />Thuis</>;
+          : <><Icon name="van" size={18} />{t('trips.home')}</>;
       grp = { key: gk, title, refs: [] };
       groups.push(grp);
     }
@@ -58,34 +62,34 @@ export function TripDetail() {
 
   return (
     <>
-      <AppBar title={trip.name || 'Trip'} back="/" actions={
-        <Link to={`/trips/${trip.id}/bewerken`} className="icon-btn" aria-label="Trip bewerken" style={{ color: 'inherit' }}><Icon name="edit" /></Link>
+      <AppBar title={trip.name || t('trips.trip')} back="/" actions={
+        <Link to={`/trips/${trip.id}/bewerken`} className="icon-btn" aria-label={t('trips.edit')} style={{ color: 'inherit' }}><Icon name="edit" /></Link>
       } />
       <Page>
         {isUnderway(trip, now) && <BreakdownCard vehicle={m.input?.vehicle ?? null} />}
         <div className="trip-hero">
           <span className="phase"><Icon name="trips" size={16} />{phaseLabel(trip)}</span>
           <div className="dates">
-            {fmtLocalDate(trip.depart)} – {fmtLocalDate(trip.returnHome)} · {trip.people.adults} volw.{trip.people.children ? `, ${trip.people.children} kind.` : ''}
-            {trip.ski ? ' · ski' : ''}
+            {fmtLocalDate(trip.depart)} – {fmtLocalDate(trip.returnHome)} · {t('trips.adultsShort', { count: trip.people.adults })}{trip.people.children ? `, ${t('trips.childrenShort', { count: trip.people.children })}` : ''}
+            {trip.ski ? ` · ${t('trips.ski')}` : ''}
           </div>
           <RouteChips countries={trip.countries} />
           {current && (
             <Link to={`/trips/${trip.id}/${currentKey}`} className="btn filled big" style={{ marginTop: 14, width: '100%', textDecoration: 'none' }}>
-              Nu: {momentLabel(current, trip)}
+              {t('trips.nowMoment', { moment: momentTitle(current, trip) })}
             </Link>
           )}
         </div>
-        {!trip.vehicleId && <Note>Geen voertuig gekozen: taken die van de uitrusting afhangen ontbreken. <Link to={`/trips/${trip.id}/bewerken`}>Kies een voertuig</Link>.</Note>}
-        {m.vehicleMissing && <Note>Het gekozen voertuig bestaat niet meer. Kies een ander voertuig.</Note>}
-        {trip.stops.length === 0 && <Note>Nog geen stops. <Link to={`/trips/${trip.id}/bewerken`}>Voeg je bestemming toe</Link> voor de aankomst- en vertreklijsten.</Note>}
+        {!trip.vehicleId && <Note>{rich(t('trips.noVehicle'), { link: c => <Link to={`/trips/${trip.id}/bewerken`}>{c}</Link> })}</Note>}
+        {m.vehicleMissing && <Note>{t('trips.vehicleMissing')}</Note>}
+        {trip.stops.length === 0 && <Note>{rich(t('trips.noStops'), { link: c => <Link to={`/trips/${trip.id}/bewerken`}>{c}</Link> })}</Note>}
 
         <TripMaintenanceNote trip={trip} vehicle={m.input?.vehicle ?? null} />
         <GasCard g={g} trip={trip} vehicle={m.input?.vehicle ?? null} tz={tz} temps={gasTemps} />
         <WeatherCard trip={trip} weather={m.weather} loading={m.weatherLoading} tz={tz} />
         <ShoppingCard g={g} tripId={trip.id} />
 
-        <ol className="timeline" aria-label="Tijdlijn">
+        <ol className="timeline" aria-label={t('trips.timeline')}>
           {groups.map(grp => (
             <TimelineGroup key={grp.key} title={grp.title}>
               {grp.refs.map(ref => {
@@ -100,8 +104,8 @@ export function TripDetail() {
                     <span className="dot" />
                     <Link to={`/trips/${trip.id}/${k}`} className="tl-item">
                       <span className="grow">
-                        <div className="t">{momentLabel(ref, trip)}</div>
-                        <div className="s">{s ? fmtWhen(s.at, tz) : 'Geen tijd gepland'}</div>
+                        <div className="t">{momentTitle(ref, trip)}</div>
+                        <div className="s">{s ? fmtWhen(s.at, tz) : t('trips.noTime')}</div>
                       </span>
                       <ProgressPill done={done} total={list.length} />
                     </Link>
@@ -113,14 +117,14 @@ export function TripDetail() {
         </ol>
 
         <StickyActions>
-          <button type="button" className="btn" onClick={() => setPhaseSheet(true)}>Fase aanpassen</button>
+          <button type="button" className="btn" onClick={() => setPhaseSheet(true)}>{t('trips.changePhase')}</button>
           {step && <button type="button" className="btn filled" onClick={() => go(step.phase, step.event)}>{step.label}</button>}
         </StickyActions>
       </Page>
 
       <Sheet open={phaseSheet} onClose={() => setPhaseSheet(false)}>
-        <h3>Waar zijn jullie?</h3>
-        <p className="muted" style={{ marginTop: -6 }}>Alleen nodig om een vergissing te herstellen; de knop onderaan zet de volgende stap.</p>
+        <h3>{t('trips.whereAreYou')}</h3>
+        <p className="muted" style={{ marginTop: -6 }}>{t('trips.whereHint')}</p>
         <ul className="sheet-list">
           {allPhases(trip).map(p => (
             <li key={JSON.stringify(p.phase)}>

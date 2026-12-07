@@ -14,7 +14,7 @@ vi.mock('../../src/lib/firebase', () => ({
 
 import {
   acceptInvite, createGroup, createInvite, createPersonalGroup, findMyInvites, joinFamily, saveHome, saveProfile, saveVehicle,
-  saveMyNotifications, setActiveGroup, spaceStatus,
+  saveMyLang, saveMyNotifications, setActiveGroup, spaceStatus,
 } from '../../src/lib/groupOps';
 import { addCustom, saveTrip, setAssignment, setCheck, setClaim, setGas, setPhase } from '../../src/features/trips/data';
 import { addShopping, clearShopping, deleteShopping, editShopping, setShoppingClaim, setShoppingDone } from '../../src/features/trips/shoppingData';
@@ -68,6 +68,12 @@ describe('client writes pass the rules', () => {
     await saveHome(g, { lat: 52.1, lng: 5.1, radiusM: 300 });
     as('kind');
     await saveMyNotifications(g, 'kind', { enabled: true, mutedMoments: ['dagelijks'], quietHours: { start: '21:00', end: '07:30' } });
+    // App language (Meer → Taal): own member doc only; new members already carry it.
+    await saveMyLang(g, 'kind', 'de');
+    expect((await getDoc(doc(cur.db as Firestore, `groups/${g}/members/kind`))).data()?.lang).toBe('de');
+    as('ouder');
+    expect((await getDoc(doc(cur.db as Firestore, `groups/${g}/members/ouder`))).data()?.lang).toBe('nl');
+    await expect(saveMyLang(g, 'kind', 'en')).rejects.toThrow();
   });
   const trip: Trip = {
     id: 't1', name: 'Testtrip', vehicleId: 'v1', season: 'winter', ski: true, countries: ['NL', 'DE', 'AT'],

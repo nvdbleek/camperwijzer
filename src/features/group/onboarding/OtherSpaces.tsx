@@ -8,24 +8,27 @@ import { setActiveGroup } from '../../../lib/groupOps';
 import { P } from '../../../model/paths';
 import { SectionHeader } from '../../../ui';
 import { List, Row, errText } from '../kit';
+import { t as tr, useT } from '../../../i18n';
 
 export function OtherSpaces({ onDone }: { onDone(msg: string): void }) {
   const { user, groupIds } = useSession();
   const others = groupIds.slice(1);
+  const t = useT();
   if (!user || !others.length) return null;
   const open = async (g: string, name: string) => {
-    try { await setActiveGroup(user.uid, groupIds, g); onDone(`Je bent nu in ${name}`); } catch (e) { onDone(errText(e)); }
+    try { await setActiveGroup(user.uid, groupIds, g); onDone(tr('spaces.now', { name })); } catch (e) { onDone(errText(e)); }
   };
   return (<>
-    <SectionHeader>Wisselen</SectionHeader>
+    <SectionHeader>{t('spaces.switch')}</SectionHeader>
     <List>{others.map(g => <OtherRow key={g} g={g} onOpen={open} />)}</List>
   </>);
 }
 
 function OtherRow({ g, onOpen }: { g: string; onOpen(g: string, name: string): void }) {
+  const t = useT();
   const doc = useDoc<{ name: string }>(P.group(g));
   // A group that no longer exists (or that I can no longer read) is skipped.
   if (doc.loading || !doc.data) return null;
   const name = doc.data.name;
-  return <Row icon="swap" title={name} sub="Tik om hierheen te wisselen" onClick={() => onOpen(g, name)} />;
+  return <Row icon="swap" title={name} sub={t('spaces.tap')} onClick={() => onOpen(g, name)} />;
 }
