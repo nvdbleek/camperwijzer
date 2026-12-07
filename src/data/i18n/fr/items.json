@@ -814,5 +814,19 @@
   },
   "weer-wind-best": {
     "text": "Fortes rafales annoncées : conduisez calmement, attention aux ponts et aux zones dégagées"
+  },
+  "route-eurotunnel-gas": {
+    "text": "Bouteilles de gaz pour le tunnel sous la Manche (LeShuttle) : max. 47 kg par bouteille et 50 kg au total",
+    "detail": "Appareils à gaz éteints avant l'embarquement et pendant toute la traversée. Un camping-car roulant au GPL n'est pas accepté."
+  },
+  "route-streckenmaut": {
+    "text": "Prendre la Streckenmaut pour la route ou le tunnel à péage autrichien près de ton itinéraire (la vignette n'y vaut pas)",
+    "detail": "Achetée en ligne comme particulier, la Streckenmaut numérique n'est valable qu'après 18 jours. Quel tunnel ou quelle route : voir À surveiller en route dans le voyage."
+  },
+  "route-milieuzone-diesel": {
+    "text": "Diesel : vérifier avec le Milieuzonecheck (milieuzones.nl) si le camping-car peut entrer dans la zone environnementale près de ton itinéraire"
+  },
+  "route-pas-dicht": {
+    "text": "Un col près de ton itinéraire est alors fermé ou trop étroit pour le camping-car : prévois une autre route (voir À surveiller en route)"
   }
 }

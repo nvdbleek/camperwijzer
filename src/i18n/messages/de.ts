@@ -970,6 +970,19 @@ const messages: Catalog = {
   // feat_stopalarms
   "notif.w.plek": "Wind und Frost auf dem Campingplatz",
   "notif.w.plek.hint": "Sturm, strenger Frost oder viel Schnee, wo ihr heute Nacht steht: Markise, Heizung, Wasser und Dach",
+  // feat_restrictions
+  "restrict.title": "Unterwegs beachten",
+  "restrict.aria": "Tunnel, Pässe und Umweltzonen an deiner Route",
+  "restrict.atStop": "An deinem Halt {stop}",
+  "restrict.onRoute": "Möglicherweise auf deiner Route",
+  "restrict.inCountry": "In einem Land deiner Reise",
+  "restrict.closed": "In diesem Zeitraum gesperrt",
+  "restrict.tooHigh": "Dein Wohnmobil ist zu hoch",
+  "restrict.tooWide": "Dein Wohnmobil ist zu breit",
+  "restrict.tooLong": "Dein Wohnmobil ist zu lang",
+  "restrict.tooHeavy": "Dein Wohnmobil ist zu schwer",
+  "restrict.checked": "geprüft am {date}",
+  "restrict.disclaimer": "Wir kennen deine tatsächliche Route nicht: „möglicherweise auf deiner Route“ geht von einer Luftlinie zwischen deinen Halten (und zu Hause) mit {km} km Spielraum aus. Prüfe vor der Abfahrt immer die aktuelle Lage bei der Quelle.",
 };
 
 export default messages;

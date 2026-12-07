@@ -1,0 +1,98 @@
+{
+  "eurotunnel": {
+    "name": "Kanaltunnel (LeShuttle)",
+    "detail": "Gasflaschen zum Kochen und Heizen: max. 47 kg pro Flasche und zusammen max. 50 kg. Ein fester Gastank darf bis 47 kg fassen und muss unter 80 % gefüllt sein; Geräte werden vor dem Einsteigen ausgeschaltet und bleiben während der ganzen Überfahrt aus. Fahrzeuge mit Autogas (oder einem anderen brennbaren Gas) als Kraftstoff werden nicht befördert. Höher als 1,85 m: du fährst in einem einstöckigen Waggon."
+  },
+  "mont-blanc": {
+    "name": "Mont-Blanc-Tunnel",
+    "detail": "Überholverbot, 50 bis 70 km/h und mindestens 150 m Abstand zum Vorderfahrzeug. Maut nach Höhenklasse: über 3 m zahlst du einen viel höheren Tarif als zwischen 2 und 3 m. Gefahrguttransporte sind verboten (Tunnelkategorie E)."
+  },
+  "arlberg": {
+    "name": "Arlbergtunnel (S 16)",
+    "detail": "Mautstrecke (Streckenmaut): € 13,00 pro Einzelfahrt für Fahrzeuge bis 3,5 t; die Vignette gilt hier nicht. Die digitale Streckenmaut hängt am Kennzeichen; online als Verbraucher gekauft gilt sie erst nach 18 Tagen. Über 3,5 t zahlst du mit der GO-Box."
+  },
+  "tauern-katschberg": {
+    "name": "Tauern- und Katschbergtunnel (A 10)",
+    "detail": "Mautstrecke (Streckenmaut): € 15,00 (Gesamtstrecke) pro Einzelfahrt für Fahrzeuge bis 3,5 t; die Vignette gilt hier nicht. Die digitale Streckenmaut hängt am Kennzeichen; online als Verbraucher gekauft gilt sie erst nach 18 Tagen. Über 3,5 t zahlst du mit der GO-Box."
+  },
+  "brenner-a13": {
+    "name": "Brennerautobahn (A 13)",
+    "detail": "Mautstrecke (Streckenmaut): € 12,50 (Gesamtstrecke) pro Einzelfahrt für Fahrzeuge bis 3,5 t; die Vignette gilt hier nicht. Die digitale Streckenmaut hängt am Kennzeichen; online als Verbraucher gekauft gilt sie erst nach 18 Tagen. Über 3,5 t zahlst du mit der GO-Box."
+  },
+  "karawanken": {
+    "name": "Karawankentunnel (A 11)",
+    "detail": "Mautstrecke (Streckenmaut): € 9,00 pro Einzelfahrt für Fahrzeuge bis 3,5 t; die Vignette gilt hier nicht. Die digitale Streckenmaut hängt am Kennzeichen; online als Verbraucher gekauft gilt sie erst nach 18 Tagen. Über 3,5 t zahlst du mit der GO-Box."
+  },
+  "gleinalm": {
+    "name": "Gleinalmtunnel (A 9)",
+    "detail": "Mautstrecke (Streckenmaut): € 12,00 pro Einzelfahrt für Fahrzeuge bis 3,5 t; die Vignette gilt hier nicht. Die digitale Streckenmaut hängt am Kennzeichen; online als Verbraucher gekauft gilt sie erst nach 18 Tagen. Über 3,5 t zahlst du mit der GO-Box."
+  },
+  "bosruck": {
+    "name": "Bosrucktunnel (A 9)",
+    "detail": "Mautstrecke (Streckenmaut): € 7,00 pro Einzelfahrt für Fahrzeuge bis 3,5 t; die Vignette gilt hier nicht. Die digitale Streckenmaut hängt am Kennzeichen; online als Verbraucher gekauft gilt sie erst nach 18 Tagen. Über 3,5 t zahlst du mit der GO-Box."
+  },
+  "liefkenshoek": {
+    "name": "Liefkenshoektunnel (Antwerpen)",
+    "detail": "Mautstrecke. Kategorie 1 kostet € 4,40 (Badge), € 6,20 (Karte) oder € 8,00 (bar). Kategorie 2 ist tagsüber viel teurer (bis € 25). Ein Pkw im Badgesystem ist niedriger als 3 m; bist du höher, prüfe deine Kategorie beim Tunnel."
+  },
+  "grossglockner": {
+    "name": "Großglockner Hochalpenstraße",
+    "detail": "Mautstraße, geöffnet von Anfang Mai bis Anfang November; sonst gesperrt. Außerhalb der Öffnungszeiten gilt ein Nachtfahrverbot. Wohnmobil bis 3,5 t: Pkw-Tarif (Tageskarte € 46,50); von 3,5 bis 7,5 t: Tarif Lkw 1 (€ 56,50 einfache Fahrt)."
+  },
+  "timmelsjoch": {
+    "name": "Timmelsjoch Hochalpenstraße",
+    "detail": "Meist Ende Oktober bis Ende Mai gesperrt (Öffnung frühestens Ende Mai, je nach Schnee). Auf der italienischen Seite: Wohnmobile max. 8 t, 2,55 m breit und 4 m hoch; Anhänger über 4,5 m Länge verboten."
+  },
+  "gotthardpass": {
+    "name": "Gotthardpass (Hospental – Airolo)",
+    "detail": "Die Passstraße ist im Winter gesperrt (Anfang November bis etwa Mitte Mai, je nach Schnee). Vor der Wintersperre ist sie manchmal schon nachts gesperrt."
+  },
+  "furkapass": {
+    "name": "Furkapass",
+    "detail": "Im Winter gesperrt (ab Ende Oktober); wann der Pass wieder öffnet, hängt vom Schnee ab."
+  },
+  "sustenpass": {
+    "name": "Sustenpass",
+    "detail": "Im Winter gesperrt (ab Ende Oktober); wann der Pass wieder öffnet, hängt vom Schnee ab."
+  },
+  "ig-l-tirol": {
+    "name": "Luft-Hunderter (Tirol, A 12 und A 13)",
+    "detail": "Auf Teilen der Inntal Autobahn (A 12) und der Brenner Autobahn (A 13) gilt dauerhaft max. 100 km/h wegen der Luftqualität (IG-L)."
+  },
+  "lez-antwerpen": {
+    "name": "Umweltzone Antwerpen",
+    "detail": "Die LEZ gilt in der Innenstadt und auf Linkeroever. Fahrzeuge mit ausländischem Kennzeichen müssen sich (kostenlos) über slimnaarantwerpen.be registrieren; ob du hinein darfst, hängt von Kraftstoff und Euronorm ab."
+  },
+  "lez-gent": {
+    "name": "Umweltzone Gent",
+    "detail": "Die LEZ gilt im Zentrum. Fahrzeuge mit ausländischem Kennzeichen müssen sich über stad.gent registrieren; ob du hinein darfst, hängt von Kraftstoff und Euronorm ab."
+  },
+  "lez-brussel": {
+    "name": "Umweltzone Brüssel",
+    "detail": "Die ganze Region Brüssel-Hauptstadt ist eine LEZ, immer. Ein Fahrzeug mit ausländischem Kennzeichen (außer einem niederländischen) muss vor der Einfahrt (kostenlos) über lez.brussels registriert sein; sonst € 150 Bußgeld. Eine Registrierung in Antwerpen oder Gent gilt nicht in Brüssel."
+  },
+  "milieuzone-amsterdam": {
+    "name": "Umweltzone Amsterdam",
+    "detail": "Diesel-Pkw brauchen mindestens Emissionsklasse 5; andere Kraftstoffe dürfen immer hinein. Prüfe dein Kennzeichen mit dem Milieuzonecheck auf milieuzones.nl."
+  },
+  "milieuzone-utrecht": {
+    "name": "Umweltzone Utrecht",
+    "detail": "Diesel-Pkw brauchen mindestens Emissionsklasse 5; andere Kraftstoffe dürfen immer hinein. Prüfe dein Kennzeichen mit dem Milieuzonecheck auf milieuzones.nl."
+  },
+  "milieuzone-arnhem": {
+    "name": "Umweltzone Arnhem",
+    "detail": "Diesel-Pkw brauchen mindestens Emissionsklasse 5; andere Kraftstoffe dürfen immer hinein. Prüfe dein Kennzeichen mit dem Milieuzonecheck auf milieuzones.nl."
+  },
+  "milieuzone-den-haag": {
+    "name": "Umweltzone Den Haag",
+    "detail": "Diesel-Pkw brauchen mindestens Emissionsklasse 4; andere Kraftstoffe dürfen immer hinein. Prüfe dein Kennzeichen mit dem Milieuzonecheck auf milieuzones.nl."
+  },
+  "zfe-paris": {
+    "name": "ZFE Grand Paris (innerhalb der A86)",
+    "detail": "Innerhalb der A86 (nicht auf der A86 selbst) dürfen Crit'Air 3, 4, 5 und nicht eingestufte Fahrzeuge werktags von 8 bis 20 Uhr nicht fahren. Bis Ende 2026 gab es nur Verwarnungen; danach drohen Bußgelder. Bestelle die Crit'Air-Plakette nur über certificat-air.gouv.fr."
+  },
+  "zfe-lyon": {
+    "name": "ZFE Lyon",
+    "detail": "In Lyon, Caluire-et-Cuire und dem Teil von Villeurbanne, Bron und Vénissieux innerhalb des Rings (auch M6, M7 und die Ringstraßen selbst) dürfen Crit'Air 3, 4, 5 und nicht eingestufte Fahrzeuge nicht fahren. Bestelle die Crit'Air-Plakette nur über certificat-air.gouv.fr."
+  }
+}

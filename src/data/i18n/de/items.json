@@ -814,5 +814,19 @@
   },
   "weer-wind-best": {
     "text": "Starke Windböen angesagt: ruhig fahren, Vorsicht auf Brücken und offenen Strecken"
+  },
+  "route-eurotunnel-gas": {
+    "text": "Gasflaschen für den Kanaltunnel (LeShuttle): max. 47 kg pro Flasche und zusammen max. 50 kg",
+    "detail": "Gasgeräte vor dem Einsteigen und während der ganzen Überfahrt aus. Ein Wohnmobil mit Autogasantrieb wird nicht befördert."
+  },
+  "route-streckenmaut": {
+    "text": "Streckenmaut für die österreichische Mautstrecke oder den Tunnel an deiner Route besorgen (die Vignette gilt dort nicht)",
+    "detail": "Online als Verbraucher gekauft gilt die digitale Streckenmaut erst nach 18 Tagen. Welcher Tunnel oder welche Straße: siehe Unterwegs beachten bei der Reise."
+  },
+  "route-milieuzone-diesel": {
+    "text": "Diesel: mit dem Milieuzonecheck (milieuzones.nl) prüfen, ob das Wohnmobil in die Umweltzone an deiner Route darf"
+  },
+  "route-pas-dicht": {
+    "text": "Ein Pass an deiner Route ist dann gesperrt oder zu eng für das Wohnmobil: plane eine andere Strecke (siehe Unterwegs beachten)"
   }
 }

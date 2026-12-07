@@ -1,0 +1,708 @@
+[
+ {
+  "id": "eurotunnel",
+  "kind": "tunnel",
+  "countries": [
+   "FR",
+   "GB"
+  ],
+  "name": "Kanaaltunnel (LeShuttle)",
+  "location": {
+   "lat": 51.0,
+   "lng": 1.5
+  },
+  "detail": "Gasflessen voor koken en verwarmen: max. 47 kg per fles en samen max. 50 kg. Een vaste gastank mag tot 47 kg en minder dan 80% vol zijn; toestellen gaan uit vóór het instappen en blijven uit tijdens de hele overtocht. Voertuigen op LPG (of een ander brandbaar gas) als brandstof worden niet meegenomen. Hoger dan 1,85 m: je rijdt in een wagon met één verdieping.",
+  "rules": {
+   "gas": {
+    "maxKgPerBottle": 47,
+    "maxKgTotal": 50,
+    "lpgFuelBanned": true,
+    "appliancesOff": true
+   }
+  },
+  "sources": [
+   {
+    "url": "https://www.leshuttle.com/uk-en/support/articles/portable-gas-containers-(cylinders-bottles-etc-)-7666909999249",
+    "checked": "2026-12-07",
+    "note": "47 kg per fles, 50 kg bij meer flessen"
+   },
+   {
+    "url": "https://www.leshuttle.com/uk-en/travelling-with-us/travelling-with-different-vehicles/caravans-campervans-and-trailers",
+    "checked": "2026-12-07",
+    "note": "LPG-voertuigen niet; vaste tank < 80% vol; toestellen uit; boven 1,85 m enkeldeks"
+   }
+  ]
+ },
+ {
+  "id": "mont-blanc",
+  "kind": "tunnel",
+  "countries": [
+   "FR",
+   "IT"
+  ],
+  "name": "Mont-Blanctunnel",
+  "location": {
+   "lat": 45.86,
+   "lng": 6.9
+  },
+  "detail": "Niet inhalen, 50 tot 70 km/u en minstens 150 m afstand tot je voorligger. Tol per hoogteklasse: boven 3 m hoog betaal je een veel hoger tarief dan tussen 2 en 3 m. Vervoer van gevaarlijke stoffen is verboden (tunnelcategorie E).",
+  "rules": {
+   "tollHeightStepM": 3
+  },
+  "sources": [
+   {
+    "url": "https://tunnelmb.net/public/files/301/9_01--carta-dei-servizi-fra-2026.pdf",
+    "checked": "2026-12-07",
+    "note": "Carte des services 2026: verkeersregels, categorie E, tariefklassen per hoogte"
+   },
+   {
+    "url": "https://www.bison-fute.gouv.fr/tunnel-du-mont-blanc-74-categorie,10307.html",
+    "checked": "2026-12-07",
+    "note": "Max. 4,70 m hoog, min. 50 km/u"
+   }
+  ]
+ },
+ {
+  "id": "arlberg",
+  "kind": "tunnel",
+  "countries": [
+   "AT"
+  ],
+  "name": "Arlbergtunnel (S 16)",
+  "location": {
+   "lat": 47.13,
+   "lng": 10.24
+  },
+  "detail": "Tolweg (Streckenmaut): € 13,00 per enkele rit voor voertuigen tot 3,5 t; het vignet geldt hier niet. De digitale Streckenmaut hangt aan je kenteken; online als consument gekocht geldt ze pas na 18 dagen. Boven 3,5 t betaal je met de GO-Box.",
+  "rules": {
+   "toll": true
+  },
+  "sources": [
+   {
+    "url": "https://www.asfinag.at/maut-vignette/streckenmaut/",
+    "checked": "2026-12-07",
+    "note": "Streckenmaut-tarieven tot 3,5 t, geldig vanaf 1-1-2026; een vignet is op het traject niet nodig"
+   },
+   {
+    "url": "https://www.ogh.gv.at/entscheidungen/entscheidungen-ogh/einstweilige-verfuegung-wegen-unlauteren-vertriebs-der-digitalen-vignette-und-digitalen-streckenmaut/",
+    "checked": "2026-12-07",
+    "note": "Online als consument gekochte digitale Streckenmaut geldt pas na 18 dagen"
+   }
+  ]
+ },
+ {
+  "id": "tauern-katschberg",
+  "kind": "tunnel",
+  "countries": [
+   "AT"
+  ],
+  "name": "Tauern- en Katschbergtunnel (A 10)",
+  "location": {
+   "lat": 47.12,
+   "lng": 13.52
+  },
+  "detail": "Tolweg (Streckenmaut): € 15,00 (hele traject) per enkele rit voor voertuigen tot 3,5 t; het vignet geldt hier niet. De digitale Streckenmaut hangt aan je kenteken; online als consument gekocht geldt ze pas na 18 dagen. Boven 3,5 t betaal je met de GO-Box.",
+  "rules": {
+   "toll": true
+  },
+  "sources": [
+   {
+    "url": "https://www.asfinag.at/maut-vignette/streckenmaut/",
+    "checked": "2026-12-07",
+    "note": "Streckenmaut-tarieven tot 3,5 t, geldig vanaf 1-1-2026; een vignet is op het traject niet nodig"
+   },
+   {
+    "url": "https://www.ogh.gv.at/entscheidungen/entscheidungen-ogh/einstweilige-verfuegung-wegen-unlauteren-vertriebs-der-digitalen-vignette-und-digitalen-streckenmaut/",
+    "checked": "2026-12-07",
+    "note": "Online als consument gekochte digitale Streckenmaut geldt pas na 18 dagen"
+   }
+  ]
+ },
+ {
+  "id": "brenner-a13",
+  "kind": "tunnel",
+  "countries": [
+   "AT"
+  ],
+  "name": "Brennerautobahn (A 13)",
+  "location": {
+   "lat": 47.13,
+   "lng": 11.43
+  },
+  "detail": "Tolweg (Streckenmaut): € 12,50 (hele traject) per enkele rit voor voertuigen tot 3,5 t; het vignet geldt hier niet. De digitale Streckenmaut hangt aan je kenteken; online als consument gekocht geldt ze pas na 18 dagen. Boven 3,5 t betaal je met de GO-Box.",
+  "rules": {
+   "toll": true
+  },
+  "sources": [
+   {
+    "url": "https://www.asfinag.at/maut-vignette/streckenmaut/",
+    "checked": "2026-12-07",
+    "note": "Streckenmaut-tarieven tot 3,5 t, geldig vanaf 1-1-2026; een vignet is op het traject niet nodig"
+   },
+   {
+    "url": "https://www.ogh.gv.at/entscheidungen/entscheidungen-ogh/einstweilige-verfuegung-wegen-unlauteren-vertriebs-der-digitalen-vignette-und-digitalen-streckenmaut/",
+    "checked": "2026-12-07",
+    "note": "Online als consument gekochte digitale Streckenmaut geldt pas na 18 dagen"
+   }
+  ]
+ },
+ {
+  "id": "karawanken",
+  "kind": "tunnel",
+  "countries": [
+   "AT"
+  ],
+  "name": "Karawankentunnel (A 11)",
+  "location": {
+   "lat": 46.47,
+   "lng": 14.04
+  },
+  "detail": "Tolweg (Streckenmaut): € 9,00 per enkele rit voor voertuigen tot 3,5 t; het vignet geldt hier niet. De digitale Streckenmaut hangt aan je kenteken; online als consument gekocht geldt ze pas na 18 dagen. Boven 3,5 t betaal je met de GO-Box.",
+  "rules": {
+   "toll": true
+  },
+  "sources": [
+   {
+    "url": "https://www.asfinag.at/maut-vignette/streckenmaut/",
+    "checked": "2026-12-07",
+    "note": "Streckenmaut-tarieven tot 3,5 t, geldig vanaf 1-1-2026; een vignet is op het traject niet nodig"
+   },
+   {
+    "url": "https://www.ogh.gv.at/entscheidungen/entscheidungen-ogh/einstweilige-verfuegung-wegen-unlauteren-vertriebs-der-digitalen-vignette-und-digitalen-streckenmaut/",
+    "checked": "2026-12-07",
+    "note": "Online als consument gekochte digitale Streckenmaut geldt pas na 18 dagen"
+   }
+  ]
+ },
+ {
+  "id": "gleinalm",
+  "kind": "tunnel",
+  "countries": [
+   "AT"
+  ],
+  "name": "Gleinalmtunnel (A 9)",
+  "location": {
+   "lat": 47.2,
+   "lng": 15.06
+  },
+  "detail": "Tolweg (Streckenmaut): € 12,00 per enkele rit voor voertuigen tot 3,5 t; het vignet geldt hier niet. De digitale Streckenmaut hangt aan je kenteken; online als consument gekocht geldt ze pas na 18 dagen. Boven 3,5 t betaal je met de GO-Box.",
+  "rules": {
+   "toll": true
+  },
+  "sources": [
+   {
+    "url": "https://www.asfinag.at/maut-vignette/streckenmaut/",
+    "checked": "2026-12-07",
+    "note": "Streckenmaut-tarieven tot 3,5 t, geldig vanaf 1-1-2026; een vignet is op het traject niet nodig"
+   },
+   {
+    "url": "https://www.ogh.gv.at/entscheidungen/entscheidungen-ogh/einstweilige-verfuegung-wegen-unlauteren-vertriebs-der-digitalen-vignette-und-digitalen-streckenmaut/",
+    "checked": "2026-12-07",
+    "note": "Online als consument gekochte digitale Streckenmaut geldt pas na 18 dagen"
+   }
+  ]
+ },
+ {
+  "id": "bosruck",
+  "kind": "tunnel",
+  "countries": [
+   "AT"
+  ],
+  "name": "Bosrucktunnel (A 9)",
+  "location": {
+   "lat": 47.6,
+   "lng": 14.35
+  },
+  "detail": "Tolweg (Streckenmaut): € 7,00 per enkele rit voor voertuigen tot 3,5 t; het vignet geldt hier niet. De digitale Streckenmaut hangt aan je kenteken; online als consument gekocht geldt ze pas na 18 dagen. Boven 3,5 t betaal je met de GO-Box.",
+  "rules": {
+   "toll": true
+  },
+  "sources": [
+   {
+    "url": "https://www.asfinag.at/maut-vignette/streckenmaut/",
+    "checked": "2026-12-07",
+    "note": "Streckenmaut-tarieven tot 3,5 t, geldig vanaf 1-1-2026; een vignet is op het traject niet nodig"
+   },
+   {
+    "url": "https://www.ogh.gv.at/entscheidungen/entscheidungen-ogh/einstweilige-verfuegung-wegen-unlauteren-vertriebs-der-digitalen-vignette-und-digitalen-streckenmaut/",
+    "checked": "2026-12-07",
+    "note": "Online als consument gekochte digitale Streckenmaut geldt pas na 18 dagen"
+   }
+  ]
+ },
+ {
+  "id": "liefkenshoek",
+  "kind": "tunnel",
+  "countries": [
+   "BE"
+  ],
+  "name": "Liefkenshoektunnel (Antwerpen)",
+  "location": {
+   "lat": 51.29,
+   "lng": 4.29
+  },
+  "detail": "Tolweg. Categorie 1 kost € 4,40 (badge), € 6,20 (kaart) of € 8,00 (cash). Categorie 2 is overdag veel duurder (tot € 25). Een personenwagen in het badgesysteem is lager dan 3 m; ben je hoger, check dan je categorie bij de tunnel.",
+  "rules": {
+   "toll": true,
+   "tollHeightStepM": 3
+  },
+  "sources": [
+   {
+    "url": "https://www.liefkenshoektunnel.be/nl/tarieven",
+    "checked": "2026-12-07",
+    "note": "Tarieven 2026"
+   }
+  ]
+ },
+ {
+  "id": "grossglockner",
+  "kind": "pass",
+  "countries": [
+   "AT"
+  ],
+  "name": "Großglockner Hochalpenstraße",
+  "location": {
+   "lat": 47.08,
+   "lng": 12.84
+  },
+  "detail": "Tolweg, open van begin mei tot begin november; daarbuiten dicht. Buiten de openingstijden geldt een nachtrijverbod. Camper tot 3,5 t: tarief personenauto (dagkaart € 46,50); van 3,5 tot 7,5 t: tarief vrachtwagen 1 (€ 56,50 enkele rit).",
+  "rules": {
+   "closedMonths": [
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "toll": true
+  },
+  "sources": [
+   {
+    "url": "https://www.grossglockner.at/en/for-your-visit/prices-opening-times",
+    "checked": "2026-12-07",
+    "note": "Seizoen, openingstijden en prijzen 2026"
+   }
+  ]
+ },
+ {
+  "id": "timmelsjoch",
+  "kind": "pass",
+  "countries": [
+   "AT",
+   "IT"
+  ],
+  "name": "Timmelsjoch Hochalpenstraße",
+  "location": {
+   "lat": 46.91,
+   "lng": 11.1
+  },
+  "detail": "Meestal eind oktober tot eind mei dicht (opening op zijn vroegst eind mei, afhankelijk van de sneeuw). Aan de Italiaanse kant: campers max. 8 t, 2,55 m breed en 4 m hoog; aanhangers langer dan 4,5 m verboden.",
+  "rules": {
+   "closedMonths": [
+    11,
+    12,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "maxMassKg": 8000,
+   "maxWidthM": 2.55,
+   "maxHeightM": 4
+  },
+  "sources": [
+   {
+    "url": "https://www.timmelsjoch.com/en/traffic-permission/",
+    "checked": "2026-12-07",
+    "note": "Beperkingen Italiaanse kant"
+   },
+   {
+    "url": "https://timmelsjoch.com/en/snow-clearance/",
+    "checked": "2026-12-07",
+    "note": "Opening eind mei op zijn vroegst, sluiting meestal eind oktober"
+   }
+  ]
+ },
+ {
+  "id": "gotthardpass",
+  "kind": "pass",
+  "countries": [
+   "CH"
+  ],
+  "name": "Gotthardpas (Hospental – Airolo)",
+  "location": {
+   "lat": 46.56,
+   "lng": 8.56
+  },
+  "detail": "De passtraat is in de winter dicht (begin november tot ongeveer half mei, afhankelijk van de sneeuw). Vóór de wintersperre soms al 's nachts dicht.",
+  "rules": {
+   "closedMonths": [
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  "sources": [
+   {
+    "url": "https://www.astra.admin.ch/de/a2p-gotthardpassstrasse-wintersperrung2026",
+    "checked": "2026-12-07",
+    "note": "Wintersperre vanaf 5 november"
+   },
+   {
+    "url": "https://www.astra.admin.ch/de/a2-gotthardpass-bis-zur-wintersperre-tagsueber-geoeffnet-und-nachts-gesperrt",
+    "checked": "2026-12-07",
+    "note": "Nachtsluiting vóór de wintersperre"
+   }
+  ]
+ },
+ {
+  "id": "furkapass",
+  "kind": "pass",
+  "countries": [
+   "CH"
+  ],
+  "name": "Furkapas",
+  "location": {
+   "lat": 46.57,
+   "lng": 8.41
+  },
+  "detail": "In de winter dicht (vanaf eind oktober); wanneer de pas weer opengaat, hangt af van de sneeuw.",
+  "rules": {
+   "closedMonths": [
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  "sources": [
+   {
+    "url": "https://www.astra.admin.ch/de/a2-gotthardpass-bis-zur-wintersperre-tagsueber-geoeffnet-und-nachts-gesperrt",
+    "checked": "2026-12-07",
+    "note": "Furka ab Realp en Susten ab Sustenbrüggli sinds 28 oktober in wintersperre"
+   }
+  ]
+ },
+ {
+  "id": "sustenpass",
+  "kind": "pass",
+  "countries": [
+   "CH"
+  ],
+  "name": "Sustenpas",
+  "location": {
+   "lat": 46.73,
+   "lng": 8.45
+  },
+  "detail": "In de winter dicht (vanaf eind oktober); wanneer de pas weer opengaat, hangt af van de sneeuw.",
+  "rules": {
+   "closedMonths": [
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  "sources": [
+   {
+    "url": "https://www.astra.admin.ch/de/a2-gotthardpass-bis-zur-wintersperre-tagsueber-geoeffnet-und-nachts-gesperrt",
+    "checked": "2026-12-07",
+    "note": "Furka ab Realp en Susten ab Sustenbrüggli sinds 28 oktober in wintersperre"
+   }
+  ]
+ },
+ {
+  "id": "ig-l-tirol",
+  "kind": "zone",
+  "countries": [
+   "AT"
+  ],
+  "name": "Tempo 100 voor de lucht (Tirol, A 12 en A 13)",
+  "location": {
+   "lat": 47.32,
+   "lng": 11.62
+  },
+  "radiusKm": 45,
+  "detail": "Op delen van de Inntal Autobahn (A 12) en de Brenner Autobahn (A 13) geldt permanent max. 100 km/u om de luchtkwaliteit (IG-L).",
+  "rules": {
+   "speedKmh": 100
+  },
+  "sources": [
+   {
+    "url": "https://www.tirol.gv.at/umwelt/umweltrecht/luftreinhalterecht/100-kmh-luft",
+    "checked": "2026-12-07",
+    "note": "Permanente 100 km/u op delen van A 12 en A 13 (LGBl. 145/2014)"
+   }
+  ]
+ },
+ {
+  "id": "lez-antwerpen",
+  "kind": "zone",
+  "countries": [
+   "BE"
+  ],
+  "name": "Lage-emissiezone Antwerpen",
+  "location": {
+   "lat": 51.215,
+   "lng": 4.4
+  },
+  "radiusKm": 5,
+  "fallbackCountry": true,
+  "detail": "De LEZ geldt in de binnenstad en op Linkeroever. Voertuigen met een buitenlandse nummerplaat moeten zich (gratis) registreren via slimnaarantwerpen.be; of je binnen mag, hangt af van brandstof en euronorm.",
+  "rules": {
+   "registration": true
+  },
+  "sources": [
+   {
+    "url": "https://www.vlaanderen.be/lage-emissiezones-lez",
+    "checked": "2026-12-07",
+    "note": "Antwerpen en Gent: buitenlandse voertuigen toegelaten na registratie"
+   },
+   {
+    "url": "https://www.slimnaarantwerpen.be/nl/lez",
+    "checked": "2026-12-07",
+    "note": "Gratis registreren; zone binnenstad en Linkeroever"
+   }
+  ]
+ },
+ {
+  "id": "lez-gent",
+  "kind": "zone",
+  "countries": [
+   "BE"
+  ],
+  "name": "Lage-emissiezone Gent",
+  "location": {
+   "lat": 51.054,
+   "lng": 3.725
+  },
+  "radiusKm": 3,
+  "fallbackCountry": true,
+  "detail": "De LEZ geldt in het centrum. Voertuigen met een buitenlandse nummerplaat moeten zich registreren via stad.gent; of je binnen mag, hangt af van brandstof en euronorm.",
+  "rules": {
+   "registration": true
+  },
+  "sources": [
+   {
+    "url": "https://www.vlaanderen.be/lage-emissiezones-lez",
+    "checked": "2026-12-07",
+    "note": "Antwerpen en Gent: buitenlandse voertuigen toegelaten na registratie"
+   }
+  ]
+ },
+ {
+  "id": "lez-brussel",
+  "kind": "zone",
+  "countries": [
+   "BE"
+  ],
+  "name": "Lage-emissiezone Brussel",
+  "location": {
+   "lat": 50.846,
+   "lng": 4.352
+  },
+  "radiusKm": 9,
+  "fallbackCountry": true,
+  "detail": "Het hele Brussels Hoofdstedelijk Gewest is een LEZ, altijd. Een voertuig met een buitenlandse nummerplaat (behalve een Nederlandse) moet vóór het binnenrijden (gratis) geregistreerd zijn via lez.brussels; anders een boete van € 150. Een registratie in Antwerpen of Gent geldt niet in Brussel.",
+  "rules": {
+   "registration": true
+  },
+  "sources": [
+   {
+    "url": "https://www.brussels.be/lez",
+    "checked": "2026-12-07",
+    "note": "Hele gewest; registreren vóór binnenrijden, gratis, boete € 150"
+   },
+   {
+    "url": "https://www.visit.brussels/nl/bezoekers/plan-je-trip/praktische-informatie/lage-emissiezone",
+    "checked": "2026-12-07",
+    "note": "Behalve een Nederlandse nummerplaat"
+   }
+  ]
+ },
+ {
+  "id": "milieuzone-amsterdam",
+  "kind": "zone",
+  "countries": [
+   "NL"
+  ],
+  "name": "Milieuzone Amsterdam",
+  "location": {
+   "lat": 52.37,
+   "lng": 4.89
+  },
+  "radiusKm": 6,
+  "detail": "Diesel-personenauto's hebben minstens emissieklasse 5 nodig; andere brandstoffen mogen altijd in. Check je kenteken met de Milieuzonecheck op milieuzones.nl.",
+  "rules": {
+   "fuel": [
+    "diesel"
+   ],
+   "minEmissionClass": 5
+  },
+  "sources": [
+   {
+    "url": "https://www.milieuzones.nl/personen-en-bestelautos",
+    "checked": "2026-12-07",
+    "note": "Diesel-personenauto: Den Haag emissieklasse 4+, Amsterdam/Arnhem/Utrecht emissieklasse 5+"
+   }
+  ]
+ },
+ {
+  "id": "milieuzone-utrecht",
+  "kind": "zone",
+  "countries": [
+   "NL"
+  ],
+  "name": "Milieuzone Utrecht",
+  "location": {
+   "lat": 52.09,
+   "lng": 5.12
+  },
+  "radiusKm": 3,
+  "detail": "Diesel-personenauto's hebben minstens emissieklasse 5 nodig; andere brandstoffen mogen altijd in. Check je kenteken met de Milieuzonecheck op milieuzones.nl.",
+  "rules": {
+   "fuel": [
+    "diesel"
+   ],
+   "minEmissionClass": 5
+  },
+  "sources": [
+   {
+    "url": "https://www.milieuzones.nl/personen-en-bestelautos",
+    "checked": "2026-12-07",
+    "note": "Diesel-personenauto: Den Haag emissieklasse 4+, Amsterdam/Arnhem/Utrecht emissieklasse 5+"
+   }
+  ]
+ },
+ {
+  "id": "milieuzone-arnhem",
+  "kind": "zone",
+  "countries": [
+   "NL"
+  ],
+  "name": "Milieuzone Arnhem",
+  "location": {
+   "lat": 51.985,
+   "lng": 5.905
+  },
+  "radiusKm": 2.5,
+  "detail": "Diesel-personenauto's hebben minstens emissieklasse 5 nodig; andere brandstoffen mogen altijd in. Check je kenteken met de Milieuzonecheck op milieuzones.nl.",
+  "rules": {
+   "fuel": [
+    "diesel"
+   ],
+   "minEmissionClass": 5
+  },
+  "sources": [
+   {
+    "url": "https://www.milieuzones.nl/personen-en-bestelautos",
+    "checked": "2026-12-07",
+    "note": "Diesel-personenauto: Den Haag emissieklasse 4+, Amsterdam/Arnhem/Utrecht emissieklasse 5+"
+   }
+  ]
+ },
+ {
+  "id": "milieuzone-den-haag",
+  "kind": "zone",
+  "countries": [
+   "NL"
+  ],
+  "name": "Milieuzone Den Haag",
+  "location": {
+   "lat": 52.08,
+   "lng": 4.31
+  },
+  "radiusKm": 4,
+  "detail": "Diesel-personenauto's hebben minstens emissieklasse 4 nodig; andere brandstoffen mogen altijd in. Check je kenteken met de Milieuzonecheck op milieuzones.nl.",
+  "rules": {
+   "fuel": [
+    "diesel"
+   ],
+   "minEmissionClass": 4
+  },
+  "sources": [
+   {
+    "url": "https://www.milieuzones.nl/personen-en-bestelautos",
+    "checked": "2026-12-07",
+    "note": "Diesel-personenauto: Den Haag emissieklasse 4+, Amsterdam/Arnhem/Utrecht emissieklasse 5+"
+   }
+  ]
+ },
+ {
+  "id": "zfe-paris",
+  "kind": "zone",
+  "countries": [
+   "FR"
+  ],
+  "name": "ZFE Grand Paris (binnen de A86)",
+  "location": {
+   "lat": 48.857,
+   "lng": 2.352
+  },
+  "radiusKm": 13,
+  "detail": "Binnen de A86 (de A86 zelf niet) mogen Crit'Air 3, 4, 5 en niet-geclassificeerde voertuigen op werkdagen van 8 tot 20 uur niet rijden. Tot eind 2026 gold een periode met alleen waarschuwingen; daarna kun je een boete krijgen. Bestel het Crit'Air-vignet alleen via certificat-air.gouv.fr.",
+  "rules": {
+   "sticker": "critair"
+  },
+  "sources": [
+   {
+    "url": "https://www.paris.fr/pages/la-zone-a-faibles-emissions-zfe-pour-lutter-contre-la-pollution-de-l-air-16799",
+    "checked": "2026-12-07",
+    "note": "Perimeter A86, Crit'Air 3-5 en NC, werkdagen 8-20 u"
+   },
+   {
+    "url": "https://www.bison-fute.gouv.fr/imprimer,article11353.html",
+    "checked": "2026-12-07",
+    "note": "In een ZFE moet elk voertuig een Crit'Air-vignet hebben"
+   },
+   {
+    "url": "https://www.conseil-constitutionnel.fr/decision/2026/2026903DC.htm",
+    "checked": "2026-12-07",
+    "note": "Afschaffing van de ZFE (art. 37) ongrondwettig verklaard op 21 mei: de ZFE blijven"
+   }
+  ]
+ },
+ {
+  "id": "zfe-lyon",
+  "kind": "zone",
+  "countries": [
+   "FR"
+  ],
+  "name": "ZFE Lyon",
+  "location": {
+   "lat": 45.76,
+   "lng": 4.84
+  },
+  "radiusKm": 6,
+  "detail": "In Lyon, Caluire-et-Cuire en het deel van Villeurbanne, Bron en Vénissieux binnen de ringweg (ook de M6, M7 en de ringwegen zelf) mogen Crit'Air 3, 4, 5 en niet-geclassificeerde voertuigen niet rijden. Bestel het Crit'Air-vignet alleen via certificat-air.gouv.fr.",
+  "rules": {
+   "sticker": "critair"
+  },
+  "sources": [
+   {
+    "url": "https://zfe.grandlyon.com/particulier/",
+    "checked": "2026-12-07",
+    "note": "Perimeter en verbod Crit'Air 3-5 en NC"
+   },
+   {
+    "url": "https://www.bison-fute.gouv.fr/imprimer,article11353.html",
+    "checked": "2026-12-07",
+    "note": "In een ZFE moet elk voertuig een Crit'Air-vignet hebben"
+   },
+   {
+    "url": "https://www.conseil-constitutionnel.fr/decision/2026/2026903DC.htm",
+    "checked": "2026-12-07",
+    "note": "Afschaffing van de ZFE (art. 37) ongrondwettig verklaard op 21 mei: de ZFE blijven"
+   }
+  ]
+ }
+]

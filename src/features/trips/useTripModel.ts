@@ -1,10 +1,13 @@
 import { useMemo } from 'react';
 import type { Check, Trip } from '../../model/types';
-import { listFor, momentsOf, schedule, type EngineInput } from '../../engine';
+import { listFor, matchRestrictions, momentsOf, restrictionIds, schedule, type EngineInput } from '../../engine';
 import { useChecks, useCustom, useTrip, useVehicle } from './data';
 import { useContent } from './content';
 import { useWeather } from './weather';
 import { weatherFlagsByMoment } from '../../model/weather';
+import { useHome } from '../../lib/groupOps';
+import { restrictionsFor } from '../../data/localized/restrictions';
+import { useLang } from '../../i18n';
 
 /** Everything the engine needs for one trip, live from Firestore. */
 export function useTripModel(g: string | null, id: string | undefined, groupTz?: string) {
@@ -15,6 +18,12 @@ export function useTripModel(g: string | null, id: string | undefined, groupTz?:
   const content = useContent();
   const weather = useWeather(g, id);
   const weatherFlags = useMemo(() => weatherFlagsByMoment(weather.data), [weather.data]);
+  const home = useHome().data;
+  const restrictionData = restrictionsFor(useLang());
+  // Tunnels, passes and zones near the stops and straight-line legs (src/engine/restrictions.ts); home stays local.
+  const restrictions = useMemo(() => (trip.data
+    ? matchRestrictions({ ...trip.data, stops: trip.data.stops ?? [], countries: trip.data.countries ?? [] }, vehicle.data, restrictionData, home)
+    : []), [trip.data, vehicle.data, restrictionData, home]);
 
   const checkMap = useMemo(() => {
     const m: Record<string, Check> = {};
@@ -27,8 +36,8 @@ export function useTripModel(g: string | null, id: string | undefined, groupTz?:
     const t: Trip = { ...trip.data, stops: trip.data.stops ?? [], assignments: trip.data.assignments ?? {}, countries: trip.data.countries ?? [] };
     const done: Record<string, boolean> = {};
     for (const [k, c] of Object.entries(checkMap)) if (c.done) done[k] = true;
-    return { trip: t, vehicle: vehicle.data, content, custom: custom.data, done, weather: weatherFlags };
-  }, [trip.data, vehicle.data, content, custom.data, checkMap, weatherFlags]);
+    return { trip: t, vehicle: vehicle.data, content, custom: custom.data, done, weather: weatherFlags, restrictions: restrictionIds(restrictions) };
+  }, [trip.data, vehicle.data, content, custom.data, checkMap, weatherFlags, restrictions]);
 
   const moments = useMemo(() => (input ? momentsOf(input.trip) : []), [input]);
   const sched = useMemo(() => (input ? schedule(input.trip, { timezone: groupTz || input.trip.timezone }) : []), [input, groupTz]);
@@ -40,6 +49,7 @@ export function useTripModel(g: string | null, id: string | undefined, groupTz?:
     vehicleMissing: !!trip.data?.vehicleId && !vehicle.loading && !vehicle.data,
     input, moments, sched, checkMap,
     weather: weather.data, weatherLoading: weather.loading,
+    restrictions,
     listFor: (ref: Parameters<typeof listFor>[0]) => (input ? listFor(ref, input) : []),
   };
 }

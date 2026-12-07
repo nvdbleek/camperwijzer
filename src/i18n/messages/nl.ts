@@ -968,4 +968,17 @@ export const nl = {
   // feat_stopalarms
   "notif.w.plek": "Wind en vorst op de camping",
   "notif.w.plek.hint": "Storm, strenge vorst of veel sneeuw waar jullie vannacht staan: luifel, verwarming, water en dak",
+  // feat_restrictions
+  "restrict.title": "Onderweg letten op",
+  "restrict.aria": "Tunnels, bergpassen en milieuzones bij je route",
+  "restrict.atStop": "Op je stop {stop}",
+  "restrict.onRoute": "Mogelijk op je route",
+  "restrict.inCountry": "In een land van je trip",
+  "restrict.closed": "Dicht in deze periode",
+  "restrict.tooHigh": "Je camper is te hoog",
+  "restrict.tooWide": "Je camper is te breed",
+  "restrict.tooLong": "Je camper is te lang",
+  "restrict.tooHeavy": "Je camper is te zwaar",
+  "restrict.checked": "gecontroleerd {date}",
+  "restrict.disclaimer": "We kennen je echte route niet: \"mogelijk op je route\" gaat uit van een rechte lijn tussen je stops (en thuis) met {km} km speling. Check vóór vertrek altijd de actuele situatie bij de bron.",
 };

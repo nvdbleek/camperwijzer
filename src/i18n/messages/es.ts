@@ -970,6 +970,19 @@ const messages: Catalog = {
   // feat_stopalarms
   "notif.w.plek": "Viento y helada en el camping",
   "notif.w.plek.hint": "Temporal, helada fuerte o mucha nieve donde pasáis la noche: toldo, calefacción, agua y techo",
+  // feat_restrictions
+  "restrict.title": "Atento en el camino",
+  "restrict.aria": "Túneles, puertos de montaña y zonas de bajas emisiones cerca de tu ruta",
+  "restrict.atStop": "En tu parada {stop}",
+  "restrict.onRoute": "Posiblemente en tu ruta",
+  "restrict.inCountry": "En un país de tu viaje",
+  "restrict.closed": "Cerrado en este periodo",
+  "restrict.tooHigh": "Tu autocaravana es demasiado alta",
+  "restrict.tooWide": "Tu autocaravana es demasiado ancha",
+  "restrict.tooLong": "Tu autocaravana es demasiado larga",
+  "restrict.tooHeavy": "Tu autocaravana pesa demasiado",
+  "restrict.checked": "comprobado el {date}",
+  "restrict.disclaimer": "No conocemos tu ruta real: «posiblemente en tu ruta» supone una línea recta entre tus paradas (y casa) con {km} km de margen. Comprueba siempre la situación actual en la fuente antes de salir.",
 };
 
 export default messages;

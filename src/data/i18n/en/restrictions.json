@@ -1,0 +1,98 @@
+{
+  "eurotunnel": {
+    "name": "Channel Tunnel (LeShuttle)",
+    "detail": "Gas bottles for cooking and heating: max. 47 kg per bottle and max. 50 kg in total. A fixed gas tank may hold up to 47 kg and be less than 80% full; appliances are switched off before boarding and stay off for the whole crossing. Vehicles running on LPG (or another flammable gas) as fuel are not carried. Higher than 1.85 m: you travel in a single-deck carriage."
+  },
+  "mont-blanc": {
+    "name": "Mont Blanc Tunnel",
+    "detail": "No overtaking, 50 to 70 km/h and at least 150 m to the vehicle in front. Toll by height class: above 3 m you pay a much higher fare than between 2 and 3 m. Carrying dangerous goods is prohibited (tunnel category E)."
+  },
+  "arlberg": {
+    "name": "Arlberg tunnel (S 16)",
+    "detail": "Toll road (Streckenmaut): €13.00 per single trip for vehicles up to 3.5 t; the vignette does not apply here. The digital Streckenmaut is linked to your number plate; bought online as a consumer it is only valid after 18 days. Above 3.5 t you pay with the GO-Box."
+  },
+  "tauern-katschberg": {
+    "name": "Tauern and Katschberg tunnels (A 10)",
+    "detail": "Toll road (Streckenmaut): €15.00 (whole route) per single trip for vehicles up to 3.5 t; the vignette does not apply here. The digital Streckenmaut is linked to your number plate; bought online as a consumer it is only valid after 18 days. Above 3.5 t you pay with the GO-Box."
+  },
+  "brenner-a13": {
+    "name": "Brenner motorway (A 13)",
+    "detail": "Toll road (Streckenmaut): €12.50 (whole route) per single trip for vehicles up to 3.5 t; the vignette does not apply here. The digital Streckenmaut is linked to your number plate; bought online as a consumer it is only valid after 18 days. Above 3.5 t you pay with the GO-Box."
+  },
+  "karawanken": {
+    "name": "Karawanken tunnel (A 11)",
+    "detail": "Toll road (Streckenmaut): €9.00 per single trip for vehicles up to 3.5 t; the vignette does not apply here. The digital Streckenmaut is linked to your number plate; bought online as a consumer it is only valid after 18 days. Above 3.5 t you pay with the GO-Box."
+  },
+  "gleinalm": {
+    "name": "Gleinalm tunnel (A 9)",
+    "detail": "Toll road (Streckenmaut): €12.00 per single trip for vehicles up to 3.5 t; the vignette does not apply here. The digital Streckenmaut is linked to your number plate; bought online as a consumer it is only valid after 18 days. Above 3.5 t you pay with the GO-Box."
+  },
+  "bosruck": {
+    "name": "Bosruck tunnel (A 9)",
+    "detail": "Toll road (Streckenmaut): €7.00 per single trip for vehicles up to 3.5 t; the vignette does not apply here. The digital Streckenmaut is linked to your number plate; bought online as a consumer it is only valid after 18 days. Above 3.5 t you pay with the GO-Box."
+  },
+  "liefkenshoek": {
+    "name": "Liefkenshoek Tunnel (Antwerp)",
+    "detail": "Toll road. Category 1 costs €4.40 (badge), €6.20 (card) or €8.00 (cash). Category 2 is much more expensive during the day (up to €25). A passenger car in the badge system is lower than 3 m; if you are higher, check your category with the tunnel."
+  },
+  "grossglockner": {
+    "name": "Grossglockner High Alpine Road",
+    "detail": "Toll road, open from early May to early November; closed otherwise. Outside opening hours there is a night driving ban. Motorhome up to 3.5 t: car fare (day ticket €46.50); from 3.5 to 7.5 t: truck 1 fare (€56.50 single trip)."
+  },
+  "timmelsjoch": {
+    "name": "Timmelsjoch High Alpine Road",
+    "detail": "Usually closed from late October to late May (opens late May at the earliest, depending on snow). On the Italian side: motorhomes max. 8 t, 2.55 m wide and 4 m high; trailers longer than 4.5 m are banned."
+  },
+  "gotthardpass": {
+    "name": "Gotthard Pass (Hospental – Airolo)",
+    "detail": "The pass road is closed in winter (early November to around mid-May, depending on snow). Before the winter closure it is sometimes already closed at night."
+  },
+  "furkapass": {
+    "name": "Furka Pass",
+    "detail": "Closed in winter (from late October); when it reopens depends on the snow."
+  },
+  "sustenpass": {
+    "name": "Susten Pass",
+    "detail": "Closed in winter (from late October); when it reopens depends on the snow."
+  },
+  "ig-l-tirol": {
+    "name": "Speed limit 100 for air quality (Tyrol, A 12 and A 13)",
+    "detail": "On parts of the Inntal motorway (A 12) and the Brenner motorway (A 13) a permanent limit of 100 km/h applies for air quality (IG-L)."
+  },
+  "lez-antwerpen": {
+    "name": "Antwerp low-emission zone",
+    "detail": "The LEZ covers the city centre and Linkeroever. Vehicles with a foreign number plate must register (free) via slimnaarantwerpen.be; whether you may enter depends on fuel and Euro standard."
+  },
+  "lez-gent": {
+    "name": "Ghent low-emission zone",
+    "detail": "The LEZ covers the centre. Vehicles with a foreign number plate must register via stad.gent; whether you may enter depends on fuel and Euro standard."
+  },
+  "lez-brussel": {
+    "name": "Brussels low-emission zone",
+    "detail": "The whole Brussels-Capital Region is an LEZ, at all times. A vehicle with a foreign number plate (except a Dutch one) must be registered (free) via lez.brussels before entering; otherwise a €150 fine. A registration in Antwerp or Ghent is not valid in Brussels."
+  },
+  "milieuzone-amsterdam": {
+    "name": "Low-emission zone Amsterdam",
+    "detail": "Diesel passenger cars need at least emission class 5; other fuels may always enter. Check your number plate with the Milieuzonecheck on milieuzones.nl."
+  },
+  "milieuzone-utrecht": {
+    "name": "Low-emission zone Utrecht",
+    "detail": "Diesel passenger cars need at least emission class 5; other fuels may always enter. Check your number plate with the Milieuzonecheck on milieuzones.nl."
+  },
+  "milieuzone-arnhem": {
+    "name": "Low-emission zone Arnhem",
+    "detail": "Diesel passenger cars need at least emission class 5; other fuels may always enter. Check your number plate with the Milieuzonecheck on milieuzones.nl."
+  },
+  "milieuzone-den-haag": {
+    "name": "Low-emission zone The Hague",
+    "detail": "Diesel passenger cars need at least emission class 4; other fuels may always enter. Check your number plate with the Milieuzonecheck on milieuzones.nl."
+  },
+  "zfe-paris": {
+    "name": "Greater Paris ZFE (inside the A86)",
+    "detail": "Inside the A86 (not the A86 itself), Crit'Air 3, 4, 5 and unclassified vehicles may not drive on weekdays from 8 am to 8 pm. Until the end of 2026 only warnings were given; after that you can be fined. Order the Crit'Air sticker only via certificat-air.gouv.fr."
+  },
+  "zfe-lyon": {
+    "name": "Lyon ZFE",
+    "detail": "In Lyon, Caluire-et-Cuire and the part of Villeurbanne, Bron and Vénissieux inside the ring road (also the M6, M7 and the ring roads themselves), Crit'Air 3, 4, 5 and unclassified vehicles may not drive. Order the Crit'Air sticker only via certificat-air.gouv.fr."
+  }
+}

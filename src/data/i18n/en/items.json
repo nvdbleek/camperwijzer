@@ -814,5 +814,19 @@
   },
   "weer-wind-best": {
     "text": "Strong gusts forecast: drive calmly, watch out on bridges and exposed stretches"
+  },
+  "route-eurotunnel-gas": {
+    "text": "Gas bottles for the Channel Tunnel (LeShuttle): max. 47 kg per bottle and max. 50 kg in total",
+    "detail": "Gas appliances off before boarding and during the whole crossing. A motorhome running on LPG is not carried."
+  },
+  "route-streckenmaut": {
+    "text": "Arrange the Streckenmaut for the Austrian toll road or tunnel near your route (the vignette does not apply there)",
+    "detail": "Bought online as a consumer, the digital Streckenmaut is only valid after 18 days. Which tunnel or road: see Watch out on the way on the trip."
+  },
+  "route-milieuzone-diesel": {
+    "text": "Diesel: check with the Milieuzonecheck (milieuzones.nl) whether the motorhome may enter the low-emission zone near your route"
+  },
+  "route-pas-dicht": {
+    "text": "A mountain pass near your route is closed then or too tight for the motorhome: plan another road (see Watch out on the way)"
   }
 }

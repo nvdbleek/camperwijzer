@@ -970,6 +970,19 @@ const messages: Catalog = {
   // feat_stopalarms
   "notif.w.plek": "Vent et gel au camping",
   "notif.w.plek.hint": "Tempête, fort gel ou neige abondante là où vous passez la nuit : auvent, chauffage, eau et toit",
+  // feat_restrictions
+  "restrict.title": "À surveiller en route",
+  "restrict.aria": "Tunnels, cols et zones à faibles émissions près de ton itinéraire",
+  "restrict.atStop": "À ton étape {stop}",
+  "restrict.onRoute": "Peut-être sur ton itinéraire",
+  "restrict.inCountry": "Dans un pays de ton voyage",
+  "restrict.closed": "Fermé à cette période",
+  "restrict.tooHigh": "Ton camping-car est trop haut",
+  "restrict.tooWide": "Ton camping-car est trop large",
+  "restrict.tooLong": "Ton camping-car est trop long",
+  "restrict.tooHeavy": "Ton camping-car est trop lourd",
+  "restrict.checked": "vérifié le {date}",
+  "restrict.disclaimer": "Nous ne connaissons pas ton vrai itinéraire : « peut-être sur ton itinéraire » suppose une ligne droite entre tes étapes (et la maison) avec {km} km de marge. Vérifie toujours la situation actuelle à la source avant de partir.",
 };
 
 export default messages;

@@ -970,6 +970,19 @@ const messages: Catalog = {
   // feat_stopalarms
   "notif.w.plek": "Wind and frost at the campsite",
   "notif.w.plek.hint": "Storm, hard frost or heavy snow where you spend the night: awning, heating, water and roof",
+  // feat_restrictions
+  "restrict.title": "Watch out on the way",
+  "restrict.aria": "Tunnels, mountain passes and low-emission zones near your route",
+  "restrict.atStop": "At your stop {stop}",
+  "restrict.onRoute": "Possibly on your route",
+  "restrict.inCountry": "In a country of your trip",
+  "restrict.closed": "Closed in this period",
+  "restrict.tooHigh": "Your motorhome is too high",
+  "restrict.tooWide": "Your motorhome is too wide",
+  "restrict.tooLong": "Your motorhome is too long",
+  "restrict.tooHeavy": "Your motorhome is too heavy",
+  "restrict.checked": "checked {date}",
+  "restrict.disclaimer": "We don't know your actual route: \"possibly on your route\" assumes a straight line between your stops (and home) with {km} km margin. Always check the current situation at the source before you leave.",
 };
 
 export default messages;

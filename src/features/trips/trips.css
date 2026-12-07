@@ -157,3 +157,17 @@ details.sub[open] > summary::after { content: "▴"; }
 .pech-line { margin: 4px 0 0; font-size: 14px; }
 .pech-member { font-weight: 500; user-select: all; font-variant-numeric: tabular-nums; }
 .pech-copy { min-height: 32px; padding: 0 8px; margin-left: 4px; }
+/* Onderweg letten op (route restrictions) */
+.restrict-card { padding: 12px 16px; }
+.restrict-head { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.restrict-list { list-style: none; margin: 0; padding: 0; }
+.restrict-item { padding: 8px 0; border-top: 1px solid var(--c-outline); }
+.restrict-item:first-child { border-top: 0; }
+.restrict-name { display: flex; align-items: center; gap: 6px; }
+.restrict-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
+.restrict-tag { font-size: 12px; font-weight: 500; padding: 2px 8px; border-radius: 8px; border: 1px solid var(--c-outline); }
+.restrict-tag.at-stop { background: var(--c-primary-container); color: var(--c-on-primary-container); border-color: transparent; }
+.restrict-tag.warn { background: var(--c-warn-bg); color: var(--c-warn); border-color: transparent; }
+.restrict-detail { margin: 4px 0; font-size: 14px; }
+.restrict-src, .restrict-note { margin: 4px 0 0; font-size: 12px; }
+.restrict-src a { overflow-wrap: anywhere; }
