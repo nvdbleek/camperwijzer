@@ -1,1 +1,818 @@
-{}
+{
+  "vignet-at": {
+    "text": "Se procurer la vignette autrichienne (uniquement numérique ; vignette annuelle ou de 2 mois achetée en ligne valable seulement après 18 jours)",
+    "detail": "Les vignettes 1 jour et 10 jours et celles achetées en point de vente sont valables immédiatement. Achetez-la uniquement sur asfinag.at ou dans un point de vente officiel."
+  },
+  "tol-zwaar-at": {
+    "text": "Camping-car de plus de 3,5 t : se procurer une GO-Box pour la taxe kilométrique en Autriche (la vignette n'est pas valable)",
+    "detail": "C'est le poids total autorisé en charge technique qui compte. La GO-Box doit être dans le camping-car avant de vous engager sur l'autoroute ; vous l'achetez dans un point de vente GO avec votre certificat d'immatriculation."
+  },
+  "imv-printen": {
+    "text": "Imprimer et vérifier l'IMV (attestation d'assurance)"
+  },
+  "pechhulp-nummer": {
+    "text": "Numéro d'assistance dépannage à portée de main : {breakdown.name} {breakdown.phone}",
+    "detail": "Enregistrez aussi le numéro dans votre téléphone et emportez votre numéro d'adhérent ou de contrat. En route, il figure en haut du voyage (Une panne ?)."
+  },
+  "pechhulp-invullen": {
+    "text": "Renseignez votre assistance dépannage dans le camping-car (Camping-car › Assistance dépannage)",
+    "detail": "Choisissez votre assistance (par ex. via votre assurance auto ou un automobile-club) : le numéro figurera alors en haut du voyage, prêt à être appelé."
+  },
+  "reisverzekering": {
+    "text": "Assurance voyage et carte européenne d'assurance maladie (EHIC)"
+  },
+  "apk-onderhoud": {
+    "text": "Contrôle technique et entretien en ordre"
+  },
+  "gas-keuring": {
+    "text": "Contrôle gaz valide ; détendeur et tuyaux de moins de 10 ans"
+  },
+  "camping-mailen": {
+    "text": "Écrire au camping : électricité (ampères, prise, au compteur), eau, vidange, gaz et échange de bouteilles"
+  },
+  "camping-winterafvoer": {
+    "text": "Demandez un emplacement avec une vidange qui fonctionne aussi en hiver",
+    "detail": "En hiver, la vidange sur l'emplacement ne fonctionne souvent que dans une partie du camping, et les robinets sur l'emplacement sont fermés."
+  },
+  "camping-16a": {
+    "text": "Demandez un emplacement en 16 A si vous voulez chauffer à l'électricité"
+  },
+  "camping-gas-aansluitstuk": {
+    "text": "Du gaz sur l'emplacement ? Demandez quel raccord est nécessaire après le DuoControl (robinet d'arrêt et raccord)"
+  },
+  "camping-alu-ruil": {
+    "text": "Demandez si le camping échange les bouteilles de gaz en aluminium ; sinon, prévoyez le gaz via l'emplacement ou une bouteille en acier sur place"
+  },
+  "kettingen-oefenen": {
+    "text": "S'entraîner une fois à la maison à monter les chaînes (bonne taille, ≥ 50 mm d'espace, autorisées sur ces jantes ?)"
+  },
+  "kettingen-regelen": {
+    "text": "Pas de chaînes ? Achetez-en ou louez-en à la bonne taille (obligatoires au panneau en montagne)",
+    "detail": "Vérifiez dans le manuel si les chaînes sont autorisées sur vos roues et quelle taille convient. Entraînez-vous une fois à les monter à la maison."
+  },
+  "winterbanden-profiel": {
+    "text": "Vérifier les pneus hiver : flocon ou M+S, profondeur de sculpture d'au moins 4 mm"
+  },
+  "winterbanden-regelen": {
+    "text": "Pas de pneus hiver ? Faites monter à temps des pneus hiver avec flocon (3PMSF)",
+    "detail": "Entre autres en Allemagne et en Autriche, les pneus hiver sont obligatoires par neige et verglas (en Autriche, des chaînes sont aussi admises). Voir les règles par pays."
+  },
+  "paspoorten-buiten-eu": {
+    "text": "Passeports (valides) pour les pays hors UE"
+  },
+  "kosovo-grensverzekering": {
+    "text": "Le Kosovo ne fait pas partie du système de la carte verte : votre propre assurance auto (RC, tous risques) et votre assistance dépannage n'y sont pas valables. Achetez une assurance frontière à la frontière."
+  },
+  "vragen-dealer": {
+    "text": "Poser à temps les questions ouvertes sur le camping-car au concessionnaire ou au garage (par ex. les chaînes sont-elles autorisées sur ces jantes ?)"
+  },
+  "land-be-lez": {
+    "text": "Enregistrement LEZ en Belgique si vous traversez Anvers, Gand ou Bruxelles"
+  },
+  "land-de-umweltplakette": {
+    "text": "Commander la vignette verte Umweltplakette (Allemagne)"
+  },
+  "land-fr-critair": {
+    "text": "Commander la vignette Crit'Air (France, site officiel)"
+  },
+  "land-fr-winteruitrusting": {
+    "text": "Chaînes ou pneus hiver pour les zones de montagne françaises"
+  },
+  "land-ch-vignet": {
+    "text": "Acheter la e-vignette suisse (valable immédiatement)"
+  },
+  "tol-zwaar-ch": {
+    "text": "Camping-car de plus de 3,5 t : payer la redevance forfaitaire poids lourds (PSVA) au lieu de la vignette (Suisse)",
+    "detail": "La PSVA s'applique sur toutes les routes et par jour civil en Suisse, même si le camping-car est à l'arrêt."
+  },
+  "land-it-es-fietsbord": {
+    "text": "Panneau de signalisation rouge et blanc pour le porte-vélos (Italie/Espagne)"
+  },
+  "land-it-free-flow": {
+    "text": "Enregistrer le péage free-flow si vous empruntez l'A36, l'A33, l'A59 ou l'A60"
+  },
+  "land-it-winteruitrusting": {
+    "text": "Chaînes ou pneus hiver pour les routes de montagne italiennes"
+  },
+  "land-es-zbe": {
+    "text": "Enregistrement ZBE si vous entrez dans Barcelone ou Madrid"
+  },
+  "land-pt-tol": {
+    "text": "Organiser le péage électronique au Portugal (EASYToll ou boîtier de télépéage)"
+  },
+  "land-gb-eta": {
+    "text": "Demander une UK ETA pour chaque voyageur"
+  },
+  "land-gb-paspoort": {
+    "text": "Passeports (la carte d'identité n'est pas valable au Royaume-Uni)"
+  },
+  "land-se-no-epass24": {
+    "text": "S'inscrire auprès d'EPASS24 pour le péage en Suède/Norvège"
+  },
+  "land-cz-vignet": {
+    "text": "Acheter la e-vignette tchèque"
+  },
+  "land-sk-vignet": {
+    "text": "Acheter la e-vignette slovaque"
+  },
+  "land-hu-vignet": {
+    "text": "Acheter la e-vignette hongroise (D1)"
+  },
+  "land-si-vignet": {
+    "text": "Acheter la e-vignette slovène classe 2A"
+  },
+  "tol-zwaar-oost": {
+    "text": "Camping-car de plus de 3,5 t : la e-vignette n'est pas valable ; organisez la taxe kilométrique pour la Tchéquie, la Slovaquie, la Hongrie ou la Slovénie"
+  },
+  "land-ba-groene-kaart": {
+    "text": "Carte verte / IMV sur papier : BA non barré"
+  },
+  "land-me-groene-kaart": {
+    "text": "Carte verte / IMV sur papier : ME non barré"
+  },
+  "land-al-groene-kaart": {
+    "text": "Carte verte / IMV sur papier : AL non barré"
+  },
+  "land-xk-groene-kaart": {
+    "text": "Carte verte / IMV sur papier : XK non barré"
+  },
+  "land-rs-groene-kaart": {
+    "text": "Carte verte / IMV sur papier : RS non barré"
+  },
+  "land-mk-groene-kaart": {
+    "text": "Carte verte / IMV sur papier : MK non barré"
+  },
+  "kosovo-geld": {
+    "text": "Kosovo : argent prêt pour l'assurance frontière obligatoire (votre propre assurance n'y est pas valable)"
+  },
+  "gasflessen-vol": {
+    "text": "Bouteilles de gaz pleines : {gasBottles.count}× {gasBottles.kg} kg"
+  },
+  "gas-propaan": {
+    "text": "Hiver : propane, pas de butane (le butane cesse de fonctionner vers 0 °C)"
+  },
+  "route-gepland": {
+    "text": "Itinéraire et première nuit planifiés"
+  },
+  "vloeistoffen": {
+    "text": "Huile, liquide de refroidissement et lave-glace (hiver : antigel jusqu'à −20 °C) vérifiés"
+  },
+  "rubbers-verzorgen": {
+    "text": "Graisser les joints des portes et trappes contre le gel"
+  },
+  "skipassen": {
+    "text": "Forfaits de ski réglés"
+  },
+  "documenten-kopie": {
+    "text": "Copier ou scanner les documents ; numéro pour faire opposition sur les cartes bancaires à portée de main"
+  },
+  "thuis-geregeld": {
+    "text": "Maison organisée : courrier, plantes, animaux, clé chez les voisins"
+  },
+  "kinderzitjes": {
+    "text": "Sièges enfants et places avec ceinture pour les enfants prévus"
+  },
+  "fietsen-gewicht": {
+    "text": "Des vélos ? Porte-vélos et vélos ensemble max. {bikeRackMaxKg} kg",
+    "detail": "Un vélo électrique pèse vite 25 kg : retirez la batterie et vérifiez que le poids passe."
+  },
+  "koelkast-winterafdekking-klaar": {
+    "text": "Préparer les caches d'hiver pour les grilles du réfrigérateur"
+  },
+  "accu-laden": {
+    "text": "Camping-car branché sur le secteur : recharger complètement la batterie cellule"
+  },
+  "bandenspanning-vooraf": {
+    "text": "Pression des pneus à la valeur pour un camping-car chargé"
+  },
+  "weer-wegen": {
+    "text": "Vérifier la météo, les fermetures de routes et les interdictions de circuler"
+  },
+  "lawinebericht": {
+    "text": "Vérifier le bulletin d'avalanches et les infos routières pour les routes de montagne"
+  },
+  "boekingsbevestiging": {
+    "text": "Imprimer la confirmation de réservation et la poser dans la cabine",
+    "detail": "Au Tyrol, les jours chargés d'hiver, des interdictions de circuler s'appliquent sur les itinéraires de délestage ; avec une confirmation de réservation, vous pouvez rejoindre votre hébergement."
+  },
+  "adblue-diesel": {
+    "text": "Faire le plein de gazole et compléter l'AdBlue jusque sous le max (ne pas trop remplir)"
+  },
+  "boodschappenlijst": {
+    "text": "Faire la liste de courses"
+  },
+  "offline-downloaden": {
+    "text": "Télécharger cartes hors ligne, musique et films"
+  },
+  "kinderen-tas-plan": {
+    "text": "Réfléchir à ce que vous voulez emporter pour la route (jeu, livre, chargeur)"
+  },
+  "eigen-tas": {
+    "text": "Préparer son propre sac"
+  },
+  "pak-papieren": {
+    "text": "Certificat d'immatriculation, permis de conduire, passeports ou carte d'identité"
+  },
+  "pak-veiligheid": {
+    "text": "Gilets pour tout le monde, triangle de signalisation, trousse de secours"
+  },
+  "pak-cee": {
+    "text": "Câble CEE et adaptateur"
+  },
+  "pak-waterslang": {
+    "text": "Tuyau d'eau et adaptateurs de robinet"
+  },
+  "pak-oprijblokken": {
+    "text": "Cales de nivellement"
+  },
+  "pak-toilet": {
+    "text": "Produit WC et papier à dissolution rapide"
+  },
+  "pak-handschoenen": {
+    "text": "Gants jetables"
+  },
+  "pak-zaklamp": {
+    "text": "Lampe de poche et batterie externe"
+  },
+  "pak-brandblusser": {
+    "text": "Extincteur et détecteur de CO"
+  },
+  "pak-gasadapters": {
+    "text": "Kit d'adaptateurs gaz européens"
+  },
+  "pak-deurmat": {
+    "text": "Paillasson"
+  },
+  "pak-boodschappen": {
+    "text": "Charger les courses et les boissons"
+  },
+  "koelkast-voorkoelen": {
+    "text": "Allumer le réfrigérateur et le laisser refroidir, puis seulement le remplir",
+    "detail": "Un réfrigérateur à absorption a besoin de 8–12 heures, un réfrigérateur à compresseur de quelques heures."
+  },
+  "pak-kinderen-onderweg": {
+    "text": "Jeux, livre et tablette ou téléphone chargé pour la route"
+  },
+  "pak-thermomatten": {
+    "text": "Rideaux isolants pour les vitres"
+  },
+  "pak-horren": {
+    "text": "Moustiquaires vérifiées, anti-moustiques"
+  },
+  "pak-zonnebrand": {
+    "text": "Crème solaire, casquettes, eau potable"
+  },
+  "pak-stoelen": {
+    "text": "Chaises de camping, table, tapis de sol"
+  },
+  "pak-haringen": {
+    "text": "Sardines et sangles pour le store"
+  },
+  "pak-ventilator": {
+    "text": "Ventilateur 12 V ou USB"
+  },
+  "pak-winterbanden": {
+    "text": "Pneus hiver (3PMSF) vérifiés"
+  },
+  "pak-kettingen": {
+    "text": "Chaînes à neige, montage essayé à la maison"
+  },
+  "pak-propaan": {
+    "text": "Gaz propane (pas de butane) + bouteille de réserve"
+  },
+  "pak-antivries": {
+    "text": "Antigel dans le lave-glace"
+  },
+  "pak-sneeuwschep": {
+    "text": "Pelle à neige, balai, grattoir à glace"
+  },
+  "pak-startkabels": {
+    "text": "Câbles de démarrage et gants de travail"
+  },
+  "pak-droogrek": {
+    "text": "Séchoir pour les vêtements mouillés"
+  },
+  "pak-slotontdooier": {
+    "text": "Dégivrant pour serrures"
+  },
+  "pak-ruitisolatie": {
+    "text": "Isolant pour le pare-brise (extérieur)"
+  },
+  "pak-lange-bezem": {
+    "text": "Balai long ou brosse à neige télescopique pour le toit"
+  },
+  "pak-hoofdlamp": {
+    "text": "Lampe frontale et tapis pour s'agenouiller pour les chaînes"
+  },
+  "pak-wielkeggen": {
+    "text": "Cales de roue (ou cales de nivellement servant de cale)"
+  },
+  "pak-jerrycan": {
+    "text": "Jerrican ou court tuyau d'eau potable pour le point d'eau central"
+  },
+  "pak-koelkast-winterafdekking": {
+    "text": "Caches d'hiver pour les grilles du réfrigérateur"
+  },
+  "pak-regenkleding": {
+    "text": "Vêtements de pluie et bottes"
+  },
+  "pak-dekens": {
+    "text": "Couvertures supplémentaires"
+  },
+  "pak-thermomatten-koud": {
+    "text": "Rideaux isolants (nuits froides)"
+  },
+  "pak-kettingen-passen": {
+    "text": "Chaînes à neige si vous franchissez des cols élevés"
+  },
+  "pak-ski-garage": {
+    "text": "Skis et snowboards arrimés (soute, coffre de toit ou housse à skis)"
+  },
+  "pak-skischoenen": {
+    "text": "Chaussures de ski, casques, masques"
+  },
+  "pak-weinig-water": {
+    "text": "L'équipement de ski est lourd : roulez avec peu d'eau et surveillez le poids total"
+  },
+  "pak-skistandaard": {
+    "text": "Support ou râtelier à skis"
+  },
+  "rondje": {
+    "text": "Tour du camping-car : trappes, marchepied, câbles, lanterneau, antenne"
+  },
+  "dakluiken-dicht": {
+    "text": "Lanterneaux et fenêtres fermés et verrouillés"
+  },
+  "kastjes-slot": {
+    "text": "Placards, tiroirs et porte du réfrigérateur verrouillés"
+  },
+  "losse-spullen": {
+    "text": "Objets non fixés rangés : table vide, pommeau de douche fixé"
+  },
+  "hefbed-vergrendeld": {
+    "text": "Lit pavillon relevé et verrouillé"
+  },
+  "opstap-in": {
+    "text": "Marchepied rentré"
+  },
+  "stroomkabel-thuis": {
+    "text": "Câble électrique à la maison débranché et rangé"
+  },
+  "toiletschuif": {
+    "text": "Trappe des toilettes fermée"
+  },
+  "water-20l": {
+    "text": "Eaux grises vidées, peu d'eau propre à bord",
+    "detail": "Chaque litre pèse un kilo : remplissez seulement à destination. Le manuel indique combien d'eau est comprise dans la masse en ordre de marche."
+  },
+  "banden-spiegels": {
+    "text": "Pression des pneus et rétroviseurs vérifiés"
+  },
+  "fietsen-vast": {
+    "text": "Vélos à bord : fixés avec toutes les sangles, sacoches retirées ; porte-vélos vide replié"
+  },
+  "achteruit-begeleiden": {
+    "text": "Quelqu'un dehors pour vous guider en marche arrière"
+  },
+  "gas-duocontrol-rijden": {
+    "text": "Les deux bouteilles de gaz ouvertes, levier sur la bouteille en service ; le chauffage peut rester allumé au gaz"
+  },
+  "gas-dicht-rijden": {
+    "text": "Bouteilles de gaz fermées pendant la conduite (sauf si votre détendeur a un capteur de choc)"
+  },
+  "eisex-aan": {
+    "text": "EisEx activé (sous ± 5 °C)"
+  },
+  "sneeuw-dak-thuis": {
+    "text": "Neige et glace retirées du toit et des vitres"
+  },
+  "koelkast-12v": {
+    "text": "Réfrigérateur sur auto ou 12 V pour la route"
+  },
+  "huis-afsluiten": {
+    "text": "Maison : chauffage baissé, robinets fermés, prises débranchées, fenêtres fermées"
+  },
+  "lampjes-uit": {
+    "text": "Lumières intérieures éteintes"
+  },
+  "tus-parkeren": {
+    "text": "D'abord le frein à main, puis P, moteur coupé"
+  },
+  "tus-parkeren-hand": {
+    "text": "Frein à main serré, en première ou en marche arrière, moteur coupé"
+  },
+  "tus-blokken": {
+    "text": "Cales de nivellement sous le côté bas (uniquement si nécessaire)"
+  },
+  "tus-blokken-terug": {
+    "text": "Cales de nivellement rangées"
+  },
+  "tus-stroom": {
+    "text": "Brancher le câble électrique (entièrement déroulé)"
+  },
+  "tus-stroom-terug": {
+    "text": "Câble électrique débranché : d'abord la borne, puis le camping-car"
+  },
+  "tus-geen-stroom": {
+    "text": "Pas d'électricité à cet emplacement : économisez la lumière et les appareils, surveillez la tension de la batterie"
+  },
+  "tus-ruitisolatie": {
+    "text": "Isolant devant le pare-brise"
+  },
+  "tus-ruitisolatie-terug": {
+    "text": "Isolant du pare-brise rangé"
+  },
+  "tus-koelkast": {
+    "text": "Réfrigérateur sur 230 V ou gaz (le gaz ne fonctionne que 15 minutes après l'arrêt)"
+  },
+  "tus-verwarming": {
+    "text": "Chauffage allumé, au moins 15 °C en cas de gel"
+  },
+  "tus-slot": {
+    "text": "La nuit, portes verrouillées, rien de visible dans la cabine"
+  },
+  "tus-camperplaats": {
+    "text": "Aire de camping-car : payer à la borne ou dans l'appli, justificatif visible derrière le pare-brise",
+    "detail": "Sur beaucoup d'aires de camping-car, il est interdit de camper à l'extérieur du camping-car : ne sortez ni chaises ni table et ne déployez rien."
+  },
+  "tus-rondje": {
+    "text": "Tour du camping-car : trappes, marchepied, lanterneau"
+  },
+  "tus-vast": {
+    "text": "Placards, porte du réfrigérateur et objets non fixés bloqués"
+  },
+  "tus-sneeuw": {
+    "text": "Neige et glace retirées du toit et des vitres"
+  },
+  "tus-opstap": {
+    "text": "Marchepied rentré et paillasson à l'intérieur"
+  },
+  "best-plek": {
+    "text": "Choisir l'emplacement : plat et pas sous des branches mortes",
+    "detail": "En hiver, pas contre un mur de neige ni sous des arbres chargés de neige."
+  },
+  "best-parkeren": {
+    "text": "D'abord le frein à main (électrique), puis P, moteur coupé"
+  },
+  "best-parkeren-hand": {
+    "text": "Frein à main serré, en première ou en marche arrière, moteur coupé"
+  },
+  "best-blokken": {
+    "text": "Cales de nivellement sous le côté bas ; niveau à bulle sur le plancher"
+  },
+  "best-blokken-terug": {
+    "text": "Cales de nivellement récupérées et rangées"
+  },
+  "best-cee": {
+    "text": "Dérouler entièrement le câble CEE et le brancher : d'abord le camping-car, puis la borne",
+    "detail": "En hiver, posez le câble de façon qu'il ne gèle pas dans le sol et ne soit pas abîmé lors du déneigement."
+  },
+  "best-cee-terug": {
+    "text": "Câble CEE débranché (d'abord la borne, puis le camping-car) et rangé"
+  },
+  "best-geen-stroom": {
+    "text": "Pas d'électricité à cet emplacement : économisez la lumière et les appareils, surveillez la tension de la batterie"
+  },
+  "best-stroom-10a": {
+    "text": "Moins de 16 A à cet emplacement : Combi sur 900 W (mix), pas de radiateur d'appoint ni de bouilloire en même temps"
+  },
+  "best-stroom-16a": {
+    "text": "16 A : Combi sur 1800 W possible, mais pas avec un radiateur d'appoint et une bouilloire en même temps"
+  },
+  "best-meterstand": {
+    "text": "Électricité au compteur : noter le relevé (photo)"
+  },
+  "best-gasslang": {
+    "text": "Brancher le tuyau de gaz de l'emplacement (laissez le camping s'en charger ; attention aux horaires de raccordement)"
+  },
+  "best-gasslang-terug": {
+    "text": "Tuyau de gaz de l'emplacement débranché et bouteilles rouvertes"
+  },
+  "best-alu-niet-ruilen": {
+    "text": "Ce camping n'échange pas les bouteilles de gaz en aluminium : surveillez le niveau de gaz et prévoyez à temps une bouteille en acier ou du gaz via l'emplacement"
+  },
+  "best-gas-open": {
+    "text": "Gaz ouvert ; réfrigérateur et chauffage allumés"
+  },
+  "best-koelkast": {
+    "text": "Réfrigérateur sur 230 V (au-dessus de ± 1000 m, le gaz s'allume parfois mal)"
+  },
+  "best-koelkast-winter": {
+    "text": "Réfrigérateur : caches d'hiver posés sous 6 °C et réglage plus bas"
+  },
+  "best-frostcontrol": {
+    "text": "D'abord allumer le chauffage, puis fermer le FrostControl et remplir le chauffe-eau"
+  },
+  "best-boiler-vullen": {
+    "text": "D'abord allumer le chauffage, puis fermer les robinets de vidange et remplir le circuit d'eau et le chauffe-eau",
+    "detail": "Suivez le manuel de votre propre chauffage et chauffe-eau."
+  },
+  "best-water": {
+    "text": "Faire le plein d'eau (en hiver, souvent uniquement au point d'eau central)"
+  },
+  "slotontdooier": {
+    "text": "Poser le dégivrant pour serrures dehors, sous le camping-car",
+    "detail": "Si la serrure de la porte gèle, vous pouvez l'atteindre de l'extérieur. Dans le camping-car, il ne vous sert à rien."
+  },
+  "slotontdooier-terug": {
+    "text": "Récupérer le dégivrant pour serrures sous le camping-car"
+  },
+  "best-ruitisolatie": {
+    "text": "Isolant devant le pare-brise"
+  },
+  "best-ruitisolatie-terug": {
+    "text": "Isolant du pare-brise retiré et rangé"
+  },
+  "best-deurmat": {
+    "text": "Paillasson dehors"
+  },
+  "best-deurmat-terug": {
+    "text": "Paillasson à l'intérieur"
+  },
+  "best-sneeuwschep": {
+    "text": "Pelle à neige et balai prêts dehors"
+  },
+  "best-sneeuwschep-terug": {
+    "text": "Pelle à neige et balai rangés"
+  },
+  "best-wielkeggen": {
+    "text": "Gel : cales devant les roues et frein à main desserré pour qu'il ne gèle pas (uniquement sur terrain plat, en P ou en prise)"
+  },
+  "best-wielkeggen-terug": {
+    "text": "Frein à main serré et cales retirées"
+  },
+  "best-luifel": {
+    "text": "Store déployé (uniquement sans vent)"
+  },
+  "best-luifel-terug": {
+    "text": "Store enroulé (le faire sécher plus tard)"
+  },
+  "best-stoelen": {
+    "text": "Chaises de camping, table et tapis de sol dehors"
+  },
+  "best-stoelen-terug": {
+    "text": "Chaises, table et tapis de sol rangés"
+  },
+  "best-skirek": {
+    "text": "Installer le support à skis dehors"
+  },
+  "best-skirek-terug": {
+    "text": "Support à skis rangé"
+  },
+  "best-sat": {
+    "text": "Déployer l'antenne satellite (seulement quand le camping-car est de niveau)"
+  },
+  "best-sat-terug": {
+    "text": "Antenne satellite repliée et TV verrouillée"
+  },
+  "best-afvoerslang": {
+    "text": "Brancher le tuyau d'évacuation des eaux grises sur la vidange"
+  },
+  "best-afvoerslang-terug": {
+    "text": "Tuyau d'évacuation débranché, vanne fermée et tuyau rangé"
+  },
+  "best-waterslang": {
+    "text": "Tuyau d'eau branché au robinet de l'emplacement"
+  },
+  "best-waterslang-terug": {
+    "text": "Tuyau d'eau débranché et rangé"
+  },
+  "best-ventilatie": {
+    "text": "Lanterneau entrouvert, grilles d'aération dégagées, cheminée sans neige"
+  },
+  "best-eisex": {
+    "text": "Laisser l'EisEx activé et le coffre à gaz sans neige"
+  },
+  "best-inchecken": {
+    "text": "Enregistrement : carte d'hôte, taxe de séjour et infos sur les environs"
+  },
+  "best-camperplaats": {
+    "text": "Aire de camping-car : payer à la borne ou dans l'appli, justificatif visible derrière le pare-brise",
+    "detail": "Sur beaucoup d'aires de camping-car, il est interdit de camper à l'extérieur du camping-car : ne sortez ni chaises ni table et ne déployez rien."
+  },
+  "dag-sneeuw-dak": {
+    "text": "De la neige sur le toit ? La neige mouillée est lourde : déneigez à temps"
+  },
+  "dag-schoorsteen": {
+    "text": "Cheminée du chauffage et grilles d'aération dégagées de la neige et de la glace",
+    "detail": "L'évacuation et l'entrée d'air du chauffage sont souvent dans la paroi latérale : gardez un large espace libre à cet endroit, y compris de la neige qui tombe du toit ou que vous dégagez vous-même. Pas de mur de neige contre le camping-car."
+  },
+  "dag-gasniveau": {
+    "text": "Vérifier le niveau de gaz ; changer immédiatement une bouteille vide",
+    "detail": "Chauffer au gaz consomme vite quelques kilos par jour en montagne. Si l'inverseur automatique passe sur la bouteille de réserve ou si une bouteille est vide, procurez-vous immédiatement une pleine (échange de bouteilles ou raccordement gaz)."
+  },
+  "dag-vuilwater": {
+    "text": "Vider les eaux grises avant qu'elles ne gèlent",
+    "detail": "Par fort gel, laissez la vanne ouverte avec un seau dessous et videz le seau chaque jour. Vanne gelée ? Ne forcez pas ; dégelez-la avec de l'eau chaude ou un sèche-cheveux, jamais avec une flamme nue."
+  },
+  "dag-eisex": {
+    "text": "EisEx toujours activé, coffre à gaz sans neige"
+  },
+  "dag-drogen": {
+    "text": "Faire sécher les vêtements et chaussures de ski mouillés et bien aérer contre la condensation",
+    "detail": "Ne les posez pas directement sur la bouche d'air chaud du chauffage. Le camping a un séchoir ? Utilisez-le : moins de condensation dans le camping-car."
+  },
+  "dag-cassette": {
+    "text": "Vider la cassette WC quand l'indicateur le signale"
+  },
+  "dag-weer": {
+    "text": "Vérifier la météo et les alertes (orage, tempête, neige)"
+  },
+  "dag-luifel-wind": {
+    "text": "Vent ou orage annoncé ? Enroulez le store et rangez les objets non fixés"
+  },
+  "dag-hitte": {
+    "text": "Le jour, fenêtres fermées et rideaux isolants devant ; le soir, ouvertes avec les moustiquaires fermées"
+  },
+  "dag-water-verversen": {
+    "text": "Renouveler l'eau propre tous les deux ou trois jours"
+  },
+  "vb-sneeuw-dak": {
+    "text": "Retirer toute la neige et la glace du toit et des vitres",
+    "detail": "Obligatoire entre autres en Autriche ; ailleurs aussi, vous risquez une amende et un danger si de la neige ou de la glace s'envole du toit."
+  },
+  "vb-vuilwater": {
+    "text": "Vider les eaux grises et la cassette ; peu d'eau propre à bord"
+  },
+  "vb-binnen-vast": {
+    "text": "Placards, tiroirs et porte du réfrigérateur fermés ; objets non fixés rangés"
+  },
+  "vb-dakluiken": {
+    "text": "Lanterneaux et fenêtres fermés et verrouillés"
+  },
+  "vb-hefbed": {
+    "text": "Lit pavillon relevé et verrouillé"
+  },
+  "vb-opstap": {
+    "text": "Marchepied rentré"
+  },
+  "vb-rondje": {
+    "text": "Tour du camping-car : plus rien sous ou à côté du camping-car ?"
+  },
+  "vb-afrekenen": {
+    "text": "Régler la note (électricité, taxe de séjour)"
+  },
+  "vb-meterstand": {
+    "text": "Noter le relevé final du compteur électrique"
+  },
+  "vb-koelkast": {
+    "text": "Réfrigérateur sur auto ou 12 V pour la route"
+  },
+  "vb-gas-rijden": {
+    "text": "Bouteilles de gaz fermées pendant la conduite (sauf si votre détendeur a un capteur de choc)"
+  },
+  "vb-banden": {
+    "text": "Pression des pneus (à froid) vérifiée"
+  },
+  "th-koelkast": {
+    "text": "Réfrigérateur vidé, nettoyé à l'eau vinaigrée, porte en position aération"
+  },
+  "th-water-aftappen": {
+    "text": "Gel annoncé ? Vidanger tout le circuit d'eau (pompe coupée, robinets en position médiane, robinets de vidange ouverts)"
+  },
+  "th-cassette": {
+    "text": "Vider la cassette WC, la rincer et la laisser sécher"
+  },
+  "th-vuilwater": {
+    "text": "Vider et rincer le réservoir d'eaux grises"
+  },
+  "th-beddengoed": {
+    "text": "Retirer la literie, laisser aérer les matelas debout"
+  },
+  "th-uitruimen": {
+    "text": "Décharger ses affaires"
+  },
+  "th-accu-agm": {
+    "text": "Recharger complètement la batterie AGM ; pendant l'hivernage, la recharger toutes les 6–8 semaines"
+  },
+  "th-accu-lithium": {
+    "text": "Laisser la batterie lithium à 40–60 % et la déconnecter en cas d'immobilisation prolongée"
+  },
+  "th-gas": {
+    "text": "Bouteilles de gaz fermées ; faire remplir ou échanger la bouteille vide"
+  },
+  "th-tanken": {
+    "text": "Faire le plein de gazole contre la condensation ; AdBlue pas au-dessus du max"
+  },
+  "th-wassen": {
+    "text": "Laver le camping-car à la main (pas de station de lavage automatique) ; retirer le sel de déneigement"
+  },
+  "th-schade": {
+    "text": "Noter les dégâts et défauts pour le garage"
+  },
+  "dag-w-co-melder": {
+    "text": "Détecteur de CO et détecteur de fumée fonctionnels (voyant allumé)",
+    "detail": "Appuyez sur le bouton de test tous les deux ou trois jours. Si le détecteur de CO sonne : chauffage et gaz coupés, porte et fenêtres ouvertes, tout le monde dehors."
+  },
+  "dag-w-luchten": {
+    "text": "Matin et soir, aérer franchement 5 minutes : fenêtres et lanterneau grands ouverts",
+    "detail": "Aérer brièvement et franchement sèche mieux qu'une fenêtre entrouverte toute la journée. Aussi après la cuisine et la douche."
+  },
+  "dag-w-dakluik": {
+    "text": "Lanterneau entrouvert ; ne jamais placer de coussins isolants sur les aérations fixes",
+    "detail": "Les coussins isolants dans les lanterneaux sont permis, mais la ventilation forcée doit toujours rester dégagée (monoxyde de carbone et condensation)."
+  },
+  "dag-w-condens": {
+    "text": "Essuyer la condensation des vitres avec une raclette ou un chiffon",
+    "detail": "Faites ensuite sécher le chiffon mouillé dehors ou dans le séchoir du camping, pas à l'intérieur."
+  },
+  "dag-w-vocht-check": {
+    "text": "Tous les deux ou trois jours : vérifier au toucher l'humidité sous les matelas, les coussins et dans les placards d'angle",
+    "detail": "Humide ? Matelas debout ou sur la tranche pendant la journée, placards entrouverts, literie pas contre la paroi extérieure."
+  },
+  "dag-w-koelkastroosters": {
+    "text": "Garder sans neige les grilles du réfrigérateur avec caches d'hiver",
+    "detail": "Retirez les caches dès qu'il fait plus de 6 °C."
+  },
+  "dag-w-ijspegels": {
+    "text": "Faire tomber avec précaution les stalactites de glace et le bord de neige au-dessus de la porte et le long du bord du toit",
+    "detail": "Faites-le avant que quelqu'un passe dessous. Ne frappez pas sur le bord du toit ni sur le toit."
+  },
+  "dag-w-opstap": {
+    "text": "Balayer la neige du marchepied, du paillasson et du chemin jusqu'à la porte",
+    "detail": "Glissant ? Une poignée de sable ou de sel de déneigement du camping aide."
+  },
+  "dag-w-water": {
+    "text": "Vérifier le réservoir d'eau propre et le remplir avec le jerrican au point d'eau",
+    "detail": "En hiver, le robinet de l'emplacement est souvent fermé ; le point d'eau central, lui, est ouvert. Un tuyau laissé dehors gèle vite."
+  },
+  "dag-w-waterslang": {
+    "text": "Après le remplissage, vider le tuyau d'eau et le ranger à l'intérieur"
+  },
+  "dag-w-stroomkabel": {
+    "text": "Prise CEE et câble au sec et sans neige ; câble pas sous un tas de neige",
+    "detail": "Attention avec la pelle : remplacez immédiatement un câble endommagé ou faites-le vérifier."
+  },
+  "dag-w-stroombudget": {
+    "text": "Électricité dans la limite d'ampères de la borne : pas tout allumé en même temps",
+    "detail": "Chauffage électrique, radiateur d'appoint, bouilloire et sèche-cheveux ensemble font sauter le fusible. Voir Chauffer à l'électricité pour 10 et 16 A."
+  },
+  "dag-w-kacheltje": {
+    "text": "Radiateur d'appoint électrique éteint quand vous partez et avant de dormir",
+    "detail": "Risque d'incendie : ne le laissez pas fonctionner sans surveillance, pas sur un enrouleur, et à l'écart de la literie et des rideaux."
+  },
+  "dag-w-accu": {
+    "text": "Vérifier la tension de la batterie sur le panneau",
+    "detail": "Sur le secteur, le chargeur doit charger (± 13 V ou plus). Sans chargeur : une AGM autour de 12,7 V est pleine ; sous ± 12,2 V, rechargez."
+  },
+  "dag-w-lithium": {
+    "text": "Batterie lithium : ne pas charger par temps de gel, garder le logement de la batterie hors gel",
+    "detail": "Beaucoup de batteries LiFePO₄ ne peuvent être chargées qu'à partir de 0 ou +5 °C (voir le fabricant) ; les charger par temps de gel peut les endommager durablement. Une batterie avec chauffage intégré peut aussi charger dans le froid."
+  },
+  "dag-w-verwarming-weg": {
+    "text": "En partant : chauffage allumé à au moins 15 °C et portes de placard entrouvertes",
+    "detail": "Ainsi, l'eau ne gèle pas dans les canalisations et le chauffe-eau, et la protection antigel ne vide pas le chauffe-eau."
+  },
+  "dag-w-dieselkachel": {
+    "text": "Chauffage au gazole : ne pas laisser descendre le réservoir jusqu'à la réserve",
+    "detail": "Le chauffage puise le gazole dans le réservoir du véhicule. Si la jauge descend jusqu'à la réserve, le chauffage peut prendre de l'air dans la conduite et tomber en panne. Faites le plein à temps."
+  },
+  "dag-w-skischoenen": {
+    "text": "Ouvrir ses chaussures de ski, retirer les chaussons et les mettre à sécher avec les gants",
+    "detail": "Pas directement sur la bouche d'air chaud du chauffage. Le camping a un séchoir ? Alors là-bas."
+  },
+  "dag-w-ski-klaar": {
+    "text": "Préparer forfait, casque, masque et gants pour demain"
+  },
+  "dag-w-kettingen": {
+    "text": "Chaînes à neige et pelle accessibles, pas ensevelies sous la neige",
+    "detail": "Surtout si vous partez le lendemain ou s'il va beaucoup neiger."
+  },
+  "dag-w-ruitisolatie": {
+    "text": "L'isolant du pare-brise est toujours bien fixé"
+  },
+  "dag-w-wielen": {
+    "text": "Cales toujours bien en place devant les roues et le camping-car est immobile",
+    "detail": "Par fort gel, évitez de préférence le frein à main : il peut geler (uniquement sur un emplacement plat, en P ou en prise et avec des cales). S'il est bloqué, ne forcez pas et ne démarrez pas : laissez-le d'abord dégeler. En cas de doute, suivez le manuel de votre camping-car."
+  },
+  "weer-kettingen-vertrek": {
+    "text": "Neige ou verglas annoncé : mettre chaînes à neige, gants, tapis pour s'agenouiller et lampe frontale sur le dessus",
+    "detail": "Au panneau chaînes à neige, les chaînes sont obligatoires (entre autres en Autriche, en Suisse, en Italie et en France). Voir les règles par pays."
+  },
+  "weer-reistijd-vertrek": {
+    "text": "Itinéraire hivernal : prévoir du temps de trajet en plus, plein fait et lave-glace avec antigel"
+  },
+  "weer-wind-vertrek": {
+    "text": "Fortes rafales annoncées : conduisez calmement, attention aux ponts et aux zones dégagées"
+  },
+  "weer-kettingen-tus": {
+    "text": "Neige ou verglas annoncé : mettre chaînes à neige, gants, tapis pour s'agenouiller et lampe frontale sur le dessus",
+    "detail": "Au panneau chaînes à neige, les chaînes sont obligatoires (entre autres en Autriche, en Suisse, en Italie et en France). Voir les règles par pays."
+  },
+  "weer-reistijd-tus": {
+    "text": "Itinéraire hivernal : prévoir du temps de trajet en plus, plein fait et lave-glace avec antigel"
+  },
+  "weer-wind-tus": {
+    "text": "Fortes rafales annoncées : conduisez calmement, attention aux ponts et aux zones dégagées"
+  },
+  "weer-kettingen-best": {
+    "text": "Neige ou verglas annoncé : mettre chaînes à neige, gants, tapis pour s'agenouiller et lampe frontale sur le dessus",
+    "detail": "Au panneau chaînes à neige, les chaînes sont obligatoires (entre autres en Autriche, en Suisse, en Italie et en France). Voir les règles par pays."
+  },
+  "weer-reistijd-best": {
+    "text": "Itinéraire hivernal : prévoir du temps de trajet en plus, plein fait et lave-glace avec antigel"
+  },
+  "weer-wind-best": {
+    "text": "Fortes rafales annoncées : conduisez calmement, attention aux ponts et aux zones dégagées"
+  }
+}

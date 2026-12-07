@@ -1,1 +1,716 @@
-{}
+{
+  "vertrek": {
+    "title": "Checklist avant le départ",
+    "sum": "Le tour du camping-car, à chaque fois.",
+    "intro": "Parcourez cette liste avant de démarrer le moteur. Après quelques fois, cela devient automatique.",
+    "steps": [
+      "<b>Lanterneaux et fenêtres</b> fermés et verrouillés.",
+      "<b>Placards, tiroirs et porte du réfrigérateur</b> verrouillés.",
+      "<b>Objets non fixés</b> rangés : table vide, pommeau de douche fixé.",
+      "<b>Lit pavillon</b> relevé et verrouillé.",
+      "<b>Marchepied</b> rentré, <b>store</b> enroulé.",
+      "<b>Câble électrique</b> débranché et rangé, <b>cales de nivellement</b> chargées.",
+      "<b>Trappe des toilettes</b> fermée.",
+      "<b>Eaux grises</b> vidées, max. ± 20 L d'eau propre à bord.",
+      "<b>Pression des pneus</b> et rétroviseurs vérifiés.",
+      "<b>Quelqu'un dehors</b> pour vous guider en marche arrière.",
+      "<b>Gaz</b> : avec un DuoControl CS, le chauffage peut rester allumé au gaz ; sans capteur de choc, bouteilles fermées.",
+      "<b>Hiver</b> : neige et glace retirées du toit et des vitres, cheminée dégagée."
+    ],
+    "tips": [
+      "Donnez à chacun une tâche fixe : aux enfants le paillasson et le marchepied, au conducteur le tour du camping-car.",
+      "Avant de partir, vérifiez encore qu'il ne reste rien dehors sous le camping-car (cales, dégivrant pour serrures, câble)."
+    ],
+    "warn": "Oublier le marchepied et le lanterneau, c'est le grand classique. Après être monté, levez les yeux une dernière fois."
+  },
+  "rijden": {
+    "title": "Conduire le camping-car",
+    "sum": "Virages, hauteur, descentes (boîte automatique ou manuelle) et stationnement.",
+    "intro": "Un camping-car de 6 à 8 mètres se conduit plus facilement que vous ne le pensez, mais réagit autrement qu'une voiture.",
+    "steps": [
+      "<b>Braquez large.</b> L'arrière déborde vers l'extérieur dans les virages serrés.",
+      "<b>Roulez à 90–100 km/h.</b> Plus calme, plus économique et plus stable par vent latéral.",
+      "<b>En descente : rapport bas et fixe.</b> Rétrogradez (avec une boîte automatique : le mode manuel, Autostick chez Fiat) et choisissez un rapport plus bas, pour que le moteur freine et que vos freins restent froids. Freinez par intermittence et ne laissez pas le moteur tourner longtemps à très haut régime.",
+      "<b>Le Hill Descent Control (HDC)</b> aide dans les descentes raides sous ± 25 km/h.",
+      "<b>Automatique : voyant de surchauffe de la boîte ?</b> Arrêtez-vous en sécurité et laissez tourner au ralenti jusqu'à ce que le voyant s'éteigne.",
+      "<b>Ne roulez jamais au point mort</b> ; avec une boîte automatique, ne passez jamais en P tant que le camping-car roule.",
+      "<b>Connaissez votre hauteur</b> (souvent ± 2,90–3,20 m) : pas de parkings couverts, attention aux tunnels, aux branches et aux auvents.",
+      "<b>Stationner :</b> pied sur le frein, d'abord le frein à main (électrique), puis la boîte automatique en P ou, avec une boîte manuelle, la première (en descente : la marche arrière), moteur coupé. Marche arrière uniquement avec quelqu'un dehors.",
+      "<b>Relayez-vous</b> toutes les 2 heures."
+    ],
+    "tips": [
+      "Gardez beaucoup plus de distance : la distance de freinage est plus longue.",
+      "Par fort vent latéral : réduisez la vitesse, les deux mains sur le volant.",
+      "Ducato avec boîte automatique à 9 rapports : le manuel Fiat dit de choisir un rapport fixe plus bas en descente, même si l'on entend parfois le conseil inverse. Demandez au concessionnaire si la mise à jour logicielle de cette boîte a été effectuée.",
+      "Par temps de gel, les constructeurs (notamment Carado) conseillent de desserrer le frein à main pour qu'il ne gèle pas : uniquement sur un emplacement plat, en P ou en prise et avec des cales devant les roues."
+    ]
+  },
+  "aankomst": {
+    "title": "Arriver et s'installer",
+    "sum": "Du choix de l'emplacement à la mise à niveau.",
+    "intro": "Voici comment installer correctement le camping-car en quelques minutes.",
+    "steps": [
+      "<b>Choisir l'emplacement.</b> Aussi plat que possible, pas sous des branches mortes. En hiver, pas contre un mur de neige.",
+      "<b>Mise à niveau.</b> Niveau à bulle ou appli sur le plancher ; côté bas sur les cales de nivellement.",
+      "<b>Frein à main serré, puis P</b>, moteur coupé.",
+      "<b>Brancher l'électricité</b> (voir Électricité 230 V). Regardez combien d'ampères fournit la borne.",
+      "<b>Gaz ouvert</b>, réfrigérateur et chauffage allumés. Le réfrigérateur ne s'allume au gaz que 15 minutes après l'arrêt.",
+      "<b>Faire le plein d'eau</b> si possible. En hiver, souvent uniquement à un point d'eau central.",
+      "<b>Store déployé</b> uniquement sans vent.",
+      "<b>Sorti dehors = à reprendre au départ.</b> Cochez-le dans l'appli, la liste de départ vous le rappellera."
+    ]
+  },
+  "stroom": {
+    "title": "Électricité 230 V",
+    "sum": "Se brancher au camping et la batterie.",
+    "intro": "Au camping, vous vous branchez avec un câble CEE (prise bleue). Sans branchement secteur, tout fonctionne sur la batterie.",
+    "steps": [
+      "<b>Déroulez entièrement le câble.</b> Un câble enroulé peut surchauffer.",
+      "<b>Branchez d'abord le camping-car</b>, puis la borne.",
+      "<b>Vérifiez</b> sur le panneau que le 230 V arrive.",
+      "<b>Départ :</b> d'abord débrancher la borne, puis le camping-car.",
+      "<b>Sachez ce que fournit la borne</b> : 6, 10 ou 16 A. Voir Chauffer à l'électricité pour ce que vous pouvez utiliser en même temps.",
+      "<b>Hiver</b> : posez le câble de façon qu'il ne gèle pas dans le sol et ne soit pas abîmé lors du déneigement."
+    ],
+    "tips": [
+      "Emportez un adaptateur CEE ↔ Schuko.",
+      "Sans branchement secteur : économisez la lumière et le ventilateur, surveillez la tension de la batterie.",
+      "L'antenne satellite ne se déploie pas pendant que le camping-car est branché ? Débranchez un instant la prise CEE du camping-car et réessayez."
+    ],
+    "warn": "Le courant saute sans arrêt ? Vous demandez trop en même temps. Pas de chauffage électrique, bouilloire et sèche-cheveux en même temps."
+  },
+  "combi-e": {
+    "title": "Chauffer à l'électricité (Combi E)",
+    "sum": "900 ou 1800 W, et ce que supporte un branchement de 10 ou 16 A.",
+    "intro": "Le Truma Combi 6 E chauffe au gaz, à l'électricité ou en mode mixte (mix). L'électrique a deux niveaux : 900 W (3,9 A) et 1800 W (7,8 A). Ce que vous pouvez allumer en même temps dépend du fusible de la borne du camping.",
+    "steps": [
+      "<b>Regardez ce que fournit la borne.</b> 10 A ≈ 2 300 W, 16 A ≈ 3 680 W. Gardez vous-même une marge de ± 10 %.",
+      "<b>Comptez les consommateurs fixes :</b> réfrigérateur sur 230 V ± 200 W, chargeur de batterie ± 250 W.",
+      "<b>10 A :</b> Combi sur <b>900 W mix</b>. Pas de radiateur électrique d'appoint en plus ; bouilloire ou sèche-cheveux seulement si le reste est éteint un moment.",
+      "<b>16 A :</b> Combi sur 1800 W, ou Combi 900 W plus un radiateur d'appoint. Jamais 1800 W, radiateur d'appoint et bouilloire en même temps.",
+      "<b>Mode mix</b> : le gaz complète ce que le mode électrique n'atteint pas. Vous économisez ainsi du gaz et il fait toujours chaud.",
+      "<b>Électricité payée au kWh ?</b> Chauffer à l'électricité est alors souvent plus cher que le gaz. Utilisez surtout l'électrique pour économiser du gaz ou en réserve.",
+      "<b>Le fusible saute ?</b> Éteignez d'abord des consommateurs, puis seulement faites réarmer la borne (souvent via la réception)."
+    ],
+    "tips": [
+      "1800 W toute la journée, c'est ± 43 kWh par jour ; faites le calcul si vous payez au kWh.",
+      "Déroulez entièrement le câble : un câble enroulé chauffe avec beaucoup de courant.",
+      "Un radiateur d'appoint céramique ne produit pas de monoxyde de carbone, mais présente un risque d'incendie : jamais allumé sans surveillance ou la nuit, à l'écart de la literie et des rideaux, et branché directement sur une prise fixe (pas sur un enrouleur)."
+    ],
+    "warn": "Combi 1800 W (7,8 A) plus un radiateur d'appoint de 1200 W (5,2 A), c'est ± 13 A. Un branchement de 10 A ne tient pas."
+  },
+  "gas": {
+    "title": "Gaz, DuoControl CS et EisEx",
+    "sum": "Changer les bouteilles, le gaz en roulant, le capteur de choc (DuoControl CS) et EisEx par temps de gel.",
+    "intro": "Plaque de cuisson, chauffage et chauffe-eau fonctionnent souvent au gaz, à partir d'une ou deux bouteilles. Un inverseur automatique avec capteur de choc, comme le Truma DuoControl CS, bascule tout seul sur la bouteille de réserve et coupe le gaz en cas d'accident, si bien que le chauffage peut rester allumé au gaz même en roulant. EisEx est un élément chauffant dans ce détendeur, pour qu'il ne gèle pas.",
+    "steps": [
+      "<b>Deux bouteilles avec inverseur automatique :</b> les deux ouvertes et le levier de l'inverseur vers la bouteille que vous utilisez d'abord (la bouteille en service).",
+      "<b>Indicateur rouge :</b> la bouteille en service est vide et le DuoControl utilise maintenant la bouteille de réserve.",
+      "<b>Basculez le levier</b> vers la bouteille pleine. Elle devient la nouvelle bouteille en service et l'indicateur repasse au vert.",
+      "<b>Fermez le robinet de la bouteille vide</b> et dévissez le tuyau. Généralement un filetage <i>à gauche</i> : on desserre dans le sens des aiguilles d'une montre.",
+      "<b>Mettez la bouteille pleine</b>, vérifiez le joint en caoutchouc, vissez le tuyau (dans le sens inverse des aiguilles d'une montre) et fixez la bouteille.",
+      "<b>Ouvrez le robinet</b> et cherchez les fuites à l'eau savonneuse ou avec un spray détecteur : des bulles = une fuite.",
+      "<b>Le gaz en roulant</b> n'est autorisé dans toute l'Europe qu'avec un capteur de choc comme le DuoControl CS. Sans capteur de choc : bouteilles fermées pendant la conduite.",
+      "<b>Station-service, ferry, garage</b> : appareils à gaz éteints, même avec capteur de choc. Sur le bateau, suivez les règles de la compagnie.",
+      "<b>EisEx activé</b> (si vous en avez un) dès qu'il fait moins de ± 5 °C (conseil notamment de Carado). Sur la télécommande : position hiver, LED jaune.",
+      "<b>Électricité</b> : EisEx consomme ± 160 mA, environ 4 Ah par jour. Sans branchement secteur, la batterie le ressent.",
+      "<b>Plus de gaz après un choc ou un arrêt d'urgence ?</b> Le capteur de choc a coupé le gaz. Vérifiez que tout est en ordre et réarmez selon le manuel.",
+      "<b>Gardez le coffre à gaz sans neige</b>, pour que l'inversion et la ventilation continuent de fonctionner."
+    ],
+    "tips": [
+      "Remplacez immédiatement une bouteille vide : vous aurez ainsi toujours une réserve pleine.",
+      "À l'étranger, on ne peut généralement pas échanger les bouteilles néerlandaises, et les bouteilles en aluminium presque nulle part : partez avec des bouteilles pleines.",
+      "Vous cuisinez au gaz ? Testez de temps en temps la sécurité de flamme : plaque allumée, fermez le gaz ; après ± 20 secondes, vous entendez un clic.",
+      "Truma indique 0 °C comme seuil pour EisEx, Carado 5 °C. Avec 5 °C, vous ne vous trompez jamais.",
+      "Un raccordement au gaz du camping nécessite, après le détendeur (par ex. DuoControl), un robinet d'arrêt et un raccord. Demandez lequel à l'avance."
+    ],
+    "warn": "Après 10 ans, le détendeur, le capteur de choc et les tuyaux doivent être remplacés. Regardez la date sur le détendeur."
+  },
+  "water": {
+    "title": "Remplir l'eau propre",
+    "sum": "Remplir le réservoir et mettre en service le chauffe-eau.",
+    "intro": "Vous remplissez le réservoir d'eau propre par un orifice de remplissage extérieur. Ensuite, le chauffe-eau se remplit une fois.",
+    "steps": [
+      "<b>Le bon orifice :</b> le bouchon avec le symbole de l'eau, pas le bouchon du gazole.",
+      "<b>Remplissez</b> avec de l'eau potable. En route ± 20 L ; complétez au camping (poids).",
+      "<b>Pompe à eau en marche</b> sur le panneau.",
+      "<b>Fermez le FrostControl</b> (vanne de vidange du chauffe-eau). Si cela ne marche pas, il fait trop froid : allumez d'abord le chauffage. Il ne se ferme qu'au-dessus de ± 7 °C.",
+      "<b>Ouvrez le robinet d'eau chaude</b> jusqu'à ce que l'eau sorte sans bulles d'air.",
+      "<b>Allumez le chauffe-eau</b> sur le panneau Truma."
+    ],
+    "tips": [
+      "En hiver, les robinets sur l'emplacement sont souvent fermés. Emportez un jerrican ou un court tuyau d'eau potable pour le point d'eau central."
+    ],
+    "warn": "N'allumez jamais le chauffe-eau quand il est vide."
+  },
+  "vuilwater": {
+    "title": "Vider les eaux grises",
+    "sum": "Évacuer l'eau de vaisselle et de douche.",
+    "intro": "Les eaux grises se vident à une borne de service ou à une grille de vidange pour camping-cars.",
+    "steps": [
+      "<b>Placez-vous au-dessus de la grille de vidange.</b>",
+      "<b>Ouvrez la vanne de vidange</b> sous le camping-car.",
+      "<b>Laissez s'écouler.</b>",
+      "<b>Fermez la vanne</b> avant de repartir."
+    ],
+    "tips": [
+      "Ne videz jamais les eaux grises dans la nature ou sur le bas-côté.",
+      "Videz les eaux grises avant de partir : c'est du poids en moins.",
+      "Ça sent mauvais ? Rincez de temps en temps le réservoir avec beaucoup d'eau propre et gardez les siphons propres."
+    ]
+  },
+  "cassette": {
+    "title": "Vider la cassette",
+    "sum": "Les toilettes vidées, propres et à nouveau prêtes.",
+    "intro": "La cassette WC se vide via une trappe extérieure à un point de vidange pour toilettes chimiques. Videz-la quand l'indicateur passe à l'orange, pas seulement au rouge.",
+    "steps": [
+      "<b>Trappe des toilettes fermée</b> (à l'intérieur de la cuvette).",
+      "<b>Ouvrez la trappe extérieure</b> avec la clé.",
+      "<b>Déverrouillez la cassette</b> et sortez-la ; poignée télescopique et roulettes.",
+      "<b>Allez au point de vidange</b> pour toilettes chimiques.",
+      "<b>Tournez le bec vers le haut</b> et retirez le bouchon.",
+      "<b>Inclinez et videz.</b> Pendant la vidange, appuyez sur le bouton de mise à l'air : ça ne glougloute pas et n'éclabousse pas.",
+      "<b>Rincez</b> avec quelques litres d'eau, deux fois.",
+      "<b>Produit WC</b> selon l'emballage, avec ± 2 litres d'eau.",
+      "<b>Bouchon remis, bec rabattu</b>, cassette remise en place jusqu'au clic, trappe fermée."
+    ],
+    "tips": [
+      "Avant utilisation, mettez un fond d'eau dans la cuvette.",
+      "Utilisez du papier toilette à dissolution rapide."
+    ],
+    "warn": "Mettez des gants jetables et lavez-vous les mains ensuite."
+  },
+  "koelkast": {
+    "title": "Réfrigérateur",
+    "sum": "Gaz, 230 V ou 12 V : quoi et quand.",
+    "intro": "En mode automatique, le réfrigérateur choisit lui-même la meilleure source d'énergie.",
+    "steps": [
+      "<b>Allumez-le déjà à la maison</b> : au moins 8 heures (Thetford), de préférence 12 heures avant le départ, puis seulement remplissez-le.",
+      "<b>En route</b>, il refroidit sur 12 V, mais uniquement quand le moteur tourne.",
+      "<b>Au camping</b>, sur 230 V, sinon au gaz. Le gaz ne s'allume que 15 minutes après l'arrêt (sécurité station-service).",
+      "<b>Au-dessus de ± 1000 m</b>, le gaz peut avoir du mal à s'allumer. C'est de la physique, pas une panne : utilisez le 230 V là-haut.",
+      "<b>Été</b> : le niveau 2–3 suffit généralement. Un niveau plus élevé produit plus de chaleur derrière le réfrigérateur et refroidit justement moins bien par forte chaleur.",
+      "<b>Hiver</b> : un niveau plus bas et les caches d'hiver sous 6 °C (voir Réfrigérateur en hiver).",
+      "<b>Verrouillez la porte</b> avant de rouler ; pas de bouteilles lourdes dans la porte."
+    ],
+    "tips": [
+      "Si vous campez par forte chaleur, mettez le côté réfrigérateur à l'ombre et gardez les grilles extérieures dégagées.",
+      "Une glacière pour les boissons évite d'ouvrir souvent la porte.",
+      "Faites nettoyer le brûleur s'il s'allume mal : les araignées adorent y nicher."
+    ]
+  },
+  "verwarming": {
+    "title": "Chauffage et eau chaude",
+    "sum": "Truma Combi, FrostControl et autres chauffages.",
+    "intro": "Beaucoup de camping-cars ont un Truma Combi (par ex. Combi 6 E) : chauffage et eau chaude, au gaz, en 230 V (version E) ou en mode mixte, ou au gazole (Combi D). Si vous avez un autre chauffage, comme un chauffage à eau chaude Alde ou un chauffage au gazole séparé, suivez surtout son propre manuel ; les conseils sur le gel, l'aération et la cheminée valent pour tout chauffage.",
+    "steps": [
+      "<b>Choisissez l'énergie</b> : gaz, électricité ou mix.",
+      "<b>Réglez la température</b> de l'habitacle.",
+      "<b>Eau chaude</b> : eco (± 40 °C) ou hot (± 60 °C).",
+      "<b>Remplissez d'abord le chauffe-eau</b> (voir Remplir l'eau propre).",
+      "<b>Par temps de gel</b> : continuez à chauffer à au moins 15 °C, ventilateur en automatique et portes de placard entrouvertes.",
+      "<b>Cheminée extérieure</b> dégagée de la neige et de la glace. Un chapeau ou une protection sur la cheminée est interdit."
+    ],
+    "tips": [
+      "En altitude : Truma n'indique pas de limite d'altitude pour la version gaz. Les problèmes à haute altitude concernent les chauffages au gazole (Combi D).",
+      "Code d'erreur sur le panneau ? La plupart des messages se résolvent par une réinitialisation ; voir la vidéo.",
+      "Chauffage au gazole (Combi D ou chauffage au gazole séparé) : le chauffage puise le gazole dans le réservoir du véhicule. Pendant l'utilisation, ne laissez pas le réservoir descendre jusqu'à la réserve."
+    ],
+    "warn": "FrostControl : si le chauffage ou le courant tombe en panne et qu'il fait moins de ± 3 °C au niveau de la vanne, le chauffe-eau se vide automatiquement. Elle ne se referme qu'au-dessus de ± 7 °C. C'est une protection, pas une panne."
+  },
+  "luifel": {
+    "title": "Store",
+    "sum": "Le déployer, le fixer et le rentrer à temps.",
+    "intro": "Le store donne de l'ombre, mais il est sensible au vent.",
+    "steps": [
+      "<b>Déployez-le</b> avec la manivelle.",
+      "<b>Pieds de soutien</b> au sol, fixés avec des sardines ou des sangles.",
+      "<b>Par temps de pluie</b>, abaissez un côté.",
+      "<b>Enroulez-le</b> et laissez-le sécher plus tard.",
+      "<b>Soleil</b> : une toile chaude se détend. Ne la retendez pas quand les pieds sont fixés, et ne l'enroulez pas chaude.",
+      "<b>Vous quittez l'emplacement ou un orage approche ?</b> Enroulez-le toujours. Les sangles anti-tempête ne rendent pas un store résistant à la tempête."
+    ],
+    "warn": "Du vent annoncé ou vous partez ? Enroulez le store."
+  },
+  "hefbed": {
+    "title": "Lit pavillon",
+    "sum": "Le lit au-dessus de la cabine.",
+    "intro": "Le lit pavillon se relève le jour et se descend le soir.",
+    "steps": [
+      "<b>Tournez les sièges avant</b> en position de conduite.",
+      "<b>Descendez le lit</b> en tirant.",
+      "<b>Installez l'échelle</b>.",
+      "<b>Le jour</b>, relevez-le avec la literie dedans.",
+      "<b>Avant de rouler</b>, verrouillez-le."
+    ]
+  },
+  "gewicht": {
+    "title": "Poids et charge utile",
+    "sum": "Rester dans la masse autorisée, même avec toute la famille.",
+    "intro": "Avec le permis B, le camping-car peut peser au maximum 3 500 kg, tout compris ; les camping-cars plus lourds ont leur propre maximum sur le certificat d'immatriculation. La charge utile est plus faible que vous ne le pensez.",
+    "steps": [
+      "<b>Qu'est-ce qui est déjà compris dans la masse en ordre de marche ?</b> Le conducteur (75 kg), 90 % de gazole, le remplissage d'eau pour la route, une bouteille de gaz pleine et le chauffe-eau.",
+      "<b>Charge utile</b> : masse autorisée moins la masse en ordre de marche et les options. Sur un intégral de 3,5 t, il ne reste souvent que 300–500 kg (par ex. Carado I338 : ± 340–400 kg). Consultez votre propre ticket de pesée ou certificat d'immatriculation.",
+      "<b>Les passagers comptent :</b> trois passagers pèsent vite 180–225 kg à eux trois. Il ne reste alors parfois que ± 150 kg pour les bagages, la nourriture, la deuxième bouteille de gaz, les vélos et les skis.",
+      "<b>Roulez avec peu d'eau</b> (le remplissage pour la route indiqué dans le manuel, souvent ± 20 L) et complétez au camping.",
+      "<b>Eaux grises vidées</b> avant le départ.",
+      "<b>Le lourd en bas et entre les essieux.</b> Vérifiez combien votre soute peut porter (souvent 100–150 kg).",
+      "<b>La neige sur le toit</b> compte aussi : la neige mouillée, ce sont des centaines de kilos.",
+      "<b>Pesez le camping-car chargé</b> sur un pont-bascule public avant un long voyage."
+    ],
+    "tips": [
+      "Une deuxième bouteille de gaz : aluminium 11 kg ≈ 16 kg pleine, acier 11 kg ≈ 24 kg pleine.",
+      "Une batterie lithium au lieu d'une AGM, c'est ± 15 kg de moins par batterie."
+    ],
+    "warn": "Trop lourd : amende, distance de freinage plus longue et problèmes possibles avec l'assurance. L'Autriche n'a aucune tolérance : dès 2 % de surcharge, vous pouvez être immobilisé jusqu'à ce que vous ayez déchargé."
+  },
+  "lt100": {
+    "title": "Panneau de commande (Schaudt LT 100)",
+    "sum": "Interrupteur principal, pompe, batterie et réservoirs d'un coup d'œil.",
+    "intro": "Sur le panneau près de la porte, vous allumez et éteignez l'installation 12 V et lisez la tension de la batterie et le niveau des réservoirs. Le chargeur lui-même (le bloc électrique) se trouve ailleurs dans le camping-car.",
+    "steps": [
+      "<b>Interrupteur principal</b> sur marche : lumière, pompe et panneau de chauffage sont alimentés.",
+      "<b>Pompe à eau</b> à allumer et éteindre séparément.",
+      "<b>Batterie</b> : choisissez la batterie cellule ou de démarrage et lisez la tension.",
+      "<b>Réservoirs</b> : niveau d'eau propre et d'eaux grises.",
+      "<b>230 V</b> : le panneau indique si le branchement secteur arrive.",
+      "<b>En cas d'immobilisation prolongée</b> : interrupteur principal sur arrêt, pour que la batterie ne se décharge pas."
+    ],
+    "tips": [
+      "Batterie AGM : ± 12,7 V, elle est pleine ; ± 12,2 V, elle est à moitié vide. Mesurez quand rien n'est allumé pendant un moment ; en consommation ou par le froid, la tension diffère.",
+      "Passage au lithium : demandez au concessionnaire si ce panneau et le bloc électrique ont un profil lithium."
+    ]
+  },
+  "accu": {
+    "title": "Batterie (AGM et lithium)",
+    "sum": "La garder pleine, la recharger pendant l'hivernage, ne pas charger le lithium sous 0 °C.",
+    "intro": "La batterie cellule alimente la lumière, la pompe, le ventilateur du chauffage et les panneaux. L'AGM et le lithium demandent une approche différente.",
+    "steps": [
+      "<b>AGM : gardez-la pleine.</b> Une batterie au plomb vide peut geler juste sous 0 °C, une pleine non.",
+      "<b>AGM pendant l'hivernage</b> : la charger complètement et la recharger toutes les 6–8 semaines si elle descend sous ± 12,6 V.",
+      "<b>Hiver</b> : restez branché sur le secteur. Le chauffage et EisEx tirent du 12 V en continu ; une seule batterie AGM ne tient pas longtemps par temps de gel.",
+      "<b>Le lithium (LiFePO₄)</b> ne doit pas être chargé sous 0 °C. Sans chauffage intégré, il ne charge que lorsqu'il fait chaud à l'intérieur.",
+      "<b>Lithium pendant l'hivernage</b> : le laisser à 40–60 % et le déconnecter si vous ne l'utilisez pas pendant 1–2 semaines (débrancher d'abord le panneau solaire).",
+      "<b>Charge en roulant</b> : un Ducato récent ne charge que modérément la batterie cellule. Avec le lithium, il faut un booster de charge avec profil lithium."
+    ],
+    "tips": [
+      "Pour les voyages d'hiver, choisissez une batterie lithium avec chauffage intégré, et demandez au concessionnaire laquelle est homologuée.",
+      "Après l'hivernage : rechargez complètement et laissez encore 24 heures sur le secteur."
+    ]
+  },
+  "tv-sat": {
+    "title": "TV et antenne satellite",
+    "sum": "La déployer, chercher et la replier avant le départ.",
+    "intro": "L'antenne satellite sur le toit cherche elle-même le satellite. La TV est dans le meuble et doit être fixée avant de rouler.",
+    "steps": [
+      "<b>D'abord de niveau</b>, puis lancez l'antenne.",
+      "<b>Vue dégagée</b> vers le sud : pas d'arbres ni de bâtiments sur le chemin.",
+      "<b>Elle ne se déploie pas ?</b> Débranchez la prise CEE bleue du camping-car et relancez l'antenne.",
+      "<b>Avant le départ</b> : antenne repliée et TV verrouillée."
+    ],
+    "tips": [
+      "Déroulez toujours entièrement l'enrouleur de câble."
+    ],
+    "warn": "Ne roulez jamais avec l'antenne satellite déployée. Vérifiez-le lors du tour du camping-car."
+  },
+  "fietsendrager": {
+    "title": "Porte-vélos",
+    "sum": "Charge maximale de la face arrière, panneau en Italie et en Espagne.",
+    "intro": "La face arrière d'un camping-car ne peut porter qu'un poids limité (sur un Carado par exemple 60 kg) : porte-vélos et vélos ensemble, même si le porte-vélos supporte davantage. Votre propre maximum figure dans les données du véhicule et dans le manuel.",
+    "steps": [
+      "<b>Calculez</b> : porte-vélos ± 10–15 kg ; avec 60 kg max., il reste alors ± 15 kg par vélo pour trois vélos. Les vélos électriques (± 25 kg) n'y entrent pas.",
+      "<b>Fixez-les</b> avec toutes les sangles ; retirez sacoches et sièges enfants.",
+      "<b>Porte-vélos vide</b> : repliez-le. Rouler avec un porte-vélos vide déplié est interdit.",
+      "<b>Italie et Espagne</b> : panneau à rayures rouges et blanches (50 × 50 cm) obligatoire, en Italie même porte-vélos replié.",
+      "<b>Suisse</b> : les vélos peuvent dépasser de max. 20 cm de chaque côté.",
+      "<b>Tempête</b> : retirez les housses, vérifiez les sangles."
+    ],
+    "tips": [
+      "Du poids à l'arrière allège les roues avant : moins d'adhérence en traction avant (comme un Ducato).",
+      "Porte-vélos et attelage ne peuvent souvent pas être utilisés en même temps (notamment Carado) : voir votre manuel."
+    ]
+  },
+  "onderhoud": {
+    "title": "Lavage et entretien",
+    "sum": "Pas de station de lavage automatique, entretenir joints et serrures.",
+    "intro": "Un camping-car n'est pas une voiture : l'eau peut entrer par les grilles du réfrigérateur, la cheminée et les aérations.",
+    "steps": [
+      "<b>Jamais dans une station de lavage automatique.</b> Uniquement sur une aire de lavage pour véhicules.",
+      "<b>Avec beaucoup d'eau</b>, une brosse douce ou une éponge ; pour les salissures tenaces, un peu de liquide vaisselle.",
+      "<b>Ne lavez pas en plein soleil.</b>",
+      "<b>Polissez les parties en polyester</b> de temps en temps contre le jaunissement.",
+      "<b>Graissez les joints</b> des portes et trappes avec un produit d'entretien pour caoutchouc.",
+      "<b>Traitez les serrures</b> à la poudre de graphite.",
+      "<b>Rincez le sel de déneigement</b> après un voyage d'hiver, aussi sous le camping-car."
+    ]
+  },
+  "voorjaarscheck": {
+    "title": "Contrôle de printemps",
+    "sum": "Sortie d'hivernage : eau, pneus, gaz, réfrigérateur et batterie.",
+    "intro": "Sortez le camping-car de l'hivernage au moins deux semaines avant le premier voyage. Il reste alors du temps pour le garage en cas de problème.",
+    "steps": [
+      "<b>Contrôles</b> : contrôle technique et contrôle gaz encore valides ?",
+      "<b>Eau</b> : remplissez le réservoir (éventuellement avec un nettoyant) et n'allumez la pompe qu'après 2–3 heures, pour que les joints se mettent en place. Ensuite, ouvrez les robinets chaud et froid quelques minutes. Avec un nettoyant : videz par les robinets de vidange, pas par les robinets.",
+      "<b>Pneus</b> : pression ramenée à la valeur prescrite, profondeur de sculpture (de préférence 3–4 mm) et âge (pas plus de 6 ans, voir le code DOT).",
+      "<b>Gaz</b> : bouteilles pleines, joints intacts, tuyaux sans fissures et de moins de 10 ans. Testez la sécurité de flamme de la plaque de cuisson.",
+      "<b>Réfrigérateur et chauffage</b> : essai au gaz. Mauvais allumage ? Faites nettoyer le brûleur (toiles d'araignée).",
+      "<b>Batterie</b> : rechargez complètement et laissez encore 24 heures sur le secteur.",
+      "<b>Extérieur</b> : retirez mousse et saleté, entretenez les joints, graissez charnières et compas de fenêtres, testez toutes les lampes.",
+      "<b>Moteur</b> : huile, liquide de frein, liquide de refroidissement et lave-glace."
+    ]
+  },
+  "wintercheck": {
+    "title": "Contrôle d'hiver et hivernage",
+    "sum": "Eau vidangée, batterie pleine, pneus et réservoir en ordre.",
+    "intro": "Si le camping-car reste immobilisé en hiver, une heure de travail à l'automne évite de coûteux dégâts dus au gel.",
+    "steps": [
+      "<b>Vidangez l'eau, dans cet ordre :</b> réservoir vide, pompe hors tension, tous les robinets ouverts en position médiane, pommeau de douche au sol (pas de poche d'eau), robinets de vidange et vanne du chauffe-eau ouverts, tirer brièvement la chasse des toilettes.",
+      "<b>Purgez les robinets en soufflant</b> : un ballon sur le robinet et tournez du froid au chaud.",
+      "<b>Toilettes</b> : suivez le manuel du fabricant ; pas d'antigel dans les toilettes.",
+      "<b>Réfrigérateur</b> : dégivrez-le, séchez-le à l'eau vinaigrée, porte en position aération.",
+      "<b>Matelas et coussins</b> debout ou sur des cales, literie retirée.",
+      "<b>Batterie</b> : AGM pleine et rechargée toutes les 6–8 semaines ; lithium à 40–60 % et déconnecté.",
+      "<b>Pneus</b> : à la pression maximale ou sur des wheel savers, et déplacez le camping-car de temps en temps.",
+      "<b>Gazole</b> : réservoir plein contre la condensation. <b>AdBlue</b> pas au-dessus du max (gèle à −11 °C).",
+      "<b>Entretenez joints et serrures</b>, laissez les aérations ouvertes, éventuellement un absorbeur d'humidité."
+    ],
+    "tips": [
+      "Wintertauglich n'est pas la même chose que winterfest : winterfest (EN 1646-1, classe 3) signifie monter de −15 °C à 20 °C en 4 heures. C'est un test de laboratoire, pas une promesse pour vivre des semaines dans le gel."
+    ]
+  },
+  "koelkast-winter": {
+    "title": "Réfrigérateur en hiver",
+    "sum": "Réglage plus bas, caches d'hiver sous 6 °C.",
+    "intro": "Un réfrigérateur à absorption (Thetford) a besoin de moins de chaleur dans le froid que ne le disait l'ancienne appli. Avec le bon réglage et les caches, il fonctionne bien même par temps de gel.",
+    "steps": [
+      "<b>Réglage de froid plus bas</b> quand il fait froid dehors. Monter le réglage n'aide pas.",
+      "<b>Caches d'hiver</b> sur les grilles extérieures dès qu'il fait <b>moins de 6 °C</b> ; retirez-les dès qu'il fait plus chaud.",
+      "<b>Au camping sur 230 V</b> ; en altitude, le gaz s'allume parfois mal.",
+      "<b>Gardez les grilles sans neige</b>, même avec les caches.",
+      "<b>Eau de dégivrage ou glace ?</b> Ouvrez brièvement la porte, laissez d'abord refroidir les aliments chauds, vérifiez le joint de porte."
+    ],
+    "warn": "L'ancienne appli disait : plus il fait froid, plus le réglage est élevé (3–5), et caches à partir de 8 °C. Thetford dit maintenant : réglage plus bas par temps froid et caches sous 6 °C."
+  },
+  "winteruitrusting": {
+    "title": "Équipement d'hiver",
+    "sum": "À emporter en plus pour la neige.",
+    "intro": "Pour un voyage d'hiver, ces éléments s'ajoutent automatiquement à votre liste.",
+    "steps": [
+      "Pneus hiver avec symbole flocon (3PMSF)",
+      "Chaînes à neige à la taille de vos pneus",
+      "Propane, pas de butane (le butane cesse de fonctionner vers 0 °C)",
+      "Bouteille de gaz de réserve",
+      "Antigel dans le lave-glace",
+      "Pelle à neige, balai, grattoir à glace",
+      "Câbles de démarrage et gants de travail",
+      "Détecteur de CO (testé)",
+      "Balai long ou brosse à neige télescopique : le toit est à ± 2,90 m de haut",
+      "Dégivrant pour serrures (à garder dehors, pas dans le camping-car)",
+      "Isolant pour le pare-brise (extérieur)",
+      "Caches d'hiver pour les grilles du réfrigérateur",
+      "Gants, lampe frontale et tapis pour s'agenouiller pour les chaînes"
+    ],
+    "tips": [
+      "Pneus hiver : au moins 4 mm de sculpture en Autriche ; ± 6 mm en début d'hiver, c'est mieux."
+    ]
+  },
+  "kettingen": {
+    "title": "Monter les chaînes à neige",
+    "sum": "Entraînez-vous une fois à la maison.",
+    "intro": "Ne montez jamais les chaînes pour la première fois dans la neige. Suivez le manuel de votre jeu de chaînes.",
+    "steps": [
+      "<b>Endroit plat et sûr</b>, gilet enfilé, feux de détresse allumés.",
+      "<b>Levier en P, frein à main serré.</b>",
+      "<b>Déballez et démêlez</b> à côté de la roue.",
+      "<b>Placez-les autour du pneu</b>, généralement sur les roues avant motrices.",
+      "<b>Roulez un peu</b> et retendez.",
+      "<b>Roulez calmement</b>, max. ± 40–50 km/h.",
+      "<b>Ducato</b> : chaînes uniquement sur les roues avant (motrices), max. 16 mm d'épaisseur en 225/75 R16, max. 50 km/h.",
+      "<b>Espace</b> : au moins 50 mm entre le pneu et la carrosserie, même avec le volant braqué à fond.",
+      "<b>Retendez</b> après les premiers ± 100 m.",
+      "<b>Retirez-les</b> dès que la route est dégagée."
+    ],
+    "tips": [
+      "Démarrer dans la neige fonctionne parfois mieux avec l'ASR désactivé (Fiat).",
+      "Le manuel Carado dit : pas de chaînes sur des jantes en alliage. Demandez par écrit au concessionnaire si vos chaînes sont autorisées sur vos jantes."
+    ]
+  },
+  "vorst": {
+    "title": "L'eau par temps de gel",
+    "sum": "Ne rien laisser geler.",
+    "intro": "Le réservoir d'eau propre se trouve dans la partie chauffée. Tant que le chauffage est allumé, tout va bien.",
+    "steps": [
+      "<b>Chauffage toujours allumé</b>, même quand vous partez skier : au moins 15 °C, ventilateur en automatique, portes de placard entrouvertes.",
+      "<b>Videz souvent les eaux grises</b>, même si le réservoir est isolé : il n'est pas chauffé.",
+      "<b>Si le chauffage s'arrête</b> : vidangez tout le circuit d'eau.",
+      "<b>Toilettes</b> : n'utilisez pas d'antigel ; videz-les si elles ne sont pas hors gel.",
+      "<b>Le FrostControl</b> ne se referme qu'au-dessus de ± 7 °C : chauffez d'abord, puis remplissez l'eau."
+    ],
+    "warn": "Chauffage éteint par temps de gel = le FrostControl vide le chauffe-eau."
+  },
+  "ventilatie": {
+    "title": "Aération et condensation",
+    "sum": "Au chaud, au sec et en sécurité à l'intérieur.",
+    "intro": "En hiver, il est tentant de tout fermer. Ne le faites pas.",
+    "steps": [
+      "<b>Ne bouchez jamais les grilles d'aération</b> (monoxyde de carbone).",
+      "<b>Lanterneau entrouvert</b> contre la condensation.",
+      "<b>Faites sécher les vêtements de ski mouillés</b> près du chauffage.",
+      "<b>Cheminée extérieure sans neige.</b>",
+      "<b>Pas de protection</b> sur la cheminée et pas de mur de neige contre le camping-car.",
+      "<b>N'utilisez jamais</b> de chauffage d'appoint au gaz catalytique ou infrarouge à l'intérieur.",
+      "<b>Détecteur de CO</b> allumé et testé."
+    ]
+  },
+  "winter-dagelijks": {
+    "title": "Camping d'hiver : la routine quotidienne",
+    "sum": "Chaque jour, un passage rapide sur la neige, l'air, l'eau, le gaz et l'électricité.",
+    "intro": "Une semaine dans un camping d'hiver se passe bien si vous faites chaque jour les mêmes tournées. La liste quotidienne de l'appli suit cette routine ; la plupart des tâches prennent quelques minutes.",
+    "steps": [
+      "<b>Matin : aérer.</b> 5 minutes fenêtres et lanterneau grands ouverts, essuyer la condensation des vitres, ouvrir un peu la literie.",
+      "<b>La neige autour du camping-car.</b> Cheminée et entrée d'air du chauffage dans la paroi latérale dégagées, grilles du réfrigérateur dégagées, coffre à gaz dégagé. Puis le toit s'il y en a beaucoup, et le chemin jusqu'à la porte.",
+      "<b>Sécurité.</b> Détecteurs de CO et de fumée allumés ; radiateur électrique d'appoint éteint quand vous partez ou allez dormir.",
+      "<b>Partir (ski).</b> Chauffage allumé à au moins 15 °C, portes de placard entrouvertes, lanterneau entrouvert.",
+      "<b>Au retour : sécher.</b> Chaussures de ski ouvertes et chaussons retirés ; gants et vêtements dans le séchoir du camping ou près du chauffage, pas sur la bouche d'air.",
+      "<b>Soir : eau et gaz.</b> Vider les eaux grises ou le seau sous la vanne ouverte, compléter l'eau propre avec le jerrican, vérifier le niveau de gaz.",
+      "<b>Électricité.</b> Câble et prise sans neige, tension de la batterie correcte, pas tout allumé en même temps.",
+      "<b>Tous les deux ou trois jours.</b> Vérifier au toucher l'humidité sous les matelas et dans les placards d'angle, bouton de test du détecteur de CO, contrôler les cales et l'isolant du pare-brise."
+    ],
+    "tips": [
+      "Donnez à chacun des tâches fixes : les enfants balaient le marchepied, mettent à sécher leurs propres chaussures de ski et préparent leurs affaires pour le lendemain.",
+      "Une raclette à vitres ou un petit aspirateur à vitres fait de l'essuyage de la condensation une tâche d'une minute.",
+      "Chauffer au gaz en montagne consomme vite quelques kilos par jour : renseignez-vous à temps sur l'échange de bouteilles.",
+      "Vous partez le lendemain ? Mettez déjà les chaînes et la pelle à portée de main."
+    ],
+    "warn": "De la neige contre la cheminée du chauffage ou des grilles d'aération obstruées peuvent faire entrer du monoxyde de carbone dans le camping-car. Gardez-les toujours dégagées et n'éteignez jamais le détecteur de CO."
+  },
+  "ski": {
+    "title": "Charger skis et snowboards",
+    "sum": "En sécurité et dans la limite de poids.",
+    "intro": "Quatre jeux de skis ou de snowboards avec chaussures et vêtements d'hiver, ça pèse lourd.",
+    "steps": [
+      "<b>Le lourd en bas</b> dans la soute, et bien arrimé.",
+      "<b>Chaussures et gants</b> sur un séchoir.",
+      "<b>Peu d'eau</b> à bord (± 20 L)."
+    ],
+    "tips": [
+      "Porte-vélos replié et vide pendant un voyage au ski."
+    ]
+  },
+  "diesel-adblue": {
+    "title": "Gazole et AdBlue par temps froid",
+    "sum": "Gazole hiver, ne pas trop remplir l'AdBlue, éviter les bactéries dans le gazole.",
+    "intro": "En montagne et par fort gel, il faut réfléchir un instant au carburant.",
+    "steps": [
+      "<b>Faites le plein en montagne</b> avec du gazole hiver local et gardez le réservoir au-dessus de la moitié (Fiat).",
+      "<b>Gazole hiver</b> : en Autriche dès le 1er octobre (jusqu'à −20 °C), en Allemagne dès la mi-novembre, en Belgique dès le 1er novembre.",
+      "<b>L'AdBlue</b> gèle sous −11 °C ; le camping-car le réchauffe lui-même. Ne remplissez jamais au-dessus du max.",
+      "<b>Pas de jerrican d'AdBlue de réserve</b> dans la soute non chauffée.",
+      "<b>Plus d'AdBlue ?</b> Le moteur ne redémarre alors qu'avec au moins 5 L dans le réservoir.",
+      "<b>Longue immobilisation</b> : réservoir plein contre la condensation. Un additif antibactérien (1:1000) aide contre les bactéries dans le gazole, mais pas avec un chauffage au gazole."
+    ]
+  },
+  "zomercheck": {
+    "title": "Liste de bagages d'été",
+    "sum": "À emporter en plus quand il fait chaud.",
+    "intro": "Ces éléments rendent un été dans le Sud plus agréable. Pour un voyage, ils s'ajoutent automatiquement à votre liste.",
+    "steps": [
+      "Rideaux isolants pour le pare-brise et les vitres latérales",
+      "Moustiquaires vérifiées, anti-moustiques",
+      "Tuyau d'eau avec kit d'adaptateurs de robinet",
+      "Adaptateur CEE et câble de 25 m",
+      "Bouteilles de gaz pleines",
+      "Crème solaire et beaucoup d'eau potable",
+      "Chaises de camping, table, tapis de sol",
+      "Sardines et sangles pour le store",
+      "Ventilateur 12 V ou USB"
+    ]
+  },
+  "hitte": {
+    "title": "Rester au frais par forte chaleur",
+    "sum": "Garder au frais le camping-car, le réfrigérateur et les gens.",
+    "intro": "Un camping-car chauffe vite au soleil. Avec quelques habitudes, cela reste vivable.",
+    "steps": [
+      "<b>Garez-vous malin :</b> pare-brise hors du soleil, de l'ombre l'après-midi.",
+      "<b>Rideaux isolants</b> devant les vitres de la cabine.",
+      "<b>Fermé le jour, ouvert le soir</b> avec les moustiquaires fermées.",
+      "<b>Lanterneaux en position aération.</b>",
+      "<b>Réfrigérateur</b> pas trop plein, grilles extérieures dégagées ; boissons dans une glacière.",
+      "<b>Roulez tôt</b> et faites une pause aux heures les plus chaudes.",
+      "<b>Réfrigérateur</b> au niveau 2–3 ; par forte chaleur, il refroidit souvent mieux au gaz que sur un 230 V faible."
+    ],
+    "warn": "Ne laissez jamais d'enfants ou d'animaux dans un camping-car fermé au soleil."
+  },
+  "drinkwater": {
+    "title": "Eau potable et hygiène",
+    "sum": "Réservoir propre, eau sûre.",
+    "intro": "L'eau qui stagne à la chaleur perd de sa fraîcheur.",
+    "steps": [
+      "<b>Avant la saison</b>, nettoyez et rincez le réservoir et les canalisations.",
+      "<b>Renouvelez l'eau</b> tous les deux ou trois jours.",
+      "<b>Remplissez uniquement</b> aux robinets d'eau potable.",
+      "<b>Eau de boisson</b> en Europe du Sud et de l'Est de préférence en bouteille ; l'eau du réservoir pour la vaisselle et la douche."
+    ]
+  },
+  "bura": {
+    "title": "Vent sur la côte (bora)",
+    "sum": "Vent catabatique le long de la côte adriatique.",
+    "intro": "La bora se lève soudainement et est la plus dangereuse sur les ponts et les portions de côte dégagées.",
+    "steps": [
+      "<b>Vérifiez la météo</b> et les infos routières (par ex. HAK) avant de longer la côte.",
+      "<b>Les ponts et routes côtières</b> sont fermés aux camping-cars par forte bora.",
+      "<b>Rentrez le store</b> dès que le vent forcit.",
+      "<b>Garez-vous le nez face au vent.</b>"
+    ],
+    "warn": "Ne continuez pas à rouler par fort vent latéral. Le vent tombe souvent en quelques heures."
+  },
+  "gas-buitenland": {
+    "title": "Le gaz à l'étranger",
+    "sum": "Adaptateurs, propane ou butane, et ce que vous pouvez remplir ou non.",
+    "intro": "Chaque pays a ses propres bouteilles et raccords. Les bouteilles consignées néerlandaises et allemandes sont rarement échangées à l'étranger. Avec les bons adaptateurs et un plan, vous vous en sortirez.",
+    "steps": [
+      "<b>Partez avec deux bouteilles pleines.</b> Vous aurez ainsi toujours une réserve.",
+      "<b>Emportez un kit d'adaptateurs</b> pour les points de remplissage : Dish (France, Espagne, Italie), ACME (Allemagne, Autriche, Suisse), Bayonet (Royaume-Uni, Irlande) et la baïonnette néerlandaise.",
+      "<b>Hiver : propane.</b> Le propane fonctionne jusqu'à ± −42 °C ; le butane cesse de fonctionner vers 0 °C.",
+      "<b>Une pompe GPL</b> peut contenir beaucoup de butane dans le Sud. Seules les bouteilles rechargeables avec arrêt à 80 % peuvent y être remplies.",
+      "<b>Ne remplissez jamais vous-même</b> des bouteilles consignées à une pompe GPL.",
+      "<b>Acheter ou louer une bouteille locale</b> est souvent le plus simple pour un séjour prolongé. Vérifiez qu'elle entre dans le coffre à gaz."
+    ],
+    "tips": [
+      "Les bouteilles consignées allemandes grises contiennent déjà du propane. Le gaz d'été ou d'hiver concerne surtout le GPL à la pompe.",
+      "Les bouteilles autrichiennes sont identiques aux allemandes ; l'échange y est souvent possible."
+    ]
+  },
+  "alu-gasflessen": {
+    "title": "Bouteilles de gaz en aluminium à l'étranger",
+    "sum": "Légères, mais échangeables presque nulle part. Voici comment planifier votre gaz.",
+    "intro": "Les bouteilles en aluminium (comme Alugas 11 kg) sont plus légères que l'acier, mais le système d'échange ne fonctionne pratiquement qu'en Allemagne. Dans beaucoup de campings à l'étranger, elles ne sont pas échangées.",
+    "steps": [
+      "<b>Demandez au camping à l'avance</b> s'il échange ou remplit les bouteilles en aluminium.",
+      "<b>Raccordement au gaz sur l'emplacement ?</b> Vous n'avez alors pas besoin de bouteilles. Demandez quel raccord est nécessaire après le détendeur.",
+      "<b>Sinon : une bouteille locale en acier</b> à acheter ou à louer à la réception. Vérifiez la taille et le raccord (adaptateur).",
+      "<b>Calculez votre consommation.</b> Le Combi consomme 160–460 g de gaz par heure ; par temps de gel, une bouteille de 11 kg est vide en 1 à 3 jours.",
+      "<b>Économisez le gaz</b> avec le mode électrique ou mix si le branchement électrique le permet.",
+      "<b>Ne remplissez jamais</b> une bouteille consignée ou Alugas à une pompe GPL."
+    ],
+    "warn": "Deux bouteilles pleines de 11 kg ne suffisent pas par temps de gel pour une semaine de chauffage au gaz seul. Organisez à l'avance votre approvisionnement en gaz."
+  },
+  "verzekering": {
+    "title": "L'assurance à l'étranger",
+    "sum": "Où l'assurance camping-car NKC est valable.",
+    "intro": "L'assurance camping-car NKC (et l'assistance dépannage) est valable dans tous les pays qui figurent sur votre certificat international d'assurance automobile (IMV, anciennement carte verte) et qui ne sont pas barrés, y compris pendant le trajet entre ces pays.",
+    "steps": [
+      "<b>Kosovo (RKS) :</b> ne fait pas partie du système de la carte verte. Vous devez acheter une assurance frontière à la frontière ; la garantie tous risques et l'assistance dépannage de NKC n'y sont pas valables.",
+      "<b>Russie et Biélorussie :</b> depuis juin 2023, les attestations d'assurance néerlandaises n'y sont plus valables.",
+      "<b>Iran :</b> ne fait plus partie du système depuis 2024.",
+      "<b>Hors UE</b> (notamment Bosnie, Monténégro, Albanie, Serbie, Macédoine du Nord, Turquie, Maroc) : emportez l'IMV sur papier et vérifiez que la case du code pays n'est pas barrée.",
+      "<b>Remisé à l'étranger plus de 6 mois</b> : l'assurance prend alors fin."
+    ],
+    "tips": [
+      "En cas de doute sur un pays, appelez NKC : 033 467 70 80.",
+      "En cas de dommage hors UE : faites toujours établir un rapport de police."
+    ]
+  },
+  "papieren": {
+    "title": "Hors UE : papiers et frontière",
+    "sum": "Ce que vous présentez lors d'un contrôle à la frontière.",
+    "intro": "Si vous allez dans un pays hors UE, il y a un contrôle à la frontière.",
+    "steps": [
+      "<b>Passeport</b> ou carte d'identité de chacun (Royaume-Uni : passeport uniquement).",
+      "<b>Permis de conduire</b> et <b>certificat d'immatriculation</b>.",
+      "<b>IMV / carte verte</b> sur papier, code pays non barré.",
+      "<b>Gilets</b> pour tous les occupants, triangle de signalisation, trousse de secours.",
+      "<b>Faites noter les dégâts</b> à l'entrée."
+    ],
+    "tips": [
+      "Au Monténégro et dans certains pays voisins, vous devez vous enregistrer dans les 24 heures ; les campings s'en chargent généralement."
+    ]
+  },
+  "camping-vragen": {
+    "title": "Questions à poser au camping",
+    "sum": "Électricité, eau, vidange et gaz : demandez avant de réserver.",
+    "intro": "Le site ne dit souvent pas tout. Un petit mail à l'avance évite les surprises, surtout en hiver.",
+    "steps": [
+      "<b>Électricité</b> : combien d'ampères (6, 10 ou 16 A) ? Prise CEE ou Schuko ? Au compteur, et combien coûte un kWh ?",
+      "<b>Vidange en hiver</b> : demandez un emplacement avec une vidange qui fonctionne aussi en hiver. Souvent, ce n'est possible que dans une partie du camping.",
+      "<b>Eau</b> : robinet sur l'emplacement, ou en hiver seulement un point d'eau central ?",
+      "<b>Gaz sur l'emplacement</b> : quel raccord est nécessaire après le détendeur (DuoControl), et à quelles heures font-ils le raccordement ?",
+      "<b>Bouteilles de gaz</b> : lesquelles échangent-ils (acier ou aluminium, quelles tailles), et combien coûte une bouteille ?",
+      "<b>Neige</b> : les emplacements et les allées sont-ils déneigés ? Faut-il apporter sa propre pelle ?",
+      "<b>Skibus</b> : où est l'arrêt et à quelle heure part le premier bus ?",
+      "<b>Taxe de séjour</b> : par personne et par nuit, et les enfants sont-ils exemptés ?",
+      "<b>Arrivée et départ</b> : à partir de quelle heure l'arrivée, jusqu'à quelle heure le départ ?"
+    ],
+    "tips": [
+      "Gardez la confirmation de réservation dans la cabine : au Tyrol, vous en avez besoin lors des interdictions de circuler du week-end.",
+      "Les emplacements plus grands (confort) ont plus souvent 16 A, l'eau et la vidange."
+    ]
+  },
+  "kinderen": {
+    "title": "Voyager avec des enfants",
+    "sum": "Places assises, tâches attitrées et sécurité au camping.",
+    "intro": "Avec quelques règles fixes, tout le monde est prêt plus vite et le trajet reste détendu.",
+    "steps": [
+      "<b>Pendant la conduite</b>, chacun est assis à une place avec ceinture, jamais sur le lit à l'arrière.",
+      "<b>Siège enfant</b> selon les règles du pays (Autriche : jusqu'à 14 ans et 1,35 m).",
+      "<b>Tâches attitrées</b> : paillasson et marchepied rentrés, lumières éteintes, ses affaires rangées.",
+      "<b>Son propre sac</b> avec des jeux, un livre et une tablette ou un téléphone chargé.",
+      "<b>Au camping</b> : convenez d'un lieu de rendez-vous, et pas de jeux derrière le camping-car pendant les manœuvres."
+    ],
+    "warn": "Ne laissez jamais d'enfants dans un camping-car fermé au soleil."
+  },
+  "storing": {
+    "title": "Pannes et urgences",
+    "sum": "Odeur de gaz, coupure de courant, panne.",
+    "intro": "Restez calme et suivez cet ordre.",
+    "steps": [
+      "<b>Odeur de gaz :</b> robinet fermé, fenêtres ouvertes, ne touchez à aucun interrupteur, sortez.",
+      "<b>Pas de courant :</b> panneau, boîte à fusibles, borne du camping.",
+      "<b>Panne :</b> gilets enfilés, triangle posé, tout le monde derrière la glissière.",
+      "<b>Assistance dépannage NKC :</b> SOS International +31 33 467 70 88.",
+      "<b>Urgence :</b> 112.",
+      "<b>Numéros d'urgence par pays</b> : voir Pays. Autriche : police 133."
+    ],
+    "tips": [
+      "Voyant moteur allumé ? Continuez calmement jusqu'à un endroit sûr et appelez l'assistance s'il clignote ou si le camping-car perd de la puissance."
+    ]
+  },
+  "onweer-hagel": {
+    "title": "Tempête, orage et grêle",
+    "sum": "Rentrer à temps tout ce qui peut s'envoler.",
+    "intro": "Les rafales descendantes qui précèdent un orage arrivent souvent quelques minutes avant la première goutte. Prendre l'alerte au sérieux évite la plupart des dégâts.",
+    "steps": [
+      "<b>Suivez la météo</b> : activez les alertes dans une appli météo ou de radar d'orages. Vous avez souvent 20–30 minutes.",
+      "<b>Rentrez le store</b>, même avec des sangles anti-tempête : un store est une voile.",
+      "<b>Rangez les objets non fixés</b> : chaises, table, étendoir, tapis, barbecue.",
+      "<b>Fenêtres et lanterneaux fermés.</b>",
+      "<b>Emplacement</b> : pas sous un arbre isolé haut ou vieux, pas au sommet d'une colline ni dans un creux près de l'eau.",
+      "<b>Ne débranchez le câble électrique</b> que si l'orage est encore loin.",
+      "<b>Pendant l'orage</b> : restez à l'intérieur, ne touchez aucune partie métallique, ne prenez pas de douche et ne faites pas la vaisselle. Un bâtiment en dur à proximité est plus sûr si vous pouvez encore l'atteindre en sécurité.",
+      "<b>Ensuite</b> : vérifiez le toit, les lanterneaux, le store et le porte-vélos et photographiez immédiatement les dégâts pour l'assurance."
+    ],
+    "tips": [
+      "Un camping-car à cellule en polyester n'est pas une cage de Faraday comme une voiture.",
+      "Les bâches anti-grêle protègent contre la petite grêle, mais ne sortez plus pour les installer quand l'averse est déjà là."
+    ],
+    "warn": "Pendant un orage, ne sortez plus pour enrouler le store. Votre propre sécurité passe avant tout."
+  },
+  "diefstal": {
+    "title": "Prévenir le vol",
+    "sum": "Passer la nuit en sécurité et les ruses sur les parkings.",
+    "intro": "La plupart des vols ont lieu sur les aires d'autoroute et dans les villes animées. Quelques habitudes aident beaucoup.",
+    "steps": [
+      "<b>Passez la nuit</b> dans un camping ou sur une aire de camping-car surveillée, pas sur une aire d'autoroute.",
+      "<b>Portes verrouillées</b>, même si vous êtes juste dehors un instant et pendant la conduite en ville.",
+      "<b>Ne laissez rien de visible</b> dans la cabine.",
+      "<b>Abordé sur un parking</b> (\"il y a un problème avec votre pneu\") ? Clé retirée du contact et camping-car verrouillé. Souvent, l'un détourne l'attention pendant que l'autre vole.",
+      "<b>Après un arrêt</b> : faites le tour du camping-car, surtout les pneus.",
+      "<b>Documents</b> : copiez-les ou scannez-les et gardez à portée de main le numéro pour faire opposition sur les cartes bancaires.",
+      "<b>Répartissez l'argent</b> à plusieurs endroits."
+    ],
+    "tips": [
+      "La nuit, vous pouvez bloquer davantage les portes de la cabine avec une sangle tendue entre les poignées.",
+      "En ville : garez-vous en périphérie (P+R) et prenez les transports en commun."
+    ]
+  }
+}
