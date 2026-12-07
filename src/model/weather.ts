@@ -85,6 +85,12 @@ export interface TripWeather {
   error?: string | null;
 }
 
+/**
+ * Warnings for staying at a stop (one per stop, night and kind): `stop-wind_…`, `stop-vorst_…`,
+ * `stop-sneeuw_…`. They are pushed as 'weer-plek' for the night the family is there, not as route alarms.
+ */
+export const isStopWarning = (w: Pick<WeatherWarning, 'id'>) => w.id.startsWith('stop-');
+
 export const LEVEL_ORDER: Record<WarningLevel, number> = { info: 0, 'let-op': 1, gevaar: 2 };
 
 /** momentKey → flags, the engine input for ItemCondition.weather. */

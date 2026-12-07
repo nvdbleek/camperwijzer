@@ -23,11 +23,36 @@ export interface WeatherTexts {
   atWintry: string;
   atInfo: string;
   atDetail: string;
-  staySnow: { title(p: string): string; detail(cm: string): string };
-  stayFrost: { title(p: string): string; detail(c: string): string };
-  stayWind: { title(p: string): string; detail(kmh: number): string };
+  /** Staying at a stop, one warning per night: titles and advice sentences (rules.ts joins them). */
+  stay: StayTexts;
   /** Autobahn framing; the German title and description stay as they come. */
   road: { plannedClosure: string; closure: string; notice: string; sep: string };
+}
+
+export interface StayTexts {
+  windTitle(p: string, severe: boolean): string;
+  frostTitle(p: string, severe: boolean): string;
+  snowTitle(p: string, severe: boolean): string;
+  gusts(kmh: number): string;
+  /** Only with an awning on the vehicle. */
+  awning: string;
+  awningStorm: string;
+  wind: string;
+  storm: string;
+  frost(c: string): string;
+  heating: string;
+  heatingSevere: string;
+  /** Truma Combi heaters (combi-gas/-e/-diesel). */
+  frostControl: string;
+  waste: string;
+  wasteInsulated: string;
+  freshWater: string;
+  gas: string;
+  batteryLead: string;
+  batteryLithium: string;
+  snow(cm: string): string;
+  snowRoof: string;
+  snowSevere: string;
 }
 
 const m = (elevation: number | null) => (elevation != null ? `, ± ${Math.round(elevation)} m` : '');
@@ -48,9 +73,29 @@ const nl: WeatherTexts = {
   atInfo: 'Oostenrijk: situatieve winteruitrustingsplicht',
   atDetail: 'Van 1 november tot 15 april zijn bij sneeuw, sneeuwmodder of ijs winterbanden verplicht (min. 4 mm profiel). '
     + 'Bij het bord "Schneeketten" moeten kettingen op de aandrijfwielen. Live: ÖAMTC en ASFINAG.',
-  staySnow: { title: p => `Veel sneeuw in ${p}`, detail: cm => `Tot ${cm} cm: sneeuw op tijd van het dak, schoorsteen en ventilatie vrijhouden.` },
-  stayFrost: { title: p => `Strenge vorst in ${p}`, detail: c => `Tot ${c} °C: verwarming aan houden, waterleidingen en accu in de gaten.` },
-  stayWind: { title: p => `Harde wind in ${p}`, detail: k => `Windstoten tot ${k} km/u: luifel in, losse spullen binnen.` },
+  stay: {
+    windTitle: (p, x) => (x ? `Storm in ${p}` : `Harde wind in ${p}`),
+    frostTitle: (p, x) => (x ? `Strenge vorst in ${p}` : `Vorst in ${p}`),
+    snowTitle: (p, x) => (x ? `Zeer veel sneeuw in ${p}` : `Veel sneeuw in ${p}`),
+    gusts: k => `Windstoten tot ${k} km/u.`,
+    awning: 'Luifel inrollen of stevig vastzetten.',
+    awningStorm: 'Luifel inrollen en ingerold laten.',
+    wind: 'Losse spullen binnen, dakluiken dicht bij harde stoten.',
+    storm: 'Dakluiken en ramen dicht, losse spullen binnen, niet onder bomen; zet de neus van de camper in de wind als het kan.',
+    frost: c => `Tot ${c} °C.`,
+    heating: 'Verwarming aan, ook als jullie weg zijn.',
+    heatingSevere: 'Verwarming dag en nacht aan, ook als jullie weg zijn.',
+    frostControl: 'Truma Combi: gaat de verwarming uit, dan laat de vorstbeveiligingsklep (FrostControl) de boiler leeglopen.',
+    waste: 'Afvalwaterkraan open met een emmer eronder, zodat tank en kraan niet bevriezen.',
+    wasteInsulated: 'Geïsoleerde afvalwatertank: verwarming aan houden en de tank op tijd legen.',
+    freshWater: 'Houd het verse water in de verwarmde ruimte.',
+    gas: 'Het gasverbruik ligt veel hoger: controleer het gaspeil en houd een volle reservefles klaar.',
+    batteryLead: 'AGM-/gelaccu levert in de kou minder: laad op tijd bij en voorkom diep ontladen.',
+    batteryLithium: 'Lithiumaccu: niet laden onder 0 °C tenzij hij verwarmd is; hij hoort in de warme ruimte.',
+    snow: cm => `Tot ${cm} cm verse sneeuw.`,
+    snowRoof: 'Sneeuw op tijd van het dak (gewicht), uitlaat en schoorsteen van de verwarming vrijhouden, ventilatie open.',
+    snowSevere: 'Ook ’s nachts controleren: een dichte schoorsteen of uitlaat geeft kans op koolmonoxide.',
+  },
   road: { plannedClosure: 'Geplande afsluiting', closure: 'Afsluiting', notice: 'Melding', sep: ': ' },
 };
 
@@ -70,9 +115,29 @@ const en: WeatherTexts = {
   atInfo: 'Austria: winter equipment required depending on conditions',
   atDetail: 'From 1 November to 15 April, winter tyres (min. 4 mm tread) are required in snow, slush or ice. '
     + 'Where the "Schneeketten" sign is shown, chains must be fitted to the drive wheels. Live: ÖAMTC and ASFINAG.',
-  staySnow: { title: p => `Heavy snow in ${p}`, detail: cm => `Up to ${cm} cm: clear the snow off the roof in time, keep the flue and vents clear.` },
-  stayFrost: { title: p => `Severe frost in ${p}`, detail: c => `Down to ${c} °C: keep the heating on, keep an eye on the water pipes and battery.` },
-  stayWind: { title: p => `Strong wind in ${p}`, detail: k => `Gusts up to ${k} km/h: retract the awning, bring loose items inside.` },
+  stay: {
+    windTitle: (p, x) => (x ? `Gale in ${p}` : `Strong wind in ${p}`),
+    frostTitle: (p, x) => (x ? `Severe frost in ${p}` : `Frost in ${p}`),
+    snowTitle: (p, x) => (x ? `Very heavy snow in ${p}` : `Heavy snow in ${p}`),
+    gusts: k => `Gusts up to ${k} km/h.`,
+    awning: 'Retract the awning or tie it down firmly.',
+    awningStorm: 'Retract the awning and keep it in.',
+    wind: 'Bring loose items inside, close the roof vents in strong gusts.',
+    storm: 'Close roof vents and windows, bring loose items inside, do not park under trees; turn the nose of the motorhome into the wind if you can.',
+    frost: c => `Down to ${c} °C.`,
+    heating: 'Keep the heating on, also when you are out.',
+    heatingSevere: 'Keep the heating on day and night, also when you are out.',
+    frostControl: 'Truma Combi: if the heating goes off, the frost protection valve (FrostControl) drains the boiler.',
+    waste: 'Open the waste water valve with a bucket underneath so the tank and valve do not freeze.',
+    wasteInsulated: 'Insulated waste water tank: keep the heating on and empty the tank in time.',
+    freshWater: 'Keep the fresh water in the heated area.',
+    gas: 'Gas consumption is much higher: check the gas level and keep a full spare bottle ready.',
+    batteryLead: 'An AGM/gel battery delivers less in the cold: recharge in time and avoid deep discharge.',
+    batteryLithium: 'Lithium battery: do not charge below 0 °C unless it is heated; it belongs in the warm area.',
+    snow: cm => `Up to ${cm} cm of fresh snow.`,
+    snowRoof: 'Clear the snow off the roof in time (weight), keep the heater exhaust and flue clear, keep the vents open.',
+    snowSevere: 'Check at night too: a blocked flue or exhaust risks carbon monoxide.',
+  },
   road: { plannedClosure: 'Planned closure', closure: 'Closure', notice: 'Notice', sep: ': ' },
 };
 
@@ -92,9 +157,29 @@ const fr: WeatherTexts = {
   atInfo: 'Autriche : équipement hiver obligatoire selon les conditions',
   atDetail: 'Du 1er novembre au 15 avril, les pneus hiver (profil min. 4 mm) sont obligatoires en cas de neige, de neige fondue ou de verglas. '
     + 'Au panneau « Schneeketten », les chaînes doivent être montées sur les roues motrices. En direct : ÖAMTC et ASFINAG.',
-  staySnow: { title: p => `Fortes chutes de neige à ${p}`, detail: cm => `Jusqu’à ${cm} cm : déneigez le toit à temps, gardez la cheminée et les aérations dégagées.` },
-  stayFrost: { title: p => `Gel intense à ${p}`, detail: c => `Jusqu’à ${c} °C : laissez le chauffage allumé, surveillez les conduites d’eau et la batterie.` },
-  stayWind: { title: p => `Vent fort à ${p}`, detail: k => `Rafales jusqu’à ${k} km/h : rentrez l’auvent et les objets non fixés.` },
+  stay: {
+    windTitle: (p, x) => (x ? `Tempête à ${p}` : `Vent fort à ${p}`),
+    frostTitle: (p, x) => (x ? `Gel intense à ${p}` : `Gel à ${p}`),
+    snowTitle: (p, x) => (x ? `Très fortes chutes de neige à ${p}` : `Fortes chutes de neige à ${p}`),
+    gusts: k => `Rafales jusqu’à ${k} km/h.`,
+    awning: 'Rentrez l’auvent ou fixez-le solidement.',
+    awningStorm: 'Rentrez l’auvent et laissez-le rentré.',
+    wind: 'Rentrez les objets non fixés, fermez les lanterneaux en cas de fortes rafales.',
+    storm: 'Fermez lanterneaux et fenêtres, rentrez les objets non fixés, pas sous les arbres ; orientez l’avant du camping-car face au vent si possible.',
+    frost: c => `Jusqu’à ${c} °C.`,
+    heating: 'Laissez le chauffage allumé, même en votre absence.',
+    heatingSevere: 'Laissez le chauffage allumé jour et nuit, même en votre absence.',
+    frostControl: 'Truma Combi : si le chauffage s’arrête, la soupape antigel (FrostControl) vide le chauffe-eau.',
+    waste: 'Ouvrez la vanne des eaux usées avec un seau dessous pour que le réservoir et la vanne ne gèlent pas.',
+    wasteInsulated: 'Réservoir d’eaux usées isolé : laissez le chauffage allumé et videz-le à temps.',
+    freshWater: 'Gardez l’eau propre dans l’espace chauffé.',
+    gas: 'La consommation de gaz est bien plus élevée : contrôlez le niveau et gardez une bouteille de réserve pleine.',
+    batteryLead: 'Une batterie AGM/gel fournit moins par temps froid : rechargez à temps et évitez la décharge profonde.',
+    batteryLithium: 'Batterie lithium : ne pas charger sous 0 °C sauf si elle est chauffée ; elle doit être dans l’espace chauffé.',
+    snow: cm => `Jusqu’à ${cm} cm de neige fraîche.`,
+    snowRoof: 'Déneigez le toit à temps (poids), gardez la sortie et la cheminée du chauffage dégagées, aérations ouvertes.',
+    snowSevere: 'Vérifiez aussi la nuit : une cheminée ou une sortie bouchée expose au monoxyde de carbone.',
+  },
   road: { plannedClosure: 'Fermeture prévue', closure: 'Fermeture', notice: 'Info trafic', sep: ' : ' },
 };
 
@@ -114,9 +199,29 @@ const de: WeatherTexts = {
   atInfo: 'Österreich: situative Winterausrüstungspflicht',
   atDetail: 'Vom 1. November bis 15. April sind bei Schnee, Schneematsch oder Eis Winterreifen Pflicht (mind. 4 mm Profil). '
     + 'Beim Schild „Schneeketten“ müssen Ketten auf die Antriebsräder. Live: ÖAMTC und ASFINAG.',
-  staySnow: { title: p => `Viel Schnee in ${p}`, detail: cm => `Bis zu ${cm} cm: Schnee rechtzeitig vom Dach räumen, Kamin und Lüftung freihalten.` },
-  stayFrost: { title: p => `Strenger Frost in ${p}`, detail: c => `Bis ${c} °C: Heizung anlassen, Wasserleitungen und Batterie im Auge behalten.` },
-  stayWind: { title: p => `Starker Wind in ${p}`, detail: k => `Böen bis ${k} km/h: Markise einfahren, lose Sachen reinholen.` },
+  stay: {
+    windTitle: (p, x) => (x ? `Sturm in ${p}` : `Starker Wind in ${p}`),
+    frostTitle: (p, x) => (x ? `Strenger Frost in ${p}` : `Frost in ${p}`),
+    snowTitle: (p, x) => (x ? `Sehr viel Schnee in ${p}` : `Viel Schnee in ${p}`),
+    gusts: k => `Böen bis ${k} km/h.`,
+    awning: 'Markise einfahren oder fest abspannen.',
+    awningStorm: 'Markise einfahren und eingefahren lassen.',
+    wind: 'Lose Sachen reinholen, Dachluken bei starken Böen schließen.',
+    storm: 'Dachluken und Fenster schließen, lose Sachen reinholen, nicht unter Bäumen stehen; stell das Wohnmobil wenn möglich mit der Nase in den Wind.',
+    frost: c => `Bis ${c} °C.`,
+    heating: 'Heizung anlassen, auch wenn ihr unterwegs seid.',
+    heatingSevere: 'Heizung Tag und Nacht anlassen, auch wenn ihr unterwegs seid.',
+    frostControl: 'Truma Combi: Geht die Heizung aus, entleert das Frostschutzventil (FrostControl) den Boiler.',
+    waste: 'Abwasserhahn offen lassen und einen Eimer darunter stellen, damit Tank und Hahn nicht einfrieren.',
+    wasteInsulated: 'Isolierter Abwassertank: Heizung anlassen und den Tank rechtzeitig leeren.',
+    freshWater: 'Das Frischwasser im beheizten Bereich lassen.',
+    gas: 'Der Gasverbrauch ist viel höher: prüf den Füllstand und halte eine volle Reserveflasche bereit.',
+    batteryLead: 'Eine AGM-/Gelbatterie liefert bei Kälte weniger: rechtzeitig nachladen und Tiefentladung vermeiden.',
+    batteryLithium: 'Lithiumbatterie: unter 0 °C nicht laden, außer sie ist beheizt; sie gehört in den warmen Bereich.',
+    snow: cm => `Bis zu ${cm} cm Neuschnee.`,
+    snowRoof: 'Schnee rechtzeitig vom Dach räumen (Gewicht), Abgasrohr und Kamin der Heizung freihalten, Lüftung offen.',
+    snowSevere: 'Auch nachts kontrollieren: ein zugeschneiter Kamin oder Auspuff bedeutet Kohlenmonoxidgefahr.',
+  },
   road: { plannedClosure: 'Geplante Sperrung', closure: 'Sperrung', notice: 'Meldung', sep: ': ' },
 };
 
@@ -136,9 +241,29 @@ const es: WeatherTexts = {
   atInfo: 'Austria: equipamiento de invierno obligatorio según las condiciones',
   atDetail: 'Del 1 de noviembre al 15 de abril, con nieve, aguanieve o hielo son obligatorios los neumáticos de invierno (mín. 4 mm de dibujo). '
     + 'Con la señal «Schneeketten» hay que poner cadenas en las ruedas motrices. En directo: ÖAMTC y ASFINAG.',
-  staySnow: { title: p => `Mucha nieve en ${p}`, detail: cm => `Hasta ${cm} cm: quita a tiempo la nieve del techo y mantén libres la chimenea y la ventilación.` },
-  stayFrost: { title: p => `Helada fuerte en ${p}`, detail: c => `Hasta ${c} °C: deja la calefacción encendida y vigila las tuberías de agua y la batería.` },
-  stayWind: { title: p => `Viento fuerte en ${p}`, detail: k => `Rachas de hasta ${k} km/h: recoge el toldo y guarda los objetos sueltos.` },
+  stay: {
+    windTitle: (p, x) => (x ? `Temporal en ${p}` : `Viento fuerte en ${p}`),
+    frostTitle: (p, x) => (x ? `Helada fuerte en ${p}` : `Helada en ${p}`),
+    snowTitle: (p, x) => (x ? `Muchísima nieve en ${p}` : `Mucha nieve en ${p}`),
+    gusts: k => `Rachas de hasta ${k} km/h.`,
+    awning: 'Recoge el toldo o fíjalo bien.',
+    awningStorm: 'Recoge el toldo y déjalo recogido.',
+    wind: 'Guarda los objetos sueltos y cierra las claraboyas si hay rachas fuertes.',
+    storm: 'Cierra claraboyas y ventanas, guarda los objetos sueltos, no aparques bajo árboles; si puedes, pon el morro de la autocaravana de cara al viento.',
+    frost: c => `Hasta ${c} °C.`,
+    heating: 'Deja la calefacción encendida, también cuando salgáis.',
+    heatingSevere: 'Deja la calefacción encendida día y noche, también cuando salgáis.',
+    frostControl: 'Truma Combi: si la calefacción se apaga, la válvula antihielo (FrostControl) vacía el calentador.',
+    waste: 'Abre la llave de aguas grises con un cubo debajo para que el depósito y la llave no se congelen.',
+    wasteInsulated: 'Depósito de aguas grises aislado: deja la calefacción encendida y vacíalo a tiempo.',
+    freshWater: 'Mantén el agua limpia en la zona con calefacción.',
+    gas: 'El consumo de gas es mucho mayor: revisa el nivel y ten lista una bombona de reserva llena.',
+    batteryLead: 'Una batería AGM/gel rinde menos con frío: recárgala a tiempo y evita descargarla a fondo.',
+    batteryLithium: 'Batería de litio: no la cargues por debajo de 0 °C salvo que esté calefactada; debe ir en la zona cálida.',
+    snow: cm => `Hasta ${cm} cm de nieve nueva.`,
+    snowRoof: 'Quita a tiempo la nieve del techo (peso), mantén libres la salida de gases y la chimenea de la calefacción, ventilación abierta.',
+    snowSevere: 'Revísalo también de noche: una chimenea o salida tapada supone riesgo de monóxido de carbono.',
+  },
   road: { plannedClosure: 'Cierre previsto', closure: 'Cierre', notice: 'Aviso', sep: ': ' },
 };
 

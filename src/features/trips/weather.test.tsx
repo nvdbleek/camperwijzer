@@ -23,6 +23,18 @@ describe('weather UI', () => {
     expect(weatherCodeInfo(null).text).toBe('Onbekend');
   });
 
+  it('stop alarms in the card: one per stop, kind and level (the first night)', () => {
+    const stop = (id: string, level: WeatherWarning['level'], day: string, title: string): WeatherWarning =>
+      ({ id, level, title, detail: '', day, stopId: 's2', moment: null, source: 'open-meteo' });
+    const ws = [
+      stop('stop-vorst_s2_2030-01-07', 'let-op', '2030-01-07', 'Vorst in Camping Voorbeeld'),
+      stop('stop-vorst_s2_2030-01-06', 'let-op', '2030-01-06', 'Vorst in Camping Voorbeeld'),
+      stop('stop-vorst_s2_2030-01-08', 'gevaar', '2030-01-08', 'Strenge vorst in Camping Voorbeeld'),
+      stop('stop-wind_s2_2030-01-07', 'let-op', '2030-01-07', 'Harde wind in Camping Voorbeeld'),
+    ];
+    expect(sortWarnings(ws).map(x => x.id)).toEqual(['stop-vorst_s2_2030-01-08', 'stop-vorst_s2_2030-01-06', 'stop-wind_s2_2030-01-07']);
+  });
+
   it('links only for route countries', () => {
     const labels = roadLinks(skiTrip({ countries: ['AT'], stops: [] })).map(l => l.label);
     expect(labels).toContain('ÖAMTC Verkehrsservice');

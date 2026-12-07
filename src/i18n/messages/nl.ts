@@ -874,4 +874,7 @@ export const nl = {
   "tpl.standard": "Standaard: {list}.",
   "tpl.unlisted": "Wat de fabrikant niet vermeldt, is leeg gelaten of staat op de standaardwaarde.",
   "tpl.source": "Bron:",
+  // feat_stopalarms
+  "notif.w.plek": "Wind en vorst op de camping",
+  "notif.w.plek.hint": "Storm, strenge vorst of veel sneeuw waar jullie vannacht staan: luifel, verwarming, water en dak",
 };

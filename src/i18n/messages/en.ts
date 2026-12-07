@@ -876,6 +876,9 @@ const messages: Catalog = {
   "tpl.standard": "Standard: {list}.",
   "tpl.unlisted": "What the manufacturer does not state is left empty or set to the default.",
   "tpl.source": "Source:",
+  // feat_stopalarms
+  "notif.w.plek": "Wind and frost at the campsite",
+  "notif.w.plek.hint": "Storm, hard frost or heavy snow where you spend the night: awning, heating, water and roof",
 };
 
 export default messages;

@@ -90,6 +90,8 @@ export interface PushTexts {
   warning(title: string): string;
   today: string;
   tomorrow: string;
+  /** Stop alarms (wind/frost/snow at tonight's stop): the period they cover. */
+  tonight: string;
   onDay(dd: string, mm: string): string;
   codes: Record<WeatherCodeKey, string>;
 }
@@ -168,6 +170,7 @@ const nl: PushTexts = {
   warning: t => `Waarschuwing: ${t}`,
   today: 'Vandaag',
   tomorrow: 'Morgen',
+  tonight: 'Vanavond en vannacht',
   onDay: (d, m) => `Op ${d}-${m}`,
   codes: {
     unknown: 'Onbekend', sunny: 'Zonnig', partly: 'Licht bewolkt', cloudy: 'Bewolkt', rimeFog: 'Mist met rijp', fog: 'Mist',
@@ -251,6 +254,7 @@ const en: PushTexts = {
   warning: t => `Warning: ${t}`,
   today: 'Today',
   tomorrow: 'Tomorrow',
+  tonight: 'This evening and tonight',
   onDay: (d, m) => `On ${d}/${m}`,
   codes: {
     unknown: 'Unknown', sunny: 'Sunny', partly: 'Partly cloudy', cloudy: 'Cloudy', rimeFog: 'Freezing fog', fog: 'Fog',
@@ -334,6 +338,7 @@ const fr: PushTexts = {
   warning: t => `Alerte : ${t}`,
   today: 'Aujourd’hui',
   tomorrow: 'Demain',
+  tonight: 'Ce soir et cette nuit',
   onDay: (d, m) => `Le ${d}/${m}`,
   codes: {
     unknown: 'Inconnu', sunny: 'Ensoleillé', partly: 'Peu nuageux', cloudy: 'Nuageux', rimeFog: 'Brouillard givrant', fog: 'Brouillard',
@@ -417,6 +422,7 @@ const de: PushTexts = {
   warning: t => `Warnung: ${t}`,
   today: 'Heute',
   tomorrow: 'Morgen',
+  tonight: 'Heute Abend und in der Nacht',
   onDay: (d, m) => `Am ${d}.${m}.`,
   codes: {
     unknown: 'Unbekannt', sunny: 'Sonnig', partly: 'Leicht bewölkt', cloudy: 'Bewölkt', rimeFog: 'Gefrierender Nebel', fog: 'Nebel',
@@ -500,6 +506,7 @@ const es: PushTexts = {
   warning: t => `Aviso: ${t}`,
   today: 'Hoy',
   tomorrow: 'Mañana',
+  tonight: 'Esta tarde y esta noche',
   onDay: (d, m) => `El ${d}/${m}`,
   codes: {
     unknown: 'Desconocido', sunny: 'Soleado', partly: 'Poco nuboso', cloudy: 'Nuboso', rimeFog: 'Niebla helada', fog: 'Niebla',

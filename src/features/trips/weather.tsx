@@ -3,7 +3,7 @@ import { useDoc } from '../../lib/hooks';
 import { P } from '../../model/paths';
 import type { Trip } from '../../model/types';
 import {
-  LEVEL_ORDER, LIVE_ROAD_LINKS, weatherCodeInfo, type DayForecast, type TripWeather, type WarningLevel, type WeatherLeg, type WeatherWarning,
+  isStopWarning, LEVEL_ORDER, LIVE_ROAD_LINKS, weatherCodeInfo, type DayForecast, type TripWeather, type WarningLevel, type WeatherLeg, type WeatherWarning,
 } from '../../model/weather';
 import { routeCountries } from '../../engine';
 import { Icon } from '../../ui';
@@ -52,12 +52,15 @@ export function roadLinks(trip: Pick<Trip, 'countries' | 'stops'>) {
   return LIVE_ROAD_LINKS.filter(l => cs.includes(l.country));
 }
 
-/** Sorted warnings: worst first, then by day. Identical rule texts (e.g. one per leg) are shown once, on the first day. */
+/**
+ * Sorted warnings: worst first, then by day. Identical rule texts (e.g. one per leg) are shown once, on the first day;
+ * so are stop warnings with the same title (frost every night of a ski week: the first night, per level).
+ */
 export function sortWarnings(ws: WeatherWarning[]): WeatherWarning[] {
   const sorted = [...ws].sort((a, b) => LEVEL_ORDER[b.level] - LEVEL_ORDER[a.level] || (a.day ?? '').localeCompare(b.day ?? ''));
   const seen = new Set<string>();
   return sorted.filter(w => {
-    if (w.source !== 'regel') return true;
+    if (w.source !== 'regel' && !isStopWarning(w)) return true;
     const k = `${w.level}|${w.title}`;
     if (seen.has(k)) return false;
     seen.add(k);

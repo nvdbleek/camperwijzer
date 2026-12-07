@@ -876,6 +876,9 @@ const messages: Catalog = {
   "tpl.standard": "De serie: {list}.",
   "tpl.unlisted": "Lo que el fabricante no indica se deja vacío o con el valor predeterminado.",
   "tpl.source": "Fuente:",
+  // feat_stopalarms
+  "notif.w.plek": "Viento y helada en el camping",
+  "notif.w.plek.hint": "Temporal, helada fuerte o mucha nieve donde pasáis la noche: toldo, calefacción, agua y techo",
 };
 
 export default messages;

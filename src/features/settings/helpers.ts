@@ -22,6 +22,7 @@ export const MOMENT_LABELS: { kind: MomentKind; label: Key; hint: Key }[] = [
 export const WEATHER_NOTICES: { kind: WeatherNotice; label: Key; hint: Key }[] = [
   { kind: 'weer-info', label: 'notif.w.info', hint: 'notif.w.info.hint' },
   { kind: 'weer-alarm', label: 'notif.w.alarm', hint: 'notif.w.alarm.hint' },
+  { kind: 'weer-plek', label: 'notif.w.plek', hint: 'notif.w.plek.hint' },
 ];
 
 /** "00:00", "00:30", … "23:30". */

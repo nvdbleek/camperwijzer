@@ -876,6 +876,9 @@ const messages: Catalog = {
   "tpl.standard": "Serienmäßig: {list}.",
   "tpl.unlisted": "Was der Hersteller nicht angibt, bleibt leer oder steht auf dem Standardwert.",
   "tpl.source": "Quelle:",
+  // feat_stopalarms
+  "notif.w.plek": "Wind und Frost auf dem Campingplatz",
+  "notif.w.plek.hint": "Sturm, strenger Frost oder viel Schnee, wo ihr heute Nacht steht: Markise, Heizung, Wasser und Dach",
 };
 
 export default messages;

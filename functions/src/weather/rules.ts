@@ -3,6 +3,8 @@
  * Thresholds are deliberately simple and conservative for a 3.5 t motorhome.
  */
 import type { DayForecast, WarningLevel, WeatherFlag, WeatherLeg, WeatherWarning } from '../../../src/model/weather';
+import type { VehicleEquipment } from '../../../src/model/types';
+import { addDays } from '../../../src/engine/time';
 import type { RouteLeg, RoutePoint } from './route';
 import { num, TR_LANGS, type Lang } from '../i18n';
 import { inAllLangs, type WeatherTexts } from './texts';
@@ -10,8 +12,14 @@ import { inAllLangs, type WeatherTexts } from './texts';
 export const T = {
   snowLegCm: 0.5, // any real snowfall on the route
   snowLegHeavyCm: 8,
+  // Staying at a stop (one night): wind for the awning and a parked motorhome, frost for water and
+  // heating, snow for the roof and the heater flue.
   snowStayHeavyCm: 15,
-  frostSevere: -15,
+  snowStaySevereCm: 30,
+  frostStay: -2,
+  frostStayGevaar: -10,
+  gustStayLetOp: 50,
+  gustStayGevaar: 70,
   slipMin: 0.5, // min temp (°C) at/below which wet roads can freeze
   slipPrecipMm: 0.5,
   gustLetOp: 70, // km/h; high-sided vehicle
@@ -102,28 +110,95 @@ export function evaluateLeg(leg: RouteLeg, points: RoutePoint[], f: Forecasts, s
   };
 }
 
-/** Warnings for staying at a stop (days that are not the departure day). */
-export function evaluateStay(point: RoutePoint, f: Forecasts, travelDates: Set<string>): WeatherWarning[] {
+/** The vehicle equipment the stay advice depends on (no vehicle → generic advice, no awning). */
+export type StayEquipment = Partial<Pick<VehicleEquipment, 'awning' | 'heating' | 'battery' | 'insulatedWasteTank'>>;
+
+/** Conditions of one night at a stop (the afternoon and evening before included). */
+export interface NightValues { min: number | null; gustKmh: number | null; snowCm: number | null }
+
+/**
+ * Night `date` from daily data: the lowest temperature is that of the next morning (the next day's
+ * minimum when known, else the day's own); gusts and snow are those of the day itself.
+ */
+export function nightFromDaily(days: DayForecast[], date: string): NightValues {
+  const d = days.find(x => x.date === date);
+  const next = days.find(x => x.date === addDays(date, 1));
+  return { min: next?.min ?? d?.min ?? null, gustKmh: d?.gustKmh ?? null, snowCm: d?.snowCm ?? null };
+}
+
+/** Truma Combi heaters (gas, E and diesel) have the FrostControl drain valve. */
+const isTrumaCombi = (h: StayEquipment['heating']) => h === 'combi-gas' || h === 'combi-e' || h === 'combi-diesel';
+const sentences = (xs: (string | null | false | undefined)[]) => xs.filter((x): x is string => !!x).join(' ');
+
+/** Wind advice; the awning only when the vehicle has one. */
+export const windAdvice = (X: WeatherTexts, gust: number, severe: boolean, e: StayEquipment) => sentences([
+  X.stay.gusts(Math.round(gust)),
+  e.awning && (severe ? X.stay.awningStorm : X.stay.awning),
+  severe ? X.stay.storm : X.stay.wind,
+]);
+
+/** Frost advice: heating, Truma FrostControl, waste and fresh water; when severe also gas and battery. */
+export const frostAdvice = (X: WeatherTexts, lang: Lang, min: number, severe: boolean, e: StayEquipment) => sentences([
+  X.stay.frost(num(min, lang)),
+  severe ? X.stay.heatingSevere : X.stay.heating,
+  isTrumaCombi(e.heating) && X.stay.frostControl,
+  e.insulatedWasteTank ? X.stay.wasteInsulated : X.stay.waste,
+  X.stay.freshWater,
+  severe && X.stay.gas,
+  severe && e.battery && (e.battery === 'lithium' ? X.stay.batteryLithium : X.stay.batteryLead),
+]);
+
+export const snowAdvice = (X: WeatherTexts, lang: Lang, cm: number, severe: boolean) =>
+  sentences([X.stay.snow(num(cm, lang)), X.stay.snowRoof, severe && X.stay.snowSevere]);
+
+/** Wind, frost and snow warnings for one night at a stop (ids `stop-{wind|vorst|sneeuw}_{point}_{date}`). */
+export function stayWarnings(
+  point: Pick<RoutePoint, 'id' | 'stopId' | 'label' | 'labelTr'>, date: string, v: NightValues, e: StayEquipment = {},
+): WeatherWarning[] {
   const out: WeatherWarning[] = [];
   const name = (l: Lang) => labelIn(point, l)!;
-  for (const d of f[point.id]?.days ?? []) {
+  const base = { day: date, stopId: point.stopId ?? null };
+  const level = (severe: boolean): WarningLevel => (severe ? 'gevaar' : 'let-op');
+  if (v.gustKmh != null && v.gustKmh >= T.gustStayLetOp) {
+    const severe = v.gustKmh >= T.gustStayGevaar;
+    out.push(warn(`stop-wind_${point.id}_${date}`, level(severe),
+      (X, l) => ({ title: X.stay.windTitle(name(l), severe), detail: windAdvice(X, v.gustKmh!, severe, e) }), base));
+  }
+  if (v.min != null && v.min <= T.frostStay) {
+    const severe = v.min <= T.frostStayGevaar;
+    out.push(warn(`stop-vorst_${point.id}_${date}`, level(severe),
+      (X, l) => ({ title: X.stay.frostTitle(name(l), severe), detail: frostAdvice(X, l, v.min!, severe, e) }), base));
+  }
+  if (v.snowCm != null && v.snowCm >= T.snowStayHeavyCm) {
+    const severe = v.snowCm >= T.snowStaySevereCm;
+    out.push(warn(`stop-sneeuw_${point.id}_${date}`, level(severe),
+      (X, l) => ({ title: X.stay.snowTitle(name(l), severe), detail: snowAdvice(X, l, v.snowCm!, severe) }), base));
+  }
+  return out;
+}
+
+/** Hourly values for one night at one stop (replace the daily estimate for that night). */
+export interface NightOverride { pointId: string; date: string; values: NightValues }
+
+export interface StayOptions { equipment?: StayEquipment; night?: NightOverride | null }
+
+/** Warnings for staying at a stop: every night from arrival to the night before departure. */
+export function evaluateStay(point: RoutePoint, f: Forecasts, travelDates: Set<string>, opts: StayOptions = {}): WeatherWarning[] {
+  const days = f[point.id]?.days ?? [];
+  const out: WeatherWarning[] = [];
+  for (const d of days) {
     if (!point.dates.includes(d.date) || travelDates.has(`${point.stopId}|${d.date}`)) continue;
-    const base = { day: d.date, stopId: point.stopId ?? null };
-    if ((d.snowCm ?? 0) >= T.snowStayHeavyCm) {
-      out.push(warn(`stop-sneeuw_${point.id}_${d.date}`, 'let-op', (X, l) => ({ title: X.staySnow.title(name(l)), detail: X.staySnow.detail(num(d.snowCm!, l)) }), base));
-    }
-    if (d.min != null && d.min <= T.frostSevere) {
-      out.push(warn(`stop-vorst_${point.id}_${d.date}`, 'let-op', (X, l) => ({ title: X.stayFrost.title(name(l)), detail: X.stayFrost.detail(num(d.min!, l)) }), base));
-    }
-    if ((d.gustKmh ?? 0) >= T.gustLetOp) {
-      out.push(warn(`stop-wind_${point.id}_${d.date}`, 'let-op', (X, l) => ({ title: X.stayWind.title(name(l)), detail: X.stayWind.detail(Math.round(d.gustKmh!)) }), base));
-    }
+    const n = opts.night;
+    const v = n && n.pointId === point.id && n.date === d.date ? n.values : nightFromDaily(days, d.date);
+    out.push(...stayWarnings(point, d.date, v, opts.equipment));
   }
   return out;
 }
 
 /** All legs and warnings of a trip. */
-export function evaluate(route: { points: RoutePoint[]; legs: RouteLeg[] }, f: Forecasts, season?: string): { legs: WeatherLeg[]; warnings: WeatherWarning[] } {
+export function evaluate(
+  route: { points: RoutePoint[]; legs: RouteLeg[] }, f: Forecasts, season?: string, opts: StayOptions = {},
+): { legs: WeatherLeg[]; warnings: WeatherWarning[] } {
   const legs: WeatherLeg[] = [];
   const warnings: WeatherWarning[] = [];
   // A stop's departure day belongs to the leg, not to the stay.
@@ -133,6 +208,6 @@ export function evaluate(route: { points: RoutePoint[]; legs: RouteLeg[] }, f: F
     legs.push(r.leg);
     warnings.push(...r.warnings);
   }
-  for (const p of route.points) if (p.kind === 'stop') warnings.push(...evaluateStay(p, f, travel));
+  for (const p of route.points) if (p.kind === 'stop') warnings.push(...evaluateStay(p, f, travel, opts));
   return { legs, warnings };
 }

@@ -38,8 +38,11 @@ export interface Member {
   lang?: AppLang;
 }
 
-/** Weather pushes the member can switch off: the evening forecast before a travel day, and danger alerts. */
-export type WeatherNotice = 'weer-info' | 'weer-alarm';
+/**
+ * Weather pushes the member can switch off: the evening forecast before a travel day, danger alerts on
+ * the route, and wind/frost/snow at the stop where the family spends the night (DESIGN §7.5).
+ */
+export type WeatherNotice = 'weer-info' | 'weer-alarm' | 'weer-plek';
 
 export interface NotificationPrefs {
   enabled: boolean;

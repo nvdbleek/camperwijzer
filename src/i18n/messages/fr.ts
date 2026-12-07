@@ -876,6 +876,9 @@ const messages: Catalog = {
   "tpl.standard": "De série : {list}.",
   "tpl.unlisted": "Ce que le constructeur n’indique pas est laissé vide ou mis à la valeur par défaut.",
   "tpl.source": "Source :",
+  // feat_stopalarms
+  "notif.w.plek": "Vent et gel au camping",
+  "notif.w.plek.hint": "Tempête, fort gel ou neige abondante là où vous passez la nuit : auvent, chauffage, eau et toit",
 };
 
 export default messages;
