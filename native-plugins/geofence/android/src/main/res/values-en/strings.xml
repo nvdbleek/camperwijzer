@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Teksten van de native meldingen en dialogen (English). Android kiest op basis van de taal van het toestel. -->
+<resources>
+    <string name="cw_push_channel_name">Tasks and checklists</string>
+    <string name="cw_push_channel_description">What needs doing now: packing, departure, arrival and reminders.</string>
+    <string name="cw_push_done">Done</string>
+    <string name="cw_push_tick">✓ %1$s</string>
+    <string name="cw_push_open">Open</string>
+    <string name="cw_push_more">and %1$d more</string>
+    <string name="cw_push_left_list">%1$d still open: %2$s</string>
+    <string name="cw_push_left_open">%1$d still open. Tap to open the list.</string>
+    <string name="cw_geo_channel_name">Arrival and departure</string>
+    <string name="cw_geo_channel_description">Notification when you arrive at or leave home or a stop</string>
+    <string name="cw_geo_home_enter">Back home</string>
+    <string name="cw_geo_home_exit">Left home</string>
+    <string name="cw_geo_stop_enter">Arrived at %1$s</string>
+    <string name="cw_geo_stop_exit">Left %1$s</string>
+    <string name="cw_geo_stop_enter_unnamed">Arrived at the stop</string>
+    <string name="cw_geo_stop_exit_unnamed">Left the stop</string>
+    <string name="cw_geo_tap_to_open">Tap to open the checklist</string>
+    <string name="cw_geo_background_title">Location: allow all the time</string>
+    <string name="cw_geo_background_message">Camperwijzer then notices when you leave home or arrive at a stop, even when the app is closed, and gets the right checklist ready. Choose \"Allow all the time\" on the next screen.\n\nOnly arrival and departure are stored, no location history.</string>
+    <string name="cw_geo_continue">Continue</string>
+    <string name="cw_geo_not_now">Not now</string>
+    <string name="cw_geo_no_background_permission">No permission for location \"allow all the time\"</string>
+    <string name="cw_geo_register_failed">Could not register geofences</string>
+</resources>

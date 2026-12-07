@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Teksten van de native meldingen en dialogen (Deutsch). Android kiest op basis van de taal van het toestel. -->
+<resources>
+    <string name="cw_push_channel_name">Aufgaben und Checklisten</string>
+    <string name="cw_push_channel_description">Was jetzt zu tun ist: Packen, Abfahrt, Ankunft und Erinnerungen.</string>
+    <string name="cw_push_done">Erledigt</string>
+    <string name="cw_push_tick">✓ %1$s</string>
+    <string name="cw_push_open">Öffnen</string>
+    <string name="cw_push_more">und %1$d weitere</string>
+    <string name="cw_push_left_list">Noch %1$d offen: %2$s</string>
+    <string name="cw_push_left_open">Noch %1$d offen. Tippe, um die Liste zu öffnen.</string>
+    <string name="cw_geo_channel_name">Ankunft und Abfahrt</string>
+    <string name="cw_geo_channel_description">Benachrichtigung bei Ankunft oder Abfahrt zu Hause oder an einem Halt</string>
+    <string name="cw_geo_home_enter">Wieder zu Hause</string>
+    <string name="cw_geo_home_exit">Von zu Hause losgefahren</string>
+    <string name="cw_geo_stop_enter">Angekommen in %1$s</string>
+    <string name="cw_geo_stop_exit">Abfahrt von %1$s</string>
+    <string name="cw_geo_stop_enter_unnamed">Am Halt angekommen</string>
+    <string name="cw_geo_stop_exit_unnamed">Vom Halt abgefahren</string>
+    <string name="cw_geo_tap_to_open">Tippe, um die Checkliste zu öffnen</string>
+    <string name="cw_geo_background_title">Standort: immer zulassen</string>
+    <string name="cw_geo_background_message">So merkt Camperwijzer, wann du zu Hause losfährst oder an einem Halt ankommst, auch wenn die App geschlossen ist, und legt die passende Checkliste bereit. Wähle im nächsten Bildschirm „Immer zulassen“.\n\nNur Ankunft und Abfahrt werden gespeichert, kein Standortverlauf.</string>
+    <string name="cw_geo_continue">Weiter</string>
+    <string name="cw_geo_not_now">Nicht jetzt</string>
+    <string name="cw_geo_no_background_permission">Keine Berechtigung für Standort „immer zulassen“</string>
+    <string name="cw_geo_register_failed">Geofences konnten nicht registriert werden</string>
+</resources>

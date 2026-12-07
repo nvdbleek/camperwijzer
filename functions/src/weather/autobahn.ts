@@ -7,6 +7,7 @@
 import type { WeatherWarning } from '../../../src/model/weather';
 import { distanceToSegmentKm, type LatLng, type RouteLeg } from './route';
 import type { Fetch } from './openmeteo';
+import { inAllLangs } from './texts';
 
 const BASE = 'https://verkehr.autobahn.de/o/autobahn';
 /** North–south and east–west trunk motorways (covers NL/BE → South Germany → AT). */
@@ -66,13 +67,21 @@ export function roadWarnings(items: RoadItem[], leg: Pick<RouteLeg, 'line' | 'mo
     const closure = (item.display_type ?? '').startsWith('CLOSURE');
     const blocked = item.isBlocked === true || item.isBlocked === 'true';
     const full = closure && item.display_type === 'CLOSURE' && !item.future;
-    const detail = (item.description ?? []).map(s => s.trim()).filter(Boolean).filter(s => !/^Ereignisnummer/.test(s)).join(' · ');
+    const raw = (item.description ?? []).map(s => s.trim()).filter(Boolean).filter(s => !/^Ereignisnummer/.test(s)).join(' · ');
+    // The German road text stays as it is; only our own framing ("Afsluiting: …") is translated.
+    const detail = raw.length > 280 ? `${raw.slice(0, 277)}…` : raw;
+    const road = `${(item.title ?? '').trim()}${item.subtitle ? ` (${item.subtitle.trim()})` : ''}`;
+    const texts = inAllLangs(X => ({
+      title: `${closure ? (item.future ? X.road.plannedClosure : X.road.closure) : X.road.notice}${X.road.sep}${road}`,
+      detail,
+    }));
     return {
       id: `ab_${safeId(leg.moment)}_${safeId(item.identifier ?? item.title ?? 'x')}`,
       level: full || blocked ? 'let-op' : 'info',
-      title: `${closure ? (item.future ? 'Geplande afsluiting' : 'Afsluiting') : 'Melding'}: ${(item.title ?? '').trim()}${item.subtitle ? ` (${item.subtitle.trim()})` : ''}`,
-      detail: detail.length > 280 ? `${detail.slice(0, 277)}…` : detail,
+      title: texts.nl.title,
+      detail,
       day: leg.date, moment: leg.moment, stopId: leg.toStopId, source: 'autobahn', url: 'https://verkehr.autobahn.de/',
+      tr: texts.tr,
     } satisfies WeatherWarning;
   });
 }

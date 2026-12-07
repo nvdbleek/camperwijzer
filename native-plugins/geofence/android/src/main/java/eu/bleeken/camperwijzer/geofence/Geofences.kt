@@ -70,7 +70,7 @@ object Geofences {
             (android.os.Build.VERSION.SDK_INT >= 29 && !granted(ctx, Manifest.permission.ACCESS_BACKGROUND_LOCATION))
         ) {
             // Configuratie blijft bewaard; na het toekennen registreert requestPermissions() alsnog.
-            return done(false, "Geen toestemming voor locatie \"altijd toestaan\"")
+            return done(false, ctx.getString(R.string.cw_geo_no_background_permission))
         }
         val fences = cfg.regions.take(100).map {
             Geofence.Builder()

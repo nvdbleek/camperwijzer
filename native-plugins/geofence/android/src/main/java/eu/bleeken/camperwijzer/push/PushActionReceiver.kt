@@ -5,6 +5,7 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import androidx.core.app.NotificationManagerCompat
+import eu.bleeken.camperwijzer.geofence.R
 
 /**
  * Knoppen op een melding, zonder de app te openen; het afvinken zelf doet CompleteWorker (zo nodig later,
@@ -79,9 +80,9 @@ class PushActionReceiver : BroadcastReceiver() {
         val left = remaining.size + more
         d["checks"] = PushService.checksJson(remaining)
         d["body"] = if (remaining.isNotEmpty()) {
-            "Nog $left open: ${PushService.listText(remaining.map { it.text }, more)}"
+            ctx.getString(R.string.cw_push_left_list, left, PushService.listText(ctx, remaining.map { it.text }, more))
         } else {
-            "Nog $left open. Tik om de lijst te openen."
+            ctx.getString(R.string.cw_push_left_open, left)
         }
         PushService.show(ctx, d, silent = true)
     }

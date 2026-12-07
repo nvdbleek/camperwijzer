@@ -56,14 +56,15 @@ class GeofenceReceiver : BroadcastReceiver() {
         val nm = NotificationManagerCompat.from(ctx)
         if (!nm.areNotificationsEnabled()) return
         nm.createNotificationChannel(
-            NotificationChannel(CHANNEL, "Aankomst en vertrek", NotificationManager.IMPORTANCE_HIGH)
-                .apply { description = "Melding bij aankomst bij of vertrek van thuis of een stop" },
+            NotificationChannel(CHANNEL, ctx.getString(R.string.cw_geo_channel_name), NotificationManager.IMPORTANCE_HIGH)
+                .apply { description = ctx.getString(R.string.cw_geo_channel_description) },
         )
+        val stop = name?.ifBlank { null }
         val title = when {
-            stopId == "home" && kind == "enter" -> "Weer thuis"
-            stopId == "home" -> "Vertrokken van thuis"
-            kind == "enter" -> "Aangekomen bij ${name?.ifBlank { null } ?: "de stop"}"
-            else -> "Vertrokken van ${name?.ifBlank { null } ?: "de stop"}"
+            stopId == "home" && kind == "enter" -> ctx.getString(R.string.cw_geo_home_enter)
+            stopId == "home" -> ctx.getString(R.string.cw_geo_home_exit)
+            kind == "enter" -> stop?.let { ctx.getString(R.string.cw_geo_stop_enter, it) } ?: ctx.getString(R.string.cw_geo_stop_enter_unnamed)
+            else -> stop?.let { ctx.getString(R.string.cw_geo_stop_exit, it) } ?: ctx.getString(R.string.cw_geo_stop_exit_unnamed)
         }
         // Tik → app opent op /trips/{tripId}; de web-app krijgt de URL via App 'appUrlOpen' / getLaunchUrl().
         val open = ctx.packageManager.getLaunchIntentForPackage(ctx.packageName)!!.apply {
@@ -76,7 +77,7 @@ class GeofenceReceiver : BroadcastReceiver() {
             .setSmallIcon(R.drawable.cw_ic_notification)
             .setColor(0xFF1F5F8B.toInt())
             .setContentTitle(title)
-            .setContentText("Tik om de checklist te openen")
+            .setContentText(ctx.getString(R.string.cw_geo_tap_to_open))
             .setContentIntent(pi)
             .setAutoCancel(true)
             .setPriority(NotificationCompat.PRIORITY_HIGH)

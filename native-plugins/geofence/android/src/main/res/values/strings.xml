@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Teksten van de native meldingen en dialogen (Nederlands (standaard)). Android kiest op basis van de taal van het toestel. -->
+<resources>
+    <string name="cw_push_channel_name">Taken en checklists</string>
+    <string name="cw_push_channel_description">Wat er nu te doen is: inpakken, vertrek, aankomst en herinneringen.</string>
+    <string name="cw_push_done">Klaar</string>
+    <string name="cw_push_tick">✓ %1$s</string>
+    <string name="cw_push_open">Openen</string>
+    <string name="cw_push_more">en nog %1$d</string>
+    <string name="cw_push_left_list">Nog %1$d open: %2$s</string>
+    <string name="cw_push_left_open">Nog %1$d open. Tik om de lijst te openen.</string>
+    <string name="cw_geo_channel_name">Aankomst en vertrek</string>
+    <string name="cw_geo_channel_description">Melding bij aankomst bij of vertrek van thuis of een stop</string>
+    <string name="cw_geo_home_enter">Weer thuis</string>
+    <string name="cw_geo_home_exit">Vertrokken van thuis</string>
+    <string name="cw_geo_stop_enter">Aangekomen bij %1$s</string>
+    <string name="cw_geo_stop_exit">Vertrokken van %1$s</string>
+    <string name="cw_geo_stop_enter_unnamed">Aangekomen bij de stop</string>
+    <string name="cw_geo_stop_exit_unnamed">Vertrokken van de stop</string>
+    <string name="cw_geo_tap_to_open">Tik om de checklist te openen</string>
+    <string name="cw_geo_background_title">Locatie: altijd toestaan</string>
+    <string name="cw_geo_background_message">Camperwijzer merkt zo wanneer je thuis vertrekt of bij een stop aankomt, ook als de app dicht is, en zet dan de juiste checklist klaar. Kies in het volgende scherm \"Altijd toestaan\".\n\nAlleen aankomst en vertrek worden bewaard, geen locatiespoor.</string>
+    <string name="cw_geo_continue">Verder</string>
+    <string name="cw_geo_not_now">Niet nu</string>
+    <string name="cw_geo_no_background_permission">Geen toestemming voor locatie \"altijd toestaan\"</string>
+    <string name="cw_geo_register_failed">Geofences registreren mislukt</string>
+</resources>

@@ -9,7 +9,8 @@ import type { Firestore } from 'firebase-admin/firestore';
 import { logger } from 'firebase-functions';
 import { P } from '../../src/model/paths';
 import type { MaintenanceItem, Member, Vehicle } from '../../src/model/types';
-import { daysUntil, maintenanceLogId, reminderStage, type ReminderStage } from '../../src/model/maintenance';
+import { daysUntil, MAINTENANCE_DEFAULTS, maintenanceLogId, reminderStage, type ReminderStage } from '../../src/model/maintenance';
+import { langOf, perLang, t, type Lang } from './i18n';
 import type { PushData } from './messages';
 import { inQuietHours, isParent, prefsOf } from './routing';
 import { sendToUsers } from './send';
@@ -49,18 +50,29 @@ export function recipientsNow(members: Member[], now: number, tz: string): Membe
   return awake;
 }
 
-const when = (r: DueReminder) => (r.days < 0 ? `${-r.days} ${r.days === -1 ? 'dag' : 'dagen'} verlopen` : r.days === 0 ? 'verloopt vandaag' : `verloopt over ${r.days} ${r.days === 1 ? 'dag' : 'dagen'}`);
+const when = (r: DueReminder, lang: Lang) => {
+  const T = t(lang);
+  return r.days < 0 ? T.maintOverdue(-r.days) : r.days === 0 ? T.maintToday : T.maintIn(r.days);
+};
+
+/** A default item's label in `lang`, as long as the user kept the Dutch default label; otherwise their own label. */
+export function maintenanceLabel(item: Pick<MaintenanceItem, 'key' | 'label'>, lang: Lang): string {
+  const def = MAINTENANCE_DEFAULTS.find(d => d.key === item.key);
+  return def && def.label === item.label ? t(lang).maintLabels[item.key] ?? item.label : item.label;
+}
 
 /** Push text for today's reminders (one push for all items). Pure. */
-export function maintenanceMessage(rs: DueReminder[]): PushData {
+export function maintenanceMessage(rs: DueReminder[], lang: Lang = 'nl'): PushData {
+  const T = t(lang);
   const vehicles = new Set(rs.map(r => r.vehicleId));
   const url = vehicles.size === 1 ? `/camper/${rs[0]!.vehicleId}` : '/camper';
-  const name = (r: DueReminder) => (vehicles.size > 1 && r.vehicleName ? `${r.item.label} (${r.vehicleName})` : r.item.label);
+  const label = (r: DueReminder) => maintenanceLabel(r.item, lang);
+  const name = (r: DueReminder) => (vehicles.size > 1 && r.vehicleName ? `${label(r)} (${r.vehicleName})` : label(r));
   if (rs.length === 1) {
     const r = rs[0]!;
-    return { title: `${name(r)} ${when(r)}`, body: `Plan het op tijd in. Tik op "Gedaan" in de app als het gebeurd is.`, url, tag: 'onderhoud' };
+    return { title: `${name(r)} ${when(r, lang)}`, body: T.maintBody, url, tag: 'onderhoud' };
   }
-  return { title: `Onderhoud: ${rs.length} punten`, body: rs.map(r => `${name(r)} ${when(r)}`).join('. ') + '.', url, tag: 'onderhoud' };
+  return { title: T.maintMany(rs.length), body: rs.map(r => `${name(r)} ${when(r, lang)}`).join('. ') + '.', url, tag: 'onderhoud' };
 }
 
 async function createOnce(db: Firestore, path: string, data: Record<string, unknown>): Promise<boolean> {
@@ -92,8 +104,8 @@ export async function runMaintenanceCheck(env: Env, groupId: string, tz: string,
     if (created) fresh.push(r);
   }
   if (fresh.length && to.length) {
-    const data = maintenanceMessage(fresh);
-    const res = await sendToUsers(db, env.messaging, to.map(m => ({ uid: m.uid, data: { ...data, groupId } })));
+    const data = perLang(lang => maintenanceMessage(fresh, lang));
+    const res = await sendToUsers(db, env.messaging, to.map(m => ({ uid: m.uid, data: { ...data(langOf(m)), groupId } })));
     await Promise.all(fresh.map(r => db.doc(`${P.notifications(groupId)}/${r.logId}`).update({ sent: true, sentAt: Date.now(), reached: res.reached })));
     logger.info('Onderhoudsmelding', { groupId, items: fresh.length, to: to.length });
   }

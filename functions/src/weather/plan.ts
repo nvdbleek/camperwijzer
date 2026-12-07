@@ -1,11 +1,12 @@
 /** Which trips get weather, and which weather pushes go out (DESIGN §7.5). Pure. */
 import type { Member, Trip, WeatherNotice } from '../../../src/model/types';
-import { LEVEL_ORDER, weatherCodeInfo, type TripWeather, type WeatherLeg, type WeatherWarning } from '../../../src/model/weather';
+import { LEVEL_ORDER, type TripWeather, type WeatherLeg, type WeatherWarning } from '../../../src/model/weather';
 import { addDays, dateOf, isValidLocal } from '../../../src/engine/time';
 import type { PushData } from '../messages';
 import { listText } from '../messages';
 import { inQuietHours, prefsOf } from '../routing';
 import { localDate, localMinutes } from '../time';
+import { langOf, t, weatherCodeText, type Lang } from '../i18n';
 
 /** Fetch from this many days before departure (Open-Meteo reaches 16 days). */
 export const DAYS_AHEAD = 14;
@@ -52,7 +53,7 @@ export function underway(trip: Pick<Trip, 'phase' | 'depart' | 'returnHome'>, to
   return dateOf(trip.depart) <= today && today <= end;
 }
 
-export interface WeatherAudience { uid: string; info: boolean; alarm: boolean }
+export interface WeatherAudience { uid: string; info: boolean; alarm: boolean; lang: Lang }
 
 /**
  * Grown-ups with notifications on, outside their quiet hours, and which weather pushes they want:
@@ -64,7 +65,7 @@ export function weatherAudience(members: Member[], now: number, tz: string): Wea
     .filter(m => m.role !== 'kind')
     .map(m => ({ m, p: prefsOf(m) }))
     .filter(({ p }) => p.enabled && !inQuietHours(now, tz, p.quietHours))
-    .map(({ m, p }) => ({ uid: m.uid, info: !p.mutedMoments.includes('weer-info'), alarm: !p.mutedMoments.includes('weer-alarm') }))
+    .map(({ m, p }) => ({ uid: m.uid, info: !p.mutedMoments.includes('weer-info'), alarm: !p.mutedMoments.includes('weer-alarm'), lang: langOf(m) }))
     .filter(a => a.info || a.alarm);
 }
 
@@ -75,16 +76,25 @@ export function weatherRecipients(members: Member[], now: number, tz: string, ki
     .map(a => a.uid);
 }
 
-const lcFirst = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
+/** A warning's title and detail in `lang` (from `tr`; Dutch when missing). */
+export function warningText(w: Pick<WeatherWarning, 'title' | 'detail' | 'tr'>, lang: Lang): { title: string; detail: string } {
+  const x = lang === 'nl' ? undefined : w.tr?.[lang];
+  return x?.title ? x : { title: w.title, detail: w.detail };
+}
+
+/** A leg's label in `lang` (from `tr`; Dutch when missing). */
+export const legLabel = (l: Pick<WeatherLeg, 'label' | 'tr'>, lang: Lang) => (lang === 'nl' ? l.label : l.tr?.[lang]?.label || l.label);
 
 /** "Morgen sneeuw op de route" + summary. */
-export function eveningMessage(tripId: string, warnings: WeatherWarning[]): PushData {
+export function eveningMessage(tripId: string, warnings: WeatherWarning[], lang: Lang = 'nl'): PushData {
+  const T = t(lang);
   const top = warnings[0]!;
-  const title = top.source === 'open-meteo' ? `Morgen ${lcFirst(top.title)}` : `Morgen: ${top.title}`;
-  const rest = warnings.slice(1).map(w => w.title);
+  const topText = warningText(top, lang);
+  const title = T.eveningTitle(topText.title, top.source === 'open-meteo');
+  const rest = warnings.slice(1).map(w => warningText(w, lang).title);
   return {
     title,
-    body: rest.length ? `${top.detail}\nOok: ${listText(rest, 2)}` : top.detail,
+    body: rest.length ? `${topText.detail}\n${T.also}${listText(rest, 2, ' · ', lang)}` : topText.detail,
     url: `/trips/${tripId}`,
     tag: `${tripId}_weer`,
     ...(top.level === 'gevaar' ? { urgent: '1' as const } : {}),
@@ -92,15 +102,16 @@ export function eveningMessage(tripId: string, warnings: WeatherWarning[]): Push
 }
 
 /** "Morgen reisdag: A → B" with the forecast, when there is nothing to warn about. */
-export function forecastMessage(tripId: string, legs: Pick<WeatherLeg, 'label' | 'min' | 'max' | 'snowCm' | 'code'>[]): PushData {
+export function forecastMessage(tripId: string, legs: Pick<WeatherLeg, 'label' | 'tr' | 'min' | 'max' | 'snowCm' | 'code'>[], lang: Lang = 'nl'): PushData {
+  const T = t(lang);
   const deg = (n: number | null) => (n == null ? '?' : `${Math.round(n)}°`);
   const line = (l: (typeof legs)[number]) => {
-    const snow = l.snowCm != null && l.snowCm >= 0.5 ? `, ${Math.round(l.snowCm)} cm sneeuw` : '';
-    return `${weatherCodeInfo(l.code).text}, ${deg(l.min)} tot ${deg(l.max)}${snow}`;
+    const snow = l.snowCm != null && l.snowCm >= 0.5 ? `, ${T.snowCm(Math.round(l.snowCm))}` : '';
+    return `${weatherCodeText(l.code, lang)}, ${T.range(deg(l.min), deg(l.max))}${snow}`;
   };
   return {
-    title: `Morgen reisdag: ${legs.map(l => l.label).join(', ')}`,
-    body: `${legs.map(line).join('. ')}. Geen weerswaarschuwingen.`,
+    title: T.forecastTitle(legs.map(l => legLabel(l, lang)).join(', ')),
+    body: `${legs.map(line).join('. ')}. ${T.noWarnings}`,
     url: `/trips/${tripId}`,
     tag: `${tripId}_weer`,
   };
@@ -109,16 +120,18 @@ export function forecastMessage(tripId: string, legs: Pick<WeatherLeg, 'label' |
 /** The evening push for one person: the warnings they want, else (info on) the plain forecast, else nothing. */
 export function eveningFor(a: WeatherAudience, tripId: string, warnings: WeatherWarning[], legs: WeatherLeg[]): PushData | null {
   const wanted = warnings.filter(w => (w.level === 'gevaar' ? a.alarm : a.info));
-  if (wanted.length) return eveningMessage(tripId, wanted);
-  return a.info && legs.length ? forecastMessage(tripId, legs) : null;
+  if (wanted.length) return eveningMessage(tripId, wanted, a.lang);
+  return a.info && legs.length ? forecastMessage(tripId, legs, a.lang) : null;
 }
 
 /** A new danger warning while under way. */
-export function dangerMessage(tripId: string, w: WeatherWarning, today: string): PushData {
-  const when = !w.day || w.day === today ? 'Vandaag' : w.day === addDays(today, 1) ? 'Morgen' : `Op ${w.day.slice(8)}-${w.day.slice(5, 7)}`;
+export function dangerMessage(tripId: string, w: WeatherWarning, today: string, lang: Lang = 'nl'): PushData {
+  const T = t(lang);
+  const text = warningText(w, lang);
+  const when = !w.day || w.day === today ? T.today : w.day === addDays(today, 1) ? T.tomorrow : T.onDay(w.day.slice(8), w.day.slice(5, 7));
   return {
-    title: `Waarschuwing: ${w.title}`,
-    body: `${when} · ${w.detail}`,
+    title: T.warning(text.title),
+    body: `${when} · ${text.detail}`,
     url: `/trips/${tripId}`,
     tag: `${tripId}_weer_gevaar`,
     urgent: '1',

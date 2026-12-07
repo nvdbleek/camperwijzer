@@ -42,6 +42,8 @@ export interface WeatherLeg {
   toStopId: string | null; // null = home
   /** Label, e.g. "Thuis → Tussenstop". */
   label: string;
+  /** Translations of `label` (Dutch stays in `label`). */
+  tr?: Partial<Record<'en' | 'fr' | 'de' | 'es', { label: string }>>;
   /** Point ids along the leg in driving order (stops at either end included). */
   pointIds: string[];
   flags: WeatherFlag[];
@@ -65,6 +67,8 @@ export interface WeatherWarning {
   moment?: string | null;
   source: 'open-meteo' | 'autobahn' | 'regel';
   url?: string | null;
+  /** Translations of `title`/`detail` (Dutch stays in the main fields). */
+  tr?: Partial<Record<'en' | 'fr' | 'de' | 'es', { title: string; detail: string }>>;
 }
 
 export interface TripWeather {

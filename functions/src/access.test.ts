@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import type { Account } from '../../src/model/access';
 import type { OutMessage } from './send';
+import type { Lang } from './i18n';
 import { AccessError, approveMember, decide, requestAccess, requestMessage, type AccessStore } from './access';
 
-function fakeStore(init: { accounts?: Record<string, Account>; members?: string[]; invites?: string[]; admins?: string[] } = {}) {
+function fakeStore(init: { accounts?: Record<string, Account>; members?: string[]; invites?: string[]; admins?: string[]; langs?: Record<string, Lang> } = {}) {
   const accounts: Record<string, Account> = { ...init.accounts };
   const pushed: OutMessage[] = [];
   const store: AccessStore = {
@@ -13,6 +14,7 @@ function fakeStore(init: { accounts?: Record<string, Account>; members?: string[
     isMember: async uid => (init.members ?? []).includes(uid),
     hasInvite: async email => (init.invites ?? []).includes(email),
     adminUids: async () => init.admins ?? [],
+    langOf: async uid => init.langs?.[uid] ?? 'nl',
     push: async m => { pushed.push(...m); },
   };
   return { store, accounts, pushed };

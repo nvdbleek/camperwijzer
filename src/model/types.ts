@@ -31,6 +31,8 @@ export interface Member {
   profiles: string[];
   notifications: NotificationPrefs;
   joined: Millis;
+  /** App language; missing → 'nl'. Also used for push texts (functions). */
+  lang?: 'nl' | 'en' | 'fr' | 'de' | 'es';
 }
 
 /** Weather pushes the member can switch off: the evening forecast before a travel day, and danger alerts. */

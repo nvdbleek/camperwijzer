@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Teksten van de native meldingen en dialogen (Français). Android kiest op basis van de taal van het toestel. -->
+<resources>
+    <string name="cw_push_channel_name">Tâches et check-lists</string>
+    <string name="cw_push_channel_description">Ce qu’il y a à faire maintenant : bagages, départ, arrivée et rappels.</string>
+    <string name="cw_push_done">Fait</string>
+    <string name="cw_push_tick">✓ %1$s</string>
+    <string name="cw_push_open">Ouvrir</string>
+    <string name="cw_push_more">et encore %1$d</string>
+    <string name="cw_push_left_list">Encore %1$d à faire : %2$s</string>
+    <string name="cw_push_left_open">Encore %1$d à faire. Touchez pour ouvrir la liste.</string>
+    <string name="cw_geo_channel_name">Arrivée et départ</string>
+    <string name="cw_geo_channel_description">Notification à l’arrivée ou au départ de la maison ou d’une étape</string>
+    <string name="cw_geo_home_enter">De retour à la maison</string>
+    <string name="cw_geo_home_exit">Départ de la maison</string>
+    <string name="cw_geo_stop_enter">Arrivée à %1$s</string>
+    <string name="cw_geo_stop_exit">Départ de %1$s</string>
+    <string name="cw_geo_stop_enter_unnamed">Arrivée à l’étape</string>
+    <string name="cw_geo_stop_exit_unnamed">Départ de l’étape</string>
+    <string name="cw_geo_tap_to_open">Touchez pour ouvrir la check-list</string>
+    <string name="cw_geo_background_title">Position : toujours autoriser</string>
+    <string name="cw_geo_background_message">Camperwijzer détecte ainsi quand vous quittez la maison ou arrivez à une étape, même quand l’app est fermée, et prépare la bonne check-list. Choisissez « Toujours autoriser » sur l’écran suivant.\n\nSeuls l’arrivée et le départ sont enregistrés, aucun historique de position.</string>
+    <string name="cw_geo_continue">Continuer</string>
+    <string name="cw_geo_not_now">Pas maintenant</string>
+    <string name="cw_geo_no_background_permission">Pas d’autorisation de position « toujours autoriser »</string>
+    <string name="cw_geo_register_failed">Échec de l’enregistrement des zones</string>
+</resources>
