@@ -1,0 +1,386 @@
+{
+  "NL": {
+    "name": "Países Bajos",
+    "toll": "Sin peaje, salvo el Westerscheldetunnel y el Kiltunnel.",
+    "alcohol": "0,5 ‰ (conductores noveles 0,2 ‰)",
+    "lights": "Sin obligación de luces de circulación diurna.",
+    "winter": "Sin obligación de neumáticos de invierno.",
+    "overnight": "Acampada libre prohibida. Muchas áreas de autocaravanas.",
+    "emergency": "112"
+  },
+  "BE": {
+    "name": "Bélgica",
+    "toll": "Sin peaje hasta 3.500 kg, salvo el Liefkenshoektunnel.",
+    "alcohol": "0,5 ‰",
+    "lights": "Sin obligación de luces de circulación diurna.",
+    "winter": "Sin obligación de neumáticos de invierno.",
+    "overnight": "Acampada libre prohibida.",
+    "emergency": "112",
+    "extra": [
+      "Zonas de bajas emisiones (LEZ) en Amberes, Gante y Bruselas: los vehículos extranjeros deben registrarse previamente (gratis)."
+    ],
+    "todo": [
+      "Registro LEZ en Bélgica si pasas por Amberes, Gante o Bruselas"
+    ]
+  },
+  "LU": {
+    "name": "Luxemburgo",
+    "toll": "Sin peaje.",
+    "alcohol": "0,5 ‰",
+    "lights": "Sin obligación de luces de circulación diurna.",
+    "winter": "Neumáticos de invierno obligatorios en condiciones invernales.",
+    "overnight": "Acampada libre prohibida.",
+    "emergency": "112",
+    "extra": [
+      "El diésel suele ser barato: llena el depósito."
+    ]
+  },
+  "DE": {
+    "name": "Alemania",
+    "toll": "Sin peaje hasta 3.500 kg.",
+    "alcohol": "0,5 ‰",
+    "lights": "Sin obligación de luces de circulación diurna.",
+    "winter": "Neumáticos de invierno (3PMSF) obligatorios en condiciones invernales. Quita la nieve y el hielo del techo.",
+    "overnight": "Una noche en un aparcamiento para descansar suele tolerarse, sin comportamiento de acampada (sin sillas ni toldo). Mejor un Stellplatz.",
+    "emergency": "112",
+    "extra": [
+      "Umweltplakette verde necesaria en las zonas de bajas emisiones (Umweltzonen).",
+      "Forma un carril de emergencia (Rettungsgasse) en los atascos."
+    ],
+    "todo": [
+      "Pide la Umweltplakette verde (Alemania)"
+    ]
+  },
+  "FR": {
+    "name": "Francia",
+    "toll": "Péage por km. Autocaravana de hasta 3.500 kg y más de 2 m de altura: clase 2.",
+    "alcohol": "0,5 ‰",
+    "lights": "Sin obligación de luces de circulación diurna.",
+    "winter": "Del 1 nov al 31 mar, en zonas de montaña, neumáticos de invierno o cadenas a bordo (Loi Montagne).",
+    "overnight": "Muchas aires de camping-car. La acampada libre suele estar prohibida según el municipio.",
+    "emergency": "112",
+    "extra": [
+      "Viñeta Crit'Air necesaria en varias ciudades con zona de bajas emisiones (ZFE). Pídela solo en la web oficial certificat-air.gouv.fr.",
+      "Chaleco al alcance de la mano, triángulo de emergencia obligatorio. Avisadores de radares prohibidos."
+    ],
+    "todo": [
+      "Pide la viñeta Crit'Air (Francia, web oficial)"
+    ],
+    "winterTodo": [
+      "Cadenas o neumáticos de invierno para las zonas de montaña francesas"
+    ]
+  },
+  "CH": {
+    "name": "Suiza",
+    "toll": "Viñeta de CHF 40, también para autocaravanas de hasta 3.500 kg. La viñeta 2027 es válida del 1 de diciembre de 2026 al 31 de enero de 2028, ambos incluidos. La viñeta electrónica (BAZG, \"Via\") es válida de inmediato; la viñeta adhesiva todavía se vende en la frontera. A partir de 3,5 t: tasa para vehículos pesados (PSVA) en lugar de la viñeta. Peaje adicional solo para el túnel del Gran San Bernardo y el Munt la Schera.",
+    "alcohol": "0,5 ‰ (0,0 ‰ para conductores noveles < 3 años)",
+    "lights": "Luces siempre encendidas, también de día.",
+    "winter": "No hay obligación general de neumáticos de invierno, pero con neumáticos de verano en condiciones invernales cometes una infracción y eres responsable. Cadenas donde lo indique la señal; normas más estrictas en algunas regiones.",
+    "overnight": "La acampada libre la regula cada cantón; suele estar prohibida.",
+    "emergency": "112 · policía 117 · bomberos 118 · ambulancia 144",
+    "extra": [
+      "Triángulo de emergencia al alcance de la mano.",
+      "No es UE: atención a la aduana con grandes cantidades de alimentos o alcohol.",
+      "Bicicletas detrás: máx. 20 cm de saliente por lado, anchura total máx. 2 m."
+    ],
+    "todo": [
+      "Compra la viñeta electrónica de Suiza (válida de inmediato)"
+    ]
+  },
+  "AT": {
+    "name": "Austria",
+    "toll": "Viñeta hasta 3.500 kg; desde el 1 de diciembre de 2026, solo digital (ya no hay viñeta adhesiva). Precios de la viñeta 2027: 1 día 9,80 € · 10 días 13,10 € · 2 meses 32,64 € · anual 108,90 €. Una viñeta anual o de 2 meses comprada online no es válida hasta pasados 18 días; una viñeta de 1 o 10 días y una viñeta comprada en un punto de venta son válidas de inmediato. Compra solo en asfinag.at o en puntos de venta oficiales. Peaje adicional por tramo: A9 Pyhrn, A10 Tauern, A11 Karawanken, A13 Brenner y S16 Arlberg. Más de 3.500 kg: GO-Box.",
+    "alcohol": "0,5 ‰ (conductores noveles 0,1 ‰)",
+    "lights": "Sin obligación de luces de circulación diurna.",
+    "winter": "Del 1 nov al 15 abr: con nieve, aguanieve o hielo, neumáticos de invierno (M+S o copo de nieve, mín. 4 mm de dibujo) en todas las ruedas, o cadenas en dos ruedas motrices si la nieve cubre por completo la calzada. Señal \"Schneeketten vorgeschrieben\": cadenas obligatorias, máx. 50 km/h. Quita la nieve y el hielo del techo antes de salir (obligatorio).",
+    "overnight": "Acampada libre prohibida en el Tirol (multas altas) y en Viena, entre otros; en otros lugares, a menudo restringida. En los aparcamientos de las estaciones de esquí, pernoctar suele estar prohibido.",
+    "emergency": "112 · policía 133 · bomberos 122 · ambulancia 144 · rescate en montaña 140 · médico de guardia 141 · fuga de gas 128 · asistencia en carretera ÖAMTC 120",
+    "extra": [
+      "Sin tolerancia de peso: a partir de un 2 % de exceso pueden inmovilizarte hasta que descargues. En las autopistas hay estaciones de pesaje.",
+      "Tirol: en invierno, prohibiciones de circulación en las rutas alternativas los fines de semana (sáb/dom 7–19 h). Los turistas que van a su alojamiento están exentos; ten a mano la confirmación de reserva.",
+      "Los puertos de montaña como el Timmelsjoch y las carreteras de glaciar están cerrados en invierno. Las carreteras pueden cerrarse por peligro de aludes: consulta lawinen.report y la información de tráfico del ÖAMTC.",
+      "Obligatorio a bordo: triángulo de emergencia, botiquín y al menos un chaleco (póntelo en caso de avería). El calce de rueda solo es obligatorio por encima de 3.500 kg.",
+      "Silla infantil hasta los 14 años y 1,35 m. Teléfono solo con manos libres.",
+      "Carril de emergencia (Rettungsgasse) en los atascos.",
+      "Cada vez más ciudades restringen el acceso con cámaras: aparca en las afueras (P+R) o en un área de autocaravanas.",
+      "Diésel de invierno ya desde el 1 de octubre. En la montaña, mantén el depósito bastante por encima de la mitad.",
+      "También puede haber controles en las fronteras interiores: lleva el DNI o el pasaporte."
+    ],
+    "todo": [
+      "Viñeta de Austria: viñeta anual o de 2 meses online con bastante más de 18 días de antelación, o una viñeta de 1 o 10 días (válida de inmediato)"
+    ],
+    "winterTodo": [
+      "Neumáticos de invierno (mín. 4 mm) y cadenas para nieve a bordo para Austria",
+      "Imprime la confirmación de reserva por las prohibiciones de circulación del Tirol"
+    ]
+  },
+  "IT": {
+    "name": "Italia",
+    "toll": "Peaje por km en la mayoría de las autopistas. Autocaravana con altura sobre el eje delantero > 1,30 m: clase B. Tramos free-flow sin barrera de peaje (A36, A33, A59, A60, entre otros): regístrate y paga online con antelación. Peaje urbano en Milán (vehículos > 7,5 m excluidos; diésel antiguos), Bolonia y Palermo.",
+    "alcohol": "0,5 ‰ (0,0 ‰ para conductores noveles)",
+    "lights": "En autopistas y fuera de poblado, luces encendidas todo el año.",
+    "winter": "Lo regula cada región. Recomendado: del 15 oct al 15 abr, neumáticos de invierno o cadenas a bordo. Brenner–Affi y Bolzano: del 15 nov al 15 abr, equipamiento de invierno obligatorio. En el Tirol del Sur, cadenas a bordo todo el año.",
+    "overnight": "Aree di sosta para autocaravanas. Fuera de los campings, solo donde lo permita el municipio; prohibido en los parques nacionales y en muchos municipios del norte.",
+    "emergency": "112",
+    "extra": [
+      "Zonas ZTL en los centros históricos: no entres, las cámaras multan automáticamente.",
+      "Portabicicletas o carga que sobresale: placa de aluminio con rayas rojas y blancas (50 × 50 cm) obligatoria, también con el portabicicletas plegado.",
+      "En las carreteras de montaña estrechas tiene prioridad el tráfico que sube (salvo autobuses).",
+      "Las bombonas de gas y los puntos de llenado italianos usan otra conexión (Dish): lleva adaptador."
+    ],
+    "todo": [
+      "Placa de advertencia roja y blanca para el portabicicletas (Italia/España)",
+      "Registra el peaje free-flow si circulas por la A36, A33, A59 o A60"
+    ],
+    "winterTodo": [
+      "Cadenas o neumáticos de invierno para las carreteras de montaña italianas"
+    ]
+  },
+  "ES": {
+    "name": "España",
+    "toll": "Muchas autopistas han dejado de ser de peaje; en las de peaje, una autocaravana de hasta 3.500 kg con ruedas traseras simples suele pagar la tarifa de vehículos ligeros.",
+    "alcohol": "0,5 ‰",
+    "lights": "Sin obligación de luces de circulación diurna.",
+    "winter": "Cadenas o neumáticos de invierno donde se indique.",
+    "overnight": "Pernoctar en la autocaravana en una plaza de aparcamiento normal suele estar permitido; el comportamiento de acampada (sillas, toldo, patas estabilizadoras) no.",
+    "emergency": "112",
+    "extra": [
+      "Zonas de bajas emisiones (ZBE) en las grandes ciudades; en Barcelona, entre otras, debes registrar una matrícula extranjera.",
+      "Portabicicletas que sobresale: placa roja y blanca V-20 obligatoria."
+    ],
+    "todo": [
+      "Placa de advertencia roja y blanca para el portabicicletas (Italia/España)",
+      "Registro ZBE si entras en Barcelona o Madrid"
+    ]
+  },
+  "PT": {
+    "name": "Portugal",
+    "toll": "Peaje parcialmente electrónico sin barrera. Gestiona EASYToll en la frontera o un dispositivo de peaje. Autocaravanas con altura en el eje delantero ≥ 1,10 m: clase 2.",
+    "alcohol": "0,5 ‰",
+    "lights": "Sin obligación de luces de circulación diurna.",
+    "winter": "Sin obligación de neumáticos de invierno.",
+    "overnight": "Prohibidas la acampada libre y la pernocta fuera de los lugares designados; máx. 48 horas en los lugares permitidos.",
+    "emergency": "112",
+    "todo": [
+      "Gestiona el peaje electrónico de Portugal (EASYToll o dispositivo de peaje)"
+    ]
+  },
+  "GB": {
+    "name": "Reino Unido",
+    "toll": "Pocos peajes. Dartford Crossing: pago online. Londres: ULEZ y tasa de congestión.",
+    "alcohol": "0,8 ‰ (Escocia 0,5 ‰)",
+    "lights": "Sin obligación de luces de circulación diurna.",
+    "winter": "Sin obligación de neumáticos de invierno.",
+    "overnight": "Acampada libre prohibida (salvo en partes de Escocia, no para autocaravanas).",
+    "extra": [
+      "Se circula por la izquierda.",
+      "Solo pasaporte, no DNI.",
+      "Cada viajero necesita una UK ETA (autorización electrónica de viaje)."
+    ],
+    "todo": [
+      "Solicita la UK ETA para cada viajero",
+      "Pasaportes (el DNI no vale en el Reino Unido)"
+    ]
+  },
+  "DK": {
+    "name": "Dinamarca",
+    "toll": "Sin peaje, salvo el puente del Storebælt y el puente de Øresund (los vehículos de más de 6 m pagan más).",
+    "alcohol": "0,5 ‰",
+    "lights": "Luces siempre encendidas.",
+    "winter": "Sin obligación de neumáticos de invierno.",
+    "overnight": "Acampada libre prohibida.",
+    "emergency": "112"
+  },
+  "SE": {
+    "name": "Suecia",
+    "toll": "Puente de Øresund, algunos puentes y tasa de congestión en Estocolmo y Gotemburgo (factura a través de EPASS24).",
+    "alcohol": "0,2 ‰",
+    "lights": "Luces siempre encendidas.",
+    "winter": "Del 1 dic al 31 mar, neumáticos de invierno en condiciones invernales.",
+    "overnight": "El derecho de acceso público (allemansrätten) no se aplica a acampar con autocaravana: pernocta donde esté permitido aparcar.",
+    "emergency": "112",
+    "todo": [
+      "Regístrate en EPASS24 para los peajes de Suecia/Noruega"
+    ]
+  },
+  "NO": {
+    "name": "Noruega",
+    "toll": "Peaje electrónico en todas partes (AutoPASS) y muchos ferris. Registra tu matrícula en EPASS24.",
+    "alcohol": "0,2 ‰",
+    "lights": "Luces siempre encendidas.",
+    "winter": "Neumáticos de invierno en condiciones invernales; lleva cadenas en la montaña.",
+    "overnight": "El derecho de acceso público no se aplica a las autocaravanas en terrenos sin asfaltar; pernocta donde esté permitido.",
+    "extra": [
+      "No es UE: límites aduaneros para alcohol y alimentos."
+    ],
+    "todo": [
+      "Regístrate en EPASS24 para los peajes de Suecia/Noruega"
+    ]
+  },
+  "PL": {
+    "name": "Polonia",
+    "toll": "Peaje en tramos de la A1, la A2 y la A4. Tramos estatales a través de la app e-TOLL; tramos privados en la barrera de peaje.",
+    "alcohol": "0,2 ‰",
+    "lights": "Luces siempre encendidas.",
+    "winter": "Sin obligación de neumáticos de invierno.",
+    "overnight": "Acampada libre prohibida, salvo en lugares designados.",
+    "emergency": "112",
+    "extra": [
+      "Se recomienda llevar extintor a bordo."
+    ]
+  },
+  "CZ": {
+    "name": "Chequia",
+    "toll": "Viñeta electrónica para la autopista (hasta 3.500 kg).",
+    "alcohol": "0,0 ‰",
+    "lights": "Luces siempre encendidas.",
+    "winter": "Del 1 nov al 31 mar, neumáticos de invierno en condiciones invernales.",
+    "overnight": "Acampada libre prohibida.",
+    "emergency": "112",
+    "todo": [
+      "Compra la viñeta electrónica de Chequia"
+    ]
+  },
+  "SK": {
+    "name": "Eslovaquia",
+    "toll": "Viñeta electrónica para la autopista (hasta 3.500 kg).",
+    "alcohol": "0,0 ‰",
+    "lights": "Luces siempre encendidas.",
+    "winter": "Neumáticos de invierno en condiciones invernales.",
+    "overnight": "Acampada libre prohibida.",
+    "emergency": "112",
+    "todo": [
+      "Compra la viñeta electrónica de Eslovaquia"
+    ]
+  },
+  "HU": {
+    "name": "Hungría",
+    "toll": "Viñeta electrónica (e-matrica), categoría D1 para una autocaravana de hasta 3.500 kg.",
+    "alcohol": "0,0 ‰",
+    "lights": "Fuera de poblado, luces siempre encendidas.",
+    "winter": "Sin obligación de neumáticos de invierno.",
+    "overnight": "Acampada libre prohibida.",
+    "emergency": "112",
+    "todo": [
+      "Compra la viñeta electrónica de Hungría (D1)"
+    ]
+  },
+  "SI": {
+    "name": "Eslovenia",
+    "toll": "Viñeta electrónica. Autocaravana de hasta 3.500 kg: clase 2A, independientemente de la altura.",
+    "alcohol": "0,5 ‰",
+    "lights": "Luces siempre encendidas.",
+    "winter": "Del 15 nov al 15 mar, neumáticos de invierno, o neumáticos de verano con cadenas a bordo.",
+    "overnight": "Acampada libre prohibida, multas altas.",
+    "emergency": "112",
+    "todo": [
+      "Compra la viñeta electrónica de Eslovenia, clase 2A"
+    ]
+  },
+  "HR": {
+    "name": "Croacia",
+    "toll": "Peaje por km en la barrera de peaje. Autocaravana de más de 1,90 m de altura: categoría II. Euros, en efectivo o con tarjeta.",
+    "alcohol": "0,5 ‰ (0 ‰ para menores de 25 años)",
+    "lights": "Del último domingo de oct al último domingo de mar, luces encendidas.",
+    "winter": "Equipamiento de invierno en el interior en condiciones invernales.",
+    "overnight": "Acampada libre prohibida.",
+    "emergency": "112",
+    "extra": [
+      "Atención al bora en la costa: los puentes se cierran a las autocaravanas."
+    ]
+  },
+  "BA": {
+    "name": "Bosnia y Herzegovina",
+    "toll": "Peaje en la autopista A1 en la barrera de peaje.",
+    "alcohol": "0,3 ‰",
+    "lights": "Luces siempre encendidas.",
+    "winter": "Del 15 nov al 15 abr, equipamiento de invierno obligatorio.",
+    "overnight": "Campings y lugares designados.",
+    "extra": [
+      "La carretera de la costa en Neum es bosnia durante ± 10 km: control fronterizo a ambos lados."
+    ],
+    "todo": [
+      "Carta Verde / IMV en papel: BA sin tachar"
+    ]
+  },
+  "ME": {
+    "name": "Montenegro",
+    "toll": "Autopista Smokovac–Mateševo y túnel de Sozina (autocaravana ± 5 €).",
+    "alcohol": "0,3 ‰",
+    "lights": "Luces siempre encendidas.",
+    "winter": "Del 15 nov al 31 mar, neumáticos de invierno o cadenas en condiciones invernales.",
+    "overnight": "Acampada libre prohibida; registro en un plazo de 24 horas (lo hace el camping).",
+    "extra": [
+      "Bahía de Kotor: el ferry Kamenari–Lepetane te ahorra un trayecto largo y estrecho.",
+      "La moneda es el euro; lleva dinero en efectivo.",
+      "En caso de daños, pide un atestado policial; si no, no podrás salir del país."
+    ],
+    "todo": [
+      "Carta Verde / IMV en papel: ME sin tachar"
+    ]
+  },
+  "AL": {
+    "name": "Albania",
+    "toll": "Pocos peajes (entre otros, el túnel de Kalimash en dirección a Kosovo).",
+    "alcohol": "Límite muy bajo: no bebas si conduces.",
+    "lights": "Luces siempre encendidas.",
+    "winter": "Cadenas en la montaña.",
+    "overnight": "La pernocta libre suele tolerarse; pide permiso en terrenos privados.",
+    "extra": [
+      "Las carreteras del interior son de calidad irregular; no conduzcas de noche."
+    ],
+    "todo": [
+      "Carta Verde / IMV en papel: AL sin tachar"
+    ]
+  },
+  "XK": {
+    "name": "Kosovo",
+    "toll": "Sin peajes de autopista relevantes.",
+    "alcohol": "0,5 ‰",
+    "lights": "Luces siempre encendidas.",
+    "winter": "Equipamiento de invierno en la montaña.",
+    "overnight": "Pocos campings.",
+    "extra": [
+      "Tu Carta Verde y tu seguro NKC no valen aquí. Compra en la frontera un seguro de frontera obligatorio.",
+      "Serbia no reconoce la frontera: si has entrado en Kosovo desde Albania, Montenegro o Macedonia del Norte, no sigas hacia Serbia."
+    ],
+    "todo": [
+      "Kosovo: dinero preparado para el seguro de frontera obligatorio (el NKC no vale allí)",
+      "Carta Verde / IMV en papel: XK sin tachar"
+    ]
+  },
+  "RS": {
+    "name": "Serbia",
+    "toll": "Peaje en las autopistas en la barrera de peaje.",
+    "alcohol": "0,2 ‰",
+    "lights": "Luces siempre encendidas.",
+    "winter": "Del 1 nov al 1 abr, equipamiento de invierno en condiciones invernales.",
+    "overnight": "Campings y lugares designados.",
+    "todo": [
+      "Carta Verde / IMV en papel: RS sin tachar"
+    ]
+  },
+  "MK": {
+    "name": "Macedonia del Norte",
+    "toll": "Peaje en las autopistas en la barrera de peaje (conviene llevar efectivo).",
+    "alcohol": "0,5 ‰",
+    "lights": "Luces siempre encendidas.",
+    "winter": "Del 15 nov al 15 mar, equipamiento de invierno.",
+    "overnight": "Campings y lugares designados.",
+    "todo": [
+      "Carta Verde / IMV en papel: MK sin tachar"
+    ]
+  },
+  "GR": {
+    "name": "Grecia",
+    "toll": "Peaje en las barreras de peaje; una autocaravana suele pagar la clase 2.",
+    "alcohol": "0,5 ‰ (conductores noveles 0,2 ‰)",
+    "lights": "Sin obligación de luces de circulación diurna.",
+    "winter": "Cadenas en la montaña donde lo indique la señal.",
+    "overnight": "Acampada libre oficialmente prohibida.",
+    "emergency": "112",
+    "extra": [
+      "Ferris desde Italia: reserva plaza para autocaravanas con bastante antelación."
+    ]
+  }
+}

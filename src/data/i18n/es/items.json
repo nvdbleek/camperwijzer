@@ -1,0 +1,818 @@
+{
+  "vignet-at": {
+    "text": "Consigue la viñeta austriaca (solo digital; la viñeta anual o de 2 meses comprada online no es válida hasta pasados 18 días)",
+    "detail": "Las viñetas de 1 y 10 días y las compradas en un punto de venta son válidas de inmediato. Compra solo en asfinag.at o en un punto de venta oficial."
+  },
+  "tol-zwaar-at": {
+    "text": "Autocaravana de más de 3,5 t: consigue la GO-Box para el peaje por kilómetro en Austria (la viñeta no sirve)",
+    "detail": "Cuenta la masa máxima técnicamente admisible. La GO-Box debe estar en la autocaravana antes de entrar en la autopista; se compra en un punto de venta GO con el permiso de circulación."
+  },
+  "imv-printen": {
+    "text": "Imprime y revisa el IMV (certificado del seguro)"
+  },
+  "pechhulp-nummer": {
+    "text": "Ten a mano el número de asistencia en carretera: {breakdown.name} {breakdown.phone}",
+    "detail": "Guarda también el número en tu teléfono y lleva tu número de socio o de póliza. Durante el viaje aparece arriba del todo en el viaje (¿Avería en ruta?)."
+  },
+  "pechhulp-invullen": {
+    "text": "Indica tu servicio de asistencia en carretera en la autocaravana (Autocaravana › Asistencia en carretera)",
+    "detail": "Elige tu asistencia en carretera (p. ej., a través del seguro del coche o de un club automovilístico): así el número aparece durante el viaje arriba del todo, listo para llamar."
+  },
+  "reisverzekering": {
+    "text": "Seguro de viaje y tarjeta sanitaria europea (EHIC)"
+  },
+  "apk-onderhoud": {
+    "text": "Inspección técnica (APK) y mantenimiento al día"
+  },
+  "gas-keuring": {
+    "text": "Revisión del gas vigente; regulador de presión y mangueras de menos de 10 años"
+  },
+  "camping-mailen": {
+    "text": "Escribe al camping: electricidad (amperios, enchufe, con contador), agua, desagüe, gas e intercambio de bombonas"
+  },
+  "camping-winterafvoer": {
+    "text": "Pide una parcela con desagüe que también funcione en invierno",
+    "detail": "En invierno, el desagüe en la parcela a menudo solo funciona en parte del camping y los grifos de las parcelas están cerrados."
+  },
+  "camping-16a": {
+    "text": "Pide una parcela con 16 A si quieres calentar con electricidad"
+  },
+  "camping-gas-aansluitstuk": {
+    "text": "¿Gas en la parcela? Pregunta qué conector hace falta después del DuoControl (llave de paso y racor)"
+  },
+  "camping-alu-ruil": {
+    "text": "Pregunta si el camping cambia bombonas de gas de aluminio; si no, planifica el gas a través de la parcela o con una bombona de acero allí mismo"
+  },
+  "kettingen-oefenen": {
+    "text": "Practica una vez en casa con las cadenas para nieve (talla correcta, ≥ 50 mm de holgura, ¿se pueden usar con estas llantas?)"
+  },
+  "kettingen-regelen": {
+    "text": "¿No tienes cadenas para nieve? Cómpralas o alquílalas en la talla correcta (obligatorias donde lo indique la señal en la montaña)",
+    "detail": "Mira en el manual si se pueden montar cadenas en tus ruedas y qué talla encaja. Practica una vez en casa a ponerlas."
+  },
+  "winterbanden-profiel": {
+    "text": "Revisa los neumáticos de invierno: copo de nieve o M+S, dibujo de al menos 4 mm"
+  },
+  "winterbanden-regelen": {
+    "text": "¿No tienes neumáticos de invierno? Haz montar a tiempo neumáticos de invierno con copo de nieve (3PMSF)",
+    "detail": "En Alemania y Austria, entre otros, los neumáticos de invierno son obligatorios con nieve y hielo (en Austria también valen cadenas). Consulta las normas por país."
+  },
+  "paspoorten-buiten-eu": {
+    "text": "Pasaportes (en vigor) para países fuera de la UE"
+  },
+  "kosovo-grensverzekering": {
+    "text": "Kosovo no forma parte del sistema de la Carta Verde: tu propio seguro del coche (RC, todo riesgo) y tu asistencia en carretera no valen allí. Compra un seguro de frontera en la frontera."
+  },
+  "vragen-dealer": {
+    "text": "Plantea a tiempo al concesionario o al taller las dudas sobre la autocaravana (p. ej., ¿se pueden usar cadenas con estas llantas?)"
+  },
+  "land-be-lez": {
+    "text": "Registro LEZ en Bélgica si pasas por Amberes, Gante o Bruselas"
+  },
+  "land-de-umweltplakette": {
+    "text": "Pide la Umweltplakette verde (Alemania)"
+  },
+  "land-fr-critair": {
+    "text": "Pide la viñeta Crit'Air (Francia, web oficial)"
+  },
+  "land-fr-winteruitrusting": {
+    "text": "Cadenas o neumáticos de invierno para las zonas de montaña francesas"
+  },
+  "land-ch-vignet": {
+    "text": "Compra la viñeta electrónica de Suiza (válida de inmediato)"
+  },
+  "tol-zwaar-ch": {
+    "text": "Autocaravana de más de 3,5 t: paga la tasa forfetaria para vehículos pesados (PSVA) en lugar de la viñeta (Suiza)",
+    "detail": "La PSVA se aplica en todas las carreteras y por día natural en Suiza, aunque la autocaravana esté parada."
+  },
+  "land-it-es-fietsbord": {
+    "text": "Placa de advertencia roja y blanca para el portabicicletas (Italia/España)"
+  },
+  "land-it-free-flow": {
+    "text": "Registra el peaje free-flow si circulas por la A36, A33, A59 o A60"
+  },
+  "land-it-winteruitrusting": {
+    "text": "Cadenas o neumáticos de invierno para las carreteras de montaña italianas"
+  },
+  "land-es-zbe": {
+    "text": "Registro ZBE si entras en Barcelona o Madrid"
+  },
+  "land-pt-tol": {
+    "text": "Gestiona el peaje electrónico de Portugal (EASYToll o dispositivo de peaje)"
+  },
+  "land-gb-eta": {
+    "text": "Solicita la UK ETA para cada viajero"
+  },
+  "land-gb-paspoort": {
+    "text": "Pasaportes (el DNI no vale en el Reino Unido)"
+  },
+  "land-se-no-epass24": {
+    "text": "Regístrate en EPASS24 para los peajes de Suecia/Noruega"
+  },
+  "land-cz-vignet": {
+    "text": "Compra la viñeta electrónica de Chequia"
+  },
+  "land-sk-vignet": {
+    "text": "Compra la viñeta electrónica de Eslovaquia"
+  },
+  "land-hu-vignet": {
+    "text": "Compra la viñeta electrónica de Hungría (D1)"
+  },
+  "land-si-vignet": {
+    "text": "Compra la viñeta electrónica de Eslovenia, clase 2A"
+  },
+  "tol-zwaar-oost": {
+    "text": "Autocaravana de más de 3,5 t: la viñeta electrónica no sirve; gestiona el peaje por kilómetro para Chequia, Eslovaquia, Hungría o Eslovenia"
+  },
+  "land-ba-groene-kaart": {
+    "text": "Carta Verde / IMV en papel: BA sin tachar"
+  },
+  "land-me-groene-kaart": {
+    "text": "Carta Verde / IMV en papel: ME sin tachar"
+  },
+  "land-al-groene-kaart": {
+    "text": "Carta Verde / IMV en papel: AL sin tachar"
+  },
+  "land-xk-groene-kaart": {
+    "text": "Carta Verde / IMV en papel: XK sin tachar"
+  },
+  "land-rs-groene-kaart": {
+    "text": "Carta Verde / IMV en papel: RS sin tachar"
+  },
+  "land-mk-groene-kaart": {
+    "text": "Carta Verde / IMV en papel: MK sin tachar"
+  },
+  "kosovo-geld": {
+    "text": "Kosovo: dinero preparado para el seguro de frontera obligatorio (tu propio seguro no vale allí)"
+  },
+  "gasflessen-vol": {
+    "text": "Bombonas de gas llenas: {gasBottles.count}× {gasBottles.kg} kg"
+  },
+  "gas-propaan": {
+    "text": "Invierno: propano, no butano (el butano deja de funcionar en torno a 0 °C)"
+  },
+  "route-gepland": {
+    "text": "Ruta y primera noche planificadas"
+  },
+  "vloeistoffen": {
+    "text": "Aceite, refrigerante y líquido limpiaparabrisas (invierno: anticongelante hasta −20 °C) revisados"
+  },
+  "rubbers-verzorgen": {
+    "text": "Engrasa las gomas de puertas y portones para que no se congelen"
+  },
+  "skipassen": {
+    "text": "Forfaits de esquí listos"
+  },
+  "documenten-kopie": {
+    "text": "Copia o escanea los documentos; ten a mano el número para bloquear las tarjetas bancarias"
+  },
+  "thuis-geregeld": {
+    "text": "Todo listo en casa: correo, plantas, mascotas, llave a los vecinos"
+  },
+  "kinderzitjes": {
+    "text": "Sillitas infantiles y plazas con cinturón para los niños resueltas"
+  },
+  "fietsen-gewicht": {
+    "text": "¿Llevas bicis? Portabicicletas y bicis juntos máx. {bikeRackMaxKg} kg",
+    "detail": "Las bicis eléctricas pesan fácilmente 25 kg cada una: quita la batería y calcula si entra en el límite."
+  },
+  "koelkast-winterafdekking-klaar": {
+    "text": "Ten a punto las tapas de invierno para las rejillas del frigorífico"
+  },
+  "accu-laden": {
+    "text": "Autocaravana enchufada: carga del todo la batería de servicio"
+  },
+  "bandenspanning-vooraf": {
+    "text": "Presión de los neumáticos al valor para autocaravana cargada"
+  },
+  "weer-wegen": {
+    "text": "Consulta el tiempo, los cortes de carretera y las prohibiciones de circulación"
+  },
+  "lawinebericht": {
+    "text": "Consulta el boletín de aludes y la información de tráfico de las carreteras de montaña"
+  },
+  "boekingsbevestiging": {
+    "text": "Imprime la confirmación de reserva y déjala en la cabina",
+    "detail": "En el Tirol, en los días de invierno con mucho tráfico, hay prohibiciones de circulación en las rutas alternativas; con una confirmación de reserva puedes ir a tu alojamiento."
+  },
+  "adblue-diesel": {
+    "text": "Llena el depósito de diésel y rellena AdBlue hasta por debajo del máximo (sin pasarte)"
+  },
+  "boodschappenlijst": {
+    "text": "Haz la lista de la compra"
+  },
+  "offline-downloaden": {
+    "text": "Descarga mapas, música y películas para usar sin conexión"
+  },
+  "kinderen-tas-plan": {
+    "text": "Piensa qué quieres llevar para el camino (juego, libro, cargador)"
+  },
+  "eigen-tas": {
+    "text": "Haz tu propia bolsa"
+  },
+  "pak-papieren": {
+    "text": "Permiso de circulación, carné de conducir, pasaportes o DNI"
+  },
+  "pak-veiligheid": {
+    "text": "Chalecos para todos, triángulo de emergencia, botiquín"
+  },
+  "pak-cee": {
+    "text": "Cable CEE y adaptador de enchufe"
+  },
+  "pak-waterslang": {
+    "text": "Manguera de agua y adaptadores de grifo"
+  },
+  "pak-oprijblokken": {
+    "text": "Calzos niveladores"
+  },
+  "pak-toilet": {
+    "text": "Producto para el WC y papel de disolución rápida"
+  },
+  "pak-handschoenen": {
+    "text": "Guantes desechables"
+  },
+  "pak-zaklamp": {
+    "text": "Linterna y batería externa"
+  },
+  "pak-brandblusser": {
+    "text": "Extintor y detector de CO"
+  },
+  "pak-gasadapters": {
+    "text": "Juego europeo de adaptadores de gas"
+  },
+  "pak-deurmat": {
+    "text": "Felpudo"
+  },
+  "pak-boodschappen": {
+    "text": "Carga la compra y la bebida"
+  },
+  "koelkast-voorkoelen": {
+    "text": "Enciende el frigorífico y preenfríalo; llénalo solo después",
+    "detail": "Un frigorífico de absorción necesita 8–12 horas; uno de compresor, un par de horas."
+  },
+  "pak-kinderen-onderweg": {
+    "text": "Juegos, libro y tablet o teléfono cargados para el camino"
+  },
+  "pak-thermomatten": {
+    "text": "Aislantes térmicos para las ventanas"
+  },
+  "pak-horren": {
+    "text": "Mosquiteras revisadas, repelente de mosquitos"
+  },
+  "pak-zonnebrand": {
+    "text": "Crema solar, gorras, agua potable"
+  },
+  "pak-stoelen": {
+    "text": "Sillas de camping, mesa, lona de suelo"
+  },
+  "pak-haringen": {
+    "text": "Piquetas y cinchas para el toldo"
+  },
+  "pak-ventilator": {
+    "text": "Ventilador de 12 V o USB"
+  },
+  "pak-winterbanden": {
+    "text": "Neumáticos de invierno (3PMSF) revisados"
+  },
+  "pak-kettingen": {
+    "text": "Cadenas para nieve, practicadas en casa"
+  },
+  "pak-propaan": {
+    "text": "Gas propano (no butano) + bombona de reserva"
+  },
+  "pak-antivries": {
+    "text": "Anticongelante en el limpiaparabrisas"
+  },
+  "pak-sneeuwschep": {
+    "text": "Pala para nieve, escoba, rasqueta para hielo"
+  },
+  "pak-startkabels": {
+    "text": "Cables de arranque y guantes de trabajo"
+  },
+  "pak-droogrek": {
+    "text": "Tendedero para la ropa mojada"
+  },
+  "pak-slotontdooier": {
+    "text": "Descongelante de cerraduras"
+  },
+  "pak-ruitisolatie": {
+    "text": "Aislante para el parabrisas (exterior)"
+  },
+  "pak-lange-bezem": {
+    "text": "Escoba larga o cepillo telescópico para la nieve del techo"
+  },
+  "pak-hoofdlamp": {
+    "text": "Linterna frontal y esterilla para arrodillarte al poner las cadenas"
+  },
+  "pak-wielkeggen": {
+    "text": "Calces de rueda (o calzos que sirvan de calce)"
+  },
+  "pak-jerrycan": {
+    "text": "Bidón o manguera corta de agua potable para el punto de toma central"
+  },
+  "pak-koelkast-winterafdekking": {
+    "text": "Tapas de invierno para las rejillas del frigorífico"
+  },
+  "pak-regenkleding": {
+    "text": "Ropa de lluvia y botas"
+  },
+  "pak-dekens": {
+    "text": "Mantas extra"
+  },
+  "pak-thermomatten-koud": {
+    "text": "Aislantes térmicos (noches frías)"
+  },
+  "pak-kettingen-passen": {
+    "text": "Cadenas para nieve si cruzas puertos de montaña altos"
+  },
+  "pak-ski-garage": {
+    "text": "Esquís y tablas sujetos (garaje, cofre portaesquís o funda de esquí)"
+  },
+  "pak-skischoenen": {
+    "text": "Botas de esquí, cascos, gafas"
+  },
+  "pak-weinig-water": {
+    "text": "El equipo de esquí pesa mucho: viaja con poca agua y vigila el peso total"
+  },
+  "pak-skistandaard": {
+    "text": "Soporte o portaesquís"
+  },
+  "rondje": {
+    "text": "Vuelta alrededor de la autocaravana: portones, escalón, cables, claraboya, antena"
+  },
+  "dakluiken-dicht": {
+    "text": "Claraboyas y ventanas cerradas y bloqueadas"
+  },
+  "kastjes-slot": {
+    "text": "Armarios, cajones y puerta del frigorífico cerrados con seguro"
+  },
+  "losse-spullen": {
+    "text": "Objetos sueltos guardados: mesa vacía, alcachofa de la ducha sujeta"
+  },
+  "hefbed-vergrendeld": {
+    "text": "Cama abatible subida y bloqueada"
+  },
+  "opstap-in": {
+    "text": "Escalón recogido"
+  },
+  "stroomkabel-thuis": {
+    "text": "Cable de corriente de casa desconectado y guardado"
+  },
+  "toiletschuif": {
+    "text": "Trampilla del WC cerrada"
+  },
+  "water-20l": {
+    "text": "Aguas grises vacías, poca agua limpia a bordo",
+    "detail": "Cada litro es un kilo: llena en el destino. En el manual pone cuánta agua se incluye en la masa en orden de marcha."
+  },
+  "banden-spiegels": {
+    "text": "Presión de los neumáticos y espejos revisados"
+  },
+  "fietsen-vast": {
+    "text": "¿Llevas bicis? Sujetas con todas las cinchas, sin bolsas sueltas; portabicicletas vacío plegado"
+  },
+  "achteruit-begeleiden": {
+    "text": "Alguien fuera para guiarte marcha atrás"
+  },
+  "gas-duocontrol-rijden": {
+    "text": "Ambas bombonas de gas abiertas, palanca en la bombona en uso; la calefacción puede seguir encendida con gas"
+  },
+  "gas-dicht-rijden": {
+    "text": "Bombonas de gas cerradas durante la marcha (salvo que tu regulador de gas tenga sensor de choque)"
+  },
+  "eisex-aan": {
+    "text": "EisEx encendido (por debajo de ± 5 °C)"
+  },
+  "sneeuw-dak-thuis": {
+    "text": "Quita la nieve y el hielo del techo y los cristales"
+  },
+  "koelkast-12v": {
+    "text": "Frigorífico en automático o a 12 V para el viaje"
+  },
+  "huis-afsluiten": {
+    "text": "Casa: calefacción más baja, grifos cerrados, enchufes desconectados, ventanas cerradas"
+  },
+  "lampjes-uit": {
+    "text": "Luces interiores apagadas"
+  },
+  "tus-parkeren": {
+    "text": "Primero el freno de mano, luego P, motor apagado"
+  },
+  "tus-parkeren-hand": {
+    "text": "Freno de mano puesto, en primera o marcha atrás, motor apagado"
+  },
+  "tus-blokken": {
+    "text": "Calzos niveladores bajo el lado bajo (solo si hace falta)"
+  },
+  "tus-blokken-terug": {
+    "text": "Calzos niveladores cargados"
+  },
+  "tus-stroom": {
+    "text": "Conecta el cable de corriente (desenróllalo del todo)"
+  },
+  "tus-stroom-terug": {
+    "text": "Cable de corriente desconectado: primero el poste, luego la autocaravana"
+  },
+  "tus-geen-stroom": {
+    "text": "Sin electricidad en esta parcela: ahorra luz y aparatos, vigila la tensión de la batería"
+  },
+  "tus-ruitisolatie": {
+    "text": "Aislante en el parabrisas"
+  },
+  "tus-ruitisolatie-terug": {
+    "text": "Aislante del parabrisas cargado"
+  },
+  "tus-koelkast": {
+    "text": "Frigorífico a 230 V o a gas (el gas solo funciona 15 minutos después de aparcar)"
+  },
+  "tus-verwarming": {
+    "text": "Calefacción encendida, al menos 15 °C si hiela"
+  },
+  "tus-slot": {
+    "text": "Por la noche, puertas con llave y nada a la vista en la cabina"
+  },
+  "tus-camperplaats": {
+    "text": "Área de autocaravanas: paga en la máquina o en la app, con el justificante visible tras el parabrisas",
+    "detail": "En muchas áreas de autocaravanas no se permite acampar fuera de la autocaravana: no saques sillas ni mesa y no despliegues nada."
+  },
+  "tus-rondje": {
+    "text": "Vuelta alrededor de la autocaravana: portones, escalón, claraboya"
+  },
+  "tus-vast": {
+    "text": "Armarios, puerta del frigorífico y objetos sueltos sujetos"
+  },
+  "tus-sneeuw": {
+    "text": "Quita la nieve y el hielo del techo y los cristales"
+  },
+  "tus-opstap": {
+    "text": "Escalón recogido y felpudo dentro"
+  },
+  "best-plek": {
+    "text": "Elige el sitio: llano y no bajo ramas secas",
+    "detail": "En invierno, no contra un montón de nieve ni bajo árboles cargados de nieve."
+  },
+  "best-parkeren": {
+    "text": "Primero el freno de mano (eléctrico), luego P, motor apagado"
+  },
+  "best-parkeren-hand": {
+    "text": "Freno de mano puesto, en primera o marcha atrás, motor apagado"
+  },
+  "best-blokken": {
+    "text": "Calzos niveladores bajo el lado bajo; nivel de burbuja en el suelo"
+  },
+  "best-blokken-terug": {
+    "text": "Calzos niveladores recogidos y cargados"
+  },
+  "best-cee": {
+    "text": "Desenrolla del todo el cable CEE y conéctalo: primero la autocaravana, luego el poste",
+    "detail": "En invierno, coloca el cable de forma que no se congele ni se dañe al quitar la nieve."
+  },
+  "best-cee-terug": {
+    "text": "Cable CEE desconectado (primero el poste, luego la autocaravana) y cargado"
+  },
+  "best-geen-stroom": {
+    "text": "Sin electricidad en esta parcela: ahorra luz y aparatos, vigila la tensión de la batería"
+  },
+  "best-stroom-10a": {
+    "text": "Menos de 16 A en esta parcela: Combi a 900 W (mix), sin estufa ni hervidor a la vez"
+  },
+  "best-stroom-16a": {
+    "text": "16 A: se puede poner la Combi a 1800 W, pero no junto con la estufa y el hervidor"
+  },
+  "best-meterstand": {
+    "text": "La electricidad va con contador: anota la lectura (foto)"
+  },
+  "best-gasslang": {
+    "text": "Conecta la manguera de gas de la parcela (deja que lo haga el camping; atención a los horarios de conexión)"
+  },
+  "best-gasslang-terug": {
+    "text": "Manguera de gas de la parcela desconectada y bombonas abiertas de nuevo"
+  },
+  "best-alu-niet-ruilen": {
+    "text": "Este camping no cambia bombonas de gas de aluminio: vigila el nivel de gas y consigue a tiempo una bombona de acero o gas a través de la parcela"
+  },
+  "best-gas-open": {
+    "text": "Gas abierto; frigorífico y calefacción encendidos"
+  },
+  "best-koelkast": {
+    "text": "Frigorífico a 230 V (por encima de ± 1000 m el gas a veces enciende mal)"
+  },
+  "best-koelkast-winter": {
+    "text": "Frigorífico: tapas de invierno puestas por debajo de 6 °C y una posición más baja"
+  },
+  "best-frostcontrol": {
+    "text": "Primero la calefacción encendida, luego cierra el FrostControl y llena el calentador"
+  },
+  "best-boiler-vullen": {
+    "text": "Primero la calefacción encendida, luego cierra las llaves de vaciado y llena el sistema de agua y el calentador",
+    "detail": "Sigue el manual de tu propia calefacción y calentador."
+  },
+  "best-water": {
+    "text": "Rellena agua (en invierno, a menudo solo en el punto de toma central)"
+  },
+  "slotontdooier": {
+    "text": "Deja el descongelante de cerraduras fuera, debajo de la autocaravana",
+    "detail": "Si se congela la cerradura de la puerta, podrás cogerlo desde fuera. Dentro de la autocaravana no te sirve de nada."
+  },
+  "slotontdooier-terug": {
+    "text": "Recoge el descongelante de cerraduras de debajo de la autocaravana"
+  },
+  "best-ruitisolatie": {
+    "text": "Aislante en el parabrisas"
+  },
+  "best-ruitisolatie-terug": {
+    "text": "Aislante del parabrisas quitado y cargado"
+  },
+  "best-deurmat": {
+    "text": "Felpudo fuera"
+  },
+  "best-deurmat-terug": {
+    "text": "Felpudo dentro"
+  },
+  "best-sneeuwschep": {
+    "text": "Deja la pala para nieve y la escoba preparadas fuera"
+  },
+  "best-sneeuwschep-terug": {
+    "text": "Pala para nieve y escoba cargadas"
+  },
+  "best-wielkeggen": {
+    "text": "Helada: calces o calzos delante de las ruedas y el freno de mano quitado, para que no se congele (solo en llano, en P o con una marcha metida)"
+  },
+  "best-wielkeggen-terug": {
+    "text": "Freno de mano puesto y calces retirados"
+  },
+  "best-luifel": {
+    "text": "Toldo desplegado (solo si no hace viento)"
+  },
+  "best-luifel-terug": {
+    "text": "Toldo recogido (déjalo secar más tarde)"
+  },
+  "best-stoelen": {
+    "text": "Sillas de camping, mesa y lona de suelo fuera"
+  },
+  "best-stoelen-terug": {
+    "text": "Sillas, mesa y lona de suelo cargadas"
+  },
+  "best-skirek": {
+    "text": "Coloca el soporte de esquís fuera"
+  },
+  "best-skirek-terug": {
+    "text": "Soporte de esquís cargado"
+  },
+  "best-sat": {
+    "text": "Despliega la antena SAT (solo cuando la autocaravana esté nivelada)"
+  },
+  "best-sat-terug": {
+    "text": "Antena SAT plegada y TV bloqueada"
+  },
+  "best-afvoerslang": {
+    "text": "Conecta la manguera de aguas grises al desagüe"
+  },
+  "best-afvoerslang-terug": {
+    "text": "Manguera de desagüe desconectada, llave cerrada y manguera cargada"
+  },
+  "best-waterslang": {
+    "text": "Manguera de agua conectada al grifo de la parcela"
+  },
+  "best-waterslang-terug": {
+    "text": "Manguera de agua desconectada y cargada"
+  },
+  "best-ventilatie": {
+    "text": "Claraboya entreabierta, rejillas de ventilación despejadas, chimenea sin nieve"
+  },
+  "best-eisex": {
+    "text": "Deja el EisEx encendido y el cofre del gas sin nieve"
+  },
+  "best-inchecken": {
+    "text": "Registro: tarjeta de huésped, tasa turística e información sobre la zona"
+  },
+  "best-camperplaats": {
+    "text": "Área de autocaravanas: paga en la máquina o en la app, con el justificante visible tras el parabrisas",
+    "detail": "En muchas áreas de autocaravanas no se permite acampar fuera de la autocaravana: no saques sillas ni mesa y no despliegues nada."
+  },
+  "dag-sneeuw-dak": {
+    "text": "¿Nieve en el techo? La nieve húmeda pesa mucho: quítala a tiempo"
+  },
+  "dag-schoorsteen": {
+    "text": "Chimenea de la calefacción y rejillas de ventilación sin nieve ni hielo",
+    "detail": "La salida de gases y la toma de aire de la calefacción suelen estar en la pared lateral: deja libre un buen espacio ahí, también de la nieve que cae del techo o que tú mismo apartas. Nada de montones de nieve contra la autocaravana."
+  },
+  "dag-gasniveau": {
+    "text": "Revisa el nivel de gas; cambia enseguida la bombona vacía",
+    "detail": "Calentar con gas en la montaña gasta fácilmente unos cuantos kilos al día. Si el conmutador automático pasa a la bombona de reserva o una bombona está vacía, consigue enseguida una llena (intercambio de bombonas o toma de gas)."
+  },
+  "dag-vuilwater": {
+    "text": "Vacía las aguas grises antes de que se congelen",
+    "detail": "Con heladas fuertes, deja la llave abierta con un cubo debajo y vacía el cubo cada día. ¿Llave congelada? No la fuerces; descongélala con agua caliente o un secador, nunca con llama."
+  },
+  "dag-eisex": {
+    "text": "EisEx aún encendido, cofre del gas sin nieve"
+  },
+  "dag-drogen": {
+    "text": "Seca la ropa y el calzado de esquí mojados y ventila bien contra la condensación",
+    "detail": "No los pongas directamente sobre la salida de aire caliente de la calefacción. ¿El camping tiene secadero? Úsalo: menos condensación en la autocaravana."
+  },
+  "dag-cassette": {
+    "text": "Vacía el casete del WC cuando lo indique el indicador"
+  },
+  "dag-weer": {
+    "text": "Consulta el parte meteorológico y los avisos (tormenta eléctrica, temporal, nieve)"
+  },
+  "dag-luifel-wind": {
+    "text": "¿Se prevé viento o tormenta? Recoge el toldo y guarda los objetos sueltos"
+  },
+  "dag-hitte": {
+    "text": "De día, ventanas cerradas y aislantes térmicos puestos; por la noche, abiertas con las mosquiteras cerradas"
+  },
+  "dag-water-verversen": {
+    "text": "Renueva el agua limpia cada pocos días"
+  },
+  "vb-sneeuw-dak": {
+    "text": "Quita toda la nieve y el hielo del techo y los cristales",
+    "detail": "Obligatorio en Austria, entre otros; también en otros lugares te arriesgas a una multa y a un peligro si sale volando nieve o hielo del techo."
+  },
+  "vb-vuilwater": {
+    "text": "Vacía las aguas grises y el casete; poca agua limpia a bordo"
+  },
+  "vb-binnen-vast": {
+    "text": "Armarios, cajones y puerta del frigorífico cerrados; objetos sueltos guardados"
+  },
+  "vb-dakluiken": {
+    "text": "Claraboyas y ventanas cerradas y bloqueadas"
+  },
+  "vb-hefbed": {
+    "text": "Cama abatible subida y bloqueada"
+  },
+  "vb-opstap": {
+    "text": "Escalón recogido"
+  },
+  "vb-rondje": {
+    "text": "Vuelta alrededor de la autocaravana: ¿no queda nada debajo o al lado?"
+  },
+  "vb-afrekenen": {
+    "text": "Paga la cuenta (electricidad, tasa turística)"
+  },
+  "vb-meterstand": {
+    "text": "Anota la lectura final del contador de electricidad"
+  },
+  "vb-koelkast": {
+    "text": "Frigorífico en automático o a 12 V para el viaje"
+  },
+  "vb-gas-rijden": {
+    "text": "Bombonas de gas cerradas durante la marcha (salvo que tu regulador de gas tenga sensor de choque)"
+  },
+  "vb-banden": {
+    "text": "Presión de los neumáticos (en frío) revisada"
+  },
+  "th-koelkast": {
+    "text": "Frigorífico vacío, límpialo con agua y vinagre, puerta en posición de ventilación"
+  },
+  "th-water-aftappen": {
+    "text": "¿Se esperan heladas? Vacía todo el sistema de agua (bomba apagada, grifos en posición central, llaves de vaciado abiertas)"
+  },
+  "th-cassette": {
+    "text": "Vacía, enjuaga y deja secar el casete del WC"
+  },
+  "th-vuilwater": {
+    "text": "Vacía y enjuaga el depósito de aguas grises"
+  },
+  "th-beddengoed": {
+    "text": "Quita la ropa de cama y deja airear los colchones de pie"
+  },
+  "th-uitruimen": {
+    "text": "Saca tus propias cosas"
+  },
+  "th-accu-agm": {
+    "text": "Carga del todo la batería AGM; durante el almacenaje, recárgala cada 6–8 semanas"
+  },
+  "th-accu-lithium": {
+    "text": "Deja la batería de litio al 40–60 % y desconéctala si va a estar parada mucho tiempo"
+  },
+  "th-gas": {
+    "text": "Bombonas de gas cerradas; haz rellenar o cambiar la bombona vacía"
+  },
+  "th-tanken": {
+    "text": "Llena el depósito de diésel contra la condensación; AdBlue no por encima del máximo"
+  },
+  "th-wassen": {
+    "text": "Lava la autocaravana a mano (sin túnel de lavado); quita la sal de las carreteras"
+  },
+  "th-schade": {
+    "text": "Anota daños y averías para el taller"
+  },
+  "dag-w-co-melder": {
+    "text": "El detector de CO y el detector de humo funcionan (luz encendida)",
+    "detail": "Pulsa el botón de prueba cada pocos días. Si pita el detector de CO: calefacción y gas apagados, puerta y ventanas abiertas, todos fuera."
+  },
+  "dag-w-luchten": {
+    "text": "Por la mañana y por la noche, ventila a fondo 5 minutos: ventanas y claraboya abiertas de par en par",
+    "detail": "Ventilar poco tiempo y a fondo seca mejor que una ventana entreabierta todo el día. También después de cocinar y ducharte."
+  },
+  "dag-w-dakluik": {
+    "text": "Claraboya entreabierta; nunca cubras las aberturas de ventilación fijas con cojines aislantes",
+    "detail": "Se pueden poner cojines aislantes en las claraboyas, pero la ventilación forzada debe quedar siempre libre (monóxido de carbono y condensación)."
+  },
+  "dag-w-condens": {
+    "text": "Quita la condensación de las ventanas con la rasqueta de agua o un paño",
+    "detail": "Después, seca el paño mojado fuera o en el secadero del camping, no dentro."
+  },
+  "dag-w-vocht-check": {
+    "text": "Cada pocos días: palpa debajo de colchones y cojines y en los armarios de esquina si hay humedad",
+    "detail": "¿Hay humedad? De día, colchón de pie o de lado, armarios entreabiertos, ropa de cama sin tocar la pared exterior."
+  },
+  "dag-w-koelkastroosters": {
+    "text": "Mantén sin nieve las rejillas del frigorífico con las tapas de invierno",
+    "detail": "Quita las tapas en cuanto la temperatura supere los 6 °C."
+  },
+  "dag-w-ijspegels": {
+    "text": "Quita con cuidado los carámbanos y el borde de nieve sobre la puerta y a lo largo del borde del techo",
+    "detail": "Hazlo antes de que alguien pase por debajo. No golpees el borde del techo ni el techo."
+  },
+  "dag-w-opstap": {
+    "text": "Barre la nieve del escalón, del felpudo y del camino hasta la puerta",
+    "detail": "¿Resbala? Un puñado de arena o de sal del camping ayuda."
+  },
+  "dag-w-water": {
+    "text": "Revisa el depósito de agua limpia y rellénalo con el bidón en el punto de toma",
+    "detail": "En invierno el grifo de la parcela suele estar cerrado; el punto de toma central sí está abierto. Una manguera fuera se congela enseguida."
+  },
+  "dag-w-waterslang": {
+    "text": "Después de llenar, vacía la manguera de agua y guárdala dentro"
+  },
+  "dag-w-stroomkabel": {
+    "text": "Enchufe CEE y cable secos y sin nieve; el cable no debe quedar bajo un montón de nieve",
+    "detail": "Cuidado con la pala: sustituye o haz revisar enseguida un cable dañado."
+  },
+  "dag-w-stroombudget": {
+    "text": "Consumo dentro de los amperios del poste: no lo enciendas todo a la vez",
+    "detail": "Calefacción eléctrica, estufa, hervidor y secador a la vez hacen saltar el fusible. Consulta Calefacción eléctrica para 10 y 16 A."
+  },
+  "dag-w-kacheltje": {
+    "text": "Estufa eléctrica apagada al salir y antes de dormir",
+    "detail": "Riesgo de incendio: no la dejes encendida sin vigilancia, no la conectes a un enrollacables y mantenla lejos de la ropa de cama y las cortinas."
+  },
+  "dag-w-accu": {
+    "text": "Revisa la tensión de la batería en el panel",
+    "detail": "Conectado a la red, el cargador debe estar cargando (± 13 V o más). Sin cargador: una AGM en torno a 12,7 V está llena; por debajo de ± 12,2 V, recárgala."
+  },
+  "dag-w-lithium": {
+    "text": "Batería de litio: no la cargues con helada y mantén su compartimento libre de heladas",
+    "detail": "Muchas baterías LiFePO₄ solo pueden cargarse a partir de 0 o +5 °C (consulta al fabricante); cargarlas con helada puede dañarlas para siempre. Una batería con calefacción integrada sí puede cargarse con frío."
+  },
+  "dag-w-verwarming-weg": {
+    "text": "Al salir: calefacción encendida a al menos 15 °C y puertas de los armarios entreabiertas",
+    "detail": "Así no se congela el agua en las tuberías ni en el calentador, y la protección antiheladas no vacía el calentador."
+  },
+  "dag-w-dieselkachel": {
+    "text": "Calefacción diésel: no dejes que el depósito baje hasta la reserva",
+    "detail": "La calefacción toma el diésel del depósito del vehículo. Si el indicador de combustible baja hasta la reserva, puede entrar aire en el conducto de la calefacción y esta puede apagarse. Reposta a tiempo."
+  },
+  "dag-w-skischoenen": {
+    "text": "Abre tus botas de esquí, saca los botines y ponlos a secar con los guantes",
+    "detail": "No directamente sobre la salida de aire caliente de la calefacción. ¿El camping tiene secadero? Entonces allí."
+  },
+  "dag-w-ski-klaar": {
+    "text": "Deja preparados el forfait, el casco, las gafas y los guantes para mañana"
+  },
+  "dag-w-kettingen": {
+    "text": "Cadenas para nieve y pala a mano, no enterradas en la nieve",
+    "detail": "Sobre todo si sales al día siguiente o si va a nevar mucho."
+  },
+  "dag-w-ruitisolatie": {
+    "text": "El aislante del parabrisas sigue bien sujeto"
+  },
+  "dag-w-wielen": {
+    "text": "Los calces siguen bien puestos delante de las ruedas y la autocaravana no se mueve",
+    "detail": "Con heladas fuertes, mejor no usar el freno de mano: puede congelarse (solo en un sitio llano, en P o con una marcha metida y con calces). Si se ha bloqueado, no lo fuerces ni arranques: primero deja que se descongele. En caso de duda, sigue el manual de tu autocaravana."
+  },
+  "weer-kettingen-vertrek": {
+    "text": "Se prevé nieve o hielo: pon encima de todo las cadenas para nieve, los guantes, la esterilla y la linterna frontal",
+    "detail": "Donde está la señal de cadenas para nieve, las cadenas son obligatorias (en Austria, Suiza, Italia y Francia, entre otros). Consulta las normas por país."
+  },
+  "weer-reistijd-vertrek": {
+    "text": "Ruta invernal: prevé tiempo de viaje extra, depósito lleno y limpiaparabrisas con anticongelante"
+  },
+  "weer-wind-vertrek": {
+    "text": "Se prevén fuertes rachas de viento: conduce con calma y ten cuidado en puentes y tramos abiertos"
+  },
+  "weer-kettingen-tus": {
+    "text": "Se prevé nieve o hielo: pon encima de todo las cadenas para nieve, los guantes, la esterilla y la linterna frontal",
+    "detail": "Donde está la señal de cadenas para nieve, las cadenas son obligatorias (en Austria, Suiza, Italia y Francia, entre otros). Consulta las normas por país."
+  },
+  "weer-reistijd-tus": {
+    "text": "Ruta invernal: prevé tiempo de viaje extra, depósito lleno y limpiaparabrisas con anticongelante"
+  },
+  "weer-wind-tus": {
+    "text": "Se prevén fuertes rachas de viento: conduce con calma y ten cuidado en puentes y tramos abiertos"
+  },
+  "weer-kettingen-best": {
+    "text": "Se prevé nieve o hielo: pon encima de todo las cadenas para nieve, los guantes, la esterilla y la linterna frontal",
+    "detail": "Donde está la señal de cadenas para nieve, las cadenas son obligatorias (en Austria, Suiza, Italia y Francia, entre otros). Consulta las normas por país."
+  },
+  "weer-reistijd-best": {
+    "text": "Ruta invernal: prevé tiempo de viaje extra, depósito lleno y limpiaparabrisas con anticongelante"
+  },
+  "weer-wind-best": {
+    "text": "Se prevén fuertes rachas de viento: conduce con calma y ten cuidado en puentes y tramos abiertos"
+  }
+}
