@@ -3,10 +3,11 @@ import { AppBar, Empty, Page, SectionHeader } from '../../ui';
 import { useSession } from '../../app/session';
 import { saveMyNotifications } from '../../lib/groupOps';
 import type { NotificationPrefs } from '../../model/types';
-import { List, SaveBar, SwitchRow, errText, useSnack } from '../group/kit';
+import { List, SaveBar, SwitchRow, errText, savedMsg, useSnack } from '../group/kit';
 import { CLOCK_STEPS, MOMENT_LABELS, WEATHER_NOTICES, isClock, normalizePrefs, quietSummary } from './helpers';
 import { PushSettingsSlot } from './PushSettingsSlot';
 import { useT } from '../../i18n';
+import { settle } from '../../lib/sync';
 
 /** My notification preferences, stored in my Member doc (DESIGN §7.2). */
 export function MeldingenPage() {
@@ -28,7 +29,8 @@ export function MeldingenPage() {
   async function save() {
     if (!valid) { show(t('notif.quietInvalid')); return; }
     setBusy(true);
-    try { await saveMyNotifications(s.groupId!, s.user!.uid, draft); show(t('common.saved')); } catch (e) { show(errText(e)); }
+    try { show(savedMsg(await settle(saveMyNotifications(s.groupId!, s.user!.uid, draft), e => show(errText(e))), t('common.saved'))); }
+    catch (e) { show(errText(e)); }
     setBusy(false);
   }
 

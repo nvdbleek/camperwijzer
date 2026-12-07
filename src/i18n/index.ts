@@ -120,9 +120,21 @@ let request = 0;
 export async function setLang(lang: Lang, { save = true }: { save?: boolean } = {}): Promise<void> {
   const mine = ++request;
   if (save) saveLang(lang);
-  try { await loadLang(lang); } catch (e) { console.warn('Taal laden mislukt', e); }
+  try { await loadLang(lang); } catch (e) { console.warn('Taal laden mislukt', e); retryWhenOnline(lang); }
   if (mine !== request) return;
   apply(lang);
+}
+
+/**
+ * The catalog/overlays of a language could not be loaded (offline and not cached yet): the app shows Dutch
+ * for the missing texts meanwhile; load them once the connection is back and switch again (if still chosen).
+ */
+function retryWhenOnline(lang: Lang) {
+  if (typeof window === 'undefined') return;
+  window.addEventListener('online', () => {
+    if (state.lang !== lang) return;
+    loadLang(lang).then(() => { if (state.lang === lang) apply(lang); }, () => undefined);
+  }, { once: true });
 }
 
 /** The service worker builds notification buttons itself; it reads the language from here (Cache Storage). */

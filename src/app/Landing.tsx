@@ -6,6 +6,7 @@ import { useSession } from './session';
 import { useT, type Key } from '../i18n';
 import { LanguageSelect } from '../i18n/LanguagePicker';
 import './landing.css';
+import { isNetworkError, isOnline } from '../lib/sync';
 
 const FEATURES: { icon: string; title: Key; text: Key }[] = [
   { icon: 'check', title: 'landing.f1.title', text: 'landing.f1.text' },
@@ -52,9 +53,12 @@ export function Landing() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   async function login() {
-    setBusy(true);
     setError('');
-    try { await s.login(); } catch (e) { setError((e as Error).message || t('landing.signInFailed')); }
+    // Google sign-in needs the network: say so instead of a Firebase "network-request-failed".
+    if (!isOnline()) { setError(t('offline.signIn')); return; }
+    setBusy(true);
+    try { await s.login(); }
+    catch (e) { setError(isNetworkError(e) ? t('offline.signIn') : (e as Error).message || t('landing.signInFailed')); }
     setBusy(false);
   }
   return (

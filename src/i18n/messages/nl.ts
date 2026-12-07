@@ -955,4 +955,14 @@ export const nl = {
   "supplies.attribution": "© OpenStreetMap-bijdragers",
   "supplies.dataNote": "Bijgehouden door vrijwilligers: openingsuren en toegang ter plaatse nakijken.",
   "supplies.lpgNearby": "LPG in de buurt",
+  // feat_offline
+  "offline.banner": "Offline — wijzigingen worden later gesynchroniseerd",
+  "offline.syncing": "Wijzigingen synchroniseren…",
+  "offline.savedLocal": "Opgeslagen op dit toestel — wordt gesynchroniseerd zodra je online bent",
+  "offline.needsNetwork": "Hiervoor is een internetverbinding nodig. Probeer het opnieuw zodra je online bent.",
+  "offline.signIn": "Inloggen kan alleen met een internetverbinding. Probeer het opnieuw zodra je online bent.",
+  "offline.testPush": "Een testmelding versturen kan alleen online.",
+  "offline.chunkFailed": "Dit scherm kon niet geladen worden.",
+  "offline.chunkFailedOffline": "Dit scherm staat nog niet op dit toestel en je bent offline. Probeer het opnieuw zodra je verbinding hebt.",
+  "offline.weather": "Offline — dit is de laatst opgehaalde voorspelling.",
 };

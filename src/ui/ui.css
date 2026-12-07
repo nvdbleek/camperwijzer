@@ -44,3 +44,11 @@
 .sheet-list button { width: 100%; min-height: 52px; display: flex; align-items: center; gap: 14px; padding: 0 20px; border: 0; background: none; text-align: left; font-size: 16px; cursor: pointer; }
 .sheet-list button:active, .sheet-list button[aria-current="true"] { background: var(--c-surface-3); }
 .sheet-list .sub { font-size: 12px; color: var(--c-on-surface-var); padding: 12px 20px 4px; font-weight: 500; }
+
+/* Offline (src/ui/lazy.tsx ChunkBoundary, src/ui/OfflineIndicator.tsx) */
+.chunk-failed { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 48px 16px; text-align: center; color: var(--c-on-surface-var); }
+.chunk-failed p { margin: 0; max-width: 36ch; }
+.chunk-failed.inline { flex-direction: row; padding: 8px 0; text-align: left; }
+.chunk-failed.inline p { flex: 1; font-size: 14px; }
+.offline-bar { position: fixed; left: 0; right: 0; z-index: 9; bottom: env(safe-area-inset-bottom); display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 26px; padding: 3px 12px; font-size: 12px; line-height: 1.3; text-align: center; background: var(--c-surface-2); color: var(--c-on-surface-var); border-top: 1px solid color-mix(in srgb, var(--c-on-surface) 12%, transparent); pointer-events: none; }
+body:has(.navbar) .offline-bar { bottom: calc(var(--nav-h) + env(safe-area-inset-bottom)); }

@@ -12,6 +12,7 @@ import { addShopping, clearShopping, deleteShopping, editShopping, setShoppingCl
 import { Field } from './components';
 import { t as tr, useT } from '../../i18n';
 import { shopCategoryLabel as categoryLabel } from '../../i18n/domain';
+import { background } from '../../lib/sync';
 
 const fail = (e: Error) => alert(tr('common.saveFailed', { msg: e.message }));
 
@@ -44,17 +45,17 @@ export function ShoppingScreen() {
     const p = parseQuickAdd(text);
     if (!p.text) return;
     haptic();
-    addShopping(g, id, { ...p, category }, who).written.catch(fail);
+    background(addShopping(g, id, { ...p, category }, who).written, fail);
     setText('');
     input.current?.focus();
   };
   const tick = (i: ShoppingItem) => {
     haptic(i.done ? 8 : 15);
-    setShoppingDone(g, id, i.id, !i.done, who).catch(fail);
+    background(setShoppingDone(g, id, i.id, !i.done, who), fail);
   };
   const claim = (i: ShoppingItem, on: boolean) => {
     haptic();
-    setShoppingClaim(g, id, i.id, on ? who : null).catch(fail);
+    background(setShoppingClaim(g, id, i.id, on ? who : null), fail);
   };
 
   const row = (i: ShoppingItem) => {
@@ -119,8 +120,8 @@ export function ShoppingScreen() {
 
       <Sheet open={!!menu} onClose={() => setMenu(null)}>
         {menu && <EditSheet item={menu} stops={stops} onCancel={() => setMenu(null)}
-          onSave={v => { setMenu(null); editShopping(g, id, menu.id, v).catch(fail); }}
-          onDelete={() => { haptic(); setMenu(null); deleteShopping(g, id, menu.id).catch(fail); }} />}
+          onSave={v => { setMenu(null); background(editShopping(g, id, menu.id, v), fail); }}
+          onDelete={() => { haptic(); setMenu(null); background(deleteShopping(g, id, menu.id), fail); }} />}
       </Sheet>
 
       <Sheet open={confirmClear} onClose={() => setConfirmClear(false)}>
@@ -130,7 +131,7 @@ export function ShoppingScreen() {
           <button className="btn" onClick={() => setConfirmClear(false)}>{t('common.cancel')}</button>
           <button className="btn filled" style={{ background: 'var(--c-bad)' }} onClick={() => {
             setConfirmClear(false);
-            clearShopping(g, id, done.map(i => i.id)).catch(fail);
+            background(clearShopping(g, id, done.map(i => i.id)), fail);
           }}>{t('shop.clearBtn')}</button>
         </div>
       </Sheet>

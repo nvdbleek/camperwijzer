@@ -11,6 +11,7 @@ import { db } from '../lib/firebase';
 import { P } from '../model/paths';
 import { isLang, savedLang, setLang, useLang } from '../i18n';
 import { useSession } from './session';
+import { background } from '../lib/sync';
 
 export function LangSync() {
   const { user, groupId, me } = useSession();
@@ -20,7 +21,8 @@ export function LangSync() {
   useEffect(() => {
     if (!user || !groupId || !hasMe || stored === lang) return;
     if (!savedLang() && isLang(stored)) { void setLang(stored, { save: false }); return; }
-    updateDoc(doc(db, P.member(groupId, user.uid)), { lang }).catch(() => undefined);
+    // Not awaited (offline it is queued); a failure only means the pushes stay in the old language.
+    background(updateDoc(doc(db, P.member(groupId, user.uid)), { lang }), () => undefined);
   }, [user, groupId, hasMe, stored, lang]);
   return null;
 }

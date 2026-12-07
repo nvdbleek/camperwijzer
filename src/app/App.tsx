@@ -17,6 +17,10 @@ import { suppliesRoutes } from '../features/supplies/routes';
 import { AccessProvider, PendingShell, accessRoutes, useAccess } from '../features/access/routes';
 import { useT, type Key } from '../i18n';
 import { LangSync } from './LangSync';
+import { OfflineIndicator } from '../ui/OfflineIndicator';
+import { background, track } from '../lib/sync';
+import { waitForPendingWrites } from 'firebase/firestore';
+import { db } from '../lib/firebase';
 
 const NAV: { to: string; icon: string; label: Key; end?: boolean }[] = [
   { to: '/', icon: 'trips', label: 'nav.trips', end: true },
@@ -33,6 +37,9 @@ function Shell() {
   const t = useT();
   // Native start-up (splash, back button, deep links) must also run on the login screen.
   useEffect(() => { void initNative(path => navigate(path)); }, [navigate]);
+  // Writes queued in an earlier session (app closed while offline) count as pending until the server has them.
+  const uid = s.user?.uid;
+  useEffect(() => { if (uid) track(waitForPendingWrites(db)).catch(() => undefined); }, [uid]);
   if (s.authLoading) return <Page><Empty>{t('common.loading')}</Empty></Page>;
   // Signed out: welcome screen, with the guide and country pages open to everyone.
   if (!s.user) return <PendingShell home={<Landing />} />;
@@ -45,7 +52,9 @@ function Shell() {
   const tick = async (tripId: string, checkId: string) => {
     if (!g) return;
     const { setCheck } = await import('../features/trips/data');
-    await setCheck(g, tripId, checkId, true, { uid: user.uid, name: s.me?.name || user.displayName || t('common.someone') });
+    // Not awaited: offline the server confirmation only comes after reconnecting (Firestore queues the write).
+    background(setCheck(g, tripId, checkId, true, { uid: user.uid, name: s.me?.name || user.displayName || t('common.someone') }),
+      e => console.warn('Afvinken mislukt', e));
   };
   // Wait for users/{uid}: "no group yet" must be certain before onboarding creates a personal group.
   if (!s.groupId && s.groupLoading) return <Page><Empty>{t('common.loading')}</Empty></Page>;
@@ -80,5 +89,5 @@ const routes: RouteObject[] = [
 const router = createBrowserRouter(routes, { basename: import.meta.env.BASE_URL });
 
 export default function App() {
-  return <SessionProvider><AccessProvider><RouterProvider router={router} /></AccessProvider><UpdateToast /></SessionProvider>;
+  return <SessionProvider><AccessProvider><RouterProvider router={router} /></AccessProvider><UpdateToast /><OfflineIndicator /></SessionProvider>;
 }

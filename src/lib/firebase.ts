@@ -13,8 +13,14 @@ googleProvider.setCustomParameters({ prompt: 'select_account' });
 /** Local testing against the Firebase emulators: VITE_USE_EMULATORS=1 (see `npm run dev:emu`). */
 const EMU = import.meta.env.VITE_USE_EMULATORS === '1';
 
+/**
+ * Persistent cache (IndexedDB, shared by all tabs) so trips, checklists and queued writes survive an app
+ * restart without network; memory cache where IndexedDB is missing (tests, some private modes) and against
+ * the emulators. Writes are applied locally at once and synced later: UI code must not await them (lib/sync).
+ */
+const persistent = !EMU && typeof indexedDB !== 'undefined';
 export const db = initializeFirestore(app, {
-  localCache: EMU ? memoryLocalCache() : persistentLocalCache({ tabManager: persistentMultipleTabManager() }),
+  localCache: persistent ? persistentLocalCache({ tabManager: persistentMultipleTabManager() }) : memoryLocalCache(),
 });
 
 if (EMU) {

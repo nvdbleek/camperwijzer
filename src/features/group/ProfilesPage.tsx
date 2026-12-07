@@ -6,10 +6,11 @@ import {
 } from '../../lib/groupOps';
 import type { Member, Profile } from '../../model/types';
 import { PROFILE_COLORS, profileSlug, sortProfiles } from './helpers';
-import { List, Row, errText, useSnack } from './kit';
+import { List, Row, errText, savedMsg, useSnack } from './kit';
 import { useT } from '../../i18n';
 import { rich } from '../../i18n/rich';
 import { profileName } from '../../i18n/domain';
+import { settle } from '../../lib/sync';
 
 export function ProfilesPage() {
   const g = useSession().groupId!;
@@ -49,7 +50,10 @@ export function ProfilesPage() {
       <ProfileSheet g={g} profile={editing === 'nieuw' ? null : editing} taken={profiles.data.map(p => p.id)} members={members}
         onClose={() => setEditing(null)}
         onDelete={async p => {
-          try { await deleteProfile(g, p.id, members, invites); setEditing(null); show(t('prof.deleted', { name: profileName(p) })); } catch (e) { show(errText(e)); }
+          try {
+            const r = await settle(deleteProfile(g, p.id, members, invites), e => show(errText(e)));
+            setEditing(null); show(savedMsg(r, t('prof.deleted', { name: profileName(p) })));
+          } catch (e) { show(errText(e)); }
         }}
         onDone={msg => { setEditing(null); show(msg); }} />
     )}
@@ -76,9 +80,13 @@ function ProfileSheet({ g, profile, taken, members, onClose, onDone, onDelete }:
     setBusy(true); setErr(null);
     try {
       const id = profile?.id ?? profileSlug(name, taken);
-      await saveProfile(g, { id, name: profile && name === shown ? profile.name : name, color });
-      if (!everyone) await setProfileMembers(g, id, members, inSet);
-      onDone(profile ? t('prof.saved') : t('prof.added', { name: name.trim() }));
+      // Both writes are queued at once (in order); awaiting the first would hang offline until reconnecting.
+      const writes = Promise.all([
+        saveProfile(g, { id, name: profile && name === shown ? profile.name : name, color }),
+        everyone ? null : setProfileMembers(g, id, members, inSet),
+      ]);
+      const r = await settle(writes, e => onDone(errText(e)));
+      onDone(savedMsg(r, profile ? t('prof.saved') : t('prof.added', { name: name.trim() })));
     } catch (e) { setErr(errText(e)); setBusy(false); }
   }
 

@@ -3,11 +3,12 @@ import { AppBar, Note, Page, SectionHeader, Sheet, haptic } from '../../ui';
 import { useSession } from '../../app/session';
 import { listLegacyTrips, migrateLegacyTrips, saveMyName, useIsAdmin, useVehicles, type LegacyTripSummary } from '../../lib/groupOps';
 import { ROLE_LABEL } from '../group/helpers';
-import { Avatar, List, Row, errText, useSnack } from '../group/kit';
+import { Avatar, List, Row, errText, savedMsg, useSnack } from '../group/kit';
 import { quietSummary, normalizePrefs } from './helpers';
 import { useAccess } from '../access/AccessProvider';
 import { LANG_NAMES, useI18n } from '../../i18n';
 import { LanguageList } from '../../i18n/LanguagePicker';
+import { settle } from '../../lib/sync';
 
 const VERSION = (import.meta.env.VITE_APP_VERSION as string | undefined) ?? (import.meta.env.DEV ? 'dev' : '2.0');
 
@@ -110,7 +111,10 @@ export function MeerPage() {
     </Sheet>
 
     {naming && <NameSheet initial={s.me?.name ?? ''} onClose={() => setNaming(false)} onSave={async name => {
-      try { await saveMyName(s.groupId!, s.user!.uid, name); setNaming(false); show(t('meer.nameSaved')); } catch (e) { show(errText(e)); }
+      try {
+        const r = await settle(saveMyName(s.groupId!, s.user!.uid, name), e => show(errText(e)));
+        setNaming(false); show(savedMsg(r, t('meer.nameSaved')));
+      } catch (e) { show(errText(e)); }
     }} />}
     {snack}
   </>);

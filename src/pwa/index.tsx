@@ -20,6 +20,7 @@ import { installState, promptInstall, subscribeInstall } from './install';
 import { parseChecks, type PushCheck, type PushData } from './notification';
 import { t as tr, useT, type Key } from '../i18n';
 import './pwa.css';
+import { isNetworkError, isOnline, needsNetwork } from '../lib/sync';
 
 export { ensureServiceWorker } from './register';
 
@@ -181,10 +182,11 @@ export function PushSettings({ uid }: { uid: string }) {
   const run = async (f: () => Promise<string | void>) => {
     setBusy(true); setMsg(null);
     try { const m = await f(); if (m) setMsg(m); }
-    catch (e) { setMsg(e instanceof Error ? e.message : String(e)); }
+    catch (e) { setMsg(isNetworkError(e) ? t('offline.needsNetwork') : e instanceof Error ? e.message : String(e)); }
     finally { setBusy(false); setPerm(pushPermission()); setMine(thisDeviceTokenId()); }
   };
   const test = () => run(async () => {
+    if (!isOnline()) return t('offline.testPush');
     try {
       const r = await sendTestPush();
       return r.sent ? t('push.testSentTo', { count: r.sent }) : t('push.noDevice');
@@ -204,8 +206,8 @@ export function PushSettings({ uid }: { uid: string }) {
             <div className="s">{enabledHere ? t('common.on') : t(PERMISSION_TEXT[state])}</div>
           </div>
           {state !== 'unsupported' && state !== 'denied' && (enabledHere
-            ? <button className="btn" disabled={busy} onClick={() => run(() => disablePush(uid))}>{t('push.turnOff')}</button>
-            : <button className="btn filled" disabled={busy || supported === null} onClick={() => run(() => enablePush(uid))}>{t('perm.turnOn')}</button>)}
+            ? <button className="btn" disabled={busy} onClick={() => run(() => { needsNetwork(t('offline.needsNetwork')); return disablePush(uid); })}>{t('push.turnOff')}</button>
+            : <button className="btn filled" disabled={busy || supported === null} onClick={() => run(() => { needsNetwork(t('offline.needsNetwork')); return enablePush(uid); })}>{t('perm.turnOn')}</button>)}
         </div>
         {enabledHere && <div className="row" style={{ marginTop: 12 }}>
           <button className="btn tonal" disabled={busy} onClick={() => void test()}><Icon name="bell" size={18} />{t('push.test')}</button>

@@ -957,6 +957,16 @@ const messages: Catalog = {
   "supplies.attribution": "© colaboradores de OpenStreetMap",
   "supplies.dataNote": "Mantenido por voluntarios: comprueba horarios y acceso en el lugar.",
   "supplies.lpgNearby": "GLP cercano",
+  // feat_offline
+  "offline.banner": "Sin conexión — los cambios se sincronizarán más tarde",
+  "offline.syncing": "Sincronizando cambios…",
+  "offline.savedLocal": "Guardado en este dispositivo — se sincronizará en cuanto tengas conexión",
+  "offline.needsNetwork": "Esto necesita conexión a internet. Inténtalo de nuevo cuando tengas conexión.",
+  "offline.signIn": "Para iniciar sesión necesitas conexión a internet. Inténtalo de nuevo cuando tengas conexión.",
+  "offline.testPush": "Enviar una notificación de prueba solo funciona con conexión.",
+  "offline.chunkFailed": "No se pudo cargar esta pantalla.",
+  "offline.chunkFailedOffline": "Esta pantalla aún no está en este dispositivo y no tienes conexión. Inténtalo de nuevo cuando tengas conexión.",
+  "offline.weather": "Sin conexión — esta es la última previsión obtenida.",
 };
 
 export default messages;

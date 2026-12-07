@@ -1,11 +1,11 @@
-import { Suspense, lazy, useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { AppBar, Empty, Icon, Note, Page, SectionHeader, Sheet, haptic } from '../../ui';
 import { lazyScreen } from '../../ui/lazy';
 import { useSession } from '../../app/session';
 import { deleteVehicle, newVehicleId, saveVehicle, useIsAdmin, useIsChild, useVehicle } from '../../lib/groupOps';
 import type { VehicleEquipment } from '../../model/types';
-import { List, NumberRow, SaveBar, SelectRow, SwitchRow, TextRow, errText, useSnack } from '../group/kit';
+import { List, NumberRow, SaveBar, SelectRow, SwitchRow, TextRow, errText, savedMsg, useSnack } from '../group/kit';
 import {
   BODY_TYPE_LABEL, applyTemplate, cleanVehicle, emptyVehicle, isoDate, markDone, type VehicleDoc, type VehicleExtra, type VehicleTemplate,
 } from './helpers';
@@ -14,10 +14,11 @@ import { BreakdownSection } from './BreakdownSection';
 import { useT, type Key } from '../../i18n';
 import { breakdownErrorText, maintLabel } from '../../i18n/domain';
 import { localizeEngine } from '../../i18n/format';
+import { background, settle } from '../../lib/sync';
 
 // The catalogue is big: picker and note live in their own chunk, loaded only when needed.
 const TemplatePicker = lazyScreen(() => import('./TemplatePicker'), 'TemplatePicker');
-const TemplateNote = lazy(async () => ({ default: (await import('./TemplatePicker')).TemplateNote }));
+const TemplateNote = lazyScreen(() => import('./TemplatePicker'), 'TemplateNote', { inline: true });
 
 const HEATING: { value: VehicleEquipment['heating']; label: Key }[] = [
   { value: 'combi-gas', label: 've.heat.gas' },
@@ -73,9 +74,9 @@ export function VehicleEditor() {
     setBusy(true);
     try {
       const toSave = { ...v, name: v.name.trim() || `${v.make} ${v.model}`.trim() };
-      await saveVehicle(g, toSave);
+      const r = await settle(saveVehicle(g, toSave), e => show(errText(e)));
       setBase(toSave); setDraft(toSave);
-      show(t('common.saved'));
+      show(savedMsg(r, t('common.saved')));
       if (isNew) nav(`/camper/${v.id}`, { replace: true });
     } catch (e) { show(errText(e)); }
     setBusy(false);
@@ -91,14 +92,14 @@ export function VehicleEditor() {
     if (isNew || !base || !base.maintenance.some(m => m.key === key)) return;
     const stored = mark(base);
     setBase(stored);
-    saveVehicle(g, stored)
-      .then(() => show(t('ve.doneSaved', { label: item ? maintLabel(item) : t('maint.title'), date: item ? fmtDate(item.due) : '' })))
-      .catch(e => show(errText(e)));
+    // Shown at once: offline the server confirmation only comes after reconnecting (the write is queued).
+    background(saveVehicle(g, stored), e => show(errText(e)));
+    show(t('ve.doneSaved', { label: item ? maintLabel(item) : t('maint.title'), date: item ? fmtDate(item.due) : '' }));
   }
 
   async function remove() {
     setBusy(true);
-    try { await deleteVehicle(g, v.id); nav('/camper', { replace: true }); } catch (e) { show(errText(e)); setBusy(false); }
+    try { await settle(deleteVehicle(g, v.id), e => show(errText(e))); nav('/camper', { replace: true }); } catch (e) { show(errText(e)); setBusy(false); }
   }
 
   function pick(tpl: VehicleTemplate) {
@@ -130,7 +131,7 @@ export function VehicleEditor() {
           <Icon name="van" size={18} /> Kies model uit de lijst
         </button>
       )}
-      {v.templateId && <Suspense fallback={null}><TemplateNote templateId={v.templateId} /></Suspense>}
+      {v.templateId && <TemplateNote templateId={v.templateId} />}
 
       <SectionHeader>{t('ve.basics')}</SectionHeader>
       <List>
