@@ -876,6 +876,28 @@ const messages: Catalog = {
   "tpl.standard": "Standard: {list}.",
   "tpl.unlisted": "What the manufacturer does not state is left empty or set to the default.",
   "tpl.source": "Source:",
+  // feat_placesearch
+  "place.search": "Search campsite or place",
+  "place.searchPh": "E.g. Camping Ötztal Längenfeld",
+  "place.stopHint": "Type at least 3 letters and pick a result: it fills in the location, the country and (for a campsite) the kind of site. Only your search text is sent to the search service.",
+  "place.homeSearch": "Search address or town",
+  "place.homeHint": "Only what you type is sent to the search service. The app stores only the coordinates, no address.",
+  "place.loading": "Searching…",
+  "place.empty": "Nothing found. Try another spelling or enter the coordinates manually.",
+  "place.offline": "No connection: search is not available right now. Enter the coordinates manually or try again later.",
+  "place.error": "Search is not working right now. Try again later or enter the coordinates manually.",
+  "place.results": "Search results",
+  "place.attribution": "Search by Photon (komoot), data",
+  "place.osm": "© OpenStreetMap contributors",
+  "place.kind.camping": "Campsite",
+  "place.kind.camperplaats": "Motorhome site",
+  "place.kind.parking": "Car park",
+  "place.kind.town": "Place",
+  "place.kind.address": "Address",
+  "place.coords": "{lat}, {lng}",
+  "place.viewOnMap": "View on map",
+  "place.none": "Not set yet.",
+  "place.manual": "Enter coordinates manually",
 };
 
 export default messages;
