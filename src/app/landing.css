@@ -8,12 +8,12 @@
 .landing-brand { max-width: 560px; margin: 0 auto; padding: 0 24px; text-align: center; }
 .landing-brand h1 { margin: 0; font-size: 34px; font-weight: 600; letter-spacing: -.01em; }
 .landing-brand p { margin: 8px auto 0; max-width: 30ch; font-size: 17px; line-height: 1.4; opacity: .92; }
-.landing-scene { display: block; width: 100%; height: auto; aspect-ratio: 360 / 200; max-height: 240px; margin-top: 8px; }
+.landing-scene { display: block; width: 100%; height: clamp(240px, calc(150px + 22vw), 300px); margin-top: 8px; }
 .landing-camper { animation: landing-drive 1.4s cubic-bezier(.2, .8, .2, 1) both; }
-@keyframes landing-drive { from { transform: translate(-70px, 120px) scale(2.4); } to { transform: translate(151px, 120px) scale(2.4); } }
+@keyframes landing-drive { from { transform: translate(300px, 120px) scale(2.4); } to { transform: translate(511px, 120px) scale(2.4); } }
 @media (prefers-reduced-motion: reduce) { .landing-camper { animation: none; } }
 
-.landing-body { max-width: 560px; margin: 0 auto; padding: 0 var(--sp); }
+.landing-body { max-width: 640px; margin: 0 auto; padding: 0 var(--sp); }
 /* Google sign-in button: white, multicolour G (Google branding guidelines), overlapping the hero edge. */
 .landing-google {
   display: flex; align-items: center; justify-content: center; gap: 12px; width: 100%; min-height: 52px;

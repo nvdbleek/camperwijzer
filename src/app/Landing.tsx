@@ -15,15 +15,16 @@ const FEATURES: { icon: string; title: string; text: string }[] = [
 /** Same scene as the Android splash screen: snowy mountains, a road and the camper. */
 function Scene() {
   return (
-    <svg className="landing-scene" viewBox="0 0 360 200" aria-hidden="true" preserveAspectRatio="xMidYMax slice">
-      <path fill="#4F8FBD" d="M130 160L232 40L360 160Z" />
-      <path fill="#fff" d="M232 40l17 20-8-4-9 7-9-7-6 4z" />
-      <path fill="#6BA6CF" d="M-10 160L92 70L190 160Z" />
-      <path fill="#fff" d="M92 70l13 12-6-3-7 5-6-5-7 3z" />
-      <path fill="#3d7fae" d="M250 160l60-56 60 56z" />
-      <path fill="#174A6C" d="M0 158h360v42H0z" />
-      <path fill="rgb(255 255 255 / .4)" d="M20 176h26v4H20zM76 176h26v4H76zM132 176h26v4h-26zM188 176h26v4h-26zM244 176h26v4h-26zM300 176h26v4h-26z" />
-      <g className="landing-camper" transform="translate(151 120) scale(2.4)">
+    <svg className="landing-scene" viewBox="0 0 1080 200" aria-hidden="true" preserveAspectRatio="xMidYMax slice">
+      {/* Wide scene; narrow screens see the middle (camper), wide screens the whole range. */}
+      <path fill="#4F8FBD" d="M-20 160L110 60L240 160ZM490 160L592 40L720 160ZM760 160L880 55L1010 160Z" />
+      <path fill="#fff" d="M110 60l15 18-7-4-8 6-8-6-6 4zM592 40l17 20-8-4-9 7-9-7-6 4zM880 55l16 19-7-4-9 6-8-6-6 4z" />
+      <path fill="#6BA6CF" d="M170 160L270 90L370 160ZM350 160L452 70L550 160ZM700 160L800 95L900 160Z" />
+      <path fill="#fff" d="M270 90l12 11-6-3-6 4-6-4-6 3zM452 70l13 12-6-3-7 5-6-5-7 3zM800 95l11 10-5-3-6 4-6-4-5 3z" />
+      <path fill="#3d7fae" d="M610 160l60-56 60 56zM960 160l90-75 90 75zM-60 160l80-60 80 60z" />
+      <path fill="#174A6C" d="M0 158h1080v42H0z" />
+      <path fill="rgb(255 255 255 / .4)" d="M20 176h26v4h-26zM76 176h26v4h-26zM132 176h26v4h-26zM188 176h26v4h-26zM244 176h26v4h-26zM300 176h26v4h-26zM356 176h26v4h-26zM412 176h26v4h-26zM468 176h26v4h-26zM524 176h26v4h-26zM580 176h26v4h-26zM636 176h26v4h-26zM692 176h26v4h-26zM748 176h26v4h-26zM804 176h26v4h-26zM860 176h26v4h-26zM916 176h26v4h-26zM972 176h26v4h-26zM1028 176h26v4h-26z" />
+      <g className="landing-camper" transform="translate(511 120) scale(2.4)">
         <path fill="#fff" fillRule="evenodd" d="M3 4.5H16L20 8.5H21A1 1 0 0 1 22 9.5V14A1 1 0 0 1 21 15H3A1 1 0 0 1 2 14V5.5A1 1 0 0 1 3 4.5ZM4.5 6.5H10V9.5H4.5ZM11.5 6.5H14V13H11.5ZM15.5 6.5L17.5 8.5H15.5Z" />
         <path fill="#fff" d="M4.5 17a2 2 0 1 0 4 0a2 2 0 1 0-4 0ZM14.5 17a2 2 0 1 0 4 0a2 2 0 1 0-4 0Z" />
       </g>
