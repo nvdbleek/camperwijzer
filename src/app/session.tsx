@@ -5,6 +5,7 @@ import { auth, googleProvider } from '../lib/firebase';
 import { useDoc } from '../lib/hooks';
 import { P } from '../model/paths';
 import type { Group, Member } from '../model/types';
+import { wipeOfflineDocuments } from '../features/documents/offline';
 
 export interface Session {
   user: User | null;
@@ -26,7 +27,12 @@ const Ctx = createContext<Session | null>(null);
 export function SessionProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [authLoading, setAuthLoading] = useState(true);
-  useEffect(() => onAuthStateChanged(auth, u => { setUser(u); setAuthLoading(false); }), []);
+  useEffect(() => onAuthStateChanged(auth, u => {
+    // Nobody signed in (logout, revoked session): no travel documents may stay on this device.
+    if (!u) void wipeOfflineDocuments();
+    setUser(u);
+    setAuthLoading(false);
+  }), []);
   const userDoc = useDoc<{ groups?: string[] }>(user ? P.user(user.uid) : null);
   const groupIds = userDoc.data?.groups ?? [];
   const groupId = groupIds[0] ?? null;
@@ -38,7 +44,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       if (isNative()) await signInWithCredential(auth, await nativeGoogleSignIn());
       else await signInWithPopup(auth, googleProvider);
     },
-    async logout() { if (isNative()) await nativeSignOut(); await signOut(auth); },
+    async logout() { await wipeOfflineDocuments(); if (isNative()) await nativeSignOut(); await signOut(auth); },
   };
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

@@ -17,7 +17,7 @@ const SECTIONS: { id: TripBucket; title: Key }[] = [
 ];
 
 export function TripsList() {
-  const { groupId } = useSession();
+  const { groupId, me } = useSession();
   const nav = useNavigate();
   const t = useT();
   const trips = useTrips(groupId);
@@ -36,7 +36,7 @@ export function TripsList() {
     <>
       <AppBar title={t('nav.trips')} />
       <Page>
-        {active && <BreakdownCard vehicle={activeVehicle} tripName={active.name} />}
+        {active && <BreakdownCard vehicle={activeVehicle} tripName={active.name} docs={!!me && me.role !== 'kind'} />}
         <MaintenanceNote vehicles={vehicles.data} />
         <TripsFamilyNudge />
         {trips.error && <Note kind="bad">{t('trips.loadFailed', { error: trips.error })}</Note>}

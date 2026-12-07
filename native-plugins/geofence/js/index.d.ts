@@ -50,6 +50,14 @@ export interface GeofencePlugin {
   getStatus(): Promise<GeofenceStatus>;
   /** Opent de app-instellingen van Android (na een eerdere weigering). */
   openSettings(): Promise<void>;
+  /**
+   * Opent een reisdocument met de systeemviewer (PDF-app, galerij). `data` = base64 zonder data:-prefix.
+   * Het bestand staat tijdelijk in de cache-map van de app (hooguit één tegelijk). Fout 'NO_VIEWER' als er
+   * geen app is die het type opent.
+   */
+  openDocument(options: { data: string; mimeType: 'application/pdf' | 'image/jpeg' | 'image/png' }): Promise<void>;
+  /** Wist die tijdelijke kopie (bij uitloggen). */
+  clearDocuments(): Promise<void>;
 }
 
 export declare const Geofence: GeofencePlugin;

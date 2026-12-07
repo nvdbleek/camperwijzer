@@ -1,0 +1,7 @@
+[
+  {
+    "origin": ["https://camperwijzer.bleeken.eu", "https://camperwijzer-cabc.web.app", "https://camperwijzer-cabc.firebaseapp.com", "https://localhost", "http://localhost:5173"],
+    "method": ["GET"],
+    "maxAgeSeconds": 3600
+  }
+]

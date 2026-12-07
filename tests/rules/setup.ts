@@ -8,10 +8,12 @@ import { doc, setDoc, type Firestore } from 'firebase/firestore';
 
 export const G = 'fam';
 
-export async function makeEnv(): Promise<RulesTestEnvironment> {
+/** `storage`: also load storage.rules into the Storage emulator (npm run test:rules starts both). */
+export async function makeEnv(opts: { storage?: boolean } = {}): Promise<RulesTestEnvironment> {
   return initializeTestEnvironment({
     projectId: 'demo-camperwijzer',
     firestore: { rules: readFileSync(resolve(process.cwd(), 'firestore.rules'), 'utf8') },
+    ...(opts.storage ? { storage: { rules: readFileSync(resolve(process.cwd(), 'storage.rules'), 'utf8') } } : {}),
   });
 }
 

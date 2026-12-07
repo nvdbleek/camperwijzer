@@ -14,6 +14,7 @@ import { groupRoutes, Onboarding } from '../features/group/routes';
 import { vehicleRoutes } from '../features/vehicle/routes';
 import { settingsRoutes } from '../features/settings/routes';
 import { suppliesRoutes } from '../features/supplies/routes';
+import { documentRoutes } from '../features/documents/routes';
 import { AccessProvider, PendingShell, accessRoutes, useAccess } from '../features/access/routes';
 import { useT, type Key } from '../i18n';
 import { LangSync } from './LangSync';
@@ -82,7 +83,7 @@ const routes: RouteObject[] = [
   {
     path: '/',
     element: <Shell />,
-    children: [...tripRoutes, ...guideRoutes, ...countryRoutes, ...groupRoutes, ...vehicleRoutes, ...settingsRoutes, ...accessRoutes, ...suppliesRoutes],
+    children: [...tripRoutes, ...guideRoutes, ...countryRoutes, ...groupRoutes, ...vehicleRoutes, ...settingsRoutes, ...accessRoutes, ...suppliesRoutes, ...documentRoutes],
   },
 ];
 

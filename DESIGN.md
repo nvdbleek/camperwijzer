@@ -296,6 +296,8 @@ groups/{groupId}                 naam, aangemaakt door
   customItems/{itemId}           eigen vaste taken voor elke trip: tekst, moment, paar, profiel (§5.1a)
     load/plan                    gewichtsplan (§5.7): personen, water, brandstof, gas, fietsen, bagage, eigen regels; door, om
   places/home                    thuislocatie (coördinaten, straal)
+  documents/{docId}              reisdocument (§11b): titel, soort, camper?, trip?, geldig tot?, notitie?, link?,
+                                 bestand? {name, type, size}; aangemaakt door/om, door/om. Alleen volwassenen.
   events/{id}                    trip, stop, binnen/buiten, tijd, bron (locatie/knop/planning)
   notifications/{id}             logboek: moment, trip, verstuurd, aan[]
 users/{uid}                      groups[]: index van de groepen van de gebruiker
@@ -328,6 +330,18 @@ Iedereen met een Google-account kan inloggen, maar de app is nog alleen op uitno
 - **Beheerder van Camperwijzer** = custom claim `admin: true` op het Firebase-account, gezet met `scripts/set-admin.mjs` (zie `functions/README.md`). Nooit een e-mailadres in de code. Alleen zij zien *Meer → Aanvragen* (wachtende accounts met naam, e-mail en tijdstip, knoppen **Goedkeuren** / **Afwijzen**) en mogen `approveUser` / `rejectUser` aanroepen; de functies controleren de claim zelf. Niet te verwarren met de rol *beheerder* binnen een gezin.
 - **Regels.** `isApproved()` = claim `admin`, of `accounts/{uid}.status == 'approved'`, of lid van de eerste groep in `users/{uid}.groups`. Vereist voor: een groep maken (bootstrap), pushtokens, `users/{uid}` schrijven (behalve in de batch die een uitnodiging accepteert) en de oude `trips/`. Binnen `groups/{g}` blijft lidmaatschap de toets: lid word je alleen door goedgekeurd een groep te maken of een uitnodiging van een bestaand gezin te accepteren, dus lidmaatschap houdt goedkeuring in.
 - **Bestaande gebruikers** hebben geen `accounts/{uid}`, maar zijn lid van een groep en tellen dus als goedgekeurd, in de regels én in de app, al vóór de functies draaien. Bij hun eerste `requestAccess` krijgen ze alsnog een `approved`-document (`via: lid`). Een afgewezen account kan later nog via een uitnodiging binnenkomen.
+
+## 11b. Documenten bij de hand
+
+Kentekenbewijs, groene kaart/IMV en polis, pechhulppas, vignet- en tolbewijzen (GO-Box), campingboekingen, ACSI/CampingCard, veerboot- en Eurotunneltickets, een link naar het Europees aanrijdingsformulier en "Overig": op de telefoon, ook offline, gedeeld binnen het gezin (*Meer → Documenten*, op het tripscherm de kaart *Documenten* en op de pechkaart *Pechhulppas en verzekering*).
+
+- **Opslag.** Metadata in Firestore `groups/{g}/documents/{docId}` (titel, soort, camper?, trip?, geldig tot?, notitie?, link?, `file: {name, type, size}`?). Het bestand (PDF, JPEG of PNG, max. 10 MB) in Cloud Storage `groups/{g}/documents/{docId}/document.{pdf|jpg|png}`; de bestandsnaam van de gebruiker wordt nooit opgeslagen. Een document zonder bestand is alleen een notitie. Het bestand is onveranderlijk: een nieuw bestand = een nieuw document.
+- **Alleen volwassenen.** Lezen én schrijven mag alleen een lid met rol *beheerder* of *lid*; kinderen zien de documenten niet (geen menu, geen tripkaart, regels weigeren). Reden: polis-, lid- en kentekennummers. Bewust geen groepsinstelling: eenvoudig en veilig.
+- **Volgorde bij uploaden.** Eerst de metadata (wacht op de server), dan de upload. `storage.rules` accepteert een upload alleen als het metadata-document bestaat, door dezelfde gebruiker is gemaakt en precies dit bestand aankondigt (naam, type en grootte), het type in de lijst staat en het ≤ 10 MB is (cross-service `firestore.get`, max. 2 documenten per evaluatie: lid + metadata). Mislukt de upload, dan verwijdert de app de metadata weer. Verwijderen: eerst het bestand, dan de metadata. Een bestand toevoegen of verwijderen kan alleen online; een notitie werkt ook offline (Firestore-wachtrij).
+- **Geen openbare links.** De app vraagt nooit een download-URL op; bestanden worden gelezen met de ingelogde SDK (`getBytes`). Geen documentgegevens in logs, pushmeldingen of analytics. Het scherm raadt af paspoorten en identiteitskaarten op te slaan: die horen in de officiële apps.
+- **Offline.** Per document *Offline beschikbaar* (keuze per toestel); standaard aan voor documenten van de camper (kenteken, verzekering, pechhulp of gekoppeld aan een camper) en van een lopende of komende trip. De bytes staan in Cache Storage (`cw-docs-v1`, sleutel `/__cw/docs/{g}/{docId}/{bestand}`), de keuzes in `localStorage`; het documentenscherm en de tripkaart halen ontbrekende kopieën op zolang er verbinding is. Uitloggen (en elke keer dat niemand is ingelogd) wist beide; op Android ook de tijdelijke kopie van de systeemviewer.
+- **Bekijken.** Afbeeldingen inline; een PDF op het web in een nieuw tabblad (object-URL), in de Android-app via de systeemviewer: de eigen plugin (`native-plugins/geofence`, `openDocument`) schrijft het bestand in de cache-map van de app en opent het via de FileProvider.
+- **Verloopt.** Met *Geldig tot* toont de lijst *Verloopt binnenkort* (≤ 30 dagen) of *Verlopen*. Herinneringen via meldingen zijn er (nog) niet.
 
 ## 12. Kosten
 
