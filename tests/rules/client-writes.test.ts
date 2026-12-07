@@ -4,7 +4,7 @@
  */
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import type { RulesTestEnvironment } from '@firebase/rules-unit-testing';
-import { doc, getDoc, type Firestore } from 'firebase/firestore';
+import { collection, doc, getDoc, getDocs, type Firestore } from 'firebase/firestore';
 import { makeEnv, db as dbFor, setAccount } from './setup';
 
 const cur = vi.hoisted(() => ({ db: null as unknown }));
@@ -23,6 +23,10 @@ import { VEHICLE_CATALOGUE } from '../../src/features/vehicle/catalogue';
 import { BREAKDOWN_PRESETS, pickProvider } from '../../src/model/breakdown';
 import type { Trip } from '../../src/model/types';
 import { gasAfterSwap } from '../../src/engine/gas';
+import { copyTrip } from '../../src/features/trips/copyData';
+import { addRecurring, deleteRecurring, makeRecurring, makeTripOnly, saveRecurring } from '../../src/features/trips/recurringData';
+import type { CustomItem } from '../../src/model/types';
+import type { ShoppingItem } from '../../src/model/shopping';
 
 let env: RulesTestEnvironment;
 const as = (uid: string) => { cur.db = dbFor(env, uid) as Firestore; };
@@ -121,6 +125,44 @@ describe('client writes pass the rules', () => {
     await editShopping(g, 't1', melk.id, { text: 'volle melk', qty: '' });
     await setShoppingDone(g, 't1', melk.id, true, partner);
     await clearShopping(g, 't1', [melk.id]);
+  });
+  it('copy trip: trip, own items and shopping list in one batch (real copyTrip)', async () => {
+    as('partner');
+    const fdb = cur.db as Firestore;
+    const kids = (sub: string) => getDocs(collection(fdb, `groups/${g}/trips/t1/${sub}`));
+    const custom = (await kids('custom')).docs.map(d => ({ ...(d.data() as CustomItem), id: d.id }));
+    addShopping(g, 't1', { text: 'koffie', stopId: 's2' }, { uid: 'partner', name: 'partner' });
+    const shopping = (await kids('shopping')).docs.map(d => ({ ...(d.data() as ShoppingItem), id: d.id }));
+    const src = (await getDoc(doc(fdb, `groups/${g}/trips/t1`))).data() as Trip;
+    const r = copyTrip(g, { trip: { ...src, id: 't1' }, custom, shopping, memberUids: ['ouder', 'partner', 'kind'], profileIds: ['iedereen', 'ouders', 'kinderen'] },
+      { departDate: '2031-12-17', name: 'Testtrip 2031', shopping: true, assignments: true }, 'partner');
+    await r.written;
+    const copy = (await getDoc(doc(fdb, `groups/${g}/trips/${r.id}`))).data() as Trip;
+    expect(copy).toMatchObject({ name: 'Testtrip 2031', depart: '2031-12-17T07:00', phase: { kind: 'voorbereiding' }, createdBy: 'partner' });
+    expect(copy.gas).toBeUndefined();
+    expect((await getDocs(collection(fdb, `groups/${g}/trips/${r.id}/custom`))).size).toBe(custom.length);
+    expect((await getDocs(collection(fdb, `groups/${g}/trips/${r.id}/shopping`))).docs.every(d => d.data().done === false)).toBe(true);
+    expect((await getDocs(collection(fdb, `groups/${g}/trips/${r.id}/checks`))).size).toBe(0);
+    // Kids cannot create trips, so not copy them either.
+    as('kind');
+    await expect(copyTrip(g, { trip: { ...src, id: 't1' }, custom: [], shopping: [], memberUids: [], profileIds: [] },
+      { departDate: '2032-01-01', name: 'X', shopping: false, assignments: false }, 'kind').written).rejects.toThrow();
+  });
+  it('recurring tasks: add, edit, make trip-only and back, delete; kids cannot', async () => {
+    as('ouder');
+    const r = addRecurring(g, { moment: 'aankomst-bestemming', text: 'Wifi-code vragen', profile: 'ouders', pairText: 'Wifi uit', created: 5, createdBy: 'ouder' });
+    await r.written;
+    await saveRecurring(g, { id: r.id, moment: 'aankomst-bestemming', text: 'Wifi-code', profile: 'iedereen', created: 5, createdBy: 'ouder' });
+    const item: CustomItem = { id: r.id, moment: 'aankomst-bestemming', text: 'Wifi-code', profile: 'iedereen', created: 5, createdBy: 'ouder' };
+    await makeTripOnly(g, 't1', item, 'ouder');
+    expect((await getDoc(doc(cur.db as Firestore, `groups/${g}/trips/t1/custom/${r.id}`))).exists()).toBe(true);
+    await makeRecurring(g, 't1', { ...item, stopId: 's2' }, 'ouder');
+    expect((await getDoc(doc(cur.db as Firestore, `groups/${g}/customItems/${r.id}`))).data()?.stopId).toBeUndefined();
+    as('kind');
+    await expect(addRecurring(g, { moment: 'inpakken', text: 'Knuffel', profile: 'kinderen', created: 6, createdBy: 'kind' }).written).rejects.toThrow();
+    await expect(makeTripOnly(g, 't1', item, 'kind')).rejects.toThrow();
+    as('partner');
+    await deleteRecurring(g, r.id);
   });
 });
 

@@ -59,6 +59,10 @@ rules_version = '2';
 //           lastSwapAt?: int }   (field of the trip doc; see isValidTripGas())
 //   custom/{id}                     moment, text ≤ 200, profile, pairText?,
 //                                   stopId?, created: int, createdBy: uid
+// groups/{g}/customItems/{id}      recurring own tasks ("Bij elke trip"): moment (a
+//                                   MomentKind), text ≤ 200, profile, pairText?,
+//                                   created: int, createdBy: uid; no stopId.
+//                                   Non-kids write; members read.
 //   weather/{id}                    written only by Cloud Functions (current
 //                                   forecast + warnings, src/model/weather.ts)
 // groups/{g}/events/{id}            tripId, stopId, kind: 'enter'|'exit',
@@ -433,6 +437,20 @@ service cloud.firestore {
         && isId(d.createdBy);
     }
 
+    // Recurring own task of the group (RecurringItem): a trip custom item without stop binding.
+    function isValidRecurring(d) {
+      return d.keys().hasOnly(['moment', 'text', 'profile', 'pairText', 'created', 'createdBy'])
+        && d.keys().hasAll(['moment', 'text', 'profile', 'created', 'createdBy'])
+        && d.moment in ['vooraf-14', 'vooraf-7', 'vooraf-2', 'inpakken', 'vertrek',
+                        'aankomst-tussenstop', 'vertrek-tussenstop', 'aankomst-bestemming',
+                        'dagelijks', 'vertrek-bestemming', 'thuis']
+        && isStr(d.text, 1, 200)
+        && isStr(d.profile, 1, 100)
+        && (!('pairText' in d) || isStr(d.pairText, 1, 200))
+        && isMillis(d.created)
+        && isId(d.createdBy);
+    }
+
     function isValidEvent(d) {
       return d.keys().hasOnly(['tripId', 'stopId', 'kind', 'at', 'source', 'by'])
         && d.keys().hasAll(['tripId', 'stopId', 'kind', 'at', 'source', 'by'])
@@ -593,6 +611,21 @@ service cloud.firestore {
         allow create, update: if notKid(g)
           && isStr(id, 1, 100)
           && isValidVehicle(request.resource.data);
+        allow delete: if notKid(g);
+      }
+
+      // ---------------- recurring own tasks ("Bij elke trip") ----------------
+      // Join every trip's lists, so they are group settings: non-kids write
+      // (like profiles and vehicles); kids add trip-only items instead.
+      match /customItems/{id} {
+        allow read: if isMember(g);
+        allow create: if notKid(g)
+          && isStr(id, 1, 100)
+          && isValidRecurring(request.resource.data)
+          && request.resource.data.createdBy == request.auth.uid;
+        allow update: if notKid(g)
+          && isValidRecurring(request.resource.data)
+          && unchanged(['createdBy', 'created']);
         allow delete: if notKid(g);
       }
 

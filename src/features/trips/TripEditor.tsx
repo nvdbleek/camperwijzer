@@ -5,13 +5,13 @@ import { AppBar, Empty, Icon, Note, Page, SectionHeader, Sheet, haptic } from '.
 import { P } from '../../model/paths';
 import type { GeoPoint, HeatingMode, SiteFacts, Stop, StopType, Trip, Vehicle } from '../../model/types';
 import { DEFAULT_TZ, electricStepsW, electricW, heatingModeOf } from '../../engine';
-import { deleteTrip, newId, saveTrip, useTrip, useVehicles } from './data';
+import { deleteTrip, newId, saveTrip, useTrip, useTrips, useVehicles } from './data';
 import { Counter, Field, NumberInput, StickyActions, Switch, TriState } from './components';
 import { countryName, countryOptions } from './countries';
 import { parseLocation } from './geo';
 import { PlaceSearch } from '../places/PlaceSearch';
 import { biasFor, osmLink, stopPatchFor } from '../places/photon';
-import { defaultSeason, newStopId, SEASON_IDS, seasonLabel, validateTrip, type TripDraft } from './tripUtils';
+import { defaultSeason, fmtLocalDate, newStopId, SEASON_IDS, seasonLabel, validateTrip, type TripDraft } from './tripUtils';
 import { useT, type Key } from '../../i18n';
 import { background } from '../../lib/sync';
 
@@ -43,6 +43,9 @@ export function TripEditor() {
   const [errors, setErrors] = useState<string[]>([]);
   const [openStop, setOpenStop] = useState<string | null>(null);
   const [confirmDelete, setConfirmDelete] = useState(false);
+  // New trip: "Begin vanaf een eerdere trip" (copy with new dates, CopyTripScreen).
+  const earlier = useTrips(id ? null : g);
+  const [pickEarlier, setPickEarlier] = useState(false);
 
   useEffect(() => { if (id && !draft && existing.data) setDraft(draftOf(existing.data)); }, [id, draft, existing.data]);
   // New trip: preselect the first vehicle once vehicles are loaded (only once).
@@ -106,6 +109,11 @@ export function TripEditor() {
       <AppBar title={id ? t('trips.edit') : t('trips.new')} back />
       <Page>
         {errors.length > 0 && <Note kind="bad"><ul className="errors">{errors.map(e => <li key={e}>{e}</li>)}</ul></Note>}
+        {!id && earlier.data.length > 0 && (
+          <button type="button" className="btn tonal big" style={{ width: '100%', marginBottom: 12 }} onClick={() => setPickEarlier(true)}>
+            <Icon name="copy" />{t('reuse.fromEarlier')}
+          </button>
+        )}
 
         <div className="form-card">
           <Field label={t('common.name')}><input value={draft.name} onChange={e => set({ name: e.target.value })} placeholder={t('edit.namePh')} autoFocus={!id} /></Field>
@@ -190,6 +198,20 @@ export function TripEditor() {
           <button type="button" className="btn filled" onClick={save}>{t('common.save')}</button>
         </StickyActions>
       </Page>
+
+      <Sheet open={pickEarlier} onClose={() => setPickEarlier(false)}>
+        <h3>{t('reuse.pickTrip')}</h3>
+        <p className="muted" style={{ marginTop: -6 }}>{t('reuse.pickTripHint')}</p>
+        <ul className="sheet-list">
+          {[...earlier.data].sort((a, b) => (b.depart ?? '').localeCompare(a.depart ?? '')).map(x => (
+            <li key={x.id}>
+              <button type="button" onClick={() => { setPickEarlier(false); nav(`/trips/${x.id}/kopieren`, { replace: true }); }}>
+                <Icon name="copy" />{x.name || t('trips.unnamed')}{x.depart ? ` · ${fmtLocalDate(x.depart)} ${x.depart.slice(0, 4)}` : ''}
+              </button>
+            </li>
+          ))}
+        </ul>
+      </Sheet>
 
       <Sheet open={confirmDelete} onClose={() => setConfirmDelete(false)}>
         <h3>{t('edit.deleteTripQ')}</h3>

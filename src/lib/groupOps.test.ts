@@ -110,11 +110,11 @@ describe('optional families (DESIGN §3.1a)', () => {
   });
 
   it('deleteEmptyGroup: contents + group first, then my membership + index', async () => {
-    fake.docs = { 'groups/solo/profiles': ['iedereen', 'ouders'], 'groups/solo/places': ['home'], 'groups/solo/invites': ['x@bleeken.eu'] };
+    fake.docs = { 'groups/solo/profiles': ['iedereen', 'ouders'], 'groups/solo/places': ['home'], 'groups/solo/invites': ['x@bleeken.eu'], 'groups/solo/customItems': ['vast1'] };
     await ops.deleteEmptyGroup('solo', 'u1');
     expect(log.batches.map(b => b.map(o => [o[0], o[1]]))).toEqual([
       [['delete', 'groups/solo/profiles/iedereen'], ['delete', 'groups/solo/profiles/ouders'], ['delete', 'groups/solo/places/home'],
-        ['delete', 'groups/solo/invites/x@bleeken.eu'], ['delete', 'groups/solo']],
+        ['delete', 'groups/solo/invites/x@bleeken.eu'], ['delete', 'groups/solo/customItems/vast1'], ['delete', 'groups/solo']],
       [['delete', 'groups/solo/members/u1'], ['set', 'users/u1']],
     ]);
     expect(log.batches[1]![1]![2]).toEqual({ groups: { arrayRemove: ['solo'] } });

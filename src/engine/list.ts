@@ -206,7 +206,11 @@ export function assigneeFor(trip: Trip, ref: MomentRef, item: ContentItem): Assi
 export function listFor(ref: MomentRef, input: EngineInput): ListItem[] {
   const { trip, vehicle } = input;
   const content = input.content ?? [];
-  const custom = input.custom ?? [];
+  // Recurring group tasks join the trip's own items (never stop-bound); a trip item with the same id wins.
+  const tripOwn = input.custom ?? [];
+  const recurringIds = new Set<string>();
+  for (const r of input.recurring ?? []) if (!tripOwn.some(c => c.id === r.id)) recurringIds.add(r.id);
+  const custom = [...tripOwn, ...(input.recurring ?? []).filter(r => recurringIds.has(r.id)).map(r => ({ ...r, stopId: undefined }))];
   const done = input.done ?? {};
   const stop = stopOf(trip, ref);
   if (ref.stopId && !stop) return [];
@@ -220,15 +224,15 @@ export function listFor(ref: MomentRef, input: EngineInput): ListItem[] {
       && nextDeparture(moments, m) && momentKey(nextDeparture(moments, m)!) === refKey);
 
   const byKey = new Map(content.map(i => [i.key, i]));
-  const entries: { item: ContentItem; own: boolean; mandatoryPair: boolean; order: number }[] = [];
+  const entries: { item: ContentItem; own: boolean; mandatoryPair: boolean; order: number; recurring?: boolean }[] = [];
   const seen = new Set<string>();
-  const add = (item: ContentItem, own: boolean, mandatoryPair: boolean) => {
+  const add = (item: ContentItem, own: boolean, mandatoryPair: boolean, recurring = false) => {
     if (seen.has(item.key)) {
       if (mandatoryPair) { const e = entries.find(x => x.item.key === item.key); if (e) e.mandatoryPair = true; }
       return;
     }
     seen.add(item.key);
-    entries.push({ item, own, mandatoryPair, order: entries.length });
+    entries.push({ item, own, mandatoryPair, order: entries.length, ...(recurring ? { recurring } : {}) });
   };
 
   // Content items.
@@ -246,7 +250,7 @@ export function listFor(ref: MomentRef, input: EngineInput): ListItem[] {
 
   // Own items for this moment/stop.
   for (const c of custom) {
-    if (customApplies(c, ref)) add(customAsContent(c), true, false);
+    if (customApplies(c, ref)) add(customAsContent(c), true, false, recurringIds.has(c.id));
   }
 
   // Generated take-back halves of own pairs.
@@ -256,7 +260,7 @@ export function listFor(ref: MomentRef, input: EngineInput): ListItem[] {
       const outs = putOutRefs(c.moment, c.stopId);
       if (!outs.length) continue;
       const mandatory = outs.some(m => done[checkId(m, customKey(c))]);
-      add(customTakeBack(c, ref.kind), true, mandatory);
+      add(customTakeBack(c, ref.kind), true, mandatory, recurringIds.has(c.id));
     }
   }
 
@@ -267,5 +271,6 @@ export function listFor(ref: MomentRef, input: EngineInput): ListItem[] {
     own: e.own,
     assignee: assigneeFor(trip, ref, e.item),
     mandatoryPair: e.mandatoryPair,
+    ...(e.recurring ? { recurring: true } : {}),
   }));
 }

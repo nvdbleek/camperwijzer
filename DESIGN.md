@@ -85,6 +85,10 @@ De inhoud gebruikt deze schakelaars als voorwaarde (§9.2). Gaat de accu later v
 ### 5.1 Trip
 Naam, voertuig, seizoen, skitrip ja/nee, landen in volgorde, aantal volwassenen en kinderen, **vertrekdatum en -tijd**, terugkomstdatum.
 
+### 5.1a Trips hergebruiken
+- **Trip kopiëren** (icoon op de trip, of *Begin vanaf een eerdere trip* bij een nieuwe trip; alleen volwassenen): je kiest een nieuwe vertrekdatum en naam (het jaartal in de naam schuift mee). Vertrek, alle aankomsten en vertrekken van stops en de terugkomst schuiven evenveel kalenderdagen op; de lokale tijden blijven (wandkloktijden, dus zomer-/wintertijd verschuift niets). Mee: camper, landen, seizoen/ski, mensen, tijdzone, stops (nieuwe id's `s1…`, met plaats, locatie, campinggegevens en stookwijze), eigen taken (nieuwe id's, stopgebonden taken volgen hun stop) en optioneel de boodschappenlijst (niet afgevinkt, niet opgepakt) en toewijzingen aan leden en profielen die nog bestaan. Niet mee: afvinken en oppakken, fase (begint in *voorbereiding*), weer, gasstand, gebeurtenissen en meldingslogboek. Alles in één batch (bij een heel lange boodschappenlijst meer batches); de bestaande per-document-regels volstaan (`src/features/trips/tripCopy.ts`, `copyData.ts`).
+- **Eigen vaste taken** (`groups/{g}/customItems/{id}`): een eigen taak *Bij elke trip* staat vanzelf op de lijsten van elke trip, ook in de pushmeldingen. Zelfde vorm als een eigen taak van een trip, zonder stop: een stopmoment (bv. aankomst bestemming) geldt voor elke stop van dat soort. Beheer onder Gezin › *Eigen vaste taken*; in een lijst kan een volwassene een eigen taak omzetten (*Maak vaste taak* / *Alleen deze trip*). Het document-id blijft gelijk, dus de sleutel `eigen-{id}` en wat al afgevinkt was blijven. Schrijven: alleen volwassenen (zoals profielen en voertuigen); kinderen voegen eigen taken per trip toe.
+
 ### 5.2 Stops
 Een trip heeft een lijst **stops**, elk met naam, plaats, aankomst en vertrek:
 
@@ -273,6 +277,7 @@ groups/{groupId}                 naam, aangemaakt door
     custom/{itemId}              tekst, moment, paar, profiel
     shopping/{itemId}            boodschappenlijst: tekst, aantal?, categorie?, gekocht (door, om), opgepaktDoor ("ik koop het"), stop?, aangemaakt door
     weather/current              weer en waarschuwingen (alleen Cloud Functions, §7.5)
+  customItems/{itemId}           eigen vaste taken voor elke trip: tekst, moment, paar, profiel (§5.1a)
   places/home                    thuislocatie (coördinaten, straal)
   events/{id}                    trip, stop, binnen/buiten, tijd, bron (locatie/knop/planning)
   notifications/{id}             logboek: moment, trip, verstuurd, aan[]

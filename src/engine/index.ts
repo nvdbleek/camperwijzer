@@ -19,6 +19,8 @@ export interface EngineInput {
   vehicle: Vehicle | null;
   content: ContentItem[];
   custom: CustomItem[];
+  /** The group's recurring own tasks (groups/{g}/customItems): join every trip; stop moments at every stop of that type. */
+  recurring?: CustomItem[];
   /** checkId → done, used for mandatory pairs. */
   done: Record<string, boolean>;
   /** momentKey → forecast flags (weatherFlagsByMoment of the trip's weather doc). Missing = no weather items. */
