@@ -113,6 +113,8 @@ De trip weet waar je bent: **voorbereiding → onderweg → op stop X → terug 
 
 Elke stop krijgt daarvoor een locatie (coördinaten, gekozen op een kaart of via het adres van de camping).
 
+**Plaats zoeken op naam** (`src/features/places/`): in de stop-editor en bij de thuislocatie zoek je op naam ("Camping …", "Stellplatz …") via **Photon** (photon.komoot.io, OpenStreetMap-geocoder voor zoeken-terwijl-je-typt; Nominatim verbiedt autocomplete). Volgens de gebruiksvoorwaarden ("please be fair", zwaar gebruik wordt afgeremd, alleen voor occasioneel zoeken): minstens 3 tekens, 450 ms wachten na het typen, een verouderd verzoek wordt afgebroken en antwoorden blijven per zoekterm in het geheugen. Het verzoek bevat alleen de zoektekst, de taal en voor een stop eventueel de ligging van de vorige stop (afgerond op 2 decimalen) als voorkeur; **nooit thuis**, geen gebruikersgegevens, geen cookies of referrer. Landen van de trip sorteren de resultaten alleen lokaal. Een keuze vult locatie, land en (bij `tourism=camp_site`/`caravan_site`) het soort plek in, en naam en plaats als die nog leeg zijn; bij thuis worden alleen de coördinaten bewaard. "© OpenStreetMap" staat bij de resultaten, een link naar openstreetmap.org laat de plek controleren en coördinaten handmatig invullen blijft mogelijk (ook offline).
+
 ### 5.5 Gasverbruik en flessen
 De trip houdt bij hoeveel **volle reserveflessen** er zijn en sinds wanneer de fles in gebruik open staat (`trip.gas`). Knoppen op de tripkaart: **Fles gewisseld** (de volgende fles is nu in gebruik) en **Fles bijgevuld/omgeruild** (een volle reservefles erbij); **Aanpassen** zet het aantal en de vulgraad van de fles in gebruik. Zonder gegevens: alle flessen vol bij vertrek.
 

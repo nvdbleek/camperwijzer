@@ -876,6 +876,28 @@ const messages: Catalog = {
   "tpl.standard": "De série : {list}.",
   "tpl.unlisted": "Ce que le constructeur n’indique pas est laissé vide ou mis à la valeur par défaut.",
   "tpl.source": "Source :",
+  // feat_placesearch
+  "place.search": "Rechercher un camping ou un lieu",
+  "place.searchPh": "Ex. Camping Ötztal Längenfeld",
+  "place.stopHint": "Tapez au moins 3 lettres et choisissez un résultat : il remplit l'emplacement, le pays et (pour un camping) le type de site. Seul votre texte de recherche est envoyé au service de recherche.",
+  "place.homeSearch": "Rechercher une adresse ou une ville",
+  "place.homeHint": "Seul ce que vous tapez est envoyé au service de recherche. L'appli ne garde que les coordonnées, pas d'adresse.",
+  "place.loading": "Recherche…",
+  "place.empty": "Aucun résultat. Essayez une autre orthographe ou saisissez les coordonnées à la main.",
+  "place.offline": "Pas de connexion : la recherche est impossible pour l'instant. Saisissez les coordonnées à la main ou réessayez plus tard.",
+  "place.error": "La recherche ne fonctionne pas pour le moment. Réessayez plus tard ou saisissez les coordonnées à la main.",
+  "place.results": "Résultats de recherche",
+  "place.attribution": "Recherche par Photon (komoot), données",
+  "place.osm": "© contributeurs OpenStreetMap",
+  "place.kind.camping": "Camping",
+  "place.kind.camperplaats": "Aire de camping-cars",
+  "place.kind.parking": "Parking",
+  "place.kind.town": "Lieu",
+  "place.kind.address": "Adresse",
+  "place.coords": "{lat}, {lng}",
+  "place.viewOnMap": "Voir sur la carte",
+  "place.none": "Pas encore défini.",
+  "place.manual": "Saisir les coordonnées à la main",
 };
 
 export default messages;

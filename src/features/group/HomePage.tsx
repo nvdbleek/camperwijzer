@@ -5,6 +5,7 @@ import { saveHome, useHome, useIsAdmin } from '../../lib/groupOps';
 import { DEFAULT_HOME_RADIUS_M, mapsUrl, parseCoordinates } from './helpers';
 import { List, NumberRow, Row, SaveBar, errText, useSnack } from './kit';
 import { useT } from '../../i18n';
+import { PlaceSearch } from '../places/PlaceSearch';
 
 interface Draft { lat?: number; lng?: number; radiusM?: number }
 
@@ -62,6 +63,9 @@ export function HomePage() {
       </p>
       {home.loading ? <Empty>{t('common.loading')}</Empty> : (<>
         {admin && (<>
+          {/* No bias, no ranking: only the typed text leaves the device. Only lat/lng are kept, no address. */}
+          <PlaceSearch label={t('place.homeSearch')} hint={t('place.homeHint')}
+            onPick={p => { setDraft(d => ({ ...d, lat: p.lat, lng: p.lng })); setPaste(''); setPasteMsg(t('home.found', { lat: p.lat, lng: p.lng })); }} />
           <div className="field">
             <label htmlFor="h-paste">{t('home.paste')}</label>
             <input id="h-paste" value={paste} onChange={e => onPaste(e.target.value)} placeholder={t('home.pastePh')} autoComplete="off" />

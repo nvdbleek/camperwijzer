@@ -3,12 +3,14 @@ import { useNavigate, useParams } from 'react-router-dom';
 import { useSession } from '../../app/session';
 import { AppBar, Empty, Icon, Note, Page, SectionHeader, Sheet, haptic } from '../../ui';
 import { P } from '../../model/paths';
-import type { HeatingMode, SiteFacts, Stop, StopType, Trip, Vehicle } from '../../model/types';
+import type { GeoPoint, HeatingMode, SiteFacts, Stop, StopType, Trip, Vehicle } from '../../model/types';
 import { DEFAULT_TZ, electricStepsW, electricW, heatingModeOf } from '../../engine';
 import { deleteTrip, newId, saveTrip, useTrip, useVehicles } from './data';
 import { Counter, Field, NumberInput, StickyActions, Switch, TriState } from './components';
 import { countryName, countryOptions } from './countries';
-import { mapsLink, parseLocation } from './geo';
+import { parseLocation } from './geo';
+import { PlaceSearch } from '../places/PlaceSearch';
+import { biasFor, osmLink, stopPatchFor } from '../places/photon';
 import { defaultSeason, newStopId, SEASON_IDS, seasonLabel, validateTrip, type TripDraft } from './tripUtils';
 import { useT, type Key } from '../../i18n';
 
@@ -165,6 +167,7 @@ export function TripEditor() {
         {draft.stops.length === 0 && <p className="muted" style={{ margin: '0 4px 12px' }}>{t('edit.stopsHint')}</p>}
         {draft.stops.map((s, i) => (
           <StopCard key={s.id} stop={s} index={i} count={draft.stops.length} open={openStop === s.id} countries={options} vehicle={vehicle}
+            tripCountries={draft.countries} bias={biasFor(draft.stops, i)}
             onToggle={() => setOpenStop(openStop === s.id ? null : s.id)}
             onChange={patch => setStop(s.id, patch)}
             onMove={d => moveStop(i, d)}
@@ -202,8 +205,10 @@ export function TripEditor() {
   );
 }
 
-function StopCard({ stop, index, count, open, countries, vehicle, onToggle, onChange, onMove, onDelete }: {
+function StopCard({ stop, index, count, open, countries, vehicle, tripCountries, bias, onToggle, onChange, onMove, onDelete }: {
   stop: Stop; index: number; count: number; open: boolean; countries: { code: string; name: string }[]; vehicle: Vehicle | null;
+  /** Ranks search results (not sent). */ tripCountries: string[];
+  /** Rounded location of the previous stop: search bias (never home). */ bias: GeoPoint | null;
   onToggle(): void; onChange(p: Partial<Stop>): void; onMove(d: -1 | 1): void; onDelete(): void;
 }) {
   const t = useT();
@@ -242,18 +247,29 @@ function StopCard({ stop, index, count, open, countries, vehicle, onToggle, onCh
             <Field label={t('stop.arrive')}><input type="datetime-local" value={stop.arrive} onChange={e => onChange({ arrive: e.target.value })} /></Field>
             <Field label={t('edit.depart')}><input type="datetime-local" value={stop.depart} min={stop.arrive || undefined} onChange={e => onChange({ depart: e.target.value })} /></Field>
           </div>
-          <Field label={t('stop.location')} hint={stop.location
-            ? <span className="loc-ok">{t('stop.locationSet', { lat: stop.location.lat, lng: stop.location.lng })} · <a href={mapsLink(stop.location)} target="_blank" rel="noreferrer">{t('stop.onMap')}</a></span>
-            : t('stop.locationHint')}>
-            <input value={locText} placeholder={t('stop.locationPh')} inputMode="url"
-              onChange={e => {
-                setLocText(e.target.value);
-                const p = parseLocation(e.target.value);
-                if (p) { onChange({ location: { ...p, radiusM: stop.location?.radiusM ?? 300 } }); haptic(); }
-              }} />
-          </Field>
-          {locText && !parsed && <p className="hint" style={{ marginTop: -10 }}>{t('stop.locationBad')}</p>}
-          {stop.location && <button type="button" className="btn text" onClick={() => { onChange({ location: undefined }); setLocText(''); }}>{t('stop.locationClear')}</button>}
+          <PlaceSearch label={t('place.search')} hint={t('place.stopHint')} bias={bias} countries={tripCountries}
+            onPick={p => onChange(stopPatchFor(p, stop, countries.map(c => c.code)))} />
+          <div className="place-loc" aria-live="polite">
+            <span className="grow">
+              <span className="l">{t('stop.location')}: </span>
+              {stop.location
+                ? <span className="loc-ok"><span>{t('place.coords', { lat: stop.location.lat, lng: stop.location.lng })}</span> · <a href={osmLink(stop.location)} target="_blank" rel="noreferrer">{t('place.viewOnMap')}</a></span>
+                : <span className="muted">{t('place.none')} {t('stop.locationHint')}</span>}
+            </span>
+            {stop.location && <button type="button" className="btn text" onClick={() => { onChange({ location: undefined }); setLocText(''); }}>{t('stop.locationClear')}</button>}
+          </div>
+          <details className="sub">
+            <summary>{t('place.manual')}</summary>
+            <Field label={t('stop.location')}>
+              <input value={locText} placeholder={t('stop.locationPh')} inputMode="url"
+                onChange={e => {
+                  setLocText(e.target.value);
+                  const p = parseLocation(e.target.value);
+                  if (p) { onChange({ location: { ...p, radiusM: stop.location?.radiusM ?? 300 } }); haptic(); }
+                }} />
+            </Field>
+            {locText && !parsed && <p className="hint" style={{ marginTop: -10 }}>{t('stop.locationBad')}</p>}
+          </details>
 
           <details className="sub">
             <summary>{t('stop.site')}</summary>

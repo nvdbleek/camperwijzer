@@ -876,6 +876,28 @@ const messages: Catalog = {
   "tpl.standard": "Serienmäßig: {list}.",
   "tpl.unlisted": "Was der Hersteller nicht angibt, bleibt leer oder steht auf dem Standardwert.",
   "tpl.source": "Quelle:",
+  // feat_placesearch
+  "place.search": "Campingplatz oder Ort suchen",
+  "place.searchPh": "Z. B. Camping Ötztal Längenfeld",
+  "place.stopHint": "Mindestens 3 Buchstaben eingeben und ein Ergebnis wählen: Es füllt Standort, Land und (bei einem Campingplatz) die Art des Platzes aus. Nur dein Suchtext wird an den Suchdienst gesendet.",
+  "place.homeSearch": "Adresse oder Wohnort suchen",
+  "place.homeHint": "Nur was du eingibst, wird an den Suchdienst gesendet. Die App speichert nur die Koordinaten, keine Adresse.",
+  "place.loading": "Suche…",
+  "place.empty": "Nichts gefunden. Versuche eine andere Schreibweise oder gib die Koordinaten von Hand ein.",
+  "place.offline": "Keine Verbindung: Die Suche ist gerade nicht möglich. Gib die Koordinaten von Hand ein oder versuche es später erneut.",
+  "place.error": "Die Suche klappt gerade nicht. Versuche es später erneut oder gib die Koordinaten von Hand ein.",
+  "place.results": "Suchergebnisse",
+  "place.attribution": "Suche über Photon (komoot), Daten",
+  "place.osm": "© OpenStreetMap-Mitwirkende",
+  "place.kind.camping": "Campingplatz",
+  "place.kind.camperplaats": "Wohnmobilstellplatz",
+  "place.kind.parking": "Parkplatz",
+  "place.kind.town": "Ort",
+  "place.kind.address": "Adresse",
+  "place.coords": "{lat}, {lng}",
+  "place.viewOnMap": "Auf der Karte ansehen",
+  "place.none": "Noch nicht festgelegt.",
+  "place.manual": "Koordinaten von Hand eingeben",
 };
 
 export default messages;
