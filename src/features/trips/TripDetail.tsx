@@ -14,6 +14,7 @@ import { allPhases, fmtLocalDate, fmtWhen, isUnderway, nextPhaseStep, phaseLabel
 import { BreakdownCard } from './BreakdownCard';
 import { useTripModel } from './useTripModel';
 import { GasCard } from './GasCard';
+import { LoadCard } from './LoadCard';
 import { tempsFromWeather } from '../../engine/gas';
 import { WeatherCard } from './weather';
 import { ShoppingCard } from './ShoppingCard';
@@ -89,6 +90,7 @@ export function TripDetail() {
 
         <TripMaintenanceNote trip={trip} vehicle={m.input?.vehicle ?? null} />
         <GasCard g={g} trip={trip} vehicle={m.input?.vehicle ?? null} tz={tz} temps={gasTemps} />
+        <LoadCard g={g} trip={trip} vehicle={m.input?.vehicle ?? null} />
         <WeatherCard trip={trip} weather={m.weather} loading={m.weatherLoading} tz={tz} />
         <ShoppingCard g={g} tripId={trip.id} />
         {isUnderway(trip, now) && <SuppliesCard trip={trip} />}

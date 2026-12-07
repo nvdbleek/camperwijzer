@@ -383,6 +383,64 @@ service cloud.firestore {
         && isOptNum(x, 'startLevel', 0, 1);
     }
 
+    // Weight plan of a trip (trips/{t}/load/plan, src/engine/load.ts): numbers only, missing = app default.
+    // Each value is bound once with let: function arguments are re-evaluated on every use, and rules may
+    // evaluate at most 1000 expressions per request.
+    function isValidLoadExtra(x) {
+      let lab = x.get('label', null);
+      let kg = x.get('kg', null);
+      return x.size() == 2
+        && lab is string && lab.size() >= 1 && lab.size() <= 40
+        && kg is number && kg >= 0 && kg <= 500;
+    }
+
+    // At most 6 own lines, each one checked (rules have no loops). 12 lines exceed the 1000-expression
+    // budget and 8 fit with little margin, so the app allows 6 (LOAD.MAX_EXTRAS).
+    function isValidLoadExtras(list) {
+      let l = list;
+      let n = l.size();
+      return n <= 6
+        && (n < 1 || isValidLoadExtra(l[0]))
+        && (n < 2 || isValidLoadExtra(l[1]))
+        && (n < 3 || isValidLoadExtra(l[2]))
+        && (n < 4 || isValidLoadExtra(l[3]))
+        && (n < 5 || isValidLoadExtra(l[4]))
+        && (n < 6 || isValidLoadExtra(l[5]));
+    }
+
+    // Missing numbers read as 0 (in range), so a single get() per field keeps the expression count low.
+    function isNumIn(v, minV, maxV) {
+      return v is number && v >= minV && v <= maxV;
+    }
+
+    function isIntIn(v, minV, maxV) {
+      return v is int && v >= minV && v <= maxV;
+    }
+
+    function isValidTripLoad(d) {
+      let x = d;
+      return x.keys().hasOnly(['adultKg', 'childKg', 'waterL', 'fuelPct', 'tankL', 'bottles', 'bottleKg',
+                               'bikes', 'bikeKg', 'carrierKg', 'luggageKg', 'gearKg', 'fittedKg', 'extras',
+                               'by', 'at'])
+        && x.keys().hasAll(['by', 'at'])
+        && x.by == request.auth.uid
+        && isMillis(x.at)
+        && isNumIn(x.get('adultKg', 0), 0, 250)
+        && isNumIn(x.get('childKg', 0), 0, 150)
+        && isNumIn(x.get('waterL', 0), 0, 2000)
+        && isNumIn(x.get('fuelPct', 0), 0, 100)
+        && isNumIn(x.get('tankL', 0), 0, 500)
+        && isIntIn(x.get('bottles', 0), 0, 10)
+        && isNumIn(x.get('bottleKg', 0), 0, 100)
+        && isIntIn(x.get('bikes', 0), 0, 8)
+        && isNumIn(x.get('bikeKg', 0), 0, 100)
+        && isNumIn(x.get('carrierKg', 0), 0, 100)
+        && isNumIn(x.get('luggageKg', 0), 0, 200)
+        && isNumIn(x.get('gearKg', 0), 0, 2000)
+        && isNumIn(x.get('fittedKg', 0), 0, 5000)
+        && (!('extras' in x) || (x.extras is list && isValidLoadExtras(x.extras)));
+    }
+
     function isValidTrip(d) {
       return d.keys().hasOnly(['name', 'vehicleId', 'season', 'ski', 'countries', 'people',
                                'depart', 'returnHome', 'timezone', 'stops', 'phase',
@@ -717,6 +775,13 @@ service cloud.firestore {
             && shopClaimOk()
             && (unchanged(['text', 'qty', 'category', 'stopId']) || isShopOwnerOrAdult());
           allow delete: if isWriter(g) && isShopOwnerOrAdult();
+        }
+
+        // Weight plan ("Gewicht en laadvermogen"): one document 'plan'; members read, adults write.
+        match /load/{id} {
+          allow read: if isMember(g);
+          allow create, update: if notKid(g) && id == 'plan' && isValidTripLoad(request.resource.data);
+          allow delete: if notKid(g);
         }
 
         // Weather and road warnings (Cloud Functions only, admin SDK): members read, nobody writes.

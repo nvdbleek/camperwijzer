@@ -174,7 +174,7 @@
   },
   "fietsen-gewicht": {
     "text": "Fahrräder dabei? Träger und Räder zusammen max. {bikeRackMaxKg} kg",
-    "detail": "E-Bikes wiegen schnell 25 kg pro Stück: Nimm den Akku ab und rechne nach, ob es passt."
+    "detail": "E-Bikes wiegen schnell 25 kg pro Stück und der Träger selbst ± 12 kg: Nimm den Akku ab und rechne bei der Reise unter Gewicht nach."
   },
   "koelkast-winterafdekking-klaar": {
     "text": "Winterabdeckung für die Kühlschrankgitter bereitlegen"

@@ -221,6 +221,43 @@ export interface TripGas {
   lastSwapAt?: Millis;
 }
 
+/**
+ * Weight plan of a trip ("Gewicht en laadvermogen", src/engine/load.ts). Every field is optional:
+ * a missing one uses the default from the engine (LOAD). Firestore: trips/{id}/load/plan (with `by`/`at`),
+ * so the family shares it without touching the trip document.
+ */
+export interface TripLoad {
+  /** Weight per adult / child (kg). */
+  adultKg?: number;
+  childKg?: number;
+  /** Fresh water at departure (litres; 1 L = 1 kg). */
+  waterL?: number;
+  /** Fuel level at departure (0..100 %) and tank size (litres). */
+  fuelPct?: number;
+  tankL?: number;
+  /** Full gas bottles on board (incl. the one in use) and the weight of one full bottle (kg). */
+  bottles?: number;
+  bottleKg?: number;
+  /** Bikes on the carrier, weight per bike and of the carrier itself (kg). */
+  bikes?: number;
+  bikeKg?: number;
+  carrierKg?: number;
+  /** Clothes, food and drinks per person (kg). */
+  luggageKg?: number;
+  /** Camping gear: chairs, table, kitchen, hoses, tools (kg). */
+  gearKg?: number;
+  /** Options and accessories not in the mass in running order (factory options, fitted later). */
+  fittedKg?: number;
+  /** Own lines: skis, snow chains, … (≤ 6). */
+  extras?: { label: string; kg: number }[];
+}
+
+/** The stored weight plan: who saved it last and when. */
+export interface TripLoadDoc extends TripLoad {
+  by: string;
+  at: Millis;
+}
+
 /** Where the trip currently is (DESIGN §5.4). */
 export type TripPhase =
   | { kind: 'voorbereiding' }

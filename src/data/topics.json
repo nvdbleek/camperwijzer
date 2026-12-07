@@ -846,17 +846,18 @@
   "sum": "Binnen de toegestane massa blijven, ook met het hele gezin.",
   "intro": "Met rijbewijs B mag de camper maximaal 3.500 kg wegen, alles inbegrepen; zwaardere campers hebben hun eigen maximum op het kentekenbewijs. Het laadvermogen is kleiner dan je denkt.",
   "steps": [
-   "<b>Wat zit al in de massa rijklaar?</b> Bestuurder (75 kg), 90 % diesel, de rijvulling water, één volle gasfles en de boiler.",
+   "<b>Wat zit al in de massa rijklaar?</b> Bestuurder (75 kg), 90 % diesel, de rijvulling water (± 20 L), één volle alu-gasfles (16 kg) en de boiler. Opties en later gemonteerde accessoires niet.",
    "<b>Laadvermogen</b>: toegestane massa min de massa rijklaar en opties. Bij een integraal van 3,5 t blijft vaak maar 300–500 kg over (bv. Carado I338: ± 340–400 kg). Kijk op je eigen weegbon of kentekenbewijs.",
    "<b>Passagiers tellen mee:</b> drie passagiers wegen samen al snel 180–225 kg. Dan blijft er soms maar ± 150 kg over voor bagage, eten, tweede gasfles, fietsen en ski's.",
    "<b>Rij met weinig water</b> (de rijvulling uit het instructieboek, vaak ± 20 L) en vul op de camping.",
    "<b>Grijs water leeg</b> voor vertrek.",
    "<b>Zwaar laag en tussen de assen.</b> Kijk hoeveel je garage mag dragen (vaak 100–150 kg).",
    "<b>Sneeuw op het dak</b> weegt ook mee: natte sneeuw is honderden kilo's.",
-   "<b>Weeg de beladen camper</b> op een publieke weegbrug vóór een lange reis."
+   "<b>Weeg de beladen camper</b> op een publieke weegbrug vóór een lange reis.",
+   "<b>Reken het na</b> op de trip bij <i>Gewicht</i>: personen, water, brandstof, gasflessen, fietsen, bagage en je eigen regels, met wat er nog over is."
   ],
   "tips": [
-   "Een tweede gasfles: aluminium 11 kg ≈ 16 kg vol, staal 11 kg ≈ 24 kg vol.",
+   "Een tweede gasfles: aluminium 11 kg ≈ 16,5 kg vol (fles 5,5 kg), staal 11 kg ≈ 22–24 kg vol (fles 10,5–13,5 kg).",
    "Lithium in plaats van AGM scheelt ± 15 kg per accu."
   ],
   "warn": "Te zwaar: boete, langere remweg en mogelijk problemen met de verzekering. Oostenrijk kent geen tolerantie: vanaf 2 % te zwaar kun je worden stilgezet tot je hebt uitgeladen.",
@@ -893,6 +894,18 @@
     "kind": "oude-app",
     "checked": false,
     "ref": "52-cwc-13-fahrsicherheit-02-richtige-ladung.txt"
+   },
+   {
+    "kind": "extern",
+    "checked": true,
+    "ref": "https://www.reimo.com/en/camping-shop/gas-system-gas-stove-gas-bottles-for-motorhomes-caravans/aluminium-gas-bottle/15461/aluminium-gas-cylinder-11-kg-new/empty-for-sale",
+    "note": "Alugas 11 kg aluminium: 5,5 kg leeg"
+   },
+   {
+    "kind": "extern",
+    "checked": true,
+    "ref": "https://www.reimo.com/camping-shop/gastechnik-gaskocher-gasflasche/gasflasche-camping/15456/11-kg-flasche-leer-zum-kauf",
+    "note": "Stalen 11 kg-fles: 10,5 kg leeg"
    }
   ]
  },

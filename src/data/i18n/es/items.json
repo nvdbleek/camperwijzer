@@ -174,7 +174,7 @@
   },
   "fietsen-gewicht": {
     "text": "¿Llevas bicis? Portabicicletas y bicis juntos máx. {bikeRackMaxKg} kg",
-    "detail": "Las bicis eléctricas pesan fácilmente 25 kg cada una: quita la batería y calcula si entra en el límite."
+    "detail": "Las bicis eléctricas pesan fácilmente 25 kg cada una y el portabicis ± 12 kg: quita la batería y compruébalo en el viaje, en Peso."
   },
   "koelkast-winterafdekking-klaar": {
     "text": "Ten a punto las tapas de invierno para las rejillas del frigorífico"

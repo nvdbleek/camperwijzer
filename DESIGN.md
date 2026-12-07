@@ -135,6 +135,16 @@ Scherm `/voorzieningen` (eigen chunk, `src/features/supplies`): lozingspunten, w
 - **Netjes gebruik:** de hoofdinstantie (overpass-api.de) is volgens haar beleid voor de OSM-gemeenschap en raadt apps af; we gebruiken de instantie van private.coffee, die gebruik in elk project toestaat (`VITE_OVERPASS_URL` om te wisselen). Eén gecombineerde query per zoekopdracht met `[timeout:25]` en `[maxsize]`, cache van een uur per (afgeronde plek, straal, categorieën) in geheugen en sessionStorage, en na 429/504 een pauze (1 min, verdubbelend tot 10 min) met een vriendelijke melding.
 - **Lijst:** op afstand, met icoon, naam (of categorie), afstand, details uit de tags (LPG, diesel, AdBlue, cassette, gratis/betalend, alleen klanten, openingsuren), **Navigeren** (geo:-intent op Android, Google Maps-route met alleen de bestemming op het web) en **Bekijk op kaart** (openstreetmap.org). Bij LPG een verwijzing naar de gids *Gas in het buitenland* voor de vuladapter. Bronvermelding: © OpenStreetMap-bijdragers.
 
+### 5.7 Gewicht en laadvermogen
+Kaart **Gewicht** op de trip ("3.218 / 3.500 kg · 282 kg over", met *Ok* · *Krap* · *Te zwaar*) die het scherm `/trips/:id/gewicht` opent (eigen chunk). Het plan staat in `trips/{id}/load/plan` en is voor het hele gezin hetzelfde; alleen volwassenen wijzigen het. Zonder plan rekent de app met standaardwaarden.
+
+- **Startpunt:** de massa rijklaar van de camper (`emptyKg`, anders massa − laadvermogen). Volgens EU 2021/535 (uitgelegd in het Carado/Sunlight-instructieboek) zit daar al in: bestuurder 75 kg, 90 % brandstof, de rijvulling water (20 L) en één volle alu-gasfles (16 kg), plus boiler en kabelhaspel. Opties af fabriek en later gemonteerde accessoires niet: die tellen apart.
+- **Erbij:** personen (standaard 75 kg per volwassene, 35 kg per kind, per trip aan te passen; min de bestuurder), water boven 20 L (1 L = 1 kg, max. de tank), brandstof boven 90 % (diesel 0,84 kg/L, tank standaard 75 L), gasflessen × gewicht van een volle fles min de inbegrepen alu-fles (vol: alu 11 kg ≈ 16,5 kg, staal 11 kg ≈ 23 kg, composiet ≈ 0,55 × inhoud leeg), fietsen (e-bike 25 kg), bagage per persoon (25 kg), kampeerspullen (50 kg) en max. 6 eigen regels (snelkeuze: ski's, sneeuwkettingen 10 kg, oprijblokken, luifelspullen, barbecue, kinderspullen).
+- **Status:** *Te zwaar* boven de toegestane massa, *Krap* bij minder dan 5 % marge (de massa rijklaar zelf mag ± 5 % afwijken), anders *Ok*. Fietsendrager: fietsen + drager (± 12 kg) tegen `bikeRackMaxKg`. Meer personen dan zitplaatsen: melding. Aslasten kan de app niet controleren (geen aslasten in het voertuig); de uitleg zegt dat.
+- **Advies bij krap/te zwaar:** rij met 20 L water, een fles minder, alu in plaats van staal, een fiets minder, zwaar spul laag en tussen de assen, weegbrug; kort de gevolgen (DE boete vanaf ± 5 %, AT geen tolerantie en stilzetten vanaf 2 %, CH boete en uitladen; rijbewijs B tot 3.500 kg) en een link naar de gids *Gewicht & laadvermogen*.
+- **Voor vertrek:** in de momenten *2 dagen vooraf*, *Inpakken* en *Vertrek* een melding als het plan krap of te zwaar is of de drager overbelast.
+- Aannames en bronnen staan als constanten (`LOAD`) in `src/engine/load.ts`. De regels laten in het plan alleen bekende getallen in vaste grenzen toe; de eigen regels zijn beperkt tot 6 zodat de controle binnen het maximum van 1000 expressies per verzoek blijft.
+
 ## 6. Checklists per moment
 
 ### 6.1 Momenten
@@ -273,6 +283,7 @@ groups/{groupId}                 naam, aangemaakt door
     custom/{itemId}              tekst, moment, paar, profiel
     shopping/{itemId}            boodschappenlijst: tekst, aantal?, categorie?, gekocht (door, om), opgepaktDoor ("ik koop het"), stop?, aangemaakt door
     weather/current              weer en waarschuwingen (alleen Cloud Functions, §7.5)
+    load/plan                    gewichtsplan (§5.7): personen, water, brandstof, gas, fietsen, bagage, eigen regels; door, om
   places/home                    thuislocatie (coördinaten, straal)
   events/{id}                    trip, stop, binnen/buiten, tijd, bron (locatie/knop/planning)
   notifications/{id}             logboek: moment, trip, verstuurd, aan[]

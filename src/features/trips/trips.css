@@ -157,3 +157,19 @@ details.sub[open] > summary::after { content: "▴"; }
 .pech-line { margin: 4px 0 0; font-size: 14px; }
 .pech-member { font-weight: 500; user-select: all; font-variant-numeric: tabular-nums; }
 .pech-copy { min-height: 32px; padding: 0 8px; margin-left: 4px; }
+
+/* ---- weight and payload (LoadCard, LoadScreen) ---- */
+.progress-pill.load-ok { background: color-mix(in srgb, var(--c-ok) 20%, transparent); color: var(--c-ok); }
+.progress-pill.load-krap { background: var(--c-warn-bg); color: var(--c-warn); }
+.progress-pill.load-te-zwaar { background: var(--c-bad-bg); color: var(--c-bad); }
+.load-summary .load-bar > div { background: var(--c-ok); }
+.load-summary.load-krap .load-bar > div { background: var(--c-warn); }
+.load-summary.load-te-zwaar .load-bar > div { background: var(--c-bad); }
+.load-lines { list-style: none; padding: 0; margin: 8px 0 0; }
+.load-lines li { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; border-bottom: 1px solid var(--c-surface-3); font-size: 14px; }
+.load-lines li.total { font-weight: 600; border-bottom: 0; }
+.load-advice { margin: 0 0 8px; padding-left: 20px; }
+.load-advice li { margin: 4px 0; }
+.load-extra { gap: 8px; }
+.k-row.load-extra input[type="text"] { flex: 1; min-width: 0; }
+.k-row.load-extra input[type="number"] { width: 72px; }

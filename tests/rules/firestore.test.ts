@@ -398,6 +398,46 @@ describe('trips, profiles, vehicles', () => {
     await assertFails(updateDoc(doc(f, t), { gas: { bottlesFull: 1, kg: 11 } }));
   });
 
+  it('trip weight plan (load/plan) is validated: fields, ranges, own lines, adults only', async () => {
+    const f = db(env, 'papa');
+    const p = `groups/${G}/trips/t1/load/plan`;
+    const line = (i: number) => ({ label: `Regel ${i}`, kg: 5 });
+    const stamp = { by: 'papa', at: 1000 };
+    const full = {
+      ...stamp, adultKg: 80, childKg: 30.5, waterL: 20, fuelPct: 100, tankL: 75, bottles: 2, bottleKg: 16.5, bikes: 2, bikeKg: 25,
+      carrierKg: 12, luggageKg: 25, gearKg: 50, fittedKg: 120, extras: [{ label: "Ski's", kg: 32 }],
+    };
+    await assertSucceeds(setDoc(doc(f, p), full));
+    await assertSucceeds(setDoc(doc(f, p), stamp));
+    // Worst case within the rules' expression budget: every field plus 6 lines with 40-character labels.
+    await assertSucceeds(setDoc(doc(f, p), { ...full, extras: Array.from({ length: 6 }, (_, i) => ({ label: `${i}`.padEnd(40, 'x'), kg: 500 })) }));
+    await assertSucceeds(setDoc(doc(f, p), { ...stamp, extras: Array.from({ length: 6 }, (_, i) => line(i)) }));
+    await assertFails(setDoc(doc(f, p), { ...stamp, extras: Array.from({ length: 7 }, (_, i) => line(i)) }));
+    await assertFails(setDoc(doc(f, p), { ...stamp, extras: [...Array.from({ length: 5 }, (_, i) => line(i)), { label: 'x', kg: 501 }] }));
+    await assertFails(setDoc(doc(f, p), { ...stamp, extras: [{ label: '', kg: 1 }] }));
+    await assertFails(setDoc(doc(f, p), { ...stamp, extras: [{ label: 'x'.repeat(41), kg: 1 }] }));
+    await assertFails(setDoc(doc(f, p), { ...stamp, extras: [{ label: 'x', kg: 1, note: 'y' }] }));
+    await assertFails(setDoc(doc(f, p), { ...stamp, extras: [{ label: 'x' }] }));
+    await assertFails(setDoc(doc(f, p), { ...stamp, extras: 'x' }));
+    await assertFails(setDoc(doc(f, p), { ...full, owner: 'x' }));
+    await assertFails(setDoc(doc(f, p), { ...stamp, bottles: 1.5 }));
+    await assertFails(setDoc(doc(f, p), { ...stamp, bottles: 11 }));
+    await assertFails(setDoc(doc(f, p), { ...stamp, bikes: 9 }));
+    await assertFails(setDoc(doc(f, p), { ...stamp, fuelPct: 101 }));
+    await assertFails(setDoc(doc(f, p), { ...stamp, waterL: -1 }));
+    await assertFails(setDoc(doc(f, p), { ...stamp, adultKg: '75' }));
+    // Stamped with the writer, and only the one document 'plan'.
+    await assertFails(setDoc(doc(f, p), { by: 'mama', at: 1000 }));
+    await assertFails(setDoc(doc(f, p), { at: 1000 }));
+    await assertFails(setDoc(doc(f, `groups/${G}/trips/t1/load/other`), stamp));
+    // Kids read it but cannot change or delete it; outsiders cannot read it.
+    await assertSucceeds(getDoc(doc(db(env, 'kid'), p)));
+    await assertFails(setDoc(doc(db(env, 'kid'), p), { by: 'kid', at: 1 }));
+    await assertFails(deleteDoc(doc(db(env, 'kid'), p)));
+    await assertFails(getDoc(doc(db(env, 'stranger'), p)));
+    await assertSucceeds(deleteDoc(doc(f, p)));
+  });
+
   it('profile iedereen cannot be deleted', async () => {
     const f = db(env, 'mama');
     await assertFails(deleteDoc(doc(f, `groups/${G}/profiles/iedereen`)));

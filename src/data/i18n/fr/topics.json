@@ -249,17 +249,18 @@
     "sum": "Rester dans la masse autorisée, même avec toute la famille.",
     "intro": "Avec le permis B, le camping-car peut peser au maximum 3 500 kg, tout compris ; les camping-cars plus lourds ont leur propre maximum sur le certificat d'immatriculation. La charge utile est plus faible que vous ne le pensez.",
     "steps": [
-      "<b>Qu'est-ce qui est déjà compris dans la masse en ordre de marche ?</b> Le conducteur (75 kg), 90 % de gazole, le remplissage d'eau pour la route, une bouteille de gaz pleine et le chauffe-eau.",
+      "<b>Qu'est-ce qui est déjà compris dans la masse en ordre de marche ?</b> Le conducteur (75 kg), 90 % de gazole, l'eau pour la route (± 20 L), une bouteille de gaz alu pleine (16 kg) et le chauffe-eau. Pas les options ni les accessoires montés après.",
       "<b>Charge utile</b> : masse autorisée moins la masse en ordre de marche et les options. Sur un intégral de 3,5 t, il ne reste souvent que 300–500 kg (par ex. Carado I338 : ± 340–400 kg). Consultez votre propre ticket de pesée ou certificat d'immatriculation.",
       "<b>Les passagers comptent :</b> trois passagers pèsent vite 180–225 kg à eux trois. Il ne reste alors parfois que ± 150 kg pour les bagages, la nourriture, la deuxième bouteille de gaz, les vélos et les skis.",
       "<b>Roulez avec peu d'eau</b> (le remplissage pour la route indiqué dans le manuel, souvent ± 20 L) et complétez au camping.",
       "<b>Eaux grises vidées</b> avant le départ.",
       "<b>Le lourd en bas et entre les essieux.</b> Vérifiez combien votre soute peut porter (souvent 100–150 kg).",
       "<b>La neige sur le toit</b> compte aussi : la neige mouillée, ce sont des centaines de kilos.",
-      "<b>Pesez le camping-car chargé</b> sur un pont-bascule public avant un long voyage."
+      "<b>Pesez le camping-car chargé</b> sur un pont-bascule public avant un long voyage.",
+      "<b>Faites le calcul</b> sur le voyage, rubrique <i>Poids</i> : personnes, eau, carburant, bouteilles de gaz, vélos, bagages et vos lignes, avec ce qui reste."
     ],
     "tips": [
-      "Une deuxième bouteille de gaz : aluminium 11 kg ≈ 16 kg pleine, acier 11 kg ≈ 24 kg pleine.",
+      "Une deuxième bouteille de gaz : aluminium 11 kg ≈ 16,5 kg pleine (bouteille 5,5 kg), acier 11 kg ≈ 22–24 kg pleine (bouteille 10,5–13,5 kg).",
       "Une batterie lithium au lieu d'une AGM, c'est ± 15 kg de moins par batterie."
     ],
     "warn": "Trop lourd : amende, distance de freinage plus longue et problèmes possibles avec l'assurance. L'Autriche n'a aucune tolérance : dès 2 % de surcharge, vous pouvez être immobilisé jusqu'à ce que vous ayez déchargé."
