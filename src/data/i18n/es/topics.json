@@ -1,1 +1,716 @@
-{}
+{
+  "vertrek": {
+    "title": "Lista de comprobación antes de salir",
+    "sum": "La vuelta alrededor de la autocaravana, cada vez.",
+    "intro": "Repasa esta lista antes de arrancar el motor. Después de unas cuantas veces, sale sola.",
+    "steps": [
+      "<b>Claraboyas y ventanas</b> cerradas y bloqueadas.",
+      "<b>Armarios, cajones y puerta del frigorífico</b> cerrados con seguro.",
+      "<b>Objetos sueltos</b> guardados: mesa vacía, alcachofa de la ducha sujeta.",
+      "<b>Cama abatible</b> subida y bloqueada.",
+      "<b>Escalón</b> recogido, <b>toldo</b> recogido.",
+      "<b>Cable de corriente</b> desconectado y guardado, <b>calzos niveladores</b> cargados.",
+      "<b>Trampilla del WC</b> cerrada.",
+      "<b>Aguas grises</b> vaciadas, máx. ± 20 L de agua limpia a bordo.",
+      "<b>Presión de los neumáticos</b> y espejos revisados.",
+      "<b>Alguien fuera</b> para guiarte marcha atrás.",
+      "<b>Gas</b>: con DuoControl CS, la calefacción puede seguir encendida con gas; sin sensor de choque, bombonas cerradas.",
+      "<b>Invierno</b>: nieve y hielo fuera del techo y los cristales, chimenea despejada."
+    ],
+    "tips": [
+      "Dale a cada uno una tarea fija: a los niños el felpudo y el escalón, al conductor la vuelta alrededor de la autocaravana.",
+      "Antes de arrancar, mira una vez más que no quede nada fuera debajo de la autocaravana (calzos, descongelante de cerraduras, cable)."
+    ],
+    "warn": "Olvidarse del escalón y de la claraboya es el clásico. Después de subir, mira una vez más hacia arriba."
+  },
+  "rijden": {
+    "title": "Conducir la autocaravana",
+    "sum": "Curvas, altura, cuesta abajo (automático o manual) y aparcar.",
+    "intro": "Una autocaravana de 6 a 8 metros se conduce más fácilmente de lo que crees, pero no reacciona como un coche.",
+    "steps": [
+      "<b>Gira abierto.</b> En las curvas cerradas, la parte trasera se desplaza hacia fuera.",
+      "<b>Circula a 90–100 km/h.</b> Más tranquilo, más económico y más estable con viento lateral.",
+      "<b>Cuesta abajo: marcha corta y fija.</b> Reduce (con cambio automático: el modo manual, en Fiat Autostick) y elige una marcha más corta, para que el motor frene y los frenos se mantengan fríos. Frena a intervalos y no dejes el motor mucho tiempo a revoluciones muy altas.",
+      "<b>El Hill Descent Control (HDC)</b> ayuda en descensos pronunciados por debajo de ± 25 km/h.",
+      "<b>Automático: ¿testigo de caja de cambios sobrecalentada?</b> Para en un sitio seguro y deja el motor al ralentí hasta que se apague el testigo.",
+      "<b>Nunca bajes en punto muerto</b>; con cambio automático, nunca selecciones P mientras la autocaravana sigue en marcha.",
+      "<b>Conoce tu altura</b> (a menudo ± 2,90–3,20 m): nada de aparcamientos subterráneos; cuidado con túneles, ramas y marquesinas.",
+      "<b>Aparcar:</b> pie en el freno, primero el freno de mano (eléctrico), luego el automático en P o, en una autocaravana manual, primera marcha (cuesta abajo: marcha atrás), motor apagado. Marcha atrás solo con alguien fuera.",
+      "<b>Turnaos</b> cada 2 horas."
+    ],
+    "tips": [
+      "Deja mucha más distancia: la distancia de frenado es mayor.",
+      "Con fuerte viento lateral: reduce la velocidad, las dos manos en el volante.",
+      "Ducato con cambio automático de 9 velocidades: el manual de Fiat dice que cuesta abajo elijas una marcha fija más corta, aunque a veces oigas el consejo contrario. Pregunta al concesionario si se ha hecho la actualización de software de este cambio automático.",
+      "Con helada, los fabricantes (Carado, entre otros) aconsejan quitar el freno de mano para que no se congele: solo en un sitio llano, en P o con una marcha metida y con calzos o calces delante de las ruedas."
+    ]
+  },
+  "aankomst": {
+    "title": "Llegar e instalarse",
+    "sum": "Desde elegir el sitio hasta quedar nivelado.",
+    "intro": "Así colocas bien la autocaravana en unos minutos.",
+    "steps": [
+      "<b>Elige el sitio.</b> Lo más llano posible, no bajo ramas secas. En invierno, no contra un montón de nieve.",
+      "<b>Nivelado.</b> Nivel de burbuja o app en el suelo; el lado bajo sobre los calzos niveladores.",
+      "<b>Freno de mano puesto, luego P</b>, motor apagado.",
+      "<b>Conecta la electricidad</b> (ver Electricidad 230 V). Mira cuántos amperios da el poste.",
+      "<b>Gas abierto</b>, frigorífico y calefacción encendidos. El frigorífico solo enciende con gas 15 minutos después de aparcar.",
+      "<b>Rellena agua</b> si se puede. En invierno, a menudo solo en un punto de toma central.",
+      "<b>Toldo desplegado</b> solo si no hace viento.",
+      "<b>Lo que sacas = lo que recoges al salir.</b> Márcalo en la app y la lista de salida te lo recordará."
+    ]
+  },
+  "stroom": {
+    "title": "Electricidad 230 V",
+    "sum": "Conectarse en el camping y la batería.",
+    "intro": "En el camping te conectas con un cable CEE (enchufe azul). Sin corriente de red, todo funciona con la batería.",
+    "steps": [
+      "<b>Desenrolla del todo el cable.</b> Un cable enrollado puede sobrecalentarse.",
+      "<b>Primero conecta la autocaravana</b>, luego el poste.",
+      "<b>Comprueba</b> en el panel que llegan 230 V.",
+      "<b>Salida:</b> primero desconecta el poste, luego la autocaravana.",
+      "<b>Ten claro lo que da el poste</b>: 6, 10 o 16 A. Consulta Calefacción eléctrica para saber qué puedes usar a la vez.",
+      "<b>Invierno</b>: coloca el cable de forma que no se congele ni se dañe al quitar la nieve."
+    ],
+    "tips": [
+      "Lleva un adaptador CEE ↔ Schuko.",
+      "Sin corriente de red: ahorra luz y ventilador, vigila la tensión de la batería.",
+      "¿La antena SAT no sube con la autocaravana conectada a la corriente? Desenchufa un momento el conector CEE de la autocaravana y vuelve a intentarlo."
+    ],
+    "warn": "¿Salta la corriente una y otra vez? Estás pidiendo demasiado a la vez. No uses a la vez la calefacción eléctrica, el hervidor y el secador."
+  },
+  "combi-e": {
+    "title": "Calefacción eléctrica (Combi E)",
+    "sum": "900 o 1800 W, y lo que aguanta una toma de 10 o 16 A.",
+    "intro": "La Truma Combi 6 E calienta con gas, con electricidad o de forma mixta (mix). En eléctrico tiene dos niveles: 900 W (3,9 A) y 1800 W (7,8 A). Lo que puedes encender a la vez depende del fusible del poste del camping.",
+    "steps": [
+      "<b>Mira lo que da el poste.</b> 10 A ≈ 2.300 W, 16 A ≈ 3.680 W. Deja tú mismo un margen de ± 10 %.",
+      "<b>Suma los consumidores fijos:</b> frigorífico a 230 V ± 200 W, cargador de batería ± 250 W.",
+      "<b>10 A:</b> Combi en <b>900 W mix</b>. Sin estufa eléctrica además; hervidor o secador solo si lo demás está apagado un momento.",
+      "<b>16 A:</b> Combi a 1800 W, o Combi a 900 W más una estufa. Nunca 1800 W, estufa y hervidor a la vez.",
+      "<b>Modo mix</b>: el gas completa lo que no alcanza el modo eléctrico. Así ahorras gas y se mantiene el calor.",
+      "<b>¿Pagas la electricidad por kWh?</b> Entonces calentar con electricidad suele salir más caro que con gas. Usa la electricidad sobre todo para ahorrar gas o como reserva.",
+      "<b>¿Salta el fusible?</b> Primero apaga aparatos y solo después haz rearmar el poste (a menudo a través de recepción)."
+    ],
+    "tips": [
+      "1800 W encendidos todo el día son ± 43 kWh al día; haz la cuenta si pagas por kWh.",
+      "Desenrolla del todo el cable: un cable enrollado se calienta con mucha corriente.",
+      "Una estufa cerámica no produce monóxido de carbono, pero sí supone riesgo de incendio: no la dejes encendida sin vigilancia ni por la noche, mantenla lejos de la ropa de cama y las cortinas, y conéctala directamente a una toma fija (no a un enrollacables)."
+    ],
+    "warn": "Combi a 1800 W (7,8 A) más una estufa de 1200 W (5,2 A) son ± 13 A. Eso no lo aguanta una toma de 10 A."
+  },
+  "gas": {
+    "title": "Gas, DuoControl CS y EisEx",
+    "sum": "Cambiar bombonas, gas durante la marcha, sensor de choque (DuoControl CS) y EisEx con helada.",
+    "intro": "La placa de cocina, la calefacción y el calentador suelen funcionar con gas de una o dos bombonas. Un conmutador automático con sensor de choque, como el Truma DuoControl CS, pasa solo a la bombona de reserva y corta el gas en caso de accidente, de modo que la calefacción puede seguir encendida con gas también durante la marcha. EisEx es un elemento calefactor en ese regulador de presión para que no se congele con helada.",
+    "steps": [
+      "<b>Dos bombonas con conmutador automático:</b> ambas abiertas y la palanca hacia la bombona que usas primero (la bombona en uso).",
+      "<b>Indicador rojo:</b> la bombona en uso está vacía y el DuoControl usa ahora la bombona de reserva.",
+      "<b>Gira la palanca</b> hacia la bombona llena. Esa pasa a ser la nueva bombona en uso y el indicador vuelve a verde.",
+      "<b>Cierra la llave de la bombona vacía</b> y desenrosca la manguera. Normalmente es una rosca <i>a izquierdas</i>: se afloja en el sentido de las agujas del reloj.",
+      "<b>Coloca la bombona llena</b>, revisa la junta de goma, enrosca la manguera (en sentido contrario a las agujas del reloj) y sujeta la bombona.",
+      "<b>Abre la llave</b> y busca fugas con agua jabonosa o spray detector de fugas: burbujas = fuga.",
+      "<b>Gas durante la marcha</b>: en toda Europa solo se permite con un sensor de choque como el DuoControl CS. Sin sensor de choque: bombonas cerradas durante la marcha.",
+      "<b>Gasolinera, ferry, taller</b>: aparatos de gas apagados, también con sensor de choque. En el barco, sigue las normas de la naviera.",
+      "<b>EisEx encendido</b> (si lo tienes) en cuanto baje de ± 5 °C (consejo de Carado, entre otros). En el mando a distancia: modo invierno, LED amarillo.",
+      "<b>Electricidad</b>: EisEx consume ± 160 mA, unos 4 Ah al día. Sin corriente de red, lo notarás en la batería.",
+      "<b>¿Sin gas después de un golpe o una frenada de emergencia?</b> El sensor de choque ha cortado el gas. Comprueba que todo esté en orden y rearma según el manual.",
+      "<b>Mantén el cofre del gas sin nieve</b> para que la conmutación y la ventilación sigan funcionando."
+    ],
+    "tips": [
+      "Cambia enseguida una bombona vacía: así siempre tendrás una reserva llena.",
+      "En el extranjero, normalmente no puedes cambiar bombonas neerlandesas, y las de aluminio casi en ningún sitio: sal con las bombonas llenas.",
+      "¿Cocinas con gas? Prueba de vez en cuando el dispositivo de seguridad de llama: enciende la placa y cierra el gas; tras ± 20 segundos oirás un clic.",
+      "Truma indica 0 °C como límite para EisEx; Carado, 5 °C. Con 5 °C siempre aciertas.",
+      "Una toma de gas en el camping necesita, después del regulador de presión (p. ej., DuoControl), una llave de paso y un conector. Pregunta antes cuál."
+    ],
+    "warn": "A los 10 años hay que sustituir el regulador de presión, el sensor de choque y las mangueras. Mira la fecha en el regulador."
+  },
+  "water": {
+    "title": "Llenar agua limpia",
+    "sum": "Llenar el depósito y poner en marcha el calentador.",
+    "intro": "El depósito de agua limpia se llena por una boca de llenado exterior. Después, el calentador se llena una vez.",
+    "steps": [
+      "<b>Boca correcta:</b> el tapón con el símbolo del agua, no el del diésel.",
+      "<b>Llena</b> con agua potable. En ruta, ± 20 L; el resto, en el camping (peso).",
+      "<b>Bomba de agua encendida</b> en el panel.",
+      "<b>Cierra el FrostControl</b> (válvula de vaciado del calentador). Si no se cierra, hace demasiado frío: primero enciende la calefacción. Solo se cierra por encima de ± 7 °C.",
+      "<b>Abre el grifo de agua caliente</b> hasta que salga agua sin burbujas de aire.",
+      "<b>Enciende el calentador</b> en el panel Truma."
+    ],
+    "tips": [
+      "En invierno, los grifos de las parcelas suelen estar cerrados. Lleva un bidón o una manguera corta de agua potable para el punto de toma central."
+    ],
+    "warn": "No enciendas nunca el calentador si está vacío."
+  },
+  "vuilwater": {
+    "title": "Vaciar las aguas grises",
+    "sum": "Desechar el agua de fregar y de la ducha.",
+    "intro": "Las aguas grises se vacían en un punto de servicio o en una rejilla de desagüe para autocaravanas.",
+    "steps": [
+      "<b>Colócate encima de la rejilla de desagüe.</b>",
+      "<b>Abre la llave de vaciado</b> debajo de la autocaravana.",
+      "<b>Deja que se vacíe.</b>",
+      "<b>Cierra la llave</b> antes de arrancar."
+    ],
+    "tips": [
+      "Nunca vacíes las aguas grises en la naturaleza ni en el arcén.",
+      "Vacía las aguas grises antes de salir: te ahorras peso.",
+      "¿Huele? Enjuaga el depósito de vez en cuando con mucha agua limpia y mantén limpios los desagües."
+    ]
+  },
+  "cassette": {
+    "title": "Vaciar el casete",
+    "sum": "El WC vacío, limpio y listo de nuevo.",
+    "intro": "El casete del WC se vacía por un portón exterior en un punto de vaciado para WC químicos. Vacíalo cuando el indicador se ponga naranja, no esperes al rojo.",
+    "steps": [
+      "<b>Trampilla del WC cerrada</b> (dentro de la taza).",
+      "<b>Abre el portón exterior</b> con la llave.",
+      "<b>Desbloquea el casete</b> y sácalo; asa extraíble y ruedas.",
+      "<b>Al punto de vaciado</b> para WC químicos.",
+      "<b>Gira el caño hacia arriba</b> y quita el tapón.",
+      "<b>Inclínalo y vacía.</b> Mientras vacías, pulsa el botón de aireación: así no borbotea ni salpica.",
+      "<b>Enjuaga</b> con unos litros de agua, dos veces.",
+      "<b>Producto para el WC</b> según el envase, con ± 2 litros de agua.",
+      "<b>Tapón puesto, caño en su sitio</b>, casete dentro hasta que haga clic, portón cerrado."
+    ],
+    "tips": [
+      "Antes de usarlo, pon un poco de agua en la taza.",
+      "Usa papel higiénico de disolución rápida."
+    ],
+    "warn": "Ponte guantes desechables y lávate las manos después."
+  },
+  "koelkast": {
+    "title": "Frigorífico",
+    "sum": "Gas, 230 V o 12 V: qué usar y cuándo.",
+    "intro": "En el modo automático, el frigorífico elige por sí mismo la mejor fuente de energía.",
+    "steps": [
+      "<b>Enciéndelo ya en casa</b>: al menos 8 horas (Thetford), mejor 12 horas antes de salir, y solo entonces llénalo.",
+      "<b>En ruta</b> enfría a 12 V, pero solo con el motor en marcha.",
+      "<b>En el camping</b>, a 230 V; si no, a gas. El gas solo enciende 15 minutos después de aparcar (protección para repostar).",
+      "<b>Por encima de ± 1000 m</b> el gas puede costar de encender. Es física, no una avería: usa allí los 230 V.",
+      "<b>Verano</b>: la posición 2–3 suele bastar. Una posición más alta genera más calor detrás del frigorífico y, con calor, enfría precisamente peor.",
+      "<b>Invierno</b>: una posición más baja y las tapas de invierno por debajo de 6 °C (ver Frigorífico en invierno).",
+      "<b>Bloquea la puerta</b> antes de conducir; nada de botellas pesadas en la puerta."
+    ],
+    "tips": [
+      "Si acampas con calor, deja el lado del frigorífico a la sombra y mantén despejadas las rejillas exteriores.",
+      "Una nevera portátil para las bebidas te ahorra abrir mucho la puerta.",
+      "Haz limpiar el quemador si enciende mal: a las arañas les encanta anidar ahí."
+    ]
+  },
+  "verwarming": {
+    "title": "Calefacción y agua caliente",
+    "sum": "Truma Combi, FrostControl y otras calefacciones.",
+    "intro": "Muchas autocaravanas tienen una Truma Combi (p. ej., Combi 6 E): calefacción y agua caliente, a gas, 230 V (versión E) o mixta, o a diésel (Combi D). Si tienes otra calefacción, como una calefacción por agua caliente Alde o una estufa de diésel independiente, sigue sobre todo su propio manual; los consejos sobre heladas, ventilación y chimenea valen para cualquier calefacción.",
+    "steps": [
+      "<b>Elige la energía</b>: gas, eléctrica o mix.",
+      "<b>Ajusta la temperatura</b> del habitáculo.",
+      "<b>Agua caliente</b>: eco (± 40 °C) o hot (± 60 °C).",
+      "<b>Llena primero el calentador</b> (ver Llenar agua limpia).",
+      "<b>Con helada</b>: mantén al menos 15 °C, ventilador en automático y puertas de los armarios entreabiertas.",
+      "<b>Chimenea exterior</b> sin nieve ni hielo. Está prohibido poner una caperuza o tapa en la chimenea."
+    ],
+    "tips": [
+      "En altura: Truma no indica límite de altitud para la versión de gas. Los problemas a gran altitud afectan a las calefacciones de diésel (Combi D).",
+      "¿Código de error en el panel? La mayoría de los avisos se solucionan con un reinicio; mira el vídeo.",
+      "Calefacción de diésel (Combi D o estufa de diésel independiente): la estufa toma el diésel del depósito del vehículo. Durante su uso, no dejes que el depósito baje hasta la reserva."
+    ],
+    "warn": "FrostControl: si falla la calefacción o la electricidad y en la válvula hace menos de ± 3 °C, el calentador se vacía automáticamente. Solo vuelve a cerrarse por encima de ± 7 °C. Es una protección, no una avería."
+  },
+  "luifel": {
+    "title": "Toldo",
+    "sum": "Desplegarlo, sujetarlo y recogerlo a tiempo.",
+    "intro": "El toldo da sombra, pero es sensible al viento.",
+    "steps": [
+      "<b>Despliégalo</b> con la manivela.",
+      "<b>Patas de apoyo</b> en el suelo, sujetas con piquetas o cinchas.",
+      "<b>Si llueve</b>, baja un lado.",
+      "<b>Recógelo</b> y déjalo secar más tarde.",
+      "<b>Sol</b>: una lona caliente se estira. No la tenses girando mientras las patas están fijas, y no la recojas caliente.",
+      "<b>¿Te vas del sitio o se acerca una tormenta?</b> Recógelo siempre. Las cinchas antitormenta no hacen que un toldo resista una tormenta."
+    ],
+    "warn": "¿Se acerca viento o te vas? Recoge el toldo."
+  },
+  "hefbed": {
+    "title": "Cama abatible",
+    "sum": "La cama sobre la cabina.",
+    "intro": "La cama abatible sube durante el día y baja por la noche.",
+    "steps": [
+      "<b>Gira los asientos delanteros</b> a la posición de conducción.",
+      "<b>Baja la cama</b> tirando de ella.",
+      "<b>Coloca la escalera</b>.",
+      "<b>De día</b>, súbela empujando, con la ropa de cama dentro.",
+      "<b>Antes de conducir</b>, bloquéala."
+    ]
+  },
+  "gewicht": {
+    "title": "Peso y carga útil",
+    "sum": "No superar la masa autorizada, también con toda la familia.",
+    "intro": "Con el carné B, la autocaravana puede pesar como máximo 3.500 kg, todo incluido; las autocaravanas más pesadas tienen su propio máximo en el permiso de circulación. La carga útil es menor de lo que crees.",
+    "steps": [
+      "<b>¿Qué incluye ya la masa en orden de marcha?</b> Conductor (75 kg), 90 % de diésel, el agua de marcha, una bombona de gas llena y el calentador.",
+      "<b>Carga útil</b>: masa autorizada menos la masa en orden de marcha y los extras. En una integral de 3,5 t, a menudo solo quedan 300–500 kg (p. ej., Carado I338: ± 340–400 kg). Mira tu propio ticket de pesaje o el permiso de circulación.",
+      "<b>Los pasajeros cuentan:</b> tres pasajeros pesan juntos fácilmente 180–225 kg. Entonces a veces solo quedan ± 150 kg para equipaje, comida, segunda bombona de gas, bicis y esquís.",
+      "<b>Viaja con poca agua</b> (el agua de marcha del manual, a menudo ± 20 L) y llena en el camping.",
+      "<b>Aguas grises vacías</b> antes de salir.",
+      "<b>Lo pesado, abajo y entre los ejes.</b> Mira cuánto aguanta tu garaje (a menudo 100–150 kg).",
+      "<b>La nieve en el techo</b> también cuenta: la nieve húmeda son cientos de kilos.",
+      "<b>Pesa la autocaravana cargada</b> en una báscula pública antes de un viaje largo."
+    ],
+    "tips": [
+      "Una segunda bombona de gas: aluminio de 11 kg ≈ 16 kg llena, acero de 11 kg ≈ 24 kg llena.",
+      "Litio en lugar de AGM ahorra ± 15 kg por batería."
+    ],
+    "warn": "Exceso de peso: multa, mayor distancia de frenado y posibles problemas con el seguro. Austria no tiene tolerancia: a partir de un 2 % de exceso pueden inmovilizarte hasta que descargues."
+  },
+  "lt100": {
+    "title": "Panel de control (Schaudt LT 100)",
+    "sum": "Interruptor general, bomba, batería y depósitos de un vistazo.",
+    "intro": "En el panel junto a la puerta enciendes y apagas la instalación de 12 V y lees la tensión de la batería y el nivel de los depósitos. El cargador en sí (el bloque eléctrico) está en otro lugar de la autocaravana.",
+    "steps": [
+      "<b>Interruptor general</b> encendido: la luz, la bomba y el panel de la calefacción reciben corriente.",
+      "<b>Bomba de agua</b>: se enciende y apaga por separado.",
+      "<b>Batería</b>: elige batería de servicio o de arranque y lee la tensión.",
+      "<b>Depósitos</b>: nivel de agua limpia y aguas grises.",
+      "<b>230 V</b>: el panel muestra si llega corriente de red.",
+      "<b>Si va a estar parada mucho tiempo</b>: interruptor general apagado, para que no se descargue la batería."
+    ],
+    "tips": [
+      "Batería AGM: ± 12,7 V es llena, ± 12,2 V es medio vacía. Mide cuando no haya nada encendido un rato; con consumo o con frío la tensión varía.",
+      "Paso al litio: pregunta al concesionario si este panel y el bloque eléctrico tienen perfil de litio."
+    ]
+  },
+  "accu": {
+    "title": "Batería (AGM y litio)",
+    "sum": "Mantenerla llena, recargarla durante el almacenaje, no cargar el litio por debajo de 0 °C.",
+    "intro": "La batería de servicio alimenta la luz, la bomba, el ventilador de la calefacción y los paneles. AGM y litio requieren un trato distinto.",
+    "steps": [
+      "<b>AGM: mantenla llena.</b> Una batería de plomo vacía puede congelarse justo por debajo de 0 °C; una llena, no.",
+      "<b>AGM durante el almacenaje</b>: cárgala del todo y recárgala cada 6–8 semanas si baja de ± 12,6 V.",
+      "<b>Invierno</b>: quédate conectado a la red. La calefacción y el EisEx consumen 12 V continuamente; una sola batería AGM no lo aguanta mucho tiempo con helada.",
+      "<b>Litio (LiFePO₄)</b>: no debe cargarse por debajo de 0 °C. Sin calefacción integrada, solo carga cuando dentro hace calor.",
+      "<b>Litio durante el almacenaje</b>: déjala al 40–60 % y desconéctala si no la vas a usar en 1–2 semanas (primero desconecta la placa solar).",
+      "<b>Carga durante la marcha</b>: una Ducato moderna carga la batería de servicio solo de forma moderada. Con litio hace falta un cargador booster con perfil de litio."
+    ],
+    "tips": [
+      "Para viajes de invierno, elige una batería de litio con calefacción integrada y pregunta al concesionario cuál está homologada.",
+      "Después del almacenaje de invierno: cárgala del todo y déjala 24 horas más conectada a la corriente."
+    ]
+  },
+  "tv-sat": {
+    "title": "TV y antena SAT",
+    "sum": "Desplegarla, buscar la señal y plegarla de nuevo antes de salir.",
+    "intro": "La antena SAT del techo busca sola el satélite. La TV va en el armario y debe ir sujeta durante la marcha.",
+    "steps": [
+      "<b>Primero nivela</b> la autocaravana; luego pon en marcha la antena.",
+      "<b>Vista despejada</b> hacia el sur: sin árboles ni edificios en medio.",
+      "<b>¿No sube?</b> Desenchufa el conector CEE azul de la autocaravana y vuelve a poner en marcha la antena.",
+      "<b>Antes de salir</b>: antena plegada y TV bloqueada."
+    ],
+    "tips": [
+      "Desenrolla siempre del todo el enrollacables."
+    ],
+    "warn": "Nunca conduzcas con la antena SAT desplegada. Compruébalo en la vuelta alrededor de la autocaravana."
+  },
+  "fietsendrager": {
+    "title": "Portabicicletas",
+    "sum": "Carga máxima de la pared trasera, placa en Italia y España.",
+    "intro": "La pared trasera de una autocaravana solo puede soportar un peso limitado (en una Carado, por ejemplo, 60 kg): portabicicletas y bicis juntos, aunque el propio portabicicletas aguante más. Tu propio máximo figura en el vehículo y en el manual.",
+    "steps": [
+      "<b>Calcula</b>: portabicicletas ± 10–15 kg; con un máx. de 60 kg quedan entonces ± 15 kg por bici con tres bicis. Las bicis eléctricas (± 25 kg) no caben ahí.",
+      "<b>Sujétalas</b> con todas las cinchas; quita bolsas sueltas y sillitas infantiles.",
+      "<b>Portabicicletas vacío</b>: plégalo. No se permite circular con un portabicicletas vacío desplegado.",
+      "<b>Italia y España</b>: placa con rayas rojas y blancas (50 × 50 cm) obligatoria; en Italia, también con el portabicicletas plegado.",
+      "<b>Suiza</b>: las bicis pueden sobresalir máx. 20 cm por cada lado.",
+      "<b>Temporal</b>: quita las fundas, revisa las cinchas."
+    ],
+    "tips": [
+      "El peso detrás aligera las ruedas delanteras: menos agarre con tracción delantera (como una Ducato).",
+      "A menudo no se pueden usar a la vez el portabicicletas y el enganche de remolque (Carado, entre otros): consulta tu manual."
+    ]
+  },
+  "onderhoud": {
+    "title": "Lavado y mantenimiento",
+    "sum": "Nada de túnel de lavado; cuida las gomas y las cerraduras.",
+    "intro": "Una autocaravana no es un coche: el agua puede entrar por las rejillas del frigorífico, la chimenea y la ventilación.",
+    "steps": [
+      "<b>Nunca por el túnel de lavado.</b> Solo en una zona de lavado para vehículos.",
+      "<b>Con mucha agua</b>, un cepillo suave o una esponja; con suciedad persistente, un poco de lavavajillas.",
+      "<b>No laves a pleno sol.</b>",
+      "<b>Pule las piezas de poliéster</b> de vez en cuando para que no amarilleen.",
+      "<b>Engrasa las gomas</b> de puertas y portones con un producto para gomas.",
+      "<b>Trata las cerraduras</b> con polvo de grafito.",
+      "<b>Aclara la sal de las carreteras</b> después de un viaje de invierno, también por debajo de la autocaravana."
+    ]
+  },
+  "voorjaarscheck": {
+    "title": "Revisión de primavera",
+    "sum": "Al salir del almacenaje: agua, neumáticos, gas, frigorífico y batería.",
+    "intro": "Saca la autocaravana del almacenaje al menos dos semanas antes del primer viaje. Así aún hay tiempo para el taller si algo falla.",
+    "steps": [
+      "<b>Inspecciones</b>: ¿la inspección técnica (APK) y la revisión del gas siguen vigentes?",
+      "<b>Agua</b>: llena el depósito (si quieres, con producto limpiador) y no enciendas la bomba hasta pasadas 2–3 horas, para que las juntas se asienten. Después, abre los grifos de agua caliente y fría unos minutos. Con limpiador: vacía por las llaves de vaciado, no por los grifos.",
+      "<b>Neumáticos</b>: presión de nuevo al valor prescrito, dibujo (mejor 3–4 mm) y antigüedad (no más de 6 años, ver el código DOT).",
+      "<b>Gas</b>: bombonas llenas, juntas en buen estado, mangueras sin grietas y de menos de 10 años. Prueba el dispositivo de seguridad de llama de la placa.",
+      "<b>Frigorífico y calefacción</b>: haz una prueba con gas. ¿Encienden mal? Haz limpiar el quemador (telarañas).",
+      "<b>Batería</b>: cárgala del todo y déjala 24 horas más conectada a la corriente.",
+      "<b>Exterior</b>: quita el musgo y la suciedad, cuida las gomas, engrasa bisagras y compases de ventana, prueba todas las luces.",
+      "<b>Motor</b>: aceite, líquido de frenos, refrigerante y limpiaparabrisas."
+    ]
+  },
+  "wintercheck": {
+    "title": "Revisión de invierno y almacenaje",
+    "sum": "Agua fuera, batería llena, neumáticos y depósito a punto.",
+    "intro": "Si la autocaravana va a estar parada en invierno, una hora de trabajo en otoño evita caros daños por heladas.",
+    "steps": [
+      "<b>Vacía el agua, en este orden:</b> depósito vacío, bomba sin corriente, todos los grifos abiertos en posición central, alcachofa de la ducha en el suelo (sin bolsa de agua), llaves de vaciado y válvula del calentador abiertas, tira un momento de la cisterna del WC.",
+      "<b>Sopla los grifos para vaciarlos</b>: un globo sobre el grifo y gira de frío a caliente.",
+      "<b>WC</b>: sigue el manual del fabricante; nada de anticongelante en el WC.",
+      "<b>Frigorífico</b>: descongélalo, sécalo con agua y vinagre, puerta en posición de ventilación.",
+      "<b>Colchones y cojines</b> de pie o sobre separadores, sin ropa de cama.",
+      "<b>Batería</b>: AGM llena y recargada cada 6–8 semanas; litio al 40–60 % y desconectada.",
+      "<b>Neumáticos</b>: a la presión máxima o sobre wheel savers, y mueve la autocaravana de vez en cuando.",
+      "<b>Diésel</b>: depósito lleno contra la condensación. <b>AdBlue</b> no por encima del máximo (se congela a −11 °C).",
+      "<b>Cuida las gomas y las cerraduras</b>, deja la ventilación abierta y, si quieres, pon un absorbente de humedad."
+    ],
+    "tips": [
+      "Wintertauglich no es lo mismo que winterfest: winterfest (EN 1646-1, clase 3) significa calentar de −15 °C a 20 °C en 4 horas. Es una prueba de laboratorio, no una promesa para vivir semanas con helada."
+    ]
+  },
+  "koelkast-winter": {
+    "title": "Frigorífico en invierno",
+    "sum": "Posición más baja, tapas de invierno por debajo de 6 °C.",
+    "intro": "Un frigorífico de absorción (Thetford) necesita con frío menos calor de lo que decía la app antigua. Con la posición correcta y las tapas, funciona bien también con helada.",
+    "steps": [
+      "<b>Posición de frío más baja</b> cuando fuera hace frío. Subirla no ayuda.",
+      "<b>Tapas de invierno</b> en las rejillas exteriores en cuanto baje <b>de 6 °C</b>; quítalas en cuanto vuelva a hacer más calor.",
+      "<b>En el camping, a 230 V</b>; en altura, el gas a veces enciende mal.",
+      "<b>Mantén las rejillas sin nieve</b>, también con las tapas puestas.",
+      "<b>¿Agua de deshielo o hielo?</b> Abre la puerta poco rato, deja enfriar antes lo que esté caliente, revisa la goma de la puerta."
+    ],
+    "warn": "La app antigua decía: cuanto más frío, más alta la posición (3–5), y tapas a partir de 8 °C. Thetford dice ahora: posición más baja con frío y tapas por debajo de 6 °C."
+  },
+  "winteruitrusting": {
+    "title": "Equipamiento de invierno",
+    "sum": "Lo que hay que llevar de más para la nieve.",
+    "intro": "En un viaje de invierno, estas cosas aparecen automáticamente en tu lista.",
+    "steps": [
+      "Neumáticos de invierno con el símbolo del copo de nieve (3PMSF)",
+      "Cadenas para nieve de la medida de tus neumáticos",
+      "Propano, no butano (el butano deja de funcionar en torno a 0 °C)",
+      "Bombona de gas de reserva",
+      "Anticongelante en el limpiaparabrisas",
+      "Pala para nieve, escoba, rasqueta para hielo",
+      "Cables de arranque y guantes de trabajo",
+      "Detector de CO (probado)",
+      "Escoba larga o cepillo telescópico para la nieve: el techo está a ± 2,90 m de altura",
+      "Descongelante de cerraduras (guárdalo fuera, no en la autocaravana)",
+      "Aislante para el parabrisas (exterior)",
+      "Tapas de invierno para las rejillas del frigorífico",
+      "Guantes, linterna frontal y esterilla para arrodillarte al poner las cadenas"
+    ],
+    "tips": [
+      "Neumáticos de invierno: al menos 4 mm de dibujo en Austria; ± 6 mm al principio del invierno es mejor."
+    ]
+  },
+  "kettingen": {
+    "title": "Poner las cadenas para nieve",
+    "sum": "Practica una vez en casa.",
+    "intro": "No pongas nunca las cadenas por primera vez en la nieve. Sigue el manual de tu juego de cadenas.",
+    "steps": [
+      "<b>Sitio llano y seguro</b>, chaleco puesto, luces de emergencia encendidas.",
+      "<b>Palanca en P, freno de mano puesto.</b>",
+      "<b>Desembala y desenreda</b> las cadenas junto a la rueda.",
+      "<b>Colócalas alrededor del neumático</b>, normalmente en las ruedas delanteras motrices.",
+      "<b>Avanza un poco</b> y vuelve a tensarlas.",
+      "<b>Conduce con calma</b>, máx. ± 40–50 km/h.",
+      "<b>Ducato</b>: cadenas solo en las ruedas delanteras (motrices), máx. 16 mm de grosor con 225/75 R16, máx. 50 km/h.",
+      "<b>Holgura</b>: al menos 50 mm entre neumático y carrocería, también con el volante girado del todo.",
+      "<b>Vuelve a tensarlas</b> tras los primeros ± 100 m.",
+      "<b>Quítalas</b> en cuanto la carretera vuelva a estar limpia."
+    ],
+    "tips": [
+      "Arrancar en la nieve a veces funciona mejor con el ASR desactivado (Fiat).",
+      "El manual de Carado dice: nada de cadenas en llantas de aleación. Pregunta por escrito al concesionario si tus cadenas se pueden usar con tus llantas."
+    ]
+  },
+  "vorst": {
+    "title": "El agua con helada",
+    "sum": "Que no se congele nada.",
+    "intro": "El depósito de agua limpia está en la parte calefactada. Mientras la calefacción esté encendida, no hay problema.",
+    "steps": [
+      "<b>Calefacción siempre encendida</b>, también cuando vas a esquiar: al menos 15 °C, ventilador en automático, puertas de los armarios entreabiertas.",
+      "<b>Vacía a menudo las aguas grises</b>, aunque el depósito esté aislado: no está calefactado.",
+      "<b>Si se apaga la calefacción</b>: vacía todo el sistema de agua.",
+      "<b>WC</b>: no uses anticongelante; vacíalo si no está protegido de las heladas.",
+      "<b>El FrostControl</b> solo vuelve a cerrarse por encima de ± 7 °C: primero calienta, luego llena el agua."
+    ],
+    "warn": "Calefacción apagada con helada = el FrostControl vacía el calentador."
+  },
+  "ventilatie": {
+    "title": "Ventilación y condensación",
+    "sum": "Calor, sequedad y seguridad dentro.",
+    "intro": "En invierno es tentador cerrarlo todo. No lo hagas.",
+    "steps": [
+      "<b>Nunca tapes las rejillas de ventilación</b> (monóxido de carbono).",
+      "<b>Claraboya entreabierta</b> contra la condensación.",
+      "<b>Seca la ropa de esquí mojada</b> junto a la calefacción.",
+      "<b>Chimenea exterior sin nieve.</b>",
+      "<b>Nada de tapas</b> en la chimenea ni montones de nieve contra la autocaravana.",
+      "<b>Nunca</b> uses dentro una estufa de gas catalítica o de infrarrojos.",
+      "<b>Detector de CO</b> encendido y probado."
+    ]
+  },
+  "winter-dagelijks": {
+    "title": "Acampar en invierno: rutina diaria",
+    "sum": "Cada día, un repaso a la nieve, el aire, el agua, el gas y la electricidad.",
+    "intro": "Una semana en un camping de invierno va bien si haces cada día las mismas rondas. La lista diaria de la app sigue esta rutina; la mayoría de las tareas llevan unos minutos.",
+    "steps": [
+      "<b>Mañana: ventilar.</b> 5 minutos con ventanas y claraboya abiertas de par en par, quita la condensación de las ventanas, airea un momento la ropa de cama.",
+      "<b>Nieve alrededor de la autocaravana.</b> Chimenea y toma de aire de la calefacción en la pared lateral despejadas, rejillas del frigorífico despejadas, cofre del gas despejado. Luego el techo si hay mucha, y el camino hasta la puerta.",
+      "<b>Seguridad.</b> Detectores de CO y de humo encendidos; estufa eléctrica apagada cuando salgas o vayas a dormir.",
+      "<b>Salir (a esquiar).</b> Calefacción encendida a al menos 15 °C, puertas de los armarios entreabiertas, claraboya entreabierta.",
+      "<b>Al volver: secar.</b> Botas de esquí abiertas y botines fuera; guantes y ropa en el secadero del camping o junto a la calefacción, no sobre la salida de aire.",
+      "<b>Noche: agua y gas.</b> Vacía las aguas grises o el cubo bajo la llave abierta, rellena el agua limpia con el bidón, revisa el nivel de gas.",
+      "<b>Electricidad.</b> Cable y enchufe sin nieve, tensión de la batería correcta, no lo enciendas todo a la vez.",
+      "<b>Cada pocos días.</b> Palpa debajo de los colchones y en los armarios de esquina si hay humedad, pulsa el botón de prueba del detector de CO, revisa los calces y el aislante del parabrisas."
+    ],
+    "tips": [
+      "Dale a cada uno tareas fijas: los niños barren el escalón, ponen a secar sus propias botas de esquí y dejan preparadas sus cosas para mañana.",
+      "Una rasqueta de agua o un pequeño aspirador de ventanas convierte quitar la condensación en una tarea de un minuto.",
+      "Calentar con gas en la montaña gasta fácilmente unos cuantos kilos al día: pregunta a tiempo por el intercambio de bombonas.",
+      "¿Te vas al día siguiente? Deja ya a mano las cadenas y la pala."
+    ],
+    "warn": "La nieve contra la chimenea de la calefacción o las rejillas de ventilación tapadas pueden meter monóxido de carbono en la autocaravana. Mantenlas siempre despejadas y no apagues nunca el detector de CO."
+  },
+  "ski": {
+    "title": "Cargar esquís y tablas",
+    "sum": "Seguro y sin pasarse de peso.",
+    "intro": "Cuatro equipos de esquís o tablas con botas y ropa de invierno pesan bastante.",
+    "steps": [
+      "<b>Lo pesado, abajo</b> en el garaje y bien amarrado.",
+      "<b>Botas y guantes</b> en un tendedero.",
+      "<b>Poca agua</b> a bordo (± 20 L)."
+    ],
+    "tips": [
+      "Portabicicletas plegado y vacío durante un viaje de esquí."
+    ]
+  },
+  "diesel-adblue": {
+    "title": "Diésel y AdBlue con frío",
+    "sum": "Diésel de invierno, AdBlue sin pasarse, evitar la contaminación bacteriana del diésel.",
+    "intro": "En la montaña y con heladas fuertes, conviene pensar un momento en el combustible.",
+    "steps": [
+      "<b>En la montaña, reposta</b> diésel de invierno local y mantén el depósito por encima de la mitad (Fiat).",
+      "<b>Diésel de invierno</b>: en Austria desde el 1 de octubre (hasta −20 °C), en Alemania desde mediados de noviembre, en Bélgica desde el 1 de noviembre.",
+      "<b>El AdBlue</b> se congela por debajo de −11 °C; la autocaravana lo calienta por sí misma. Nunca lo llenes por encima del máximo.",
+      "<b>Nada de bidón de reserva de AdBlue</b> en el garaje sin calefacción.",
+      "<b>¿Te has quedado sin AdBlue?</b> Entonces el motor no vuelve a arrancar hasta que tenga al menos 5 L.",
+      "<b>Parada larga</b>: depósito lleno contra la condensación. Un aditivo antibacteriano (1:1000) ayuda contra la contaminación bacteriana del diésel, pero no con una estufa de diésel."
+    ]
+  },
+  "zomercheck": {
+    "title": "Lista de equipaje de verano",
+    "sum": "Lo que hay que llevar de más para el calor.",
+    "intro": "Estas cosas hacen más agradable un verano en el sur. En un viaje, aparecen automáticamente en tu lista.",
+    "steps": [
+      "Aislantes térmicos para el parabrisas y las ventanas laterales",
+      "Mosquiteras revisadas, repelente de mosquitos",
+      "Manguera de agua con juego de adaptadores de grifo",
+      "Adaptador CEE y cable de 25 m",
+      "Bombonas de gas llenas",
+      "Crema solar y agua potable de sobra",
+      "Sillas de camping, mesa, lona de suelo",
+      "Piquetas y cinchas para el toldo",
+      "Ventilador de 12 V o USB"
+    ]
+  },
+  "hitte": {
+    "title": "Mantenerse fresco con calor",
+    "sum": "Mantener frescos la autocaravana, el frigorífico y las personas.",
+    "intro": "Una autocaravana se calienta rápido al sol. Con unas cuantas costumbres, se hace llevadero.",
+    "steps": [
+      "<b>Aparca con cabeza:</b> parabrisas fuera del sol, sombra por la tarde.",
+      "<b>Aislantes térmicos</b> en las ventanas de la cabina.",
+      "<b>De día cerrado, por la noche abierto</b> con las mosquiteras cerradas.",
+      "<b>Claraboyas en posición de ventilación.</b>",
+      "<b>Frigorífico</b> no demasiado lleno, rejillas exteriores despejadas; la bebida en una nevera portátil.",
+      "<b>Conduce temprano</b> y descansa en las horas de más calor.",
+      "<b>Frigorífico</b> en la posición 2–3; con calor, a gas suele enfriar mejor que con 230 V débiles."
+    ],
+    "warn": "No dejes nunca a niños ni mascotas en una autocaravana cerrada al sol."
+  },
+  "drinkwater": {
+    "title": "Agua potable e higiene",
+    "sum": "Depósito limpio, agua segura.",
+    "intro": "El agua estancada con calor pierde frescura.",
+    "steps": [
+      "<b>Antes de la temporada</b>, limpia y enjuaga el depósito y las tuberías.",
+      "<b>Renueva el agua</b> cada pocos días.",
+      "<b>Llena solo en grifos de agua potable.</b>",
+      "<b>Agua para beber</b>: en el sur y el este de Europa, mejor embotellada; el agua del depósito, para fregar y ducharse."
+    ]
+  },
+  "bura": {
+    "title": "Viento en la costa (bora)",
+    "sum": "Viento catabático en la costa adriática.",
+    "intro": "La bora aparece de repente y es más peligrosa en los puentes y los tramos abiertos de costa.",
+    "steps": [
+      "<b>Consulta el tiempo</b> y la información de tráfico (p. ej., HAK) antes de circular por la costa.",
+      "<b>Los puentes y las carreteras de la costa</b> se cierran a las autocaravanas con bora fuerte.",
+      "<b>Recoge el toldo</b> en cuanto arrecie el viento.",
+      "<b>Aparca con el morro hacia el viento.</b>"
+    ],
+    "warn": "Con fuerte viento lateral, no sigas conduciendo. A menudo el viento amaina en unas horas."
+  },
+  "gas-buitenland": {
+    "title": "Gas en el extranjero",
+    "sum": "Adaptadores, propano o butano, y qué puedes llenar y qué no.",
+    "intro": "Cada país tiene sus propias bombonas y conexiones. Las bombonas de intercambio neerlandesas y alemanas rara vez se cambian en el extranjero. Con los adaptadores adecuados y un plan, te las arreglarás.",
+    "steps": [
+      "<b>Sal con dos bombonas llenas.</b> Así siempre tendrás una reserva.",
+      "<b>Lleva un juego de adaptadores</b> para los puntos de llenado: Dish (Francia, España, Italia), ACME (Alemania, Austria, Suiza), Bayonet (Reino Unido, Irlanda) y la bayoneta neerlandesa.",
+      "<b>Invierno: propano.</b> El propano funciona hasta ± −42 °C; el butano deja de funcionar en torno a 0 °C.",
+      "<b>Un surtidor de GLP (autogás)</b> puede contener mucho butano en el sur. Ahí solo se pueden llenar bombonas rellenables con válvula de parada al 80 %.",
+      "<b>Nunca llenes tú mismo bombonas de intercambio</b> en un surtidor de GLP.",
+      "<b>Comprar o alquilar una bombona local</b> suele ser lo más fácil en una estancia larga. Comprueba que quepa en el cofre del gas."
+    ],
+    "tips": [
+      "Las bombonas de intercambio alemanas grises ya son de propano. El gas de verano o de invierno importa sobre todo con el GLP del surtidor.",
+      "Las bombonas austriacas son iguales que las alemanas; allí cambiarlas suele ser posible."
+    ]
+  },
+  "alu-gasflessen": {
+    "title": "Bombonas de gas de aluminio en el extranjero",
+    "sum": "Ligeras, pero casi imposibles de cambiar. Así planificas tu gas.",
+    "intro": "Las bombonas de aluminio (como Alugas 11 kg) son más ligeras que las de acero, pero el sistema de intercambio funciona prácticamente solo en Alemania. En muchos campings del extranjero no las cambian.",
+    "steps": [
+      "<b>Pregunta antes al camping</b> si cambian o llenan bombonas de aluminio.",
+      "<b>¿Toma de gas en la parcela?</b> Entonces no necesitas bombonas. Pregunta qué conector hace falta después del regulador de presión.",
+      "<b>Si no: bombona de acero local</b>, comprada o alquilada en recepción. Comprueba el tamaño y la conexión (adaptador).",
+      "<b>Calcula tu consumo.</b> La Combi gasta 160–460 g de gas por hora; con helada, una bombona de 11 kg se vacía en 1 a 3 días.",
+      "<b>Ahorra gas</b> con el modo eléctrico o mix si la toma de corriente lo permite.",
+      "<b>Nunca</b> llenes una bombona de intercambio o de Alugas en un surtidor de GLP."
+    ],
+    "warn": "Dos bombonas llenas de 11 kg no bastan, con helada, para una semana calentando solo con gas. Organiza antes cómo vas a conseguir gas."
+  },
+  "verzekering": {
+    "title": "Seguro en el extranjero",
+    "sum": "Dónde es válido el seguro de autocaravana NKC.",
+    "intro": "El seguro de autocaravana NKC (y la asistencia en carretera) es válido en todos los países que figuran en tu certificado internacional de seguro del vehículo (IMV, antes Carta Verde) y que no están tachados, también mientras circulas entre esos países.",
+    "steps": [
+      "<b>Kosovo (RKS):</b> no forma parte del sistema de la Carta Verde. Tienes que comprar un seguro de frontera en la frontera; el todo riesgo y la asistencia en carretera de NKC no valen allí.",
+      "<b>Rusia y Bielorrusia:</b> desde junio de 2023, los certificados de seguro neerlandeses no son válidos allí.",
+      "<b>Irán:</b> desde 2024 ya no es miembro del sistema.",
+      "<b>Fuera de la UE</b> (Bosnia, Montenegro, Albania, Serbia, Macedonia del Norte, Turquía, Marruecos, entre otros): lleva el IMV en papel y comprueba que la casilla del código del país no esté tachada.",
+      "<b>Más de 6 meses</b> guardada en el extranjero: entonces el seguro deja de ser válido."
+    ],
+    "tips": [
+      "Si tienes dudas sobre un país, llama a NKC: 033 467 70 80.",
+      "En caso de daños fuera de la UE: pide siempre un atestado policial."
+    ]
+  },
+  "papieren": {
+    "title": "Fuera de la UE: documentos y frontera",
+    "sum": "Lo que enseñas en un control fronterizo.",
+    "intro": "Si vas a un país fuera de la UE, en la frontera hay control.",
+    "steps": [
+      "<b>Pasaporte</b> o DNI de todos (Reino Unido: solo pasaporte).",
+      "<b>Carné de conducir</b> y <b>permiso de circulación</b>.",
+      "<b>IMV / Carta Verde</b> en papel, con el código del país sin tachar.",
+      "<b>Chalecos</b> para todos los ocupantes, triángulo de emergencia, botiquín.",
+      "<b>Haz anotar los daños</b> al entrar."
+    ],
+    "tips": [
+      "En Montenegro y algunos países vecinos tienes que registrarte en un plazo de 24 horas; normalmente lo hacen los campings."
+    ]
+  },
+  "camping-vragen": {
+    "title": "Preguntas para el camping",
+    "sum": "Electricidad, agua, desagüe y gas: pregúntalo antes de reservar.",
+    "intro": "En la web a menudo no está todo. Un correo previo evita sorpresas, sobre todo en invierno.",
+    "steps": [
+      "<b>Electricidad</b>: ¿cuántos amperios (6, 10 o 16 A)? ¿Enchufe CEE o Schuko? ¿Con contador, y cuánto cuesta el kWh?",
+      "<b>Desagüe en invierno</b>: pide una parcela con un desagüe que también funcione en invierno. A menudo solo es posible en una parte del camping.",
+      "<b>Agua</b>: ¿grifo en la parcela o, en invierno, solo un punto de toma central?",
+      "<b>Gas en la parcela</b>: ¿qué conector hace falta después del regulador de presión (DuoControl) y en qué horario hacen la conexión?",
+      "<b>Bombonas de gas</b>: ¿cuáles cambian (acero o aluminio, qué tamaños) y cuánto cuesta una bombona?",
+      "<b>Nieve</b>: ¿limpian las parcelas y los caminos? ¿Hay que llevar pala propia?",
+      "<b>Skibus</b>: ¿dónde está la parada y a qué hora sale el primer autobús?",
+      "<b>Tasa turística</b>: ¿por persona y noche, y están exentos los niños?",
+      "<b>Llegada y salida</b>: ¿a partir de qué hora se puede hacer el check-in y hasta qué hora el check-out?"
+    ],
+    "tips": [
+      "Ten la confirmación de reserva en la cabina: en el Tirol la necesitas por las prohibiciones de circulación de fin de semana.",
+      "Las parcelas más grandes (confort) tienen más a menudo 16 A, agua y desagüe."
+    ]
+  },
+  "kinderen": {
+    "title": "Viajar con niños",
+    "sum": "Plazas, tareas propias y seguridad en el camping.",
+    "intro": "Con unos cuantos acuerdos fijos, todos están listos antes y el viaje es más relajado.",
+    "steps": [
+      "<b>Durante la marcha</b>, todos van en una plaza con cinturón, nunca detrás en la cama.",
+      "<b>Silla infantil</b> según las normas del país (Austria: hasta los 14 años y 1,35 m).",
+      "<b>Tareas propias</b>: felpudo y escalón dentro, luces apagadas, cosas propias guardadas.",
+      "<b>Bolsa propia</b> con juegos, un libro y una tablet o un teléfono cargados.",
+      "<b>En el camping</b>: acordad dónde os encontráis, y nada de jugar detrás de la autocaravana durante las maniobras."
+    ],
+    "warn": "No dejes nunca a los niños en una autocaravana cerrada al sol."
+  },
+  "storing": {
+    "title": "Averías y emergencias",
+    "sum": "Olor a gas, corte de electricidad, avería.",
+    "intro": "Mantén la calma y sigue este orden.",
+    "steps": [
+      "<b>Olor a gas:</b> llave cerrada, ventanas abiertas, no toques interruptores, sal fuera.",
+      "<b>Sin electricidad:</b> panel, caja de fusibles, poste del camping.",
+      "<b>Avería:</b> chalecos puestos, coloca el triángulo, todos detrás del guardarraíl.",
+      "<b>Asistencia en carretera NKC:</b> SOS International +31 33 467 70 88.",
+      "<b>Emergencias:</b> 112.",
+      "<b>Números de emergencia por país</b>: ver Países. Austria: policía 133."
+    ],
+    "tips": [
+      "¿Testigo de control del motor encendido? Sigue con calma hasta un sitio seguro y llama a la asistencia en carretera si parpadea o si la autocaravana pierde potencia."
+    ]
+  },
+  "onweer-hagel": {
+    "title": "Temporal, tormenta y granizo",
+    "sum": "Recoger a tiempo lo que pueda salir volando.",
+    "intro": "Las rachas descendentes que preceden a una tormenta suelen llegar minutos antes de la primera gota. Quien se toma en serio el aviso evita la mayoría de los daños.",
+    "steps": [
+      "<b>Sigue el tiempo</b>: activa los avisos en una app del tiempo o de radar de tormentas. A menudo tienes 20–30 minutos.",
+      "<b>Recoge el toldo</b>, también con cinchas antitormenta: un toldo es una vela.",
+      "<b>Guarda los objetos sueltos</b>: sillas, mesa, tendedero, alfombra, barbacoa.",
+      "<b>Ventanas y claraboyas cerradas.</b>",
+      "<b>Sitio</b>: no bajo un único árbol alto o viejo, ni en lo alto de una colina ni en una hondonada junto al agua.",
+      "<b>Desconecta el cable de corriente</b> solo si la tormenta aún está lejos.",
+      "<b>Durante la tormenta</b>: quédate dentro, no toques piezas metálicas, no te duches ni friegues. Un edificio de obra cercano es más seguro si aún puedes llegar sin peligro.",
+      "<b>Después</b>: revisa el techo, las claraboyas, el toldo y el portabicicletas, y fotografía los daños enseguida para el seguro."
+    ],
+    "tips": [
+      "Una autocaravana con carrocería de poliéster no es una jaula de Faraday como un coche.",
+      "Las mantas antigranizo ayudan contra el granizo pequeño, pero no salgas a ponerlas si el chaparrón ya ha empezado."
+    ],
+    "warn": "Durante una tormenta, no salgas a recoger el toldo. Tu propia seguridad es lo primero."
+  },
+  "diefstal": {
+    "title": "Evitar robos",
+    "sum": "Pernoctar con seguridad y trucos en los aparcamientos.",
+    "intro": "La mayoría de los robos ocurren en áreas de servicio de autopista y en ciudades concurridas. Unas cuantas costumbres ayudan mucho.",
+    "steps": [
+      "<b>Pernocta</b> en un camping o en un área de autocaravanas vigilada, no en un área de servicio de autopista.",
+      "<b>Puertas con llave</b>, también si sales un momento y mientras conduces por la ciudad.",
+      "<b>No dejes nada a la vista</b> en la cabina.",
+      "<b>¿Te abordan en un aparcamiento</b> (\"te pasa algo en la rueda\")? Llave fuera del contacto y autocaravana cerrada con llave. A menudo uno distrae mientras el otro roba.",
+      "<b>Después de una parada</b>: vuelta alrededor de la autocaravana, sobre todo a los neumáticos.",
+      "<b>Copia o escanea los documentos</b> y ten a mano el número para bloquear las tarjetas bancarias.",
+      "<b>Reparte el dinero</b> en varios sitios."
+    ],
+    "tips": [
+      "Por la noche puedes asegurar más las puertas de la cabina con una cincha entre las manillas.",
+      "En las ciudades: aparca en las afueras (P+R) y usa el transporte público."
+    ]
+  }
+}
