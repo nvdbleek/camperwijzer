@@ -25,6 +25,8 @@ export interface EngineInput {
   done: Record<string, boolean>;
   /** momentKey → forecast flags (weatherFlagsByMoment of the trip's weather doc). Missing = no weather items. */
   weather?: Record<string, string[]>;
+  /** Ids of the route restrictions matching the trip (matchRestrictions). Missing = no restriction items. */
+  restrictions?: string[];
 }
 
 export interface EngineApi {
@@ -45,3 +47,7 @@ export {
   hasPower, kgPerDay, kgPerHour, hourTemp, heatDemandKw, seasonTemp, GAS, SEASON_TEMPS, ALPINE_COUNTRIES,
   type GasEstimate, type GasEstimateInput, type GasState, type DailyTemps, type DayTemp, type Where,
 } from './gas';
+export {
+  matchRestrictions, restrictionIds, distanceKm, distanceToLegKm, monthsBetween, STOP_KM, LEG_BUFFER_KM,
+  type Restriction, type RestrictionMatch, type RestrictionRules, type RestrictionSource, type RestrictionWhere, type RestrictionKind,
+} from './restrictions';

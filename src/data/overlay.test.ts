@@ -1,5 +1,5 @@
 /**
- * Validates every content overlay that exists (src/data/i18n/<lang>/{items,topics,countries}.json) against the
+ * Validates every content overlay that exists (src/data/i18n/<lang>/{items,topics,countries,restrictions}.json) against the
  * Dutch source: every key exists, arrays keep their length, every {placeholder} and HTML tag of the source is
  * kept, and URLs are unchanged. Runs over whatever files are there (empty `{}` overlays pass).
  */
@@ -7,6 +7,7 @@ import { describe, expect, it } from 'vitest';
 import { CONTENT_ITEMS } from './items';
 import { TOPICS } from './topics';
 import { COUNTRIES } from './countries';
+import { RESTRICTIONS } from './restrictions';
 import { applyOverlay } from './overlay';
 
 const files = import.meta.glob<Record<string, unknown>>('./i18n/*/*.json', { eager: true, import: 'default' });
@@ -15,6 +16,7 @@ const SOURCES: Record<string, Map<string, unknown>> = {
   items: new Map(CONTENT_ITEMS.map(i => [i.key, i])),
   topics: new Map(TOPICS.map(t => [t.id, t])),
   countries: new Map(COUNTRIES.map(c => [c.code, c])),
+  restrictions: new Map(RESTRICTIONS.map(r => [r.id, r])),
 };
 
 const tokens = (s: string) => [
@@ -54,7 +56,7 @@ function check(src: unknown, ov: unknown, path: string, out: string[]) {
 describe('content overlays', () => {
   const entries = Object.entries(files);
   it('exist for every language and kind', () => {
-    for (const lang of ['en', 'fr', 'de', 'es']) for (const kind of ['items', 'topics', 'countries']) {
+    for (const lang of ['en', 'fr', 'de', 'es']) for (const kind of ['items', 'topics', 'countries', 'restrictions']) {
       expect(files[`./i18n/${lang}/${kind}.json`], `${lang}/${kind}`).toBeDefined();
     }
   });
@@ -69,7 +71,7 @@ describe('content overlays', () => {
         check(source!.get(id), ov, id, problems);
         // Applying never changes ids or links.
         const applied = applyOverlay(source!.get(id), ov) as Record<string, unknown>;
-        for (const f of ['key', 'id', 'code', 'url', 'sources', 'when', 'moment', 'profile'] as const) {
+        for (const f of ['key', 'id', 'code', 'url', 'sources', 'when', 'moment', 'profile', 'rules', 'location', 'countries'] as const) {
           expect(applied[f], `${id}.${f}`).toEqual((source!.get(id) as Record<string, unknown>)[f]);
         }
       }

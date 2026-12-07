@@ -308,6 +308,11 @@ export interface ItemCondition {
   children?: boolean;
   /** Only when the weather forecast for this (travel) moment has one of these flags (src/model/weather.ts). */
   weather?: ('sneeuw' | 'gladheid' | 'storm')[];
+  /**
+   * Only when one of these route restrictions (src/data/restrictions.json ids) matches the trip, e.g. ["eurotunnel"]
+   * (src/engine/restrictions.ts). Unknown restrictions (no matching computed) ≠ match.
+   */
+  restriction?: string[];
 }
 
 export type SourceKind = 'oude-app' | 'extern' | 'correctie' | 'eigen' | 'camping';

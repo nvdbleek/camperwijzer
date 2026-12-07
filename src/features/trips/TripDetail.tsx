@@ -16,6 +16,7 @@ import { useTripModel } from './useTripModel';
 import { GasCard } from './GasCard';
 import { tempsFromWeather } from '../../engine/gas';
 import { WeatherCard } from './weather';
+import { RestrictionsCard } from './RestrictionsCard';
 import { ShoppingCard } from './ShoppingCard';
 import { TripMaintenanceNote } from './maintenance';
 import { SuppliesCard } from '../supplies/SuppliesCard';
@@ -91,6 +92,7 @@ export function TripDetail() {
         <TripMaintenanceNote trip={trip} vehicle={m.input?.vehicle ?? null} />
         <GasCard g={g} trip={trip} vehicle={m.input?.vehicle ?? null} tz={tz} temps={gasTemps} />
         <WeatherCard trip={trip} weather={m.weather} loading={m.weatherLoading} tz={tz} />
+        <RestrictionsCard trip={trip} matches={m.restrictions} />
         <ShoppingCard g={g} tripId={trip.id} />
         {isUnderway(trip, now) && <SuppliesCard trip={trip} />}
 

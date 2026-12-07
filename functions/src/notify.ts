@@ -10,9 +10,10 @@ import { FieldValue, type DocumentSnapshot, type Firestore } from 'firebase-admi
 import type { Messaging } from 'firebase-admin/messaging';
 import { logger } from 'firebase-functions';
 import { P } from '../../src/model/paths';
-import type { Check, CustomItem, Group, Member, MomentRef, Trip, Vehicle } from '../../src/model/types';
+import type { Check, CustomItem, GeoPoint, Group, Member, MomentRef, Trip, Vehicle } from '../../src/model/types';
+import { RESTRICTIONS } from '../../src/data/restrictions';
 import { weatherFlagsByMoment, type TripWeather } from '../../src/model/weather';
-import { engine, momentKey } from './engineAdapter';
+import { engine, matchRestrictions, momentKey, restrictionIds } from './engineAdapter';
 import { planPhase, type Phase, type Plan, type TripCtx } from './plan';
 import { sendToUsers } from './send';
 import { contentFor } from './content';
@@ -34,25 +35,29 @@ export async function loadGroup(db: Firestore, groupId: string): Promise<Group |
  * recurring tasks ("Bij elke trip", groups/{g}/customItems) and the vehicle.
  */
 export async function loadTripCtx(db: Firestore, groupId: string, trip: Trip, timezone: string): Promise<TripCtx> {
-  const [members, checks, custom, recurring, vehicle, weather] = await Promise.all([
+  const [members, checks, custom, recurring, vehicle, weather, home] = await Promise.all([
     db.collection(P.members(groupId)).get(),
     db.collection(P.checks(groupId, trip.id)).get(),
     db.collection(P.custom(groupId, trip.id)).get(),
     db.collection(P.groupCustom(groupId)).get(),
     trip.vehicleId ? db.doc(P.vehicle(groupId, trip.vehicleId)).get() : Promise.resolve(null),
     db.doc(P.weather(groupId, trip.id)).get(),
+    db.doc(P.home(groupId)).get(),
   ]);
   const checkMap: Record<string, Check> = Object.fromEntries(checks.docs.map(d => [d.id, d.data() as Check]));
   const done: Record<string, boolean> = Object.fromEntries(Object.entries(checkMap).map(([id, c]) => [id, !!c.done]));
+  const veh = vehicle?.exists ? ({ ...(vehicle.data() as Vehicle), id: vehicle.id }) : null;
   const input = {
     trip,
-    vehicle: vehicle?.exists ? ({ ...(vehicle.data() as Vehicle), id: vehicle.id }) : null,
+    vehicle: veh,
     content: contentFor('nl'),
     custom: custom.docs.map(d => ({ ...(d.data() as CustomItem), id: d.id })),
     recurring: recurring.docs.map(d => ({ ...(d.data() as CustomItem), id: d.id })),
     done,
     // Forecast flags per travel moment: weather items (ItemCondition.weather) join those lists.
     weather: weatherFlagsByMoment(weather.exists ? (weather.data() as TripWeather) : null),
+    // Route restrictions near the stops and straight-line legs (tasks with ItemCondition.restriction), same as the app.
+    restrictions: restrictionIds(matchRestrictions(trip, veh, RESTRICTIONS, home.exists ? (home.data() as GeoPoint) : null)),
   };
   return {
     trip,

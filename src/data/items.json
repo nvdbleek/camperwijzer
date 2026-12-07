@@ -386,8 +386,10 @@
   "text": "LEZ-registratie België als je door Antwerpen, Gent of Brussel rijdt",
   "profile": "ouders",
   "when": {
-   "countries": [
-    "BE"
+   "restriction": [
+    "lez-antwerpen",
+    "lez-gent",
+    "lez-brussel"
    ]
   },
   "source": {
@@ -396,6 +398,107 @@
    "ref": "legacy/index.html"
   },
   "topic": "papieren"
+ },
+ {
+  "key": "route-eurotunnel-gas",
+  "moment": "vooraf-7",
+  "text": "Gasflessen voor de Kanaaltunnel (LeShuttle): max. 47 kg per fles en samen max. 50 kg",
+  "detail": "Gastoestellen uit vóór het instappen en tijdens de hele overtocht. Een camper die op LPG rijdt, mag niet mee.",
+  "profile": "ouders",
+  "when": {
+   "restriction": [
+    "eurotunnel"
+   ],
+   "vehicle": {
+    "gasBottles.count": {
+     "gt": 0
+    }
+   }
+  },
+  "source": {
+   "kind": "extern",
+   "checked": true,
+   "ref": "https://www.leshuttle.com/uk-en/support/articles/portable-gas-containers-(cylinders-bottles-etc-)-7666909999249",
+   "note": "Officiële bron; controledatum in restrictions.json"
+  },
+  "topic": "gas-buitenland"
+ },
+ {
+  "key": "route-streckenmaut",
+  "moment": "vooraf-14",
+  "text": "Streckenmaut regelen voor de Oostenrijkse tolweg of -tunnel bij je route (het vignet geldt daar niet)",
+  "detail": "Online als consument gekocht geldt de digitale Streckenmaut pas na 18 dagen. Welke tunnel of weg: zie Onderweg letten op bij de trip.",
+  "profile": "ouders",
+  "when": {
+   "restriction": [
+    "arlberg",
+    "tauern-katschberg",
+    "brenner-a13",
+    "karawanken",
+    "gleinalm",
+    "bosruck"
+   ],
+   "vehicle": {
+    "massKg": {
+     "lt": 3501
+    }
+   }
+  },
+  "source": {
+   "kind": "extern",
+   "checked": true,
+   "ref": "https://www.asfinag.at/maut-vignette/streckenmaut/",
+   "note": "Officiële bron; controledatum in restrictions.json"
+  },
+  "topic": "papieren"
+ },
+ {
+  "key": "route-milieuzone-diesel",
+  "moment": "vooraf-7",
+  "text": "Diesel: met de Milieuzonecheck (milieuzones.nl) nakijken of de camper de milieuzone bij je route in mag",
+  "profile": "ouders",
+  "when": {
+   "restriction": [
+    "milieuzone-amsterdam",
+    "milieuzone-utrecht",
+    "milieuzone-arnhem",
+    "milieuzone-den-haag"
+   ],
+   "vehicle": {
+    "fuel": [
+     "diesel"
+    ]
+   }
+  },
+  "source": {
+   "kind": "extern",
+   "checked": true,
+   "ref": "https://www.milieuzones.nl/personen-en-bestelautos",
+   "note": "Officiële bron; controledatum in restrictions.json"
+  },
+  "topic": "papieren"
+ },
+ {
+  "key": "route-pas-dicht",
+  "moment": "vooraf-2",
+  "text": "Een bergpas bij je route is dan dicht of te krap voor de camper: plan een andere weg (zie Onderweg letten op)",
+  "profile": "chauffeur",
+  "when": {
+   "restriction": [
+    "grossglockner",
+    "timmelsjoch",
+    "gotthardpass",
+    "furkapass",
+    "sustenpass"
+   ]
+  },
+  "source": {
+   "kind": "extern",
+   "checked": true,
+   "ref": "https://www.astra.admin.ch/de/a2p-gotthardpassstrasse-wintersperrung2026",
+   "note": "Bronnen en controledatum per pas in restrictions.json"
+  },
+  "topic": "rijden"
  },
  {
   "key": "land-de-umweltplakette",

@@ -29,6 +29,8 @@ export interface ConditionContext {
   trip: Trip; vehicle: Vehicle | null; stop?: Stop;
   /** Forecast flags of the moment being listed (see ItemCondition.weather). */
   weather?: string[];
+  /** Ids of the route restrictions that match the trip (see ItemCondition.restriction). */
+  restrictions?: string[];
 }
 
 /** Route countries: trip.countries plus the countries of the stops. */
@@ -73,6 +75,7 @@ export function matches(when: ItemCondition | undefined, ctx: ConditionContext):
   }
   // Unknown weather ≠ match: weather items only appear when the forecast says so.
   if (when.weather?.length && !when.weather.some(f => (ctx.weather ?? []).includes(f))) return false;
+  if (when.restriction?.length && !when.restriction.some(id => (ctx.restrictions ?? []).includes(id))) return false;
   if (when.children !== undefined && ((trip.people?.children ?? 0) > 0) !== when.children) return false;
   if (when.vehicle && Object.keys(when.vehicle).length) {
     // Without a vehicle only "not set" checks hold (nothing is set).
@@ -215,7 +218,7 @@ export function listFor(ref: MomentRef, input: EngineInput): ListItem[] {
   const stop = stopOf(trip, ref);
   if (ref.stopId && !stop) return [];
   const refKey = momentKey(ref);
-  const ctx: ConditionContext = { trip, vehicle, stop, weather: input.weather?.[refKey] };
+  const ctx: ConditionContext = { trip, vehicle, stop, weather: input.weather?.[refKey], restrictions: input.restrictions };
   const moments = momentsOf(trip);
 
   /** Moments of `kind` (respecting a stop limit) whose next departure is `ref`. */

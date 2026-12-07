@@ -1,17 +1,18 @@
 /**
- * Translated content overlays (src/data/i18n/<lang>/{items,topics,countries}.json).
+ * Translated content overlays (src/data/i18n/<lang>/{items,topics,countries,restrictions}.json).
  *
  * An overlay only holds the human-readable strings of the Dutch source, keyed the same way:
  * - items.json     { [itemKey]: { text?, detail?, … } }
  * - topics.json    { [topicId]: { title?, sum?, intro?, steps?: [...same length], … } }
  * - countries.json { [countryCode]: { name?, toll?, …, extra?: [...] } }
+ * - restrictions.json { [restrictionId]: { name?, detail? } }
  * Anything missing (file, key, field, array element) stays Dutch. Ids, keys, URLs and other non-text
  * fields are never taken from an overlay. Each file is its own chunk, loaded when the language is chosen.
  * Pure apart from the dynamic imports: no React, no Firebase, no import of the Dutch JSON.
  */
 import type { Lang } from '../i18n/lang';
 
-export type OverlayKind = 'items' | 'topics' | 'countries';
+export type OverlayKind = 'items' | 'topics' | 'countries' | 'restrictions';
 export type Overlay = Record<string, unknown>;
 
 const files = import.meta.glob<Overlay>('./i18n/*/*.json', { import: 'default' });
@@ -21,7 +22,7 @@ const loaded: Partial<Record<Lang, Partial<Record<OverlayKind, Overlay>>>> = {};
 /** Loads all overlays of a language (missing files are fine). */
 export async function loadOverlays(lang: Lang): Promise<void> {
   if (lang === 'nl') return;
-  const kinds: OverlayKind[] = ['items', 'topics', 'countries'];
+  const kinds: OverlayKind[] = ['items', 'topics', 'countries', 'restrictions'];
   await Promise.all(kinds.map(async kind => {
     const load = files[`./i18n/${lang}/${kind}.json`];
     if (!load || loaded[lang]?.[kind]) return;
@@ -36,7 +37,7 @@ export function overlayOf(lang: Lang, kind: OverlayKind): Overlay | undefined {
 }
 
 /** Fields that are identifiers or links, never text: an overlay cannot change them. */
-const FIXED = new Set(['key', 'id', 'code', 'url', 'ref', 'lang', 'cat', 'icon', 'moment', 'profile', 'pair', 'topic', 'kind', 'updated', 'when', 'source', 'sources']);
+const FIXED = new Set(['key', 'id', 'code', 'url', 'ref', 'lang', 'cat', 'icon', 'moment', 'profile', 'pair', 'topic', 'kind', 'updated', 'when', 'source', 'sources', 'rules', 'location', 'countries']);
 
 /**
  * The source with the overlay's strings applied: a string replaces a string, arrays are merged by index,

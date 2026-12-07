@@ -814,5 +814,19 @@
   },
   "weer-wind-best": {
     "text": "Se prevén fuertes rachas de viento: conduce con calma y ten cuidado en puentes y tramos abiertos"
+  },
+  "route-eurotunnel-gas": {
+    "text": "Bombonas de gas para el túnel del Canal (LeShuttle): máx. 47 kg por bombona y 50 kg en total",
+    "detail": "Aparatos de gas apagados antes de embarcar y durante toda la travesía. Una autocaravana que funciona con GLP no se acepta."
+  },
+  "route-streckenmaut": {
+    "text": "Gestionar la Streckenmaut para la carretera o el túnel de peaje austriaco cerca de tu ruta (la viñeta no vale allí)",
+    "detail": "Comprada en línea como consumidor, la Streckenmaut digital solo es válida tras 18 días. Qué túnel o carretera: ver Atento en el camino en el viaje."
+  },
+  "route-milieuzone-diesel": {
+    "text": "Diésel: comprobar con el Milieuzonecheck (milieuzones.nl) si la autocaravana puede entrar en la zona de bajas emisiones cerca de tu ruta"
+  },
+  "route-pas-dicht": {
+    "text": "Un puerto de montaña cerca de tu ruta está cerrado entonces o es demasiado estrecho para la autocaravana: planifica otra carretera (ver Atento en el camino)"
   }
 }

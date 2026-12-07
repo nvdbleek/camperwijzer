@@ -1,0 +1,98 @@
+{
+  "eurotunnel": {
+    "name": "Túnel del Canal (LeShuttle)",
+    "detail": "Bombonas de gas para cocinar y calentar: máx. 47 kg por bombona y máx. 50 kg en total. Un depósito fijo puede tener hasta 47 kg y estar lleno a menos del 80 %; los aparatos se apagan antes de embarcar y siguen apagados durante toda la travesía. Los vehículos que usan GLP (u otro gas inflamable) como combustible no se aceptan. Más de 1,85 m de alto: viajas en un vagón de un solo piso."
+  },
+  "mont-blanc": {
+    "name": "Túnel del Mont Blanc",
+    "detail": "Prohibido adelantar, de 50 a 70 km/h y al menos 150 m con el vehículo de delante. Peaje según la altura: por encima de 3 m pagas una tarifa mucho más alta que entre 2 y 3 m. Está prohibido transportar mercancías peligrosas (túnel de categoría E)."
+  },
+  "arlberg": {
+    "name": "Túnel del Arlberg (S 16)",
+    "detail": "Tramo de peaje (Streckenmaut): 13,00 € por trayecto sencillo para vehículos de hasta 3,5 t; la viñeta no vale aquí. La Streckenmaut digital va ligada a tu matrícula; comprada en línea como consumidor solo es válida tras 18 días. Por encima de 3,5 t pagas con la GO-Box."
+  },
+  "tauern-katschberg": {
+    "name": "Túneles del Tauern y del Katschberg (A 10)",
+    "detail": "Tramo de peaje (Streckenmaut): 15,00 € (todo el tramo) por trayecto sencillo para vehículos de hasta 3,5 t; la viñeta no vale aquí. La Streckenmaut digital va ligada a tu matrícula; comprada en línea como consumidor solo es válida tras 18 días. Por encima de 3,5 t pagas con la GO-Box."
+  },
+  "brenner-a13": {
+    "name": "Autopista del Brennero (A 13)",
+    "detail": "Tramo de peaje (Streckenmaut): 12,50 € (todo el tramo) por trayecto sencillo para vehículos de hasta 3,5 t; la viñeta no vale aquí. La Streckenmaut digital va ligada a tu matrícula; comprada en línea como consumidor solo es válida tras 18 días. Por encima de 3,5 t pagas con la GO-Box."
+  },
+  "karawanken": {
+    "name": "Túnel de las Karawanken (A 11)",
+    "detail": "Tramo de peaje (Streckenmaut): 9,00 € por trayecto sencillo para vehículos de hasta 3,5 t; la viñeta no vale aquí. La Streckenmaut digital va ligada a tu matrícula; comprada en línea como consumidor solo es válida tras 18 días. Por encima de 3,5 t pagas con la GO-Box."
+  },
+  "gleinalm": {
+    "name": "Túnel del Gleinalm (A 9)",
+    "detail": "Tramo de peaje (Streckenmaut): 12,00 € por trayecto sencillo para vehículos de hasta 3,5 t; la viñeta no vale aquí. La Streckenmaut digital va ligada a tu matrícula; comprada en línea como consumidor solo es válida tras 18 días. Por encima de 3,5 t pagas con la GO-Box."
+  },
+  "bosruck": {
+    "name": "Túnel del Bosruck (A 9)",
+    "detail": "Tramo de peaje (Streckenmaut): 7,00 € por trayecto sencillo para vehículos de hasta 3,5 t; la viñeta no vale aquí. La Streckenmaut digital va ligada a tu matrícula; comprada en línea como consumidor solo es válida tras 18 días. Por encima de 3,5 t pagas con la GO-Box."
+  },
+  "liefkenshoek": {
+    "name": "Túnel de Liefkenshoek (Amberes)",
+    "detail": "Tramo de peaje. La categoría 1 cuesta 4,40 € (badge), 6,20 € (tarjeta) o 8,00 € (efectivo). La categoría 2 es mucho más cara de día (hasta 25 €). Un turismo en el sistema de badge mide menos de 3 m; si eres más alto, consulta tu categoría con el túnel."
+  },
+  "grossglockner": {
+    "name": "Carretera alpina del Grossglockner",
+    "detail": "Carretera de peaje, abierta de principios de mayo a principios de noviembre; cerrada el resto del año. Fuera del horario está prohibido circular de noche. Autocaravana hasta 3,5 t: tarifa de turismo (billete de día 46,50 €); de 3,5 a 7,5 t: tarifa camión 1 (56,50 € solo ida)."
+  },
+  "timmelsjoch": {
+    "name": "Carretera alpina del Timmelsjoch",
+    "detail": "Suele estar cerrada de finales de octubre a finales de mayo (abre como pronto a finales de mayo, según la nieve). En el lado italiano: autocaravanas máx. 8 t, 2,55 m de ancho y 4 m de alto; remolques de más de 4,5 m prohibidos."
+  },
+  "gotthardpass": {
+    "name": "Puerto del San Gotardo (Hospental – Airolo)",
+    "detail": "La carretera del puerto está cerrada en invierno (de principios de noviembre hasta mediados de mayo aprox., según la nieve). Antes del cierre invernal a veces ya se cierra de noche."
+  },
+  "furkapass": {
+    "name": "Puerto de la Furka",
+    "detail": "Cerrado en invierno (desde finales de octubre); cuándo vuelve a abrir depende de la nieve."
+  },
+  "sustenpass": {
+    "name": "Puerto del Susten",
+    "detail": "Cerrado en invierno (desde finales de octubre); cuándo vuelve a abrir depende de la nieve."
+  },
+  "ig-l-tirol": {
+    "name": "Límite de 100 por la calidad del aire (Tirol, A 12 y A 13)",
+    "detail": "En tramos de la autopista del Inn (A 12) y de la autopista del Brennero (A 13) rige un límite permanente de 100 km/h por la calidad del aire (IG-L)."
+  },
+  "lez-antwerpen": {
+    "name": "Zona de bajas emisiones de Amberes",
+    "detail": "La LEZ abarca el centro y Linkeroever. Los vehículos con matrícula extranjera deben registrarse (gratis) en slimnaarantwerpen.be; si puedes entrar depende del combustible y de la norma Euro."
+  },
+  "lez-gent": {
+    "name": "Zona de bajas emisiones de Gante",
+    "detail": "La LEZ abarca el centro. Los vehículos con matrícula extranjera deben registrarse en stad.gent; si puedes entrar depende del combustible y de la norma Euro."
+  },
+  "lez-brussel": {
+    "name": "Zona de bajas emisiones de Bruselas",
+    "detail": "Toda la Región de Bruselas-Capital es una LEZ, siempre. Un vehículo con matrícula extranjera (salvo neerlandesa) debe registrarse (gratis) en lez.brussels antes de entrar; si no, multa de 150 €. Un registro en Amberes o Gante no vale en Bruselas."
+  },
+  "milieuzone-amsterdam": {
+    "name": "Zona de bajas emisiones Amsterdam",
+    "detail": "Los turismos diésel necesitan al menos la clase de emisiones 5; los demás combustibles pueden entrar siempre. Comprueba tu matrícula con el Milieuzonecheck en milieuzones.nl."
+  },
+  "milieuzone-utrecht": {
+    "name": "Zona de bajas emisiones Utrecht",
+    "detail": "Los turismos diésel necesitan al menos la clase de emisiones 5; los demás combustibles pueden entrar siempre. Comprueba tu matrícula con el Milieuzonecheck en milieuzones.nl."
+  },
+  "milieuzone-arnhem": {
+    "name": "Zona de bajas emisiones Arnhem",
+    "detail": "Los turismos diésel necesitan al menos la clase de emisiones 5; los demás combustibles pueden entrar siempre. Comprueba tu matrícula con el Milieuzonecheck en milieuzones.nl."
+  },
+  "milieuzone-den-haag": {
+    "name": "Zona de bajas emisiones La Haya",
+    "detail": "Los turismos diésel necesitan al menos la clase de emisiones 4; los demás combustibles pueden entrar siempre. Comprueba tu matrícula con el Milieuzonecheck en milieuzones.nl."
+  },
+  "zfe-paris": {
+    "name": "ZFE del Gran París (dentro de la A86)",
+    "detail": "Dentro de la A86 (la A86 no incluida), los vehículos Crit'Air 3, 4, 5 y sin clasificar no pueden circular los días laborables de 8 a 20 h. Hasta finales de 2026 solo hubo avisos; después te pueden multar. Pide la etiqueta Crit'Air solo en certificat-air.gouv.fr."
+  },
+  "zfe-lyon": {
+    "name": "ZFE de Lyon",
+    "detail": "En Lyon, Caluire-et-Cuire y la parte de Villeurbanne, Bron y Vénissieux dentro de la circunvalación (también la M6, la M7 y las propias circunvalaciones), los vehículos Crit'Air 3, 4, 5 y sin clasificar no pueden circular. Pide la etiqueta Crit'Air solo en certificat-air.gouv.fr."
+  }
+}

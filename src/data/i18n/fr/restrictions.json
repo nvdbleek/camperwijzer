@@ -1,0 +1,98 @@
+{
+  "eurotunnel": {
+    "name": "Tunnel sous la Manche (LeShuttle)",
+    "detail": "Bouteilles de gaz pour cuisiner et chauffer : max. 47 kg par bouteille et max. 50 kg au total. Un réservoir fixe peut contenir jusqu'à 47 kg et être rempli à moins de 80 % ; les appareils sont éteints avant l'embarquement et pendant toute la traversée. Les véhicules roulant au GPL (ou à un autre gaz inflammable) ne sont pas acceptés. Plus de 1,85 m : tu voyages dans une navette à un seul niveau."
+  },
+  "mont-blanc": {
+    "name": "Tunnel du Mont-Blanc",
+    "detail": "Pas de dépassement, 50 à 70 km/h et au moins 150 m avec le véhicule devant. Péage selon la hauteur : au-dessus de 3 m tu paies un tarif bien plus élevé qu'entre 2 et 3 m. Le transport de marchandises dangereuses est interdit (catégorie de tunnel E)."
+  },
+  "arlberg": {
+    "name": "Tunnel de l'Arlberg (S 16)",
+    "detail": "Route à péage (Streckenmaut) : 13,00 € par trajet simple pour les véhicules jusqu'à 3,5 t ; la vignette ne s'applique pas ici. La Streckenmaut numérique est liée à ta plaque ; achetée en ligne comme particulier, elle n'est valable qu'après 18 jours. Au-delà de 3,5 t, tu paies avec la GO-Box."
+  },
+  "tauern-katschberg": {
+    "name": "Tunnels des Tauern et du Katschberg (A 10)",
+    "detail": "Route à péage (Streckenmaut) : 15,00 € (trajet entier) par trajet simple pour les véhicules jusqu'à 3,5 t ; la vignette ne s'applique pas ici. La Streckenmaut numérique est liée à ta plaque ; achetée en ligne comme particulier, elle n'est valable qu'après 18 jours. Au-delà de 3,5 t, tu paies avec la GO-Box."
+  },
+  "brenner-a13": {
+    "name": "Autoroute du Brenner (A 13)",
+    "detail": "Route à péage (Streckenmaut) : 12,50 € (trajet entier) par trajet simple pour les véhicules jusqu'à 3,5 t ; la vignette ne s'applique pas ici. La Streckenmaut numérique est liée à ta plaque ; achetée en ligne comme particulier, elle n'est valable qu'après 18 jours. Au-delà de 3,5 t, tu paies avec la GO-Box."
+  },
+  "karawanken": {
+    "name": "Tunnel des Karawanken (A 11)",
+    "detail": "Route à péage (Streckenmaut) : 9,00 € par trajet simple pour les véhicules jusqu'à 3,5 t ; la vignette ne s'applique pas ici. La Streckenmaut numérique est liée à ta plaque ; achetée en ligne comme particulier, elle n'est valable qu'après 18 jours. Au-delà de 3,5 t, tu paies avec la GO-Box."
+  },
+  "gleinalm": {
+    "name": "Tunnel du Gleinalm (A 9)",
+    "detail": "Route à péage (Streckenmaut) : 12,00 € par trajet simple pour les véhicules jusqu'à 3,5 t ; la vignette ne s'applique pas ici. La Streckenmaut numérique est liée à ta plaque ; achetée en ligne comme particulier, elle n'est valable qu'après 18 jours. Au-delà de 3,5 t, tu paies avec la GO-Box."
+  },
+  "bosruck": {
+    "name": "Tunnel du Bosruck (A 9)",
+    "detail": "Route à péage (Streckenmaut) : 7,00 € par trajet simple pour les véhicules jusqu'à 3,5 t ; la vignette ne s'applique pas ici. La Streckenmaut numérique est liée à ta plaque ; achetée en ligne comme particulier, elle n'est valable qu'après 18 jours. Au-delà de 3,5 t, tu paies avec la GO-Box."
+  },
+  "liefkenshoek": {
+    "name": "Tunnel du Liefkenshoek (Anvers)",
+    "detail": "Route à péage. La catégorie 1 coûte 4,40 € (badge), 6,20 € (carte) ou 8,00 € (espèces). La catégorie 2 est bien plus chère en journée (jusqu'à 25 €). Une voiture dans le système de badge mesure moins de 3 m ; si tu es plus haut, vérifie ta catégorie auprès du tunnel."
+  },
+  "grossglockner": {
+    "name": "Route alpine du Grossglockner",
+    "detail": "Route à péage, ouverte de début mai à début novembre ; fermée le reste du temps. En dehors des heures d'ouverture, la circulation de nuit est interdite. Camping-car jusqu'à 3,5 t : tarif voiture (billet journée 46,50 €) ; de 3,5 à 7,5 t : tarif camion 1 (56,50 € l'aller simple)."
+  },
+  "timmelsjoch": {
+    "name": "Route alpine du Timmelsjoch",
+    "detail": "Généralement fermée de fin octobre à fin mai (ouverture au plus tôt fin mai, selon la neige). Côté italien : camping-cars max. 8 t, 2,55 m de large et 4 m de haut ; remorques de plus de 4,5 m interdites."
+  },
+  "gotthardpass": {
+    "name": "Col du Saint-Gothard (Hospental – Airolo)",
+    "detail": "La route du col est fermée en hiver (début novembre jusqu'à mi-mai environ, selon la neige). Avant la fermeture hivernale, elle est parfois déjà fermée la nuit."
+  },
+  "furkapass": {
+    "name": "Col de la Furka",
+    "detail": "Fermé en hiver (dès fin octobre) ; la réouverture dépend de la neige."
+  },
+  "sustenpass": {
+    "name": "Col du Susten",
+    "detail": "Fermé en hiver (dès fin octobre) ; la réouverture dépend de la neige."
+  },
+  "ig-l-tirol": {
+    "name": "Limite à 100 pour la qualité de l'air (Tyrol, A 12 et A 13)",
+    "detail": "Sur des parties de l'autoroute de l'Inn (A 12) et de l'autoroute du Brenner (A 13), une limite permanente de 100 km/h s'applique pour la qualité de l'air (IG-L)."
+  },
+  "lez-antwerpen": {
+    "name": "Zone de basses émissions d'Anvers",
+    "detail": "La LEZ couvre le centre-ville et la rive gauche (Linkeroever). Les véhicules immatriculés à l'étranger doivent s'enregistrer (gratuitement) via slimnaarantwerpen.be ; l'accès dépend du carburant et de la norme Euro."
+  },
+  "lez-gent": {
+    "name": "Zone de basses émissions de Gand",
+    "detail": "La LEZ couvre le centre. Les véhicules immatriculés à l'étranger doivent s'enregistrer via stad.gent ; l'accès dépend du carburant et de la norme Euro."
+  },
+  "lez-brussel": {
+    "name": "Zone de basses émissions de Bruxelles",
+    "detail": "Toute la Région de Bruxelles-Capitale est une LEZ, en permanence. Un véhicule immatriculé à l'étranger (sauf aux Pays-Bas) doit être enregistré (gratuitement) via lez.brussels avant d'entrer ; sinon amende de 150 €. Un enregistrement à Anvers ou Gand ne vaut pas à Bruxelles."
+  },
+  "milieuzone-amsterdam": {
+    "name": "Zone environnementale Amsterdam",
+    "detail": "Les voitures diesel doivent avoir au moins la classe d'émission 5 ; les autres carburants peuvent toujours entrer. Vérifie ta plaque avec le Milieuzonecheck sur milieuzones.nl."
+  },
+  "milieuzone-utrecht": {
+    "name": "Zone environnementale Utrecht",
+    "detail": "Les voitures diesel doivent avoir au moins la classe d'émission 5 ; les autres carburants peuvent toujours entrer. Vérifie ta plaque avec le Milieuzonecheck sur milieuzones.nl."
+  },
+  "milieuzone-arnhem": {
+    "name": "Zone environnementale Arnhem",
+    "detail": "Les voitures diesel doivent avoir au moins la classe d'émission 5 ; les autres carburants peuvent toujours entrer. Vérifie ta plaque avec le Milieuzonecheck sur milieuzones.nl."
+  },
+  "milieuzone-den-haag": {
+    "name": "Zone environnementale La Haye",
+    "detail": "Les voitures diesel doivent avoir au moins la classe d'émission 4 ; les autres carburants peuvent toujours entrer. Vérifie ta plaque avec le Milieuzonecheck sur milieuzones.nl."
+  },
+  "zfe-paris": {
+    "name": "ZFE du Grand Paris (à l'intérieur de l'A86)",
+    "detail": "À l'intérieur de l'A86 (A86 exclue), les véhicules Crit'Air 3, 4, 5 et non classés ne peuvent pas rouler en semaine de 8 h à 20 h. Jusqu'à fin 2026 il n'y avait que des avertissements ; ensuite tu peux être verbalisé. Commande la vignette Crit'Air uniquement sur certificat-air.gouv.fr."
+  },
+  "zfe-lyon": {
+    "name": "ZFE de Lyon",
+    "detail": "À Lyon, Caluire-et-Cuire et dans la partie de Villeurbanne, Bron et Vénissieux à l'intérieur du périphérique (y compris la M6, la M7 et les périphériques eux-mêmes), les véhicules Crit'Air 3, 4, 5 et non classés ne peuvent pas rouler. Commande la vignette Crit'Air uniquement sur certificat-air.gouv.fr."
+  }
+}
