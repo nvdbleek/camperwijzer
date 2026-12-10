@@ -11,6 +11,7 @@ import type { Messaging } from 'firebase-admin/messaging';
 import { logger } from 'firebase-functions';
 import { P } from '../../src/model/paths';
 import type { Check, CustomItem, GeoPoint, Group, Member, MomentRef, Trip, Vehicle } from '../../src/model/types';
+import type { DocFacts } from '../../src/model/documents';
 import { RESTRICTIONS } from '../../src/data/restrictions';
 import { weatherFlagsByMoment, type TripWeather } from '../../src/model/weather';
 import { engine, matchRestrictions, momentKey, restrictionIds } from './engineAdapter';
@@ -35,7 +36,7 @@ export async function loadGroup(db: Firestore, groupId: string): Promise<Group |
  * recurring tasks ("Bij elke trip", groups/{g}/customItems) and the vehicle.
  */
 export async function loadTripCtx(db: Firestore, groupId: string, trip: Trip, timezone: string): Promise<TripCtx> {
-  const [members, checks, custom, recurring, vehicle, weather, home] = await Promise.all([
+  const [members, checks, custom, recurring, vehicle, weather, home, documents] = await Promise.all([
     db.collection(P.members(groupId)).get(),
     db.collection(P.checks(groupId, trip.id)).get(),
     db.collection(P.custom(groupId, trip.id)).get(),
@@ -43,6 +44,7 @@ export async function loadTripCtx(db: Firestore, groupId: string, trip: Trip, ti
     trip.vehicleId ? db.doc(P.vehicle(groupId, trip.vehicleId)).get() : Promise.resolve(null),
     db.doc(P.weather(groupId, trip.id)).get(),
     db.doc(P.home(groupId)).get(),
+    db.collection(P.documents(groupId)).get(),
   ]);
   const checkMap: Record<string, Check> = Object.fromEntries(checks.docs.map(d => [d.id, d.data() as Check]));
   const done: Record<string, boolean> = Object.fromEntries(Object.entries(checkMap).map(([id, c]) => [id, !!c.done]));
@@ -58,6 +60,11 @@ export async function loadTripCtx(db: Firestore, groupId: string, trip: Trip, ti
     weather: weatherFlagsByMoment(weather.exists ? (weather.data() as TripWeather) : null),
     // Route restrictions near the stops and straight-line legs (tasks with ItemCondition.restriction), same as the app.
     restrictions: restrictionIds(matchRestrictions(trip, veh, RESTRICTIONS, home.exists ? (home.data() as GeoPoint) : null)),
+    // Stored travel documents: tasks like "IMV printen" drop out, same as the app. Only the facts, never titles or notes.
+    documents: documents.docs.map(d => {
+      const x = d.data() as DocFacts;
+      return { type: x.type, tripId: x.tripId, vehicleId: x.vehicleId, expires: x.expires, country: x.country };
+    }),
   };
   return {
     trip,

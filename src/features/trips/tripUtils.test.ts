@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { parseLocation } from './geo';
-import { bucketOf, clean, nextPhaseStep, validateTrip, visibleFor } from './tripUtils';
+import { bucketOf, clean, nextPhaseStep, tripErrors, validateTrip, visibleFor, withImplicitReturn, withoutImplicitReturn } from './tripUtils';
 import { skiTrip } from '../../engine/fixtures';
 import { localToUtc } from '../../engine';
 
@@ -34,6 +34,27 @@ describe('validateTrip', () => {
   });
   it('requires name and dates', () => {
     expect(validateTrip(skiTrip({ name: ' ', depart: '' })).length).toBe(2);
+  });
+  it('links each error to its field', () => {
+    const t = skiTrip({ name: '' });
+    t.stops = [{ ...t.stops[0], depart: '' }, t.stops[1]];
+    expect(tripErrors(t).map(e => e.field)).toEqual(['name', 'stop-s1-depart']);
+  });
+  it('lets the final destination leave at the return-home time', () => {
+    const t = skiTrip();
+    t.stops = [t.stops[0], { ...t.stops[1], depart: '' }];
+    expect(tripErrors(t)).toEqual([]);
+    const saved = withImplicitReturn(t);
+    expect(saved.stops[1].depart).toBe(t.returnHome);
+    expect(withoutImplicitReturn(saved).stops[1].depart).toBe('');
+  });
+  it('still requires the departure of a stop that is not the final destination', () => {
+    const t = skiTrip();
+    t.stops = [{ ...t.stops[0], depart: '' }, t.stops[1]];
+    expect(tripErrors(t).map(e => e.field)).toContain('stop-s1-depart');
+    const u = skiTrip();
+    u.stops = [u.stops[0], { ...u.stops[1], type: 'tussenstop', depart: '' }];
+    expect(tripErrors(u).map(e => e.field)).toContain('stop-s2-depart');
   });
 });
 

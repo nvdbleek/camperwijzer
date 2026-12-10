@@ -1,6 +1,7 @@
 /** Firestore access for the trips feature (paths from P, live hooks from lib/hooks). */
 import { useMemo } from 'react';
-import { collection, deleteDoc, deleteField, doc, FieldPath, setDoc, updateDoc } from 'firebase/firestore';
+import { collection, deleteDoc, deleteField, doc, FieldPath, getDoc, setDoc, updateDoc } from 'firebase/firestore';
+import { CONTENT_ITEMS } from '../../data/items';
 import { db } from '../../lib/firebase';
 import { useCollection, useDoc } from '../../lib/hooks';
 import { P } from '../../model/paths';
@@ -61,6 +62,27 @@ export async function setPhase(g: string, trip: Trip, phase: TripPhase, event: {
 export async function setCheck(g: string, t: string, checkId: string, done: boolean, by: { uid: string; name: string }) {
   const data: Partial<Check> = done ? { done: true, by: by.uid, byName: by.name, at: Date.now() } : { done: false, by: null, byName: '', at: null };
   await setDoc(doc(db, P.check(g, t, checkId)), data, { merge: true });
+}
+
+/**
+ * One-time tasks (ContentItem.once): ticking one on a trip records it on the camper, so later trips skip it;
+ * unticking on that same trip takes it back. Adults only (the rules let kids write no vehicles).
+ */
+export async function syncOnce(g: string, trip: { id: string; vehicleId?: string | null }, vehicle: Pick<Vehicle, 'onceDone'> | null,
+  itemKey: string, done: boolean, uid: string): Promise<void> {
+  if (!trip.vehicleId) return;
+  const ref = doc(db, P.vehicle(g, trip.vehicleId));
+  if (done) await updateDoc(ref, new FieldPath('onceDone', itemKey), { tripId: trip.id, at: Date.now(), by: uid });
+  else if (vehicle?.onceDone?.[itemKey]?.tripId === trip.id) await updateDoc(ref, new FieldPath('onceDone', itemKey), deleteField());
+}
+
+/** "Klaar" from a push notification: as syncOnce, for a check id of a one-time content task. */
+export async function syncOnceFromPush(g: string, tripId: string, checkId: string, uid: string): Promise<void> {
+  const key = checkId.slice(checkId.lastIndexOf(':') + 1);
+  if (!CONTENT_ITEMS.some(i => i.key === key && i.once)) return;
+  const trip = await getDoc(doc(db, P.trip(g, tripId)));
+  const vehicleId = (trip.data() as Trip | undefined)?.vehicleId;
+  if (vehicleId) await syncOnce(g, { id: tripId, vehicleId }, null, key, true, uid);
 }
 
 export async function setClaim(g: string, t: string, checkId: string, by: { uid: string; name: string } | null) {

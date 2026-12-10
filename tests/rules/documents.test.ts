@@ -95,6 +95,8 @@ describe('Firestore: documents metadata', () => {
       meta('papa', { createdBy: 'mama' }),
       meta('papa', { at: 'nu' }),
       meta('papa', { expires: '31-03-2027' }),
+      meta('papa', { type: 'vignet', country: 'at' }),
+      meta('papa', { type: 'vignet', country: 'AUT' }),
       meta('papa', { url: 'http://example.com' }),
       meta('papa', { url: 'javascript:alert(1)' }),
       withFile('papa', 10 * MB + 1),
@@ -108,6 +110,9 @@ describe('Firestore: documents metadata', () => {
     const { title: _t, ...noTitle } = meta('papa');
     await assertFails(setDoc(doc(papa, path('bad-missing')), noTitle));
     await assertFails(setDoc(doc(papa, path('with space')), meta('papa')));
+    // Travel insurance type and a country for vignettes.
+    await assertSucceeds(setDoc(doc(papa, path('reis')), meta('papa', { type: 'reisverzekering', expires: '2027-12-31' })));
+    await assertSucceeds(setDoc(doc(papa, path('vignet-at')), meta('papa', { type: 'vignet', country: 'AT' })));
   });
 
   it('update: adults edit, file/createdBy/created stay; kids cannot', async () => {

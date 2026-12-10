@@ -14,13 +14,14 @@ import { isNative, openNativeDocument } from '../../native';
 import { isNetworkError, isOnline, needsNetwork, settle, OfflineError } from '../../lib/sync';
 import { useTrips, useVehicles } from '../trips/data';
 import {
-  DOC_LIMITS, DOC_TYPES, VEHICLE_DOC_TYPES, checkFile, docsForTrip, isHttpsUrl, type DocMime, type DocType, type TravelDoc,
+  COUNTRY_DOC_TYPES, DOC_LIMITS, DOC_TYPES, VEHICLE_DOC_TYPES, checkFile, docsForTrip, isHttpsUrl, type DocMime, type DocType, type TravelDoc,
 } from '../../model/documents';
 import { createFileDocument, createNoteDocument, deleteDocument, fetchDocumentBytes, newDocId, updateDocument, type DocDraft } from './data';
 import { useDocuments, useOfflineDocs } from './hooks';
 import { readOffline, removeOffline, storeOffline } from './offline';
 import { ExpiryBadge, OfflineBadge, docSub, fmtBytes, typeLabel } from './parts';
 import './documents.css';
+import { countryOptions } from '../trips/countries';
 
 function useAdult() {
   const { me } = useSession();
@@ -94,7 +95,7 @@ export function DocumentsScreen() {
 
 /* ---------------- add / edit ---------------- */
 
-const emptyDraft = (type: DocType = 'overig'): DocDraft => ({ title: '', type, vehicleId: '', tripId: '', expires: '', note: '', url: '' });
+const emptyDraft = (type: DocType = 'overig'): DocDraft => ({ title: '', type, vehicleId: '', tripId: '', expires: '', country: '', note: '', url: '' });
 
 export function DocumentEditor() {
   const t = useT();
@@ -120,7 +121,7 @@ export function DocumentEditor() {
   // Editing: start from the stored document once it is loaded.
   useEffect(() => {
     if (id && !draft && existing) {
-      setDraft({ ...emptyDraft(existing.type), ...Object.fromEntries(Object.entries(existing).filter(([k]) => ['title', 'type', 'vehicleId', 'tripId', 'expires', 'note', 'url'].includes(k))) } as DocDraft);
+      setDraft({ ...emptyDraft(existing.type), ...Object.fromEntries(Object.entries(existing).filter(([k]) => ['title', 'type', 'vehicleId', 'tripId', 'expires', 'country', 'note', 'url'].includes(k))) } as DocDraft);
     }
   }, [id, draft, existing]);
 
@@ -184,6 +185,16 @@ export function DocumentEditor() {
           </select>
         </div>
         {draft.type === 'aanrijding' && <p className="muted doc-hint">{t('docs.accidentHint')}</p>}
+        {COUNTRY_DOC_TYPES.includes(draft.type) && (
+          <div className="field">
+            <label htmlFor="doc-country">{t('docs.fieldCountry')}</label>
+            <select id="doc-country" value={draft.country ?? ''} onChange={e => set({ country: e.target.value })}>
+              <option value="">{t('docs.none')}</option>
+              {countryOptions().map(c => <option key={c.code} value={c.code}>{c.name}</option>)}
+            </select>
+            <span className="hint">{t('docs.countryHint')}</span>
+          </div>
+        )}
         <div className="field">
           <label htmlFor="doc-vehicle">{t('docs.fieldVehicle')}</label>
           <select id="doc-vehicle" value={draft.vehicleId ?? ''} onChange={e => set({ vehicleId: e.target.value })}>

@@ -11,7 +11,7 @@ import { countryName, countryOptions } from './countries';
 import { parseLocation } from './geo';
 import { PlaceSearch } from '../places/PlaceSearch';
 import { biasFor, osmLink, stopPatchFor } from '../places/photon';
-import { defaultSeason, fmtLocalDate, newStopId, SEASON_IDS, seasonLabel, validateTrip, type TripDraft } from './tripUtils';
+import { defaultSeason, departDefaultsToReturn, fmtLocalDate, newStopId, SEASON_IDS, seasonLabel, tripErrors, withImplicitReturn, withoutImplicitReturn, type TripDraft } from './tripUtils';
 import { useT, type Key } from '../../i18n';
 import { background } from '../../lib/sync';
 
@@ -25,11 +25,16 @@ function emptyDraft(tz: string): TripDraft {
 }
 
 function draftOf(t: Trip): TripDraft {
-  return {
+  return withoutImplicitReturn({
     name: t.name ?? '', vehicleId: t.vehicleId ?? null, season: t.season ?? 'winter', ski: !!t.ski, countries: t.countries ?? [],
     people: t.people ?? { adults: 2, children: 0 }, depart: t.depart ?? '', returnHome: t.returnHome ?? '',
     timezone: t.timezone || DEFAULT_TZ, stops: t.stops ?? [],
-  };
+  });
+}
+
+/** id + aria-invalid for an input, so errors can jump to it and highlight it. */
+function fieldProps(field: string, bad: Set<string>) {
+  return { id: `f-${field}`, 'aria-invalid': bad.has(field) || undefined };
 }
 
 export function TripEditor() {
@@ -40,7 +45,8 @@ export function TripEditor() {
   const existing = useTrip(g, id);
   const vehicles = useVehicles(g);
   const [draft, setDraft] = useState<TripDraft | null>(id ? null : emptyDraft(group?.timezone || DEFAULT_TZ));
-  const [errors, setErrors] = useState<string[]>([]);
+  // After the first save attempt, errors follow the draft live (they disappear as you fix them).
+  const [attempted, setAttempted] = useState(false);
   const [openStop, setOpenStop] = useState<string | null>(null);
   const [confirmDelete, setConfirmDelete] = useState(false);
   // New trip: "Begin vanaf een eerdere trip" (copy with new dates, CopyTripScreen).
@@ -78,14 +84,30 @@ export function TripEditor() {
     setOpenStop(sid);
   };
 
+  const errors = attempted ? tripErrors(draft) : [];
+  const bad = new Set(errors.map(e => e.field));
+  const fp = (field: string) => fieldProps(field, bad);
+
+  /** Scroll to a field (opening its stop card first) and focus it. */
+  const jumpTo = (field: string) => {
+    const stopId = draft.stops.find(s => field.startsWith(`stop-${s.id}-`))?.id;
+    if (stopId) setOpenStop(stopId);
+    requestAnimationFrame(() => {
+      const el = document.getElementById(`f-${field}`);
+      if (!el) return;
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      el.focus({ preventScroll: true });
+    });
+  };
+
   const save = () => {
-    const errs = validateTrip(draft);
-    setErrors(errs);
-    if (errs.length) { window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+    setAttempted(true);
+    if (tripErrors(draft).length) { window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
     const base = existing.data;
+    const ready = withImplicitReturn(draft);
     const trip: Trip = {
-      ...draft,
-      name: draft.name.trim(),
+      ...ready,
+      name: ready.name.trim(),
       id: id ?? newId(P.trips(g)),
       phase: base?.phase ?? { kind: 'voorbereiding' },
       assignments: base?.assignments ?? {},
@@ -108,7 +130,13 @@ export function TripEditor() {
     <>
       <AppBar title={id ? t('trips.edit') : t('trips.new')} back />
       <Page>
-        {errors.length > 0 && <Note kind="bad"><ul className="errors">{errors.map(e => <li key={e}>{e}</li>)}</ul></Note>}
+        {errors.length > 0 && (
+          <Note kind="bad">
+            <ul className="errors">
+              {errors.map((e, i) => <li key={i}><button type="button" onClick={() => jumpTo(e.field)}>{e.msg}</button></li>)}
+            </ul>
+          </Note>
+        )}
         {!id && earlier.data.length > 0 && (
           <button type="button" className="btn tonal big" style={{ width: '100%', marginBottom: 12 }} onClick={() => setPickEarlier(true)}>
             <Icon name="copy" />{t('reuse.fromEarlier')}
@@ -116,7 +144,7 @@ export function TripEditor() {
         )}
 
         <div className="form-card">
-          <Field label={t('common.name')}><input value={draft.name} onChange={e => set({ name: e.target.value })} placeholder={t('edit.namePh')} autoFocus={!id} /></Field>
+          <Field label={t('common.name')}><input {...fp('name')} value={draft.name} onChange={e => set({ name: e.target.value })} placeholder={t('edit.namePh')} autoFocus={!id} /></Field>
           <Field label={t('edit.vehicle')} hint={!vehicles.loading && !vehicles.data.length ? t('edit.noVehicleHint') : undefined}>
             <select value={draft.vehicleId ?? ''} onChange={e => set({ vehicleId: e.target.value || null })}>
               <option value="">{t('edit.noVehicle')}</option>
@@ -134,9 +162,9 @@ export function TripEditor() {
 
         <SectionHeader>{t('edit.when')}</SectionHeader>
         <div className="form-card">
-          <div className="grid2">
-            <Field label={t('edit.depart')}><input type="datetime-local" value={draft.depart} onChange={e => set({ depart: e.target.value })} /></Field>
-            <Field label={t('edit.return')}><input type="datetime-local" value={draft.returnHome} min={draft.depart || undefined} onChange={e => set({ returnHome: e.target.value })} /></Field>
+          <div className="grid2 dates">
+            <Field label={t('edit.depart')}><input {...fp('depart')} type="datetime-local" value={draft.depart} onChange={e => set({ depart: e.target.value })} /></Field>
+            <Field label={t('edit.return')}><input {...fp('returnHome')} type="datetime-local" value={draft.returnHome} min={draft.depart || undefined} onChange={e => set({ returnHome: e.target.value })} /></Field>
           </div>
           <Field label={t('edit.timezone')} hint={t('edit.timezoneHint')}>
             <input list="tz-list" value={draft.timezone} onChange={e => set({ timezone: e.target.value })} />
@@ -176,6 +204,7 @@ export function TripEditor() {
         {draft.stops.length === 0 && <p className="muted" style={{ margin: '0 4px 12px' }}>{t('edit.stopsHint')}</p>}
         {draft.stops.map((s, i) => (
           <StopCard key={s.id} stop={s} index={i} count={draft.stops.length} open={openStop === s.id} countries={options} vehicle={vehicle}
+            fp={fp} hasError={[...bad].some(f => f.startsWith(`stop-${s.id}-`))} departOptional={departDefaultsToReturn(draft, s.id)}
             tripCountries={draft.countries} bias={biasFor(draft.stops, i)}
             onToggle={() => setOpenStop(openStop === s.id ? null : s.id)}
             onChange={patch => setStop(s.id, patch)}
@@ -228,8 +257,11 @@ export function TripEditor() {
   );
 }
 
-function StopCard({ stop, index, count, open, countries, vehicle, tripCountries, bias, onToggle, onChange, onMove, onDelete }: {
+function StopCard({ stop, index, count, open, countries, vehicle, fp, hasError, departOptional, tripCountries, bias, onToggle, onChange, onMove, onDelete }: {
   stop: Stop; index: number; count: number; open: boolean; countries: { code: string; name: string }[]; vehicle: Vehicle | null;
+  /** Field id + error state, by field name. */ fp(field: string): ReturnType<typeof fieldProps>;
+  /** A field in this stop has an error (marks the card, also when collapsed). */ hasError: boolean;
+  /** Final destination: an empty departure means "at the return-home time". */ departOptional: boolean;
   /** Ranks search results (not sent). */ tripCountries: string[];
   /** Rounded location of the previous stop: search bias (never home). */ bias: GeoPoint | null;
   onToggle(): void; onChange(p: Partial<Stop>): void; onMove(d: -1 | 1): void; onDelete(): void;
@@ -238,7 +270,7 @@ function StopCard({ stop, index, count, open, countries, vehicle, tripCountries,
   const [locText, setLocText] = useState('');
   const parsed = locText ? parseLocation(locText) : null;
   return (
-    <div className="stop-card">
+    <div className={hasError ? 'stop-card has-error' : 'stop-card'}>
       <header onClick={onToggle} role="button" aria-expanded={open}>
         <Icon name={stop.type === 'bestemming' ? 'pin' : 'map'} />
         <div className="grow">
@@ -258,7 +290,7 @@ function StopCard({ stop, index, count, open, countries, vehicle, tripCountries,
               ))}
             </div>
           </div>
-          <Field label={t('common.name')}><input value={stop.name} onChange={e => onChange({ name: e.target.value })} placeholder={t('stop.namePh')} /></Field>
+          <Field label={t('common.name')}><input {...fp(`stop-${stop.id}-name`)} value={stop.name} onChange={e => onChange({ name: e.target.value })} placeholder={t('stop.namePh')} /></Field>
           <div className="grid2">
             <Field label={t('stop.place')}><input value={stop.place ?? ''} onChange={e => onChange({ place: e.target.value || undefined })} /></Field>
             <Field label={t('stop.country')}>
@@ -267,8 +299,12 @@ function StopCard({ stop, index, count, open, countries, vehicle, tripCountries,
                 {countries.map(c => <option key={c.code} value={c.code}>{c.name}</option>)}
               </select>
             </Field>
-            <Field label={t('stop.arrive')}><input type="datetime-local" value={stop.arrive} onChange={e => onChange({ arrive: e.target.value })} /></Field>
-            <Field label={t('edit.depart')}><input type="datetime-local" value={stop.depart} min={stop.arrive || undefined} onChange={e => onChange({ depart: e.target.value })} /></Field>
+          </div>
+          <div className="grid2 dates">
+            <Field label={t('stop.arrive')}><input {...fp(`stop-${stop.id}-arrive`)} type="datetime-local" value={stop.arrive} onChange={e => onChange({ arrive: e.target.value })} /></Field>
+            <Field label={t('edit.depart')} hint={departOptional ? t('stop.departLastHint') : undefined}>
+              <input {...fp(`stop-${stop.id}-depart`)} type="datetime-local" value={stop.depart} min={stop.arrive || undefined} onChange={e => onChange({ depart: e.target.value })} />
+            </Field>
           </div>
           <PlaceSearch label={t('place.search')} hint={t('place.stopHint')} bias={bias} countries={tripCountries}
             onPick={p => onChange(stopPatchFor(p, stop, countries.map(c => c.code)))} />

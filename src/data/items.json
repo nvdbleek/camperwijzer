@@ -13,6 +13,12 @@
     "massKg": {
      "lt": 3501
     }
+   },
+   "documentMissing": {
+    "types": [
+     "vignet"
+    ],
+    "country": "AT"
    }
   },
   "source": {
@@ -36,6 +42,12 @@
     "massKg": {
      "gt": 3500
     }
+   },
+   "documentMissing": {
+    "types": [
+     "vignet"
+    ],
+    "country": "AT"
    }
   },
   "source": {
@@ -56,27 +68,14 @@
    "checked": false,
    "ref": "legacy/index.html"
   },
-  "topic": "verzekering"
- },
- {
-  "key": "pechhulp-nummer",
-  "moment": "vooraf-14",
-  "text": "Pechhulpnummer bij de hand: {breakdown.name} {breakdown.phone}",
-  "profile": "ouders",
+  "topic": "verzekering",
   "when": {
-   "vehicle": {
-    "breakdown.phone": {
-     "set": true
-    }
+   "documentMissing": {
+    "types": [
+     "verzekering"
+    ]
    }
-  },
-  "source": {
-   "kind": "eigen",
-   "checked": false,
-   "ref": "legacy/index.html"
-  },
-  "topic": "storing",
-  "detail": "Zet het nummer ook in je telefoon en neem je lidmaatschaps- of polisnummer mee. Onderweg staat het bovenaan de trip (Pech onderweg?)."
+  }
  },
  {
   "key": "pechhulp-invullen",
@@ -108,7 +107,14 @@
    "checked": false,
    "ref": "legacy/index.html"
   },
-  "topic": "verzekering"
+  "topic": "verzekering",
+  "when": {
+   "documentMissing": {
+    "types": [
+     "reisverzekering"
+    ]
+   }
+  }
  },
  {
   "key": "apk-onderhoud",
@@ -120,7 +126,13 @@
    "checked": false,
    "ref": "legacy/index.html"
   },
-  "topic": "voorjaarscheck"
+  "topic": "voorjaarscheck",
+  "when": {
+   "maintenanceUnknown": [
+    "apk",
+    "onderhoud"
+   ]
+  }
  },
  {
   "key": "gas-keuring",
@@ -138,7 +150,11 @@
     "gasBottles.count": {
      "gt": 0
     }
-   }
+   },
+   "maintenanceUnknown": [
+    "gaskeuring",
+    "gasdrukregelaar"
+   ]
   }
  },
  {
@@ -151,7 +167,15 @@
    "checked": false,
    "ref": "campsite-research.md"
   },
-  "topic": "camping-vragen"
+  "topic": "camping-vragen",
+  "when": {
+   "siteUnknown": [
+    "amps",
+    "plug",
+    "waterAtPitch",
+    "drainAtPitch"
+   ]
+  }
  },
  {
   "key": "camping-winterafvoer",
@@ -243,6 +267,18 @@
   "text": "Sneeuwkettingen thuis één keer oefenen (juiste maat, ≥ 50 mm ruimte, mogen ze op deze velgen?)",
   "profile": "chauffeur",
   "when": {
+   "countries": [
+    "AT",
+    "CH",
+    "FR",
+    "IT",
+    "ES",
+    "SI",
+    "NO",
+    "ME",
+    "AL",
+    "GR"
+   ],
    "season": [
     "winter"
    ],
@@ -257,7 +293,8 @@
    "checked": true,
    "ref": "https://carado.com/carado/0-website-relaunch/seiten/service/downloads/bedienungsanleitungen/en/carado_motorcaravan_bedienungsanleitung_en.pdf"
   },
-  "topic": "kettingen"
+  "topic": "kettingen",
+  "once": true
  },
  {
   "key": "kettingen-regelen",
@@ -266,6 +303,18 @@
   "detail": "Kijk in het instructieboek of kettingen op je wielen mogen en welke maat past. Oefen het leggen thuis een keer.",
   "profile": "chauffeur",
   "when": {
+   "countries": [
+    "AT",
+    "CH",
+    "FR",
+    "IT",
+    "ES",
+    "SI",
+    "NO",
+    "ME",
+    "AL",
+    "GR"
+   ],
    "season": [
     "winter"
    ],
@@ -378,7 +427,8 @@
    "checked": false,
    "ref": "external-research.md"
   },
-  "topic": "rijden"
+  "topic": "rijden",
+  "once": true
  },
  {
   "key": "land-be-lez",
@@ -397,7 +447,8 @@
    "checked": false,
    "ref": "legacy/index.html"
   },
-  "topic": "papieren"
+  "topic": "papieren",
+  "once": true
  },
  {
   "key": "route-eurotunnel-gas",
@@ -515,7 +566,8 @@
    "checked": false,
    "ref": "legacy/index.html"
   },
-  "topic": "papieren"
+  "topic": "papieren",
+  "once": true
  },
  {
   "key": "land-fr-critair",
@@ -532,7 +584,8 @@
    "checked": false,
    "ref": "legacy/index.html"
   },
-  "topic": "papieren"
+  "topic": "papieren",
+  "once": true
  },
  {
   "key": "land-fr-winteruitrusting",
@@ -567,6 +620,12 @@
     "massKg": {
      "lt": 3501
     }
+   },
+   "documentMissing": {
+    "types": [
+     "vignet"
+    ],
+    "country": "CH"
    }
   },
   "source": {
@@ -590,6 +649,12 @@
     "massKg": {
      "gt": 3500
     }
+   },
+   "documentMissing": {
+    "types": [
+     "vignet"
+    ],
+    "country": "CH"
    }
   },
   "source": {
@@ -675,7 +740,8 @@
    "checked": false,
    "ref": "legacy/index.html"
   },
-  "topic": "papieren"
+  "topic": "papieren",
+  "once": true
  },
  {
   "key": "land-pt-tol",
@@ -744,7 +810,8 @@
    "checked": false,
    "ref": "legacy/index.html"
   },
-  "topic": "papieren"
+  "topic": "papieren",
+  "once": true
  },
  {
   "key": "land-cz-vignet",
@@ -759,6 +826,12 @@
     "massKg": {
      "lt": 3501
     }
+   },
+   "documentMissing": {
+    "types": [
+     "vignet"
+    ],
+    "country": "CZ"
    }
   },
   "source": {
@@ -781,6 +854,12 @@
     "massKg": {
      "lt": 3501
     }
+   },
+   "documentMissing": {
+    "types": [
+     "vignet"
+    ],
+    "country": "SK"
    }
   },
   "source": {
@@ -803,6 +882,12 @@
     "massKg": {
      "lt": 3501
     }
+   },
+   "documentMissing": {
+    "types": [
+     "vignet"
+    ],
+    "country": "HU"
    }
   },
   "source": {
@@ -825,6 +910,12 @@
     "massKg": {
      "lt": 3501
     }
+   },
+   "documentMissing": {
+    "types": [
+     "vignet"
+    ],
+    "country": "SI"
    }
   },
   "source": {
@@ -990,6 +1081,10 @@
   },
   "topic": "gas",
   "when": {
+   "season": [
+    "zomer",
+    "tussen"
+   ],
    "vehicle": {
     "gasBottles.count": {
      "gt": 0
@@ -1000,7 +1095,7 @@
  {
   "key": "gas-propaan",
   "moment": "vooraf-7",
-  "text": "Winter: propaan, geen butaan (butaan stopt rond 0 °C)",
+  "text": "Gasflessen vol met propaan, geen butaan (butaan stopt rond 0 °C): {gasBottles.count}× {gasBottles.kg} kg",
   "profile": "ouders",
   "when": {
    "season": [
@@ -1088,7 +1183,15 @@
    "checked": false,
    "ref": "50-tipps-30-sicherheit-im-urlaub.txt"
   },
-  "topic": "diefstal"
+  "topic": "diefstal",
+  "when": {
+   "documentMissing": {
+    "types": [
+     "kenteken",
+     "verzekering"
+    ]
+   }
+  }
  },
  {
   "key": "thuis-geregeld",
@@ -1140,28 +1243,6 @@
   },
   "topic": "fietsendrager",
   "detail": "E-bikes wegen al snel 25 kg per stuk en de drager zelf ± 12 kg: haal de accu eraf en reken het na op de trip bij Gewicht."
- },
- {
-  "key": "koelkast-winterafdekking-klaar",
-  "moment": "vooraf-7",
-  "text": "Winterafdekking voor de koelkastroosters klaarleggen",
-  "profile": "keuken",
-  "when": {
-   "season": [
-    "winter"
-   ],
-   "vehicle": {
-    "fridge": [
-     "absorber"
-    ]
-   }
-  },
-  "source": {
-   "kind": "correctie",
-   "checked": true,
-   "ref": "https://www.thetford.com/app/uploads/2024/09/UM_N4000_EN_691829_0424-V07.pdf"
-  },
-  "topic": "koelkast-winter"
  },
  {
   "key": "accu-laden",
@@ -1302,6 +1383,17 @@
   "topic": "kinderen"
  },
  {
+  "key": "vaste-uitrusting",
+  "moment": "inpakken",
+  "text": "Vaste uitrusting in de camper nog compleet?",
+  "profile": "ouders",
+  "source": {
+   "kind": "eigen",
+   "checked": false,
+   "ref": "camper › vaste uitrusting"
+  }
+ },
+ {
   "key": "eigen-tas",
   "moment": "inpakken",
   "text": "Eigen tas inpakken",
@@ -1334,7 +1426,8 @@
    "checked": false,
    "ref": "legacy/index.html"
   },
-  "topic": "papieren"
+  "topic": "papieren",
+  "fixable": true
  },
  {
   "key": "pak-cee",
@@ -1346,7 +1439,8 @@
    "checked": false,
    "ref": "legacy/index.html"
   },
-  "topic": "stroom"
+  "topic": "stroom",
+  "fixable": true
  },
  {
   "key": "pak-waterslang",
@@ -1358,7 +1452,8 @@
    "checked": false,
    "ref": "legacy/index.html"
   },
-  "topic": "water"
+  "topic": "water",
+  "fixable": true
  },
  {
   "key": "pak-oprijblokken",
@@ -1370,7 +1465,8 @@
    "checked": false,
    "ref": "legacy/index.html"
   },
-  "topic": "aankomst"
+  "topic": "aankomst",
+  "fixable": true
  },
  {
   "key": "pak-toilet",
@@ -1394,7 +1490,8 @@
    "checked": false,
    "ref": "legacy/index.html"
   },
-  "topic": "cassette"
+  "topic": "cassette",
+  "fixable": true
  },
  {
   "key": "pak-zaklamp",
@@ -1406,7 +1503,8 @@
    "checked": false,
    "ref": "legacy/index.html"
   },
-  "topic": "storing"
+  "topic": "storing",
+  "fixable": true
  },
  {
   "key": "pak-brandblusser",
@@ -1418,7 +1516,8 @@
    "checked": false,
    "ref": "legacy/index.html"
   },
-  "topic": "ventilatie"
+  "topic": "ventilatie",
+  "fixable": true
  },
  {
   "key": "pak-gasadapters",
@@ -1437,7 +1536,8 @@
      "gt": 0
     }
    }
-  }
+  },
+  "fixable": true
  },
  {
   "key": "pak-deurmat",
@@ -1448,7 +1548,8 @@
    "kind": "eigen",
    "checked": false
   },
-  "topic": "aankomst"
+  "topic": "aankomst",
+  "fixable": true
  },
  {
   "key": "pak-boodschappen",
@@ -1503,7 +1604,8 @@
    "checked": false,
    "ref": "legacy/index.html"
   },
-  "topic": "hitte"
+  "topic": "hitte",
+  "fixable": true
  },
  {
   "key": "pak-horren",
@@ -1554,7 +1656,8 @@
    "checked": false,
    "ref": "legacy/index.html"
   },
-  "topic": "zomercheck"
+  "topic": "zomercheck",
+  "fixable": true
  },
  {
   "key": "pak-haringen",
@@ -1576,7 +1679,8 @@
    "checked": false,
    "ref": "legacy/index.html"
   },
-  "topic": "luifel"
+  "topic": "luifel",
+  "fixable": true
  },
  {
   "key": "pak-ventilator",
@@ -1593,29 +1697,8 @@
    "checked": false,
    "ref": "legacy/index.html"
   },
-  "topic": "hitte"
- },
- {
-  "key": "pak-winterbanden",
-  "moment": "inpakken",
-  "text": "Winterbanden (3PMSF) gecontroleerd",
-  "profile": "chauffeur",
-  "when": {
-   "season": [
-    "winter"
-   ],
-   "vehicle": {
-    "tyres3pmsf": [
-     true
-    ]
-   }
-  },
-  "source": {
-   "kind": "eigen",
-   "checked": false,
-   "ref": "legacy/index.html"
-  },
-  "topic": "winteruitrusting"
+  "topic": "hitte",
+  "fixable": true
  },
  {
   "key": "pak-kettingen",
@@ -1623,6 +1706,18 @@
   "text": "Sneeuwkettingen, thuis geoefend",
   "profile": "chauffeur",
   "when": {
+   "countries": [
+    "AT",
+    "CH",
+    "FR",
+    "IT",
+    "ES",
+    "SI",
+    "NO",
+    "ME",
+    "AL",
+    "GR"
+   ],
    "season": [
     "winter"
    ],
@@ -1637,29 +1732,8 @@
    "checked": false,
    "ref": "legacy/index.html"
   },
-  "topic": "kettingen"
- },
- {
-  "key": "pak-propaan",
-  "moment": "inpakken",
-  "text": "Propaangas (geen butaan) + reservefles",
-  "profile": "ouders",
-  "when": {
-   "season": [
-    "winter"
-   ],
-   "vehicle": {
-    "gasBottles.count": {
-     "gt": 0
-    }
-   }
-  },
-  "source": {
-   "kind": "eigen",
-   "checked": false,
-   "ref": "legacy/index.html"
-  },
-  "topic": "gas"
+  "topic": "kettingen",
+  "fixable": true
  },
  {
   "key": "pak-antivries",
@@ -1693,7 +1767,8 @@
    "checked": false,
    "ref": "legacy/index.html"
   },
-  "topic": "winteruitrusting"
+  "topic": "winteruitrusting",
+  "fixable": true
  },
  {
   "key": "pak-startkabels",
@@ -1710,7 +1785,8 @@
    "checked": false,
    "ref": "legacy/index.html"
   },
-  "topic": "winteruitrusting"
+  "topic": "winteruitrusting",
+  "fixable": true
  },
  {
   "key": "pak-droogrek",
@@ -1727,7 +1803,8 @@
    "checked": false,
    "ref": "legacy/index.html"
   },
-  "topic": "ventilatie"
+  "topic": "ventilatie",
+  "fixable": true
  },
  {
   "key": "pak-slotontdooier",
@@ -1743,7 +1820,8 @@
    "kind": "eigen",
    "checked": false
   },
-  "topic": "vorst"
+  "topic": "vorst",
+  "fixable": true
  },
  {
   "key": "pak-ruitisolatie",
@@ -1760,7 +1838,8 @@
    "checked": true,
    "ref": "https://carado.com/carado/0-website-relaunch/seiten/service/downloads/bedienungsanleitungen/en/carado_motorcaravan_bedienungsanleitung_en.pdf"
   },
-  "topic": "winteruitrusting"
+  "topic": "winteruitrusting",
+  "fixable": true
  },
  {
   "key": "pak-lange-bezem",
@@ -1777,7 +1856,8 @@
    "checked": true,
    "ref": "https://carado.com/carado/0-website-relaunch/seiten/service/downloads/bedienungsanleitungen/en/carado_motorcaravan_bedienungsanleitung_en.pdf"
   },
-  "topic": "winteruitrusting"
+  "topic": "winteruitrusting",
+  "fixable": true
  },
  {
   "key": "pak-hoofdlamp",
@@ -1785,6 +1865,18 @@
   "text": "Hoofdlamp en knielmat voor de kettingen",
   "profile": "chauffeur",
   "when": {
+   "countries": [
+    "AT",
+    "CH",
+    "FR",
+    "IT",
+    "ES",
+    "SI",
+    "NO",
+    "ME",
+    "AL",
+    "GR"
+   ],
    "season": [
     "winter"
    ]
@@ -1794,7 +1886,8 @@
    "checked": false,
    "ref": "external-research.md"
   },
-  "topic": "kettingen"
+  "topic": "kettingen",
+  "fixable": true
  },
  {
   "key": "pak-wielkeggen",
@@ -1811,7 +1904,8 @@
    "checked": false,
    "ref": "external-research.md"
   },
-  "topic": "rijden"
+  "topic": "rijden",
+  "fixable": true
  },
  {
   "key": "pak-jerrycan",
@@ -1828,7 +1922,8 @@
    "checked": false,
    "ref": "campsite-research.md"
   },
-  "topic": "water"
+  "topic": "water",
+  "fixable": true
  },
  {
   "key": "pak-koelkast-winterafdekking",
@@ -1850,7 +1945,8 @@
    "checked": true,
    "ref": "https://www.thetford.com/app/uploads/2024/09/UM_N4000_EN_691829_0424-V07.pdf"
   },
-  "topic": "koelkast-winter"
+  "topic": "koelkast-winter",
+  "fixable": true
  },
  {
   "key": "pak-regenkleding",
@@ -1883,7 +1979,8 @@
    "checked": false,
    "ref": "legacy/index.html"
   },
-  "topic": "verwarming"
+  "topic": "verwarming",
+  "fixable": true
  },
  {
   "key": "pak-thermomatten-koud",
@@ -1900,7 +1997,8 @@
    "checked": false,
    "ref": "legacy/index.html"
   },
-  "topic": "ventilatie"
+  "topic": "ventilatie",
+  "fixable": true
  },
  {
   "key": "pak-kettingen-passen",
@@ -1908,6 +2006,18 @@
   "text": "Sneeuwkettingen als je over hoge passen rijdt",
   "profile": "chauffeur",
   "when": {
+   "countries": [
+    "AT",
+    "CH",
+    "FR",
+    "IT",
+    "ES",
+    "SI",
+    "NO",
+    "ME",
+    "AL",
+    "GR"
+   ],
    "season": [
     "tussen"
    ]
@@ -1917,7 +2027,8 @@
    "checked": false,
    "ref": "legacy/index.html"
   },
-  "topic": "kettingen"
+  "topic": "kettingen",
+  "fixable": true
  },
  {
   "key": "pak-ski-garage",
@@ -1988,7 +2099,8 @@
    "kind": "eigen",
    "checked": false
   },
-  "topic": "ski"
+  "topic": "ski",
+  "fixable": true
  },
  {
   "key": "rondje",
@@ -4492,6 +4604,18 @@
   "detail": "Vooral als je de volgende dag wegrijdt of als er veel sneeuw komt.",
   "profile": "chauffeur",
   "when": {
+   "countries": [
+    "AT",
+    "CH",
+    "FR",
+    "IT",
+    "ES",
+    "SI",
+    "NO",
+    "ME",
+    "AL",
+    "GR"
+   ],
    "season": [
     "winter"
    ],
@@ -4558,6 +4682,18 @@
   "detail": "Bij het bord met sneeuwkettingen zijn kettingen verplicht (o.a. in Oostenrijk, Zwitserland, Italië en Frankrijk). Zie de landenregels.",
   "profile": "chauffeur",
   "when": {
+   "countries": [
+    "AT",
+    "CH",
+    "FR",
+    "IT",
+    "ES",
+    "SI",
+    "NO",
+    "ME",
+    "AL",
+    "GR"
+   ],
    "weather": [
     "sneeuw",
     "gladheid"
@@ -4617,6 +4753,18 @@
   "detail": "Bij het bord met sneeuwkettingen zijn kettingen verplicht (o.a. in Oostenrijk, Zwitserland, Italië en Frankrijk). Zie de landenregels.",
   "profile": "chauffeur",
   "when": {
+   "countries": [
+    "AT",
+    "CH",
+    "FR",
+    "IT",
+    "ES",
+    "SI",
+    "NO",
+    "ME",
+    "AL",
+    "GR"
+   ],
    "weather": [
     "sneeuw",
     "gladheid"
@@ -4676,6 +4824,18 @@
   "detail": "Bij het bord met sneeuwkettingen zijn kettingen verplicht (o.a. in Oostenrijk, Zwitserland, Italië en Frankrijk). Zie de landenregels.",
   "profile": "chauffeur",
   "when": {
+   "countries": [
+    "AT",
+    "CH",
+    "FR",
+    "IT",
+    "ES",
+    "SI",
+    "NO",
+    "ME",
+    "AL",
+    "GR"
+   ],
    "weather": [
     "sneeuw",
     "gladheid"

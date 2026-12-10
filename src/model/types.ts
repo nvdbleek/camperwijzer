@@ -9,6 +9,8 @@ export type Millis = number;
 /** Calendar date + local time as ISO string without zone, e.g. "2026-12-18T07:00". Interpreted in the trip's timezone. */
 export type LocalDateTime = string;
 
+import type { DocType } from './documents';
+
 /* ---------------- Group, members, profiles ---------------- */
 
 export interface Group {
@@ -107,6 +109,17 @@ export interface Vehicle {
   maintenance: MaintenanceItem[];
   /** Breakdown assistance ("pechhulp"), shown during a trip (src/model/breakdown.ts). */
   breakdown?: VehicleBreakdown;
+  /** One-time tasks (ContentItem.once) done for this camper: item key → where and when they were ticked. */
+  onceDone?: Record<string, OnceDone>;
+  /** Packing tasks (ContentItem.fixable) whose gear stays in the camper: left out of the packing list. */
+  fixedGear?: string[];
+}
+
+/** A one-time task ticked on a trip; it no longer appears on other trips of the same camper. */
+export interface OnceDone {
+  tripId: string;
+  at: Millis;
+  by: string;
 }
 
 /**
@@ -341,6 +354,23 @@ export interface ItemCondition {
    * lt/gt/eq need a known value; `ne` also holds when the value is unknown (e.g. {"pitchGas":{"ne":true}}).
    */
   site?: Record<string, { lt?: number; gt?: number; eq?: string | number | boolean; ne?: string | number | boolean }>;
+  /**
+   * Only when a stop still lacks one of these SiteFacts (e.g. ["amps","plug"]): this stop, or on a non-stop moment
+   * any stop that is not known to be a camperplaats. A trip without stops never matches.
+   */
+  siteUnknown?: string[];
+  /**
+   * Only when the vehicle has no due date for at least one of these maintenance items (src/model/maintenance.ts keys,
+   * e.g. ["apk"]); also without a vehicle. With a date, the trip's maintenance note warns instead.
+   */
+  maintenanceUnknown?: string[];
+  /**
+   * Only when a stored travel document (src/model/documents.ts) is missing for at least one of these types:
+   * none that belongs to this trip (its own, its camper's, or one for every trip) and is valid until the return
+   * date. With `country`, only documents for that country count (vignettes). Unknown documents (kids, older
+   * servers) count as missing.
+   */
+  documentMissing?: { types: DocType[]; country?: string };
   /** Only when the trip has children. */
   children?: boolean;
   /** Only when the weather forecast for this (travel) moment has one of these flags (src/model/weather.ts). */
@@ -373,6 +403,10 @@ export interface ContentItem {
   source?: Source;
   topic?: string; // Topic.id for "more info"
   urgent?: boolean; // bypasses quiet hours
+  /** One-time per camper: once ticked on a trip it no longer appears on later trips (Vehicle.onceDone). */
+  once?: boolean;
+  /** Packing task for gear that can stay in the camper (Vehicle.fixedGear). */
+  fixable?: boolean;
 }
 
 /** A checklist item as shown for a concrete moment. */

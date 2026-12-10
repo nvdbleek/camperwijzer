@@ -5,6 +5,7 @@ import type {
 import type { EngineInput } from './index';
 import { checkId, momentKey } from './keys';
 import { breakdownName } from '../model/breakdown';
+import { hasValidDoc, type DocFacts } from '../model/documents';
 import { isDeparture, momentsOf, nextDeparture, stopOf } from './moments';
 
 /* ---------------- Conditions ---------------- */
@@ -31,6 +32,8 @@ export interface ConditionContext {
   weather?: string[];
   /** Ids of the route restrictions that match the trip (see ItemCondition.restriction). */
   restrictions?: string[];
+  /** The group's travel documents; undefined = unknown (documentMissing then holds). */
+  documents?: DocFacts[];
 }
 
 /** Route countries: trip.countries plus the countries of the stops. */
@@ -109,6 +112,21 @@ export function matches(when: ItemCondition | undefined, ctx: ConditionContext):
       if (c.gt !== undefined && !(typeof v === 'number' && v > c.gt)) return false;
       if (c.eq !== undefined && v !== c.eq) return false;
     }
+  }
+  if (when.siteUnknown?.length) {
+    const unknown = (st: Stop) => when.siteUnknown!.some(k => getPath(st.site ?? {}, k) === undefined);
+    const ok = stop ? unknown(stop) : (trip.stops ?? []).some(st => st.site?.kind !== 'camperplaats' && unknown(st));
+    if (!ok) return false;
+  }
+  if (when.documentMissing?.types.length) {
+    const { types, country } = when.documentMissing;
+    const docs = ctx.documents;
+    if (docs && types.every(type => hasValidDoc(docs, trip, type, country))) return false;
+  }
+  if (when.maintenanceUnknown?.length) {
+    const items = vehicle?.maintenance ?? [];
+    const known = (k: string) => items.some(m => m.key === k && !!m.due);
+    if (!when.maintenanceUnknown.some(k => !known(k))) return false;
   }
   return true;
 }
@@ -192,6 +210,9 @@ export function countryTodoItems(countries: Country[]): ContentItem[] {
 
 /* ---------------- listFor ---------------- */
 
+/** Content item that stands for all gear that stays in the camper (Vehicle.fixedGear); its detail lists them. */
+export const FIXED_GEAR_KEY = 'vaste-uitrusting';
+
 /**
  * Who does an item: a per-moment or per-item override, else the item's default profile. Children's chores
  * fall back to "iedereen" on a trip without children, so nobody misses them.
@@ -218,7 +239,16 @@ export function listFor(ref: MomentRef, input: EngineInput): ListItem[] {
   const stop = stopOf(trip, ref);
   if (ref.stopId && !stop) return [];
   const refKey = momentKey(ref);
-  const ctx: ConditionContext = { trip, vehicle, stop, weather: input.weather?.[refKey], restrictions: input.restrictions };
+  const ctx: ConditionContext = { trip, vehicle, stop, weather: input.weather?.[refKey], restrictions: input.restrictions, documents: input.documents };
+  const fixedGear = new Set(vehicle?.fixedGear ?? []);
+  /** A one-time task done for this camper on another trip (on the trip where it was ticked it stays, ticked). */
+  const doneOnce = (item: ContentItem) => {
+    const d = item.once ? vehicle?.onceDone?.[item.key] : undefined;
+    return !!d && d.tripId !== trip.id;
+  };
+  /** Gear left out of this packing list because it stays in the camper: summed up in FIXED_GEAR_KEY. */
+  const fixedHere: string[] = [];
+  let fixedSummary: ContentItem | null = null;
   const moments = momentsOf(trip);
 
   /** Moments of `kind` (respecting a stop limit) whose next departure is `ref`. */
@@ -241,6 +271,12 @@ export function listFor(ref: MomentRef, input: EngineInput): ListItem[] {
   // Content items.
   for (const item of content) {
     if (item.moment !== ref.kind) continue;
+    if (item.key === FIXED_GEAR_KEY) { fixedSummary = item; continue; }
+    if (doneOnce(item)) continue;
+    if (item.fixable && fixedGear.has(item.key)) {
+      if (matches(item.when, ctx)) fixedHere.push(fillVehicleText(item.text, vehicle));
+      continue;
+    }
     const counterpart = item.pair ? byKey.get(item.pair) : undefined;
     const isTakeBack = isDeparture(item.moment) && !!counterpart && !isDeparture(counterpart.moment);
     let mandatory = false;
@@ -250,6 +286,8 @@ export function listFor(ref: MomentRef, input: EngineInput): ListItem[] {
     // A ticked put-out half always comes back, even if the take-back's own conditions don't hold.
     if (mandatory || matches(item.when, ctx)) add(item, false, mandatory);
   }
+
+  if (fixedSummary && fixedHere.length) add({ ...fixedSummary, detail: fixedHere.join(' · ') }, false, false);
 
   // Own items for this moment/stop.
   for (const c of custom) {

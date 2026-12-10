@@ -336,7 +336,7 @@ service cloud.firestore {
                                'gearbox', 'equipment', 'maintenance',
                                'bodyType', 'chassis', 'engine', 'gears',
                                'seats', 'berths', 'freshWaterL', 'wasteWaterL', 'templateId',
-                               'breakdown'])
+                               'breakdown', 'onceDone', 'fixedGear'])
         && d.keys().hasAll(['name', 'make', 'model', 'year', 'massKg', 'fuel',
                             'gearbox', 'equipment', 'maintenance'])
         && (!('bodyType' in d) || d.bodyType in ['integraal', 'halfintegraal', 'alkoof', 'buscamper'])
@@ -349,6 +349,9 @@ service cloud.firestore {
         && isOptNum(d, 'wasteWaterL', 0, 2000)
         && (!('templateId' in d) || (isStr(d.templateId, 1, 80) && d.templateId.matches('^[a-z0-9-]+$')))
         && (!('breakdown' in d) || isValidBreakdown(d.breakdown))
+        // One-time tasks done (task key → {tripId, at, by}) and gear that stays in the camper (task keys).
+        && (!('onceDone' in d) || (d.onceDone is map && d.onceDone.size() <= 60))
+        && (!('fixedGear' in d) || isList(d.fixedGear, 60))
         && isStr(d.name, 1, 80)
         && isStr(d.make, 0, 80)
         && isStr(d.model, 0, 80)
@@ -854,15 +857,16 @@ service cloud.firestore {
         }
 
         function isValidDocument(d) {
-          return d.keys().hasOnly(['title', 'type', 'vehicleId', 'tripId', 'expires', 'note', 'url',
+          return d.keys().hasOnly(['title', 'type', 'vehicleId', 'tripId', 'expires', 'country', 'note', 'url',
                                    'file', 'createdBy', 'created', 'by', 'at'])
             && d.keys().hasAll(['title', 'type', 'createdBy', 'created', 'by', 'at'])
             && isStr(d.title, 1, 80)
-            && d.type in ['kenteken', 'verzekering', 'pechhulp', 'vignet', 'camping', 'acsi',
+            && d.type in ['kenteken', 'verzekering', 'pechhulp', 'reisverzekering', 'vignet', 'camping', 'acsi',
                           'veerboot', 'aanrijding', 'overig']
             && (!('vehicleId' in d) || isStr(d.vehicleId, 1, 100))
             && (!('tripId' in d) || isStr(d.tripId, 1, 100))
             && (!('expires' in d) || (d.expires is string && d.expires.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')))
+            && (!('country' in d) || (d.country is string && d.country.matches('^[A-Z]{2}$')))
             && (!('note' in d) || isStr(d.note, 1, 1000))
             && (!('url' in d) || (isStr(d.url, 9, 500) && d.url.matches('^https://[^ ]+$')))
             && (!('file' in d) || isValidDocFile(d.file))

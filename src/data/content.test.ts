@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { CONTENT_ITEMS, COUNTRIES, TOPICS } from './index';
 import { DEFAULT_PROFILES, type ContentItem, type ListItem, type MomentKind, type Source, type Trip, type Vehicle } from '../model/types';
+import type { DocFacts } from '../model/documents';
 import { DEPARTURE_KINDS, listFor, momentKey, momentsOf, placeholdersOf } from '../engine';
 import { genericVehicle, ownerLikeVehicle, skiTrip, summerTrip, vehicle } from '../engine/fixtures';
 
@@ -258,13 +259,16 @@ describe('content for any family', () => {
   it('still gives the fully equipped family on a ski trip its equipment-specific tasks', () => {
     for (const k of [
       'eisex-aan', 'gas-duocontrol-rijden', 'best-frostcontrol', 'best-stroom-16a', 'tus-parkeren', 'best-parkeren',
-      'kettingen-oefenen', 'pak-kettingen', 'pak-winterbanden', 'camping-alu-ruil', 'dag-w-skischoenen', 'best-skirek',
+      'kettingen-oefenen', 'pak-kettingen', 'winterbanden-profiel', 'camping-alu-ruil', 'dag-w-skischoenen', 'best-skirek',
       'best-cee', 'tus-stroom', 'best-inchecken', 'vignet-at', 'weer-kettingen-vertrek', 'dag-w-accu', 'best-sat',
     ]) expect(ownerKeys, k).toContain(k);
     for (const k of ['tus-parkeren-hand', 'kettingen-regelen', 'winterbanden-regelen', 'tol-zwaar-at', 'dag-w-lithium', 'best-boiler-vullen', 'gas-dicht-rijden']) {
       expect(ownerKeys, k).not.toContain(k);
     }
-    expect(textOf(owner, 'gasflessen-vol')).toBe('Gasflessen vol: 2× 11 kg');
+    // Winter: one gas task that also says propane (gasflessen-vol is the summer/between-season version).
+    expect(textOf(owner, 'gas-propaan')).toBe('Gasflessen vol met propaan, geen butaan (butaan stopt rond 0 °C): 2× 11 kg');
+    expect(textOf(owner, 'gasflessen-vol')).toBeUndefined();
+    expect(textOf(wholeTrip(summerTrip(), ownerLikeVehicle), 'gasflessen-vol')).toBe('Gasflessen vol: 2× 11 kg');
     const summer = wholeTrip(summerTrip({ countries: ['NL', 'IT'], stops: [] }), ownerLikeVehicle);
     expect(textOf(summer, 'fietsen-gewicht')).toBe('Fietsen mee? Drager en fietsen samen max. 60 kg');
     expect(keysOf(summer)).toContain('land-it-es-fietsbord');
@@ -282,16 +286,79 @@ describe('content for any family', () => {
     for (const l of wholeTrip(skiTrip(), noGas)) expect(`${l.item.text} ${l.item.detail ?? ''}`, l.item.key).not.toMatch(/gasfles|propaan|butaan/i);
   });
 
-  it('breakdown task: the number when it is set, else a prompt to fill it in', () => {
+  it('breakdown task: only a prompt when no number is set (the number itself is on the trip)', () => {
     const pech: Vehicle = { ...genericVehicle, breakdown: { provider: 'vab', name: 'VAB', phone: '+32 3 253 65 65' } };
-    const withData = wholeTrip(skiTrip(), pech);
-    expect(textOf(withData, 'pechhulp-nummer')).toBe('Pechhulpnummer bij de hand: VAB +32 3 253 65 65');
-    expect(keysOf(withData)).not.toContain('pechhulp-invullen');
-    for (const v of [genericVehicle, null]) {
-      const keys = keysOf(wholeTrip(skiTrip(), v));
-      expect(keys).toContain('pechhulp-invullen');
-      expect(keys).not.toContain('pechhulp-nummer');
-    }
+    expect(keysOf(wholeTrip(skiTrip(), pech))).not.toContain('pechhulp-invullen');
+    for (const v of [genericVehicle, null]) expect(keysOf(wholeTrip(skiTrip(), v))).toContain('pechhulp-invullen');
+  });
+
+  it('asks about MOT and gas inspection only while the camper has no due date for them', () => {
+    const dated = (keys: string[]): Vehicle => ({ ...genericVehicle, maintenance: keys.map(key => ({ key, label: key, due: '2031-06-01', intervalMonths: 12 })) });
+    for (const v of [genericVehicle, null]) for (const k of ['apk-onderhoud']) expect(keysOf(wholeTrip(skiTrip(), v)), k).toContain(k);
+    expect(keysOf(wholeTrip(skiTrip(), genericVehicle))).toContain('gas-keuring');
+    const all = keysOf(wholeTrip(skiTrip(), dated(['apk', 'onderhoud', 'gaskeuring', 'gasdrukregelaar'])));
+    for (const k of ['apk-onderhoud', 'gas-keuring']) expect(all, k).not.toContain(k);
+    // One date still missing: keep asking.
+    expect(keysOf(wholeTrip(skiTrip(), dated(['apk', 'gaskeuring'])))).toContain('apk-onderhoud');
+  });
+
+  it('asks to email the campsite only while a stop still lacks site facts', () => {
+    const known = { amps: 16, plug: 'cee' as const, waterAtPitch: true, drainAtPitch: false };
+    const t = skiTrip();
+    expect(keysOf(wholeTrip(t, genericVehicle))).toContain('camping-mailen');
+    const filled = skiTrip({ stops: t.stops.map(s => ({ ...s, site: { ...s.site, ...known } })) });
+    expect(keysOf(wholeTrip(filled, genericVehicle))).not.toContain('camping-mailen');
+    // A camperplaats you can't email does not count.
+    const aire = skiTrip({ stops: t.stops.map((s, i) => ({ ...s, site: i === 0 ? { kind: 'camperplaats' as const } : { ...s.site, ...known } })) });
+    expect(keysOf(wholeTrip(aire, genericVehicle))).not.toContain('camping-mailen');
+    expect(keysOf(wholeTrip(skiTrip({ stops: [] }), genericVehicle))).not.toContain('camping-mailen');
+  });
+
+  it('drops one-time tasks done for this camper on another trip, keeps them ticked on that trip', () => {
+    const done: Vehicle = { ...ownerLikeVehicle, onceDone: { 'kettingen-oefenen': { tripId: 'elders', at: 1, by: 'u' } } };
+    expect(keysOf(wholeTrip(skiTrip(), ownerLikeVehicle))).toContain('kettingen-oefenen');
+    expect(keysOf(wholeTrip(skiTrip(), done))).not.toContain('kettingen-oefenen');
+    const here: Vehicle = { ...ownerLikeVehicle, onceDone: { 'kettingen-oefenen': { tripId: skiTrip().id, at: 1, by: 'u' } } };
+    expect(keysOf(wholeTrip(skiTrip(), here))).toContain('kettingen-oefenen');
+  });
+
+  it('sums up gear that stays in the camper in one packing task', () => {
+    const fixed: Vehicle = { ...ownerLikeVehicle, fixedGear: ['pak-cee', 'pak-waterslang', 'pak-sneeuwschep'] };
+    const before = keysOf(wholeTrip(skiTrip(), ownerLikeVehicle));
+    expect(before).not.toContain('vaste-uitrusting');
+    const list = wholeTrip(skiTrip(), fixed);
+    const keys = keysOf(list);
+    for (const k of fixed.fixedGear!) expect(keys, k).not.toContain(k);
+    const summary = list.find(l => l.item.key === 'vaste-uitrusting')!;
+    expect(summary.item.detail).toContain('CEE');
+    expect(summary.item.detail).toContain('Sneeuwschep');
+    // Only fixable packing tasks can be left out.
+    expect(CONTENT_ITEMS.filter(i => i.fixable).every(i => i.moment === 'inpakken')).toBe(true);
+  });
+
+  it('drops document tasks once a valid document for the trip is stored', () => {
+    const trip = skiTrip();
+    const keys = (documents?: DocFacts[]) => new Set(momentsOf(trip).flatMap(ref =>
+      listFor(ref, { trip, vehicle: ownerLikeVehicle, content: CONTENT_ITEMS, custom: [], done: {}, documents })).map(l => l.item.key));
+    for (const k of ['imv-printen', 'reisverzekering', 'vignet-at', 'documenten-kopie']) expect(keys(undefined), k).toContain(k);
+    for (const k of ['imv-printen', 'reisverzekering', 'vignet-at']) expect(keys([]), k).toContain(k);
+    const stored = keys([
+      { type: 'verzekering', vehicleId: trip.vehicleId ?? undefined },
+      { type: 'kenteken' },
+      { type: 'reisverzekering', expires: '2031-01-01' },
+      { type: 'vignet', country: 'AT', expires: '2030-12-31' },
+    ]);
+    for (const k of ['imv-printen', 'reisverzekering', 'vignet-at', 'documenten-kopie']) expect(stored, k).not.toContain(k);
+    // An expired vignette, or one for another country, does not count.
+    expect(keys([{ type: 'vignet', country: 'AT', expires: '2030-01-05' }])).toContain('vignet-at');
+    expect(keys([{ type: 'vignet', country: 'CH', expires: '2031-01-01' }])).toContain('vignet-at');
+  });
+
+  it('asks about snow chains only on routes through countries with chain rules', () => {
+    const nl = skiTrip({ countries: ['NL'], stops: skiTrip().stops.map(s => ({ ...s, country: 'NL' })) });
+    const keys = keysOf(wholeTrip(nl, ownerLikeVehicle));
+    for (const k of ['kettingen-oefenen', 'pak-kettingen', 'dag-w-kettingen', 'weer-kettingen-vertrek', 'pak-hoofdlamp']) expect(keys, k).not.toContain(k);
+    expect(keysOf(wholeTrip(skiTrip(), ownerLikeVehicle))).toContain('pak-kettingen');
   });
 
   it('fills every placeholder from a condition on the same vehicle path', () => {

@@ -10,10 +10,6 @@
   "imv-printen": {
     "text": "Imprime y revisa el IMV (certificado del seguro)"
   },
-  "pechhulp-nummer": {
-    "text": "Ten a mano el número de asistencia en carretera: {breakdown.name} {breakdown.phone}",
-    "detail": "Guarda también el número en tu teléfono y lleva tu número de socio o de póliza. Durante el viaje aparece arriba del todo en el viaje (¿Avería en ruta?)."
-  },
   "pechhulp-invullen": {
     "text": "Indica tu servicio de asistencia en carretera en la autocaravana (Autocaravana › Asistencia en carretera)",
     "detail": "Elige tu asistencia en carretera (p. ej., a través del seguro del coche o de un club automovilístico): así el número aparece durante el viaje arriba del todo, listo para llamar."
@@ -149,7 +145,7 @@
     "text": "Bombonas de gas llenas: {gasBottles.count}× {gasBottles.kg} kg"
   },
   "gas-propaan": {
-    "text": "Invierno: propano, no butano (el butano deja de funcionar en torno a 0 °C)"
+    "text": "Bombonas llenas de propano, no butano (el butano deja de funcionar hacia 0 °C): {gasBottles.count}× {gasBottles.kg} kg"
   },
   "route-gepland": {
     "text": "Ruta y primera noche planificadas"
@@ -175,9 +171,6 @@
   "fietsen-gewicht": {
     "text": "¿Llevas bicis? Portabicicletas y bicis juntos máx. {bikeRackMaxKg} kg",
     "detail": "Las bicis eléctricas pesan fácilmente 25 kg cada una y el portabicis ± 12 kg: quita la batería y compruébalo en el viaje, en Peso."
-  },
-  "koelkast-winterafdekking-klaar": {
-    "text": "Ten a punto las tapas de invierno para las rejillas del frigorífico"
   },
   "accu-laden": {
     "text": "Autocaravana enchufada: carga del todo la batería de servicio"
@@ -271,14 +264,8 @@
   "pak-ventilator": {
     "text": "Ventilador de 12 V o USB"
   },
-  "pak-winterbanden": {
-    "text": "Neumáticos de invierno (3PMSF) revisados"
-  },
   "pak-kettingen": {
     "text": "Cadenas para nieve, practicadas en casa"
-  },
-  "pak-propaan": {
-    "text": "Gas propano (no butano) + bombona de reserva"
   },
   "pak-antivries": {
     "text": "Anticongelante en el limpiaparabrisas"
@@ -828,5 +815,8 @@
   },
   "route-pas-dicht": {
     "text": "Un puerto de montaña cerca de tu ruta está cerrado entonces o es demasiado estrecho para la autocaravana: planifica otra carretera (ver Atento en el camino)"
+  },
+  "vaste-uitrusting": {
+    "text": "¿El equipo fijo de la autocaravana sigue completo?"
   }
 }

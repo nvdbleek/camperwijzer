@@ -10,10 +10,6 @@
   "imv-printen": {
     "text": "Print and check the IMV (proof of insurance)"
   },
-  "pechhulp-nummer": {
-    "text": "Breakdown number at hand: {breakdown.name} {breakdown.phone}",
-    "detail": "Also save the number in your phone and take your membership or policy number with you. On the road it is shown at the top of the trip (Broken down?)."
-  },
   "pechhulp-invullen": {
     "text": "Add your breakdown service to the motorhome (Motorhome › Breakdown cover)",
     "detail": "Choose your breakdown cover (e.g. via your car insurance or a motoring club): the number is then shown at the top of the trip on the road, ready to call."
@@ -149,7 +145,7 @@
     "text": "Gas bottles full: {gasBottles.count}× {gasBottles.kg} kg"
   },
   "gas-propaan": {
-    "text": "Winter: propane, not butane (butane stops working at around 0 °C)"
+    "text": "Gas bottles full of propane, not butane (butane stops working at around 0 °C): {gasBottles.count}× {gasBottles.kg} kg"
   },
   "route-gepland": {
     "text": "Route and first overnight stop planned"
@@ -175,9 +171,6 @@
   "fietsen-gewicht": {
     "text": "Taking bikes? Rack and bikes together max. {bikeRackMaxKg} kg",
     "detail": "E-bikes easily weigh 25 kg each and the rack itself ± 12 kg: remove the battery and check it on the trip under Weight."
-  },
-  "koelkast-winterafdekking-klaar": {
-    "text": "Get the winter covers for the fridge vents ready"
   },
   "accu-laden": {
     "text": "Motorhome on mains power: fully charge the leisure battery"
@@ -271,14 +264,8 @@
   "pak-ventilator": {
     "text": "12 V or USB fan"
   },
-  "pak-winterbanden": {
-    "text": "Winter tyres (3PMSF) checked"
-  },
   "pak-kettingen": {
     "text": "Snow chains, practised at home"
-  },
-  "pak-propaan": {
-    "text": "Propane gas (not butane) + spare bottle"
   },
   "pak-antivries": {
     "text": "Antifreeze in the screenwash"
@@ -828,5 +815,8 @@
   },
   "route-pas-dicht": {
     "text": "A mountain pass near your route is closed then or too tight for the motorhome: plan another road (see Watch out on the way)"
+  },
+  "vaste-uitrusting": {
+    "text": "Gear that stays in the camper still complete?"
   }
 }

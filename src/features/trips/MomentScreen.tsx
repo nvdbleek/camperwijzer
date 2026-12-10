@@ -7,7 +7,7 @@ import { PRE_TRIP_KINDS, isArrival, isDeparture, momentKey, parseMomentKey, sche
 import { useT, type Key } from '../../i18n';
 import { momentTitle } from '../../i18n/format';
 import { rich } from '../../i18n/rich';
-import { addCustom, deleteCustom, setAssignment, setCheck, setClaim, useMembers, useProfiles } from './data';
+import { addCustom, deleteCustom, setAssignment, setCheck, setClaim, syncOnce, useMembers, useProfiles } from './data';
 import { AssigneeChip, Field, Progress, StickyActions, Switch } from './components';
 import { fmtWhen, visibleFor, type Filter } from './tripUtils';
 import { useTripModel } from './useTripModel';
@@ -52,6 +52,9 @@ export function MomentScreen() {
       haptic();
       background(setCheck(g, m.trip.id, hit.checkId, true, { uid: user.uid, name: me?.name || user.displayName || t('common.someone') }),
         e => alert(t('common.saveFailed', { msg: e.message })));
+      if (hit.item.once && !hit.own && me?.role !== 'kind') {
+        background(syncOnce(g, m.trip, m.input?.vehicle ?? null, hit.item.key, true, user.uid), e => alert(t('common.saveFailed', { msg: e.message })));
+      }
     }
     if (hit || !m.loading) setParams(p => { p.delete('done'); return p; }, { replace: true });
   }, [doneParam, g, m.trip, m.loading, list, m.checkMap, user, me, setParams]);
@@ -100,6 +103,8 @@ export function MomentScreen() {
     haptic(done ? 15 : 8);
     const patch: Partial<Check> = done ? { done, by: uid, byName: myName } : { done, by: null, byName: '' };
     optimistic(l.checkId, patch, setCheck(g, trip.id, l.checkId, done, { uid, name: myName }));
+    // One-time task: remember it on the camper (or forget it again when unticked on this trip).
+    if (l.item.once && !l.own && adult) background(syncOnce(g, trip, m.input?.vehicle ?? null, l.item.key, done, uid), e => alert(t('common.saveFailed', { msg: e.message })));
   };
   const claim = (l: ListItem, on: boolean) => {
     haptic();
@@ -175,6 +180,7 @@ export function MomentScreen() {
                         </button>)}
                     {l.item.topic && <Link className="s-chip" to={`/gids/${l.item.topic}`}><Icon name="info" size={16} />{t('list.explain')}</Link>}
                     {l.recurring && <span className="badge">{t('reuse.recurringBadge')}</span>}
+                    {l.item.once && !l.own && <span className="badge" title={t('list.onceHint')}>{t('list.once')}</span>}
                     {adult && customId && <button className="s-chip" onClick={() => convert('recurring', customId)}><Icon name="swap" size={16} />{t('reuse.makeRecurring')}</button>}
                     {adult && recurringId && <button className="s-chip" onClick={() => convert('trip', recurringId)}><Icon name="swap" size={16} />{t('reuse.onlyThisTrip')}</button>}
                     {customId && <button className="s-chip" aria-label={t('list.deleteOwn')} onClick={() => setConfirmDel({ id: customId, text: l.item.text })}><Icon name="close" size={16} /></button>}
