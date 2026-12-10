@@ -341,6 +341,16 @@ export interface ItemCondition {
    * lt/gt/eq need a known value; `ne` also holds when the value is unknown (e.g. {"pitchGas":{"ne":true}}).
    */
   site?: Record<string, { lt?: number; gt?: number; eq?: string | number | boolean; ne?: string | number | boolean }>;
+  /**
+   * Only when a stop still lacks one of these SiteFacts (e.g. ["amps","plug"]): this stop, or on a non-stop moment
+   * any stop that is not known to be a camperplaats. A trip without stops never matches.
+   */
+  siteUnknown?: string[];
+  /**
+   * Only when the vehicle has no due date for at least one of these maintenance items (src/model/maintenance.ts keys,
+   * e.g. ["apk"]); also without a vehicle. With a date, the trip's maintenance note warns instead.
+   */
+  maintenanceUnknown?: string[];
   /** Only when the trip has children. */
   children?: boolean;
   /** Only when the weather forecast for this (travel) moment has one of these flags (src/model/weather.ts). */

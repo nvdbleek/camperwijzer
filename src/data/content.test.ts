@@ -282,16 +282,32 @@ describe('content for any family', () => {
     for (const l of wholeTrip(skiTrip(), noGas)) expect(`${l.item.text} ${l.item.detail ?? ''}`, l.item.key).not.toMatch(/gasfles|propaan|butaan/i);
   });
 
-  it('breakdown task: the number when it is set, else a prompt to fill it in', () => {
+  it('breakdown task: only a prompt when no number is set (the number itself is on the trip)', () => {
     const pech: Vehicle = { ...genericVehicle, breakdown: { provider: 'vab', name: 'VAB', phone: '+32 3 253 65 65' } };
-    const withData = wholeTrip(skiTrip(), pech);
-    expect(textOf(withData, 'pechhulp-nummer')).toBe('Pechhulpnummer bij de hand: VAB +32 3 253 65 65');
-    expect(keysOf(withData)).not.toContain('pechhulp-invullen');
-    for (const v of [genericVehicle, null]) {
-      const keys = keysOf(wholeTrip(skiTrip(), v));
-      expect(keys).toContain('pechhulp-invullen');
-      expect(keys).not.toContain('pechhulp-nummer');
-    }
+    expect(keysOf(wholeTrip(skiTrip(), pech))).not.toContain('pechhulp-invullen');
+    for (const v of [genericVehicle, null]) expect(keysOf(wholeTrip(skiTrip(), v))).toContain('pechhulp-invullen');
+  });
+
+  it('asks about MOT and gas inspection only while the camper has no due date for them', () => {
+    const dated = (keys: string[]): Vehicle => ({ ...genericVehicle, maintenance: keys.map(key => ({ key, label: key, due: '2031-06-01', intervalMonths: 12 })) });
+    for (const v of [genericVehicle, null]) for (const k of ['apk-onderhoud']) expect(keysOf(wholeTrip(skiTrip(), v)), k).toContain(k);
+    expect(keysOf(wholeTrip(skiTrip(), genericVehicle))).toContain('gas-keuring');
+    const all = keysOf(wholeTrip(skiTrip(), dated(['apk', 'onderhoud', 'gaskeuring', 'gasdrukregelaar'])));
+    for (const k of ['apk-onderhoud', 'gas-keuring']) expect(all, k).not.toContain(k);
+    // One date still missing: keep asking.
+    expect(keysOf(wholeTrip(skiTrip(), dated(['apk', 'gaskeuring'])))).toContain('apk-onderhoud');
+  });
+
+  it('asks to email the campsite only while a stop still lacks site facts', () => {
+    const known = { amps: 16, plug: 'cee' as const, waterAtPitch: true, drainAtPitch: false };
+    const t = skiTrip();
+    expect(keysOf(wholeTrip(t, genericVehicle))).toContain('camping-mailen');
+    const filled = skiTrip({ stops: t.stops.map(s => ({ ...s, site: { ...s.site, ...known } })) });
+    expect(keysOf(wholeTrip(filled, genericVehicle))).not.toContain('camping-mailen');
+    // A camperplaats you can't email does not count.
+    const aire = skiTrip({ stops: t.stops.map((s, i) => ({ ...s, site: i === 0 ? { kind: 'camperplaats' as const } : { ...s.site, ...known } })) });
+    expect(keysOf(wholeTrip(aire, genericVehicle))).not.toContain('camping-mailen');
+    expect(keysOf(wholeTrip(skiTrip({ stops: [] }), genericVehicle))).not.toContain('camping-mailen');
   });
 
   it('fills every placeholder from a condition on the same vehicle path', () => {

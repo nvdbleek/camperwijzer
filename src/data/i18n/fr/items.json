@@ -10,10 +10,6 @@
   "imv-printen": {
     "text": "Imprimer et vérifier l'IMV (attestation d'assurance)"
   },
-  "pechhulp-nummer": {
-    "text": "Numéro d'assistance dépannage à portée de main : {breakdown.name} {breakdown.phone}",
-    "detail": "Enregistrez aussi le numéro dans votre téléphone et emportez votre numéro d'adhérent ou de contrat. En route, il figure en haut du voyage (Une panne ?)."
-  },
   "pechhulp-invullen": {
     "text": "Renseignez votre assistance dépannage dans le camping-car (Camping-car › Assistance dépannage)",
     "detail": "Choisissez votre assistance (par ex. via votre assurance auto ou un automobile-club) : le numéro figurera alors en haut du voyage, prêt à être appelé."

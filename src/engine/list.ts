@@ -110,6 +110,16 @@ export function matches(when: ItemCondition | undefined, ctx: ConditionContext):
       if (c.eq !== undefined && v !== c.eq) return false;
     }
   }
+  if (when.siteUnknown?.length) {
+    const unknown = (st: Stop) => when.siteUnknown!.some(k => getPath(st.site ?? {}, k) === undefined);
+    const ok = stop ? unknown(stop) : (trip.stops ?? []).some(st => st.site?.kind !== 'camperplaats' && unknown(st));
+    if (!ok) return false;
+  }
+  if (when.maintenanceUnknown?.length) {
+    const items = vehicle?.maintenance ?? [];
+    const known = (k: string) => items.some(m => m.key === k && !!m.due);
+    if (!when.maintenanceUnknown.some(k => !known(k))) return false;
+  }
   return true;
 }
 

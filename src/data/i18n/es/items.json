@@ -10,10 +10,6 @@
   "imv-printen": {
     "text": "Imprime y revisa el IMV (certificado del seguro)"
   },
-  "pechhulp-nummer": {
-    "text": "Ten a mano el número de asistencia en carretera: {breakdown.name} {breakdown.phone}",
-    "detail": "Guarda también el número en tu teléfono y lleva tu número de socio o de póliza. Durante el viaje aparece arriba del todo en el viaje (¿Avería en ruta?)."
-  },
   "pechhulp-invullen": {
     "text": "Indica tu servicio de asistencia en carretera en la autocaravana (Autocaravana › Asistencia en carretera)",
     "detail": "Elige tu asistencia en carretera (p. ej., a través del seguro del coche o de un club automovilístico): así el número aparece durante el viaje arriba del todo, listo para llamar."

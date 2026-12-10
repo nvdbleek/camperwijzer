@@ -59,26 +59,6 @@
   "topic": "verzekering"
  },
  {
-  "key": "pechhulp-nummer",
-  "moment": "vooraf-14",
-  "text": "Pechhulpnummer bij de hand: {breakdown.name} {breakdown.phone}",
-  "profile": "ouders",
-  "when": {
-   "vehicle": {
-    "breakdown.phone": {
-     "set": true
-    }
-   }
-  },
-  "source": {
-   "kind": "eigen",
-   "checked": false,
-   "ref": "legacy/index.html"
-  },
-  "topic": "storing",
-  "detail": "Zet het nummer ook in je telefoon en neem je lidmaatschaps- of polisnummer mee. Onderweg staat het bovenaan de trip (Pech onderweg?)."
- },
- {
   "key": "pechhulp-invullen",
   "moment": "vooraf-14",
   "text": "Vul je pechhulpdienst in bij de camper (Camper › Pechhulp)",
@@ -120,7 +100,13 @@
    "checked": false,
    "ref": "legacy/index.html"
   },
-  "topic": "voorjaarscheck"
+  "topic": "voorjaarscheck",
+  "when": {
+   "maintenanceUnknown": [
+    "apk",
+    "onderhoud"
+   ]
+  }
  },
  {
   "key": "gas-keuring",
@@ -138,7 +124,11 @@
     "gasBottles.count": {
      "gt": 0
     }
-   }
+   },
+   "maintenanceUnknown": [
+    "gaskeuring",
+    "gasdrukregelaar"
+   ]
   }
  },
  {
@@ -151,7 +141,15 @@
    "checked": false,
    "ref": "campsite-research.md"
   },
-  "topic": "camping-vragen"
+  "topic": "camping-vragen",
+  "when": {
+   "siteUnknown": [
+    "amps",
+    "plug",
+    "waterAtPitch",
+    "drainAtPitch"
+   ]
+  }
  },
  {
   "key": "camping-winterafvoer",

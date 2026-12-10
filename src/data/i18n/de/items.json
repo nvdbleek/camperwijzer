@@ -10,10 +10,6 @@
   "imv-printen": {
     "text": "IVK (Versicherungsnachweis) ausdrucken und prüfen"
   },
-  "pechhulp-nummer": {
-    "text": "Pannenhilfe-Nummer griffbereit: {breakdown.name} {breakdown.phone}",
-    "detail": "Speichere die Nummer auch in deinem Handy und nimm deine Mitglieds- oder Policennummer mit. Unterwegs steht sie oben in der Reise (Panne unterwegs?)."
-  },
   "pechhulp-invullen": {
     "text": "Trag deine Pannenhilfe beim Wohnmobil ein (Wohnmobil › Pannenhilfe)",
     "detail": "Wähle deine Pannenhilfe (z. B. über deine Kfz-Versicherung oder einen Automobilclub): Die Nummer steht dann unterwegs oben in der Reise, bereit zum Anrufen."

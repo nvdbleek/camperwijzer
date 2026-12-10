@@ -10,10 +10,6 @@
   "imv-printen": {
     "text": "Print and check the IMV (proof of insurance)"
   },
-  "pechhulp-nummer": {
-    "text": "Breakdown number at hand: {breakdown.name} {breakdown.phone}",
-    "detail": "Also save the number in your phone and take your membership or policy number with you. On the road it is shown at the top of the trip (Broken down?)."
-  },
   "pechhulp-invullen": {
     "text": "Add your breakdown service to the motorhome (Motorhome › Breakdown cover)",
     "detail": "Choose your breakdown cover (e.g. via your car insurance or a motoring club): the number is then shown at the top of the trip on the road, ready to call."
