@@ -9,7 +9,7 @@ import { deleteObject, getBytes, ref, uploadBytes } from 'firebase/storage';
 import { db } from '../../lib/firebase';
 import { storage } from '../../lib/storage';
 import { P } from '../../model/paths';
-import { DOC_MAX_BYTES, docFileFor, docFilePath, type DocType, type TravelDoc, type TravelDocDoc } from '../../model/documents';
+import { COUNTRY_DOC_TYPES, DOC_MAX_BYTES, docFileFor, docFilePath, type DocType, type TravelDoc, type TravelDocDoc } from '../../model/documents';
 
 export interface DocDraft {
   title: string;
@@ -17,11 +17,13 @@ export interface DocDraft {
   vehicleId?: string;
   tripId?: string;
   expires?: string;
+  /** Only for COUNTRY_DOC_TYPES; dropped for other types. */
+  country?: string;
   note?: string;
   url?: string;
 }
 
-const OPTIONAL = ['vehicleId', 'tripId', 'expires', 'note', 'url'] as const;
+const OPTIONAL = ['vehicleId', 'tripId', 'expires', 'country', 'note', 'url'] as const;
 
 export const newDocId = (g: string) => doc(collection(db, P.documents(g))).id;
 const docRef = (g: string, id: string) => doc(db, P.document(g, id));
@@ -33,6 +35,7 @@ export function cleanDraft(d: DocDraft): DocDraft {
     const v = d[k]?.trim();
     if (v) out[k] = v;
   }
+  if (out.country && !COUNTRY_DOC_TYPES.includes(out.type)) delete out.country;
   return out;
 }
 

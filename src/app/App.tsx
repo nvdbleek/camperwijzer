@@ -52,10 +52,11 @@ function Shell() {
   // Tick a task straight from the in-app push snackbar (loaded lazily: keeps the trips code out of the shell).
   const tick = async (tripId: string, checkId: string) => {
     if (!g) return;
-    const { setCheck } = await import('../features/trips/data');
+    const { setCheck, syncOnceFromPush } = await import('../features/trips/data');
     // Not awaited: offline the server confirmation only comes after reconnecting (Firestore queues the write).
     background(setCheck(g, tripId, checkId, true, { uid: user.uid, name: s.me?.name || user.displayName || t('common.someone') }),
       e => console.warn('Afvinken mislukt', e));
+    if (s.me?.role !== 'kind') background(syncOnceFromPush(g, tripId, checkId, user.uid), e => console.warn('Eenmalige taak onthouden mislukt', e));
   };
   // Wait for users/{uid}: "no group yet" must be certain before onboarding creates a personal group.
   if (!s.groupId && s.groupLoading) return <Page><Empty>{t('common.loading')}</Empty></Page>;

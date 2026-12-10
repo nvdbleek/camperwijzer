@@ -9,7 +9,9 @@ import {
   collection,
   collectionGroup,
   deleteDoc,
+  deleteField,
   doc,
+  FieldPath,
   getDoc,
   getDocs,
   query,
@@ -502,6 +504,24 @@ describe('trips, profiles, vehicles', () => {
     await assertFails(setDoc(at, { ...v, breakdown: { ...b, email: 'pech@example.com' } }));
     await assertFails(setDoc(at, { ...v, breakdown: '+31 70 314 14 14' }));
     await assertFails(setDoc(doc(db(env, 'kid'), `groups/${G}/vehicles/pech`), { ...v, breakdown: b }));
+  });
+
+  it('vehicle one-time tasks and fixed gear: adults write, kids cannot, sizes are limited', async () => {
+    const f = db(env, 'papa');
+    const v = {
+      name: 'Camper', make: 'Merk', model: 'Model', year: 2025, massKg: 3500,
+      fuel: 'diesel', gearbox: 'automaat', equipment: { heating: 'combi-gas' }, maintenance: [],
+    };
+    const at = doc(f, `groups/${G}/vehicles/once`);
+    await assertSucceeds(setDoc(at, { ...v, fixedGear: ['pak-cee', 'pak-waterslang'], onceDone: {} }));
+    // A tick on a trip (syncOnce) and taking it back.
+    await assertSucceeds(updateDoc(at, new FieldPath('onceDone', 'kettingen-oefenen'), { tripId: 't1', at: 1, by: 'papa' }));
+    await assertSucceeds(updateDoc(at, new FieldPath('onceDone', 'kettingen-oefenen'), deleteField()));
+    await assertFails(updateDoc(doc(db(env, 'kid'), `groups/${G}/vehicles/once`), new FieldPath('onceDone', 'kettingen-oefenen'), { tripId: 't1', at: 1, by: 'kid' }));
+    await assertFails(setDoc(at, { ...v, fixedGear: 'pak-cee' }));
+    await assertFails(setDoc(at, { ...v, fixedGear: Array.from({ length: 61 }, (_, i) => `k${i}`) }));
+    await assertFails(setDoc(at, { ...v, onceDone: ['kettingen-oefenen'] }));
+    await assertFails(setDoc(at, { ...v, onceDone: Object.fromEntries(Array.from({ length: 61 }, (_, i) => [`k${i}`, { tripId: 't', at: 1, by: 'papa' }])) }));
   });
 
   it('vehicle maintenance: items with lastDone, at most 30', async () => {

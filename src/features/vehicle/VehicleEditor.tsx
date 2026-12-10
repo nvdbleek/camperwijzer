@@ -11,6 +11,7 @@ import {
 } from './helpers';
 import { MaintenanceSection, fmtDate } from './MaintenanceSection';
 import { BreakdownSection } from './BreakdownSection';
+import { TaskSettingsSection } from './TaskSettingsSection';
 import { useT, type Key } from '../../i18n';
 import { breakdownErrorText, maintLabel } from '../../i18n/domain';
 import { localizeEngine } from '../../i18n/format';
@@ -73,7 +74,8 @@ export function VehicleEditor() {
     if (pechErr) { show(pechErr); return; }
     setBusy(true);
     try {
-      const toSave = { ...v, name: v.name.trim() || `${v.make} ${v.model}`.trim() };
+      // onceDone is written by ticks on trips: keep the live value, never the copy taken when the form opened.
+      const toSave = { ...v, name: v.name.trim() || `${v.make} ${v.model}`.trim(), onceDone: live.data?.onceDone };
       const r = await settle(saveVehicle(g, toSave), e => show(errText(e)));
       setBase(toSave); setDraft(toSave);
       show(savedMsg(r, t('common.saved')));
@@ -95,6 +97,18 @@ export function VehicleEditor() {
     // Shown at once: offline the server confirmation only comes after reconnecting (the write is queued).
     background(saveVehicle(g, stored), e => show(errText(e)));
     show(t('ve.doneSaved', { label: item ? maintLabel(item) : t('maint.title'), date: item ? fmtDate(item.due) : '' }));
+  }
+
+  /** "Opnieuw vragen": the one-time task comes back on trips (saved at once, like "Gedaan"). */
+  function askAgain(key: string) {
+    if (isNew || !base) return;
+    haptic();
+    const onceDone = { ...live.data?.onceDone };
+    delete onceDone[key];
+    const stored = { ...base, onceDone };
+    setBase(stored);
+    setDraft({ ...v, onceDone });
+    background(saveVehicle(g, stored), e => show(errText(e)));
   }
 
   async function remove() {
@@ -216,6 +230,9 @@ export function VehicleEditor() {
 
       <MaintenanceSection items={v.maintenance} today={today} disabled={dis}
         onChange={maintenance => set({ maintenance })} onDone={done} />
+
+      <TaskSettingsSection fixedGear={v.fixedGear ?? []} onceDone={live.data?.onceDone ?? {}} disabled={dis}
+        onFixedGear={fixedGear => set({ fixedGear })} onAskAgain={askAgain} />
       <p className="muted" style={{ fontSize: 13, margin: '0 4px' }}>{t('ve.noNumbers')}</p>
     </Page>
 

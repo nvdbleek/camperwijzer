@@ -145,7 +145,7 @@
     "text": "Gasflaschen voll: {gasBottles.count}× {gasBottles.kg} kg"
   },
   "gas-propaan": {
-    "text": "Winter: Propan, kein Butan (Butan versagt um 0 °C)"
+    "text": "Gasflaschen voll mit Propan, kein Butan (Butan versagt um 0 °C): {gasBottles.count}× {gasBottles.kg} kg"
   },
   "route-gepland": {
     "text": "Route und erste Übernachtung geplant"
@@ -171,9 +171,6 @@
   "fietsen-gewicht": {
     "text": "Fahrräder dabei? Träger und Räder zusammen max. {bikeRackMaxKg} kg",
     "detail": "E-Bikes wiegen schnell 25 kg pro Stück und der Träger selbst ± 12 kg: Nimm den Akku ab und rechne bei der Reise unter Gewicht nach."
-  },
-  "koelkast-winterafdekking-klaar": {
-    "text": "Winterabdeckung für die Kühlschrankgitter bereitlegen"
   },
   "accu-laden": {
     "text": "Wohnmobil an den Strom: Aufbaubatterie ganz vollladen"
@@ -267,14 +264,8 @@
   "pak-ventilator": {
     "text": "12-V- oder USB-Ventilator"
   },
-  "pak-winterbanden": {
-    "text": "Winterreifen (3PMSF) geprüft"
-  },
   "pak-kettingen": {
     "text": "Schneeketten, zu Hause geübt"
-  },
-  "pak-propaan": {
-    "text": "Propangas (kein Butan) + Reserveflasche"
   },
   "pak-antivries": {
     "text": "Frostschutz im Scheibenwaschwasser"
@@ -824,5 +815,8 @@
   },
   "route-pas-dicht": {
     "text": "Ein Pass an deiner Route ist dann gesperrt oder zu eng für das Wohnmobil: plane eine andere Strecke (siehe Unterwegs beachten)"
+  },
+  "vaste-uitrusting": {
+    "text": "Feste Ausrüstung im Wohnmobil noch vollständig?"
   }
 }

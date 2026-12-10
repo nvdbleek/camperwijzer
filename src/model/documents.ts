@@ -6,11 +6,15 @@
 import { daysUntil } from './maintenance';
 import type { Millis, Trip } from './types';
 
-export const DOC_TYPES = ['kenteken', 'verzekering', 'pechhulp', 'vignet', 'camping', 'acsi', 'veerboot', 'aanrijding', 'overig'] as const;
+export const DOC_TYPES = ['kenteken', 'verzekering', 'pechhulp', 'reisverzekering', 'vignet', 'camping', 'acsi', 'veerboot', 'aanrijding', 'overig'] as const;
 export type DocType = (typeof DOC_TYPES)[number];
 
 /** Types that belong to the camper rather than to one trip (offline by default, shown on every trip). */
 export const VEHICLE_DOC_TYPES: readonly DocType[] = ['kenteken', 'verzekering', 'pechhulp'];
+/** Types that belong to every trip without a link: camper documents plus the travel insurance (and EHIC). */
+export const EVERY_TRIP_DOC_TYPES: readonly DocType[] = [...VEHICLE_DOC_TYPES, 'reisverzekering'];
+/** Types that can name a country (vignettes and toll: the vignette tasks check for one of that country). */
+export const COUNTRY_DOC_TYPES: readonly DocType[] = ['vignet'];
 
 export const DOC_MIME = ['application/pdf', 'image/jpeg', 'image/png'] as const;
 export type DocMime = (typeof DOC_MIME)[number];
@@ -31,6 +35,8 @@ export interface TravelDoc {
   tripId?: string;
   /** YYYY-MM-DD */
   expires?: string;
+  /** ISO country code, for COUNTRY_DOC_TYPES (e.g. "AT" for an Austrian vignette). */
+  country?: string;
   note?: string;
   /** https link (e.g. the European accident report form). */
   url?: string;
@@ -89,12 +95,27 @@ export function currentTripIds(trips: Pick<Trip, 'id' | 'returnHome'>[], today: 
 
 /** Default for "Offline beschikbaar": camper documents and documents of a current/upcoming trip. */
 export function offlineByDefault(d: Pick<TravelDoc, 'vehicleId' | 'tripId' | 'type'>, currentTrips: Set<string>): boolean {
-  if (d.vehicleId || VEHICLE_DOC_TYPES.includes(d.type)) return true;
+  if (d.vehicleId || EVERY_TRIP_DOC_TYPES.includes(d.type)) return true;
   return !!d.tripId && currentTrips.has(d.tripId);
 }
 
 /** Documents for a trip screen: linked to the trip, to its camper, or camper documents without a link. */
 export function docsForTrip(docs: TravelDoc[], trip: Pick<Trip, 'id' | 'vehicleId'>): TravelDoc[] {
   return docs.filter(d => d.tripId === trip.id
-    || (!d.tripId && ((trip.vehicleId && d.vehicleId === trip.vehicleId) || (!d.vehicleId && VEHICLE_DOC_TYPES.includes(d.type)))));
+    || (!d.tripId && ((trip.vehicleId && d.vehicleId === trip.vehicleId) || (!d.vehicleId && EVERY_TRIP_DOC_TYPES.includes(d.type)))));
+}
+
+/** What the checklist engine needs to know about a document (ItemCondition.documentMissing). */
+export type DocFacts = Pick<TravelDoc, 'type' | 'tripId' | 'vehicleId' | 'expires' | 'country'>;
+
+/**
+ * Is there a stored document of `type` for this trip that is valid until the return date? Counts documents of
+ * the trip, of its camper, and unlinked ones (an unlinked vignette or insurance counts for every trip).
+ */
+export function hasValidDoc(docs: DocFacts[], trip: Pick<Trip, 'id' | 'vehicleId' | 'returnHome'>, type: DocType, country?: string): boolean {
+  const until = (trip.returnHome ?? '').slice(0, 10);
+  return docs.some(d => d.type === type
+    && (!country || d.country === country)
+    && (d.tripId ? d.tripId === trip.id : !d.vehicleId || d.vehicleId === trip.vehicleId)
+    && (!d.expires || !until || d.expires >= until));
 }

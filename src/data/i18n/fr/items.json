@@ -145,7 +145,7 @@
     "text": "Bouteilles de gaz pleines : {gasBottles.count}× {gasBottles.kg} kg"
   },
   "gas-propaan": {
-    "text": "Hiver : propane, pas de butane (le butane cesse de fonctionner vers 0 °C)"
+    "text": "Bouteilles de gaz pleines de propane, pas de butane (le butane ne fonctionne plus vers 0 °C) : {gasBottles.count}× {gasBottles.kg} kg"
   },
   "route-gepland": {
     "text": "Itinéraire et première nuit planifiés"
@@ -171,9 +171,6 @@
   "fietsen-gewicht": {
     "text": "Des vélos ? Porte-vélos et vélos ensemble max. {bikeRackMaxKg} kg",
     "detail": "Un vélo électrique pèse vite 25 kg et le porte-vélos lui-même ± 12 kg : retirez la batterie et vérifiez sur le voyage, rubrique Poids."
-  },
-  "koelkast-winterafdekking-klaar": {
-    "text": "Préparer les caches d'hiver pour les grilles du réfrigérateur"
   },
   "accu-laden": {
     "text": "Camping-car branché sur le secteur : recharger complètement la batterie cellule"
@@ -267,14 +264,8 @@
   "pak-ventilator": {
     "text": "Ventilateur 12 V ou USB"
   },
-  "pak-winterbanden": {
-    "text": "Pneus hiver (3PMSF) vérifiés"
-  },
   "pak-kettingen": {
     "text": "Chaînes à neige, montage essayé à la maison"
-  },
-  "pak-propaan": {
-    "text": "Gaz propane (pas de butane) + bouteille de réserve"
   },
   "pak-antivries": {
     "text": "Antigel dans le lave-glace"
@@ -824,5 +815,8 @@
   },
   "route-pas-dicht": {
     "text": "Un col près de ton itinéraire est alors fermé ou trop étroit pour le camping-car : prévois une autre route (voir À surveiller en route)"
+  },
+  "vaste-uitrusting": {
+    "text": "Équipement fixe du camping-car toujours complet ?"
   }
 }

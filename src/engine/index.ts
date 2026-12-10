@@ -3,13 +3,14 @@
  * used by the web app AND the Cloud Functions. Implemented in src/engine/*.ts with tests.
  */
 import type { ContentItem, CustomItem, Group, ListItem, MomentRef, ScheduledMoment, Trip, Vehicle } from '../model/types';
+import type { DocFacts } from '../model/documents';
 import { momentsOf } from './moments';
 import { listFor } from './list';
 import { currentMoment, schedule } from './schedule';
 
 export { momentKey, parseMomentKey, checkId, sameMoment } from './keys';
 export { momentsOf, nextDeparture, stopOf, isArrival, isDeparture, DEPARTURE_KINDS, ARRIVAL_KINDS, PRE_TRIP_KINDS } from './moments';
-export { listFor, matches, routeCountries, assigneeFor, countryTodoItems, customKey, customPairKey, fillVehicleText, placeholdersOf } from './list';
+export { listFor, FIXED_GEAR_KEY, matches, routeCountries, assigneeFor, countryTodoItems, customKey, customPairKey, fillVehicleText, placeholdersOf } from './list';
 export { schedule, scheduleMoment, scheduleByKey, currentMoment, tripTimezone, EVENING, HOME_MORNING } from './schedule';
 export { momentLabel, shortDate, MOMENT_LABELS } from './labels';
 export { localToUtc, utcToLocal, tzOffset, wallClock, addDays, datesBetween, dateOf, isValidLocal, DEFAULT_TZ } from './time';
@@ -27,6 +28,8 @@ export interface EngineInput {
   weather?: Record<string, string[]>;
   /** Ids of the route restrictions matching the trip (matchRestrictions). Missing = no restriction items. */
   restrictions?: string[];
+  /** The group's travel documents (ItemCondition.documentMissing). Missing = unknown: those tasks stay. */
+  documents?: DocFacts[];
 }
 
 export interface EngineApi {
