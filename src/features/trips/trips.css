@@ -81,6 +81,11 @@
 .field input, .field select, .field textarea { min-height: 48px; font-size: 16px; }
 .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
 @media (max-width: 380px) { .grid2 { grid-template-columns: 1fr; } }
+/* Grid cells may shrink below their content; inputs fill the cell instead of pushing it wider. */
+.grid2 > * { min-width: 0; }
+.grid2 input, .grid2 select { width: 100%; min-width: 0; }
+/* Date + time pickers need ~220px; below that they stack instead of running off screen. */
+.grid2.dates { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
 .switch-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; margin: 0 0 12px; cursor: pointer; }
 .switch { position: relative; width: 52px; height: 32px; flex: none; }
 .switch input { opacity: 0; width: 100%; height: 100%; margin: 0; position: absolute; cursor: pointer; }
@@ -105,6 +110,11 @@ details.sub > summary::-webkit-details-marker { display: none; }
 details.sub > summary::after { content: "▾"; margin-left: auto; color: var(--c-on-surface-var); }
 details.sub[open] > summary::after { content: "▴"; }
 .errors { margin: 0; padding-left: 18px; }
+.errors button { font: inherit; color: inherit; background: none; border: 0; padding: 2px 0; text-align: left; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+/* Fields with a validation error */
+.field [aria-invalid="true"] { border-color: var(--c-bad); box-shadow: 0 0 0 1px var(--c-bad); }
+.field:has([aria-invalid="true"]) > .l { color: var(--c-bad); }
+.stop-card.has-error { box-shadow: inset 0 0 0 2px var(--c-bad); }
 .hint { font-size: 12px; color: var(--c-on-surface-var); }
 .loc-ok { color: var(--c-ok); font-size: 13px; }
 /* Weather and road warnings (weather.tsx) */

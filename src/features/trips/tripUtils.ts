@@ -5,29 +5,65 @@ import { getLocale, t as tr } from '../../i18n';
 
 export type TripDraft = Omit<Trip, 'id' | 'created' | 'createdBy' | 'phase' | 'assignments'>;
 
-/** Validation errors in the active language; empty = valid. Stops must be chronological within the trip. */
-export function validateTrip(t: TripDraft): string[] {
-  const e: string[] = [];
-  if (!t.name.trim()) e.push(tr('trips.err.name'));
-  if (!isValidLocal(t.depart)) e.push(tr('trips.err.depart'));
-  if (!isValidLocal(t.returnHome)) e.push(tr('trips.err.return'));
-  if (isValidLocal(t.depart) && isValidLocal(t.returnHome) && t.returnHome <= t.depart) e.push(tr('trips.err.returnAfter'));
-  if (t.people.adults < 1) e.push(tr('trips.err.adults'));
+/** A validation error and the form field it belongs to (`name`, `depart`, `stop-<id>-arrive`, …). */
+export type TripError = { msg: string; field: string };
+
+/** The last stop, when it is a destination: leaving it is the trip home, so its departure may stay empty. */
+function lastDestination(t: Pick<TripDraft, 'stops'>): Stop | null {
+  const last = t.stops[t.stops.length - 1];
+  return last?.type === 'bestemming' ? last : null;
+}
+
+/** True when this stop's departure may be left empty (it then defaults to the return-home time). */
+export function departDefaultsToReturn(t: Pick<TripDraft, 'stops'>, stopId: string): boolean {
+  return lastDestination(t)?.id === stopId;
+}
+
+/** The draft as it will be saved: an empty departure at the final destination becomes the return-home time. */
+export function withImplicitReturn<T extends TripDraft>(t: T): T {
+  const last = lastDestination(t);
+  if (!last || last.depart || !isValidLocal(t.returnHome)) return t;
+  return { ...t, stops: t.stops.map(s => (s.id === last.id ? { ...s, depart: t.returnHome } : s)) };
+}
+
+/** Inverse of withImplicitReturn for editing: a final-destination departure equal to the return time shows as empty. */
+export function withoutImplicitReturn<T extends TripDraft>(t: T): T {
+  const last = lastDestination(t);
+  if (!last || !last.depart || last.depart !== t.returnHome) return t;
+  return { ...t, stops: t.stops.map(s => (s.id === last.id ? { ...s, depart: '' } : s)) };
+}
+
+/** Validation errors in the active language, each with its field; empty = valid. Stops must be chronological within the trip. */
+export function tripErrors(draft: TripDraft): TripError[] {
+  const t = withImplicitReturn(draft);
+  const e: TripError[] = [];
+  const add = (field: string, msg: string) => e.push({ field, msg });
+  if (!t.name.trim()) add('name', tr('trips.err.name'));
+  if (!isValidLocal(t.depart)) add('depart', tr('trips.err.depart'));
+  if (!isValidLocal(t.returnHome)) add('returnHome', tr('trips.err.return'));
+  if (isValidLocal(t.depart) && isValidLocal(t.returnHome) && t.returnHome <= t.depart) add('returnHome', tr('trips.err.returnAfter'));
+  if (t.people.adults < 1) add('adults', tr('trips.err.adults'));
   let prev = isValidLocal(t.depart) ? t.depart : '';
   let prevStop: string | null = null;
   t.stops.forEach((s, i) => {
+    const f = (k: string) => `stop-${s.id}-${k}`;
     const n = s.name.trim() || tr('trips.stopNLower', { n: i + 1 });
-    if (!s.name.trim()) e.push(tr('trips.err.stopName', { n: i + 1 }));
-    if (!isValidLocal(s.arrive)) e.push(tr('trips.err.stopArrive', { stop: n }));
-    if (!isValidLocal(s.depart)) e.push(tr('trips.err.stopDepart', { stop: n }));
-    if (isValidLocal(s.arrive) && isValidLocal(s.depart) && s.depart <= s.arrive) e.push(tr('trips.err.stopOrder', { stop: n }));
+    if (!s.name.trim()) add(f('name'), tr('trips.err.stopName', { n: i + 1 }));
+    if (!isValidLocal(s.arrive)) add(f('arrive'), tr('trips.err.stopArrive', { stop: n }));
+    if (!isValidLocal(s.depart)) add(f('depart'), tr('trips.err.stopDepart', { stop: n }));
+    if (isValidLocal(s.arrive) && isValidLocal(s.depart) && s.depart <= s.arrive) add(f('depart'), tr('trips.err.stopOrder', { stop: n }));
     if (isValidLocal(s.arrive) && prev && s.arrive < prev) {
-      e.push(prevStop === null ? tr('trips.err.beforeDepart', { stop: n }) : tr('trips.err.beforeStop', { stop: n, prev: prevStop }));
+      add(f('arrive'), prevStop === null ? tr('trips.err.beforeDepart', { stop: n }) : tr('trips.err.beforeStop', { stop: n, prev: prevStop }));
     }
-    if (isValidLocal(s.depart) && isValidLocal(t.returnHome) && s.depart > t.returnHome) e.push(tr('trips.err.afterReturn', { stop: n }));
+    if (isValidLocal(s.depart) && isValidLocal(t.returnHome) && s.depart > t.returnHome) add(f('depart'), tr('trips.err.afterReturn', { stop: n }));
     if (isValidLocal(s.depart)) { prev = s.depart; prevStop = n; }
   });
   return e;
+}
+
+/** Validation messages only (see tripErrors). */
+export function validateTrip(t: TripDraft): string[] {
+  return tripErrors(t).map(e => e.msg);
 }
 
 export type TripBucket = 'nu' | 'gepland' | 'voorbij';
